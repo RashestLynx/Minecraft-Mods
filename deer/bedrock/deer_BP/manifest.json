@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Deer Mod",
+    "description": "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly.",
+    "uuid": "6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
