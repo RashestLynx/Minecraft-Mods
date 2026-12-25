@@ -41,6 +41,15 @@
         }
       }
     },
+    "animation.deermod.chimes": {
+      "loop": true,
+      "animation_length": 0.6,
+      "sound_effects": {
+        "0.0": {
+          "effect": "chime"
+        }
+      }
+    },
     "animation.deermod.baby_head": {
       "loop": true,
       "bones": {
