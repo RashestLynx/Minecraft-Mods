@@ -1,0 +1,22 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "ls.rumble": {
+      "category": "weather",
+      "sounds": [
+        "sounds/ambient/weather/thunder1",
+        "sounds/ambient/weather/thunder2",
+        "sounds/ambient/weather/thunder3"
+      ]
+    },
+    "ls.wind": {
+      "category": "weather",
+      "sounds": [
+        {
+          "name": "sounds/elytra/elytra_loop",
+          "volume": 0.35
+        }
+      ]
+    }
+  }
+}
