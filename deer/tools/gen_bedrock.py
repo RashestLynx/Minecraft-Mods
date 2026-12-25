@@ -7,7 +7,7 @@ import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "deer_BP"), os.path.join(OUT, "deer_RP")
-FMT = "1.26.30"; VERSION = [1, 0, 1]; ENGINE = [1, 26, 30]
+FMT = "1.26.30"; VERSION = [1, 0, 2]; ENGINE = [1, 26, 30]
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
             rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04")
 
@@ -189,6 +189,8 @@ def client(name, scale, baby):
     if name == "reindeer":
         a["snow_trail"] = "controller.animation.deermod.snow_trail"; anim.append("snow_trail")
         extra["particle_effects"] = {"snow_trail": "deermod:snow_trail"}
+        a["chimes"] = "animation.deermod.chimes"; anim.append({"chimes": "query.has_rider"})
+        extra["sound_effects"] = {"chime": "deermod.reindeer.chime"}
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"deermod:{name}", "materials": {"default": "entity_alphatest"},
         "textures": {"default": f"textures/entity/deermod/{name}", "baby": f"textures/entity/deermod/{baby}"}, "geometry": {"default": f"geometry.deermod.{name}"},
         "animations": a, "scripts": {"scale": str(scale), "animate": anim}, "render_controllers": [f"controller.render.deermod.{name}"],
@@ -246,13 +248,17 @@ def main():
     walk["tail"] = {"rotation": ["math.clamp((query.modified_move_speed - 0.5) * 230, 0, 125)", 0, 0]}
     s = "math.sin(query.life_time * 400) * 31"
     w(RP, "animations/deermod.animation.json", {"format_version": "1.8.0", "animations": {
-        "animation.deermod.walk": {"loop": True, "bones": walk}, "animation.deermod.baby_head": {"loop": True, "bones": {"head": {"scale": 1.35}}},
+        "animation.deermod.walk": {"loop": True, "bones": walk}, "animation.deermod.chimes": {"loop": True, "animation_length": 0.6, "sound_effects": {"0.0": {"effect": "chime"}}},
+        "animation.deermod.baby_head": {"loop": True, "bones": {"head": {"scale": 1.35}}},
         "animation.deermod.fly": {"loop": True, "bones": {"right_front_leg": {"rotation": [f"-31 + {s}", 0, 0]}, "left_front_leg": {"rotation": [f"-20 + {s}", 0, 0]},
             "right_hind_leg": {"rotation": [f"31 - {s}", 0, 0]}, "left_hind_leg": {"rotation": [f"20 - {s}", 0, 0]}}}}})
     w(RP, "animation_controllers/deermod.animation_controllers.json", {"format_version": "1.10.0", "animation_controllers": {"controller.animation.deermod.snow_trail": {
         "initial_state": "default", "states": {
             "default": {"transitions": [{"flying": "query.has_rider"}]},
             "flying": {"particle_effects": [{"effect": "snow_trail"}], "transitions": [{"default": "!query.has_rider"}]}}}}})
+    # The game's own amethyst chime, at the same volume, pitch range and 12-tick rhythm as the Java mod.
+    w(RP, "sounds/sound_definitions.json", {"format_version": "1.20.20", "sound_definitions": {"deermod.reindeer.chime": {"category": "neutral",
+        "sounds": [{"name": "sounds/block/amethyst/shimmer", "volume": 0.6, "pitch": p} for p in (1.4, 1.5, 1.6, 1.7, 1.8)]}}})
     w(RP, "particles/snow_trail.particle.json", snow_trail())
     os.makedirs(f"{RP}/textures/particle", exist_ok=True); snowflake().save(f"{RP}/textures/particle/deermod_snowflake.png")
     icons = ["venison", "cooked_venison", "deer_spawn_egg", "reindeer_spawn_egg"]
