@@ -1,0 +1,18 @@
+{
+  "resource_pack_name": "deermod",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "deermod_venison": {
+      "textures": "textures/items/deermod/venison"
+    },
+    "deermod_cooked_venison": {
+      "textures": "textures/items/deermod/cooked_venison"
+    },
+    "deermod_deer_spawn_egg": {
+      "textures": "textures/items/deermod/deer_spawn_egg"
+    },
+    "deermod_reindeer_spawn_egg": {
+      "textures": "textures/items/deermod/reindeer_spawn_egg"
+    }
+  }
+}
