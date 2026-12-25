@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "dev.livingseasons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerLevelMixin",
+    "BiomeMixin",
+    "SnowLayerBlockMixin",
+    "SpreadingSnowyDirtBlockMixin",
+    "BlockStateBaseMixin",
+    "SnowballMixin",
+    "ServerExplosionMixin",
+    "PlayerMixin",
+    "CampfireBlockEntityMixin",
+    "PathfinderMobMixin",
+    "CompoundContainerAccessor"
+  ],
+  "client": [
+    "client.AtmosphericFogMixin",
+    "client.SkyRendererMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

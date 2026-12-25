@@ -1,0 +1,218 @@
+{
+  "resource_pack_name": "living_seasons",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "ls_snow": {
+      "textures": "textures/blocks/ls_snow"
+    },
+    "ls_dry_grass_top": {
+      "textures": "textures/blocks/ls_dry_grass_top"
+    },
+    "ls_dry_grass_side": {
+      "textures": "textures/blocks/ls_dry_grass_side"
+    },
+    "ls_dirt": {
+      "textures": "textures/blocks/ls_dirt"
+    },
+    "ls_burned_ground": {
+      "textures": "textures/blocks/ls_burned_ground"
+    },
+    "ls_burned_side": {
+      "textures": "textures/blocks/ls_burned_side"
+    },
+    "ls_leaf_pile": {
+      "textures": "textures/blocks/ls_leaf_pile"
+    },
+    "ls_wildfire": {
+      "textures": "textures/blocks/ls_wildfire"
+    },
+    "ls_water": {
+      "textures": "textures/blocks/ls_water"
+    },
+    "ls_leaves_1": {
+      "textures": "textures/blocks/ls_leaves_1"
+    },
+    "ls_leaves_2": {
+      "textures": "textures/blocks/ls_leaves_2"
+    },
+    "ls_leaves_3": {
+      "textures": "textures/blocks/ls_leaves_3"
+    },
+    "ls_leaves_4": {
+      "textures": "textures/blocks/ls_leaves_4"
+    },
+    "ls_thin_ice_0": {
+      "textures": "textures/blocks/ls_thin_ice_0"
+    },
+    "ls_thin_ice_1": {
+      "textures": "textures/blocks/ls_thin_ice_1"
+    },
+    "ls_thin_ice_2": {
+      "textures": "textures/blocks/ls_thin_ice_2"
+    },
+    "ls_thin_ice_3": {
+      "textures": "textures/blocks/ls_thin_ice_3"
+    },
+    "ls_faded_grass_top": {
+      "textures": "textures/blocks/ls_faded_grass_top"
+    },
+    "ls_faded_grass_side": {
+      "textures": "textures/blocks/ls_faded_grass_side"
+    },
+    "ls_leaf_pile_1": {
+      "textures": "textures/blocks/ls_leaf_pile_1"
+    },
+    "ls_leaf_pile_2": {
+      "textures": "textures/blocks/ls_leaf_pile_2"
+    },
+    "ls_leaf_pile_3": {
+      "textures": "textures/blocks/ls_leaf_pile_3"
+    },
+    "ls_leaf_pile_4": {
+      "textures": "textures/blocks/ls_leaf_pile_4"
+    },
+    "ls_fridge_badge": {
+      "textures": "textures/blocks/ls_fridge_badge"
+    },
+    "ls_fridge_blue": {
+      "textures": "textures/blocks/ls_fridge_blue"
+    },
+    "ls_fridge_blue_door": {
+      "textures": "textures/blocks/ls_fridge_blue_door"
+    },
+    "ls_fridge_door": {
+      "textures": "textures/blocks/ls_fridge_door"
+    },
+    "ls_fridge_foot": {
+      "textures": "textures/blocks/ls_fridge_foot"
+    },
+    "ls_fridge_frost": {
+      "textures": "textures/blocks/ls_fridge_frost"
+    },
+    "ls_fridge_handle": {
+      "textures": "textures/blocks/ls_fridge_handle"
+    },
+    "ls_fridge_inside": {
+      "textures": "textures/blocks/ls_fridge_inside"
+    },
+    "ls_fridge_shelf": {
+      "textures": "textures/blocks/ls_fridge_shelf"
+    },
+    "ls_fridge_white": {
+      "textures": "textures/blocks/ls_fridge_white"
+    },
+    "ls_fridge_blue_left": {
+      "textures": "textures/blocks/ls_fridge_blue_left"
+    },
+    "ls_fridge_blue_right": {
+      "textures": "textures/blocks/ls_fridge_blue_right"
+    },
+    "ls_frost_dirt_top": {
+      "textures": "textures/blocks/ls_frost_dirt_top"
+    },
+    "ls_frost_dirt_side": {
+      "textures": "textures/blocks/ls_frost_dirt_side"
+    },
+    "ls_frost_field_top": {
+      "textures": "textures/blocks/ls_frost_field_top"
+    },
+    "ls_v_wheat_stage_0": {
+      "textures": "textures/blocks/wheat_stage_0"
+    },
+    "ls_v_wheat_stage_1": {
+      "textures": "textures/blocks/wheat_stage_1"
+    },
+    "ls_v_wheat_stage_2": {
+      "textures": "textures/blocks/wheat_stage_2"
+    },
+    "ls_v_wheat_stage_3": {
+      "textures": "textures/blocks/wheat_stage_3"
+    },
+    "ls_v_wheat_stage_4": {
+      "textures": "textures/blocks/wheat_stage_4"
+    },
+    "ls_v_wheat_stage_5": {
+      "textures": "textures/blocks/wheat_stage_5"
+    },
+    "ls_v_wheat_stage_6": {
+      "textures": "textures/blocks/wheat_stage_6"
+    },
+    "ls_v_wheat_stage_7": {
+      "textures": "textures/blocks/wheat_stage_7"
+    },
+    "ls_v_carrots_stage_0": {
+      "textures": "textures/blocks/carrots_stage_0"
+    },
+    "ls_v_carrots_stage_1": {
+      "textures": "textures/blocks/carrots_stage_1"
+    },
+    "ls_v_carrots_stage_2": {
+      "textures": "textures/blocks/carrots_stage_2"
+    },
+    "ls_v_carrots_stage_3": {
+      "textures": "textures/blocks/carrots_stage_3"
+    },
+    "ls_v_potatoes_stage_0": {
+      "textures": "textures/blocks/potatoes_stage_0"
+    },
+    "ls_v_potatoes_stage_1": {
+      "textures": "textures/blocks/potatoes_stage_1"
+    },
+    "ls_v_potatoes_stage_2": {
+      "textures": "textures/blocks/potatoes_stage_2"
+    },
+    "ls_v_potatoes_stage_3": {
+      "textures": "textures/blocks/potatoes_stage_3"
+    },
+    "ls_v_beetroots_stage_0": {
+      "textures": "textures/blocks/beetroots_stage_0"
+    },
+    "ls_v_beetroots_stage_1": {
+      "textures": "textures/blocks/beetroots_stage_1"
+    },
+    "ls_v_beetroots_stage_2": {
+      "textures": "textures/blocks/beetroots_stage_2"
+    },
+    "ls_v_beetroots_stage_3": {
+      "textures": "textures/blocks/beetroots_stage_3"
+    },
+    "ls_frozen_stem_0": {
+      "textures": "textures/blocks/ls_frozen_stem_0"
+    },
+    "ls_frozen_stem_1": {
+      "textures": "textures/blocks/ls_frozen_stem_1"
+    },
+    "ls_frozen_stem_2": {
+      "textures": "textures/blocks/ls_frozen_stem_2"
+    },
+    "ls_frozen_stem_3": {
+      "textures": "textures/blocks/ls_frozen_stem_3"
+    },
+    "ls_frozen_stem_4": {
+      "textures": "textures/blocks/ls_frozen_stem_4"
+    },
+    "ls_frozen_stem_5": {
+      "textures": "textures/blocks/ls_frozen_stem_5"
+    },
+    "ls_frozen_stem_6": {
+      "textures": "textures/blocks/ls_frozen_stem_6"
+    },
+    "ls_frozen_stem_7": {
+      "textures": "textures/blocks/ls_frozen_stem_7"
+    },
+    "ls_glacier_0": {
+      "textures": "textures/blocks/ls_glacier_0"
+    },
+    "ls_glacier_1": {
+      "textures": "textures/blocks/ls_glacier_1"
+    },
+    "ls_glacier_2": {
+      "textures": "textures/blocks/ls_glacier_2"
+    },
+    "ls_glacier_top": {
+      "textures": "textures/blocks/ls_glacier_top"
+    }
+  }
+}
