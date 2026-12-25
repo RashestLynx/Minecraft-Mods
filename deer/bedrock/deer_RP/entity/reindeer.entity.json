@@ -25,18 +25,18 @@
         "scale": "1.15",
         "animate": [
           {
-            "walk": "!query.has_rider"
+            "walk": "!query.property('deermod:flying')"
           },
           "look",
           {
             "baby_head": "query.is_baby"
           },
           {
-            "fly": "query.has_rider"
+            "fly": "query.property('deermod:flying')"
           },
           "snow_trail",
           {
-            "chimes": "query.has_rider"
+            "chimes": "query.property('deermod:flying')"
           }
         ]
       },
