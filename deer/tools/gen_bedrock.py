@@ -7,9 +7,10 @@ import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "deer_BP"), os.path.join(OUT, "deer_RP")
-FMT = "1.26.30"; VERSION = [1, 0, 2]; ENGINE = [1, 26, 30]
+FMT = "1.26.30"; VERSION = [1, 1, 0]; ENGINE = [1, 26, 30]
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
-            rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04")
+            rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04",
+            script="2b9d5e13-84c7-4f6a-a1d2-7c3e9f0b1a05")
 
 def w(base, path, obj):
     p = os.path.join(base, path); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -26,6 +27,7 @@ def groups(add=(), remove=(), **kw):
     return {**e, **kw}
 
 DEER_FOOD = ["apple", "wheat", "carrot"]
+FLYING = "query.property('deermod:flying')"
 REIN_FOOD = ["golden_carrot", "glow_lichen", "sweet_berries"]
 
 def base_components(fam, width, height, health):
@@ -87,13 +89,14 @@ def reindeer():
     c.update({
         "minecraft:damage_sensor": {"triggers": [{"cause": "fall", "deals_damage": "no"}]},
         "minecraft:healable": {"items": [{"item": f, "heal_amount": 4} for f in REIN_FOOD]},
-        "minecraft:variable_max_auto_step": {"base_value": 1.0625, "jump_prevented_value": 0.5625},
+        "minecraft:variable_max_auto_step": {"base_value": 1.0625, "controlled_value": 1.0625, "jump_prevented_value": 0.5625},
         "minecraft:behavior.panic": {"priority": 2, "speed_multiplier": 1.5},
         "minecraft:behavior.tempt": {"priority": 4, "speed_multiplier": 1.1, "within_radius": 10, "items": REIN_FOOD},
         "minecraft:behavior.random_stroll": {"priority": 7, "speed_multiplier": 0.8},
     })
     return {"format_version": FMT, "minecraft:entity": {
-        "description": {"identifier": "deermod:reindeer", "spawn_category": "creature", "is_spawnable": True, "is_summonable": True},
+        "description": {"identifier": "deermod:reindeer", "spawn_category": "creature", "is_spawnable": True, "is_summonable": True,
+                        "properties": {"deermod:flying": {"type": "bool", "default": False, "client_sync": True}}},
         "component_groups": {
             "deermod:baby": {"minecraft:is_baby": {}, "minecraft:scale": {"value": 0.5}, "minecraft:ageable": ageable(REIN_FOOD),
                              "minecraft:behavior.follow_parent": {"priority": 6, "speed_multiplier": 1.2}},
@@ -108,22 +111,23 @@ def reindeer():
                 "on_interact": {"filters": {"all_of": [family("player"), holding("saddle")]}, "event": "deermod:saddled", "target": "self"},
                 "use_item": True, "swing": True, "play_sounds": "saddle", "interact_text": "action.interact.saddle"}]}},
             "deermod:saddled": {
-                "minecraft:is_saddled": {},
+                "minecraft:is_saddled": {}, "minecraft:behavior.player_ride_tamed": {"priority": 1},
                 "minecraft:loot": {"table": "loot_tables/entities/deermod_reindeer_saddled.json"},
                 "minecraft:rideable": {"seat_count": 1, "family_types": ["player"], "crouching_skip_interact": True, "interact_text": "action.interact.ride.horse",
-                                       "on_rider_enter_event": "deermod:take_off", "on_rider_exit_event": "deermod:rider_left",
+                                       "on_rider_enter_event": "deermod:mounted", "on_rider_exit_event": "deermod:rider_left",
                                        "seats": [{"position": [0.0, 1.35, -0.05]}]},
                 "minecraft:interact": {"interactions": [{
                     "on_interact": {"filters": {"all_of": [family("player"), holding("shears"), {"test": "rider_count", "subject": "self", "operator": "equals", "value": 0}]},
                                     "event": "deermod:unsaddled", "target": "self"},
                     "hurt_item": 1, "spawn_items": {"table": "loot_tables/entities/saddle.json"}, "play_sounds": "unsaddle", "vibration": "shear", "interact_text": "action.interact.removesaddle"}]}},
             "deermod:grounded": {"minecraft:physics": {}, "minecraft:movement": {"value": 0.25}},
+            # Ridden on foot. Being able to jump is what makes touch screens show a jump button.
+            "deermod:reins": {"minecraft:input_ground_controlled": {}, "minecraft:can_power_jump": {}, "minecraft:horse.jump_strength": {"value": 0.5}},
             # Same recipe the happy ghast uses, about three times as fast.
             "deermod:flying": {"minecraft:physics": {"has_gravity": False}, "minecraft:can_fly": {},
                                "minecraft:movement": {"value": 0.05}, "minecraft:flying_speed": {"value": 0.05},
                                "minecraft:free_camera_controlled": {"strafe_speed_modifier": 0.5, "backwards_movement_modifier": 0.4},
-                               "minecraft:vertical_movement_action": {"vertical_velocity": 0.5},
-                               "minecraft:behavior.player_ride_tamed": {"priority": 1}}},
+                               "minecraft:vertical_movement_action": {"vertical_velocity": 0.5}}},
         "components": c,
         "events": {
             "minecraft:entity_spawned": groups(["deermod:adult", "deermod:wild", "deermod:grounded"]),
@@ -132,9 +136,12 @@ def reindeer():
             "deermod:tamed": groups(["deermod:tame", "deermod:unsaddled"], ["deermod:wild"]),
             "deermod:saddled": groups(["deermod:saddled"], ["deermod:unsaddled"]),
             "deermod:unsaddled": groups(["deermod:unsaddled", "deermod:adult"], ["deermod:saddled"]),
-            "deermod:take_off": groups(["deermod:flying"], ["deermod:grounded"]),
+            # scripts/reindeer_flight.js decides when to take off and land.
+            "deermod:mounted": groups(["deermod:reins"]),
+            "deermod:take_off": groups(["deermod:flying"], ["deermod:grounded", "deermod:reins"], set_property={"deermod:flying": True}),
+            "deermod:land": groups(["deermod:grounded", "deermod:reins"], ["deermod:flying"], set_property={"deermod:flying": False}),
             "deermod:rider_left": {"sequence": [
-                groups(["deermod:grounded"], ["deermod:flying"]),
+                groups(["deermod:grounded"], ["deermod:flying", "deermod:reins"], set_property={"deermod:flying": False}),
                 # Slipping off in mid-air should not be deadly.
                 # The on_ground filter stays true while hovering, so look for empty air below instead.
                 {"queue_command": {"command": "execute at @s if block ~~-1~ air if block ~~-2~ air if block ~~-3~ air run effect @p[r=5] slow_falling 20 0 true"}}]}}}}
@@ -184,12 +191,12 @@ def client(name, scale, baby):
     anim = ["walk", "look", {"baby_head": "query.is_baby"}]
     a = {"walk": "animation.deermod.walk", "look": "animation.common.look_at_target", "baby_head": "animation.deermod.baby_head"}
     if name == "reindeer":
-        a["fly"] = "animation.deermod.fly"; anim[0] = {"walk": "!query.has_rider"}; anim.append({"fly": "query.has_rider"})
+        a["fly"] = "animation.deermod.fly"; anim[0] = {"walk": f"!{FLYING}"}; anim.append({"fly": FLYING})
     extra = {}
     if name == "reindeer":
         a["snow_trail"] = "controller.animation.deermod.snow_trail"; anim.append("snow_trail")
         extra["particle_effects"] = {"snow_trail": "deermod:snow_trail"}
-        a["chimes"] = "animation.deermod.chimes"; anim.append({"chimes": "query.has_rider"})
+        a["chimes"] = "animation.deermod.chimes"; anim.append({"chimes": FLYING})
         extra["sound_effects"] = {"chime": "deermod.reindeer.chime"}
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"deermod:{name}", "materials": {"default": "entity_alphatest"},
         "textures": {"default": f"textures/entity/deermod/{name}", "baby": f"textures/entity/deermod/{baby}"}, "geometry": {"default": f"geometry.deermod.{name}"},
@@ -228,7 +235,11 @@ def main():
     for d in (BP, RP): shutil.rmtree(d, ignore_errors=True)
     hdr = lambda n, u, d: {"name": n, "description": d, "uuid": u, "version": VERSION, "min_engine_version": ENGINE}
     desc = "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly."
-    w(BP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod", UUID["bp"], desc), "modules": [{"type": "data", "uuid": UUID["bpm"], "version": VERSION}], "dependencies": [{"uuid": UUID["rp"], "version": VERSION}]})
+    w(BP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod", UUID["bp"], desc), "modules": [
+        {"type": "data", "uuid": UUID["bpm"], "version": VERSION},
+        {"type": "script", "language": "javascript", "entry": "scripts/reindeer_flight.js", "uuid": UUID["script"], "version": VERSION}],
+        "dependencies": [{"uuid": UUID["rp"], "version": VERSION}, {"module_name": "@minecraft/server", "version": "2.0.0"}]})
+    os.makedirs(f"{BP}/scripts", exist_ok=True); shutil.copy(os.path.join(ROOT, "tools/reindeer_flight.js"), f"{BP}/scripts/")
     w(RP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod Resources", UUID["rp"], desc), "modules": [{"type": "resources", "uuid": UUID["rpm"], "version": VERSION}]})
     w(BP, "entities/deer.json", deer()); w(BP, "entities/reindeer.json", reindeer())
     w(BP, "spawn_rules/deer.json", spawn("deer", 8, 2, 4, {"all_of": [tag("animal"), tag("frozen", False), tag("cold", False), {"any_of": [tag("forest"), tag("taiga"), tag("plains")]}]}))
@@ -254,8 +265,8 @@ def main():
             "right_hind_leg": {"rotation": [f"31 - {s}", 0, 0]}, "left_hind_leg": {"rotation": [f"20 - {s}", 0, 0]}}}}})
     w(RP, "animation_controllers/deermod.animation_controllers.json", {"format_version": "1.10.0", "animation_controllers": {"controller.animation.deermod.snow_trail": {
         "initial_state": "default", "states": {
-            "default": {"transitions": [{"flying": "query.has_rider"}]},
-            "flying": {"particle_effects": [{"effect": "snow_trail"}], "transitions": [{"default": "!query.has_rider"}]}}}}})
+            "default": {"transitions": [{"flying": FLYING}]},
+            "flying": {"particle_effects": [{"effect": "snow_trail"}], "transitions": [{"default": f"!{FLYING}"}]}}}}})
     # The game's own amethyst chime, at the same volume, pitch range and 12-tick rhythm as the Java mod.
     w(RP, "sounds/sound_definitions.json", {"format_version": "1.20.20", "sound_definitions": {"deermod.reindeer.chime": {"category": "neutral",
         "sounds": [{"name": "sounds/block/amethyst/shimmer", "volume": 0.6, "pitch": p} for p in (1.4, 1.5, 1.6, 1.7, 1.8)]}}})

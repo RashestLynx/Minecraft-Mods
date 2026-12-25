@@ -7,7 +7,7 @@
         "default": {
           "transitions": [
             {
-              "flying": "query.has_rider"
+              "flying": "query.property('deermod:flying')"
             }
           ]
         },
@@ -19,7 +19,7 @@
           ],
           "transitions": [
             {
-              "default": "!query.has_rider"
+              "default": "!query.property('deermod:flying')"
             }
           ]
         }

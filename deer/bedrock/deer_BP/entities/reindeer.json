@@ -5,7 +5,14 @@
       "identifier": "deermod:reindeer",
       "spawn_category": "creature",
       "is_spawnable": true,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "deermod:flying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
       "deermod:baby": {
@@ -109,6 +116,9 @@
       },
       "deermod:saddled": {
         "minecraft:is_saddled": {},
+        "minecraft:behavior.player_ride_tamed": {
+          "priority": 1
+        },
         "minecraft:loot": {
           "table": "loot_tables/entities/deermod_reindeer_saddled.json"
         },
@@ -119,7 +129,7 @@
           ],
           "crouching_skip_interact": true,
           "interact_text": "action.interact.ride.horse",
-          "on_rider_enter_event": "deermod:take_off",
+          "on_rider_enter_event": "deermod:mounted",
           "on_rider_exit_event": "deermod:rider_left",
           "seats": [
             {
@@ -176,6 +186,13 @@
           "value": 0.25
         }
       },
+      "deermod:reins": {
+        "minecraft:input_ground_controlled": {},
+        "minecraft:can_power_jump": {},
+        "minecraft:horse.jump_strength": {
+          "value": 0.5
+        }
+      },
       "deermod:flying": {
         "minecraft:physics": {
           "has_gravity": false
@@ -193,9 +210,6 @@
         },
         "minecraft:vertical_movement_action": {
           "vertical_velocity": 0.5
-        },
-        "minecraft:behavior.player_ride_tamed": {
-          "priority": 1
         }
       }
     },
@@ -292,6 +306,7 @@
       },
       "minecraft:variable_max_auto_step": {
         "base_value": 1.0625,
+        "controlled_value": 1.0625,
         "jump_prevented_value": 0.5625
       },
       "minecraft:behavior.panic": {
@@ -385,16 +400,43 @@
           ]
         }
       },
+      "deermod:mounted": {
+        "add": {
+          "component_groups": [
+            "deermod:reins"
+          ]
+        }
+      },
       "deermod:take_off": {
         "remove": {
           "component_groups": [
-            "deermod:grounded"
+            "deermod:grounded",
+            "deermod:reins"
           ]
         },
         "add": {
           "component_groups": [
             "deermod:flying"
           ]
+        },
+        "set_property": {
+          "deermod:flying": true
+        }
+      },
+      "deermod:land": {
+        "remove": {
+          "component_groups": [
+            "deermod:flying"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "deermod:grounded",
+            "deermod:reins"
+          ]
+        },
+        "set_property": {
+          "deermod:flying": false
         }
       },
       "deermod:rider_left": {
@@ -402,13 +444,17 @@
           {
             "remove": {
               "component_groups": [
-                "deermod:flying"
+                "deermod:flying",
+                "deermod:reins"
               ]
             },
             "add": {
               "component_groups": [
                 "deermod:grounded"
               ]
+            },
+            "set_property": {
+              "deermod:flying": false
             }
           },
           {

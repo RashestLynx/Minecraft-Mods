@@ -17,7 +17,7 @@ Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. O
 
 **Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; tested on 1.26.71)
 
-1. Open `dist/deer-mod-bedrock-v1.0.2.mcaddon`. Minecraft imports it.
+1. Open `dist/deer-mod-bedrock-v1.1.0.mcaddon`. Minecraft imports it.
 2. Turn on **Deer Mod** under Behavior Packs in your world's settings. No experiments are needed.
 
 Animals appear naturally as you explore. For a quick look, use the spawn eggs in the Creative inventory.
@@ -34,9 +34,8 @@ Animals appear naturally as you explore. For a quick look, use the spawn eggs in
 - **Venison:** cook it in a furnace, smoker or campfire. It is as filling as steak. An animal that dies on fire drops it already cooked.
 - **Taming:** feed a reindeer its favorite food. Each try has a 1 in 3 chance.
 - **Saddling:** use a saddle on a tame reindeer. Shears take it off.
-- **Flying on Java:** hold jump to take off and climb. Forward flies where you look. Look down and fly to the ground to land; on the ground it rides like a horse.
-- **Flying on Bedrock:** it floats as soon as you mount. Jump climbs, and forward flies where you look.
-- **Snow and chimes:** a ridden reindeer sheds snowflakes and chimes softly, in the air on Java and whenever you ride on Bedrock.
+- **Flying:** hold jump to take off and climb. Forward flies where you look. Look down and fly to the ground to land; on the ground it rides like a horse.
+- **Snow and chimes:** a flying reindeer sheds snowflakes and chimes softly.
 - **Falling off:** dismounting in mid-air gives you slow falling, and reindeer never take fall damage.
 
 ## Build from source
@@ -44,6 +43,7 @@ Animals appear naturally as you explore. For a quick look, use the spawn eggs in
 - `java/`: the Fabric mod. Needs JDK 25. `./gradlew build` makes the jar, `./gradlew runClient` starts the game, `./gradlew runGameTest` runs the rule tests, and `./gradlew runClientGameTest` flies a reindeer in the real game.
 - `bedrock/`: the generated add-on packs. Don't edit these by hand.
 - `tools/gen_assets.py`: models, textures and icons shared by both editions. Needs Python and Pillow.
+- `tools/reindeer_flight.js`: the Bedrock script for taking off and landing.
 - `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`.
 
 All models and textures are original. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
