@@ -17,7 +17,8 @@
         "walk": "animation.deermod.walk",
         "look": "animation.common.look_at_target",
         "baby_head": "animation.deermod.baby_head",
-        "fly": "animation.deermod.fly"
+        "fly": "animation.deermod.fly",
+        "snow_trail": "controller.animation.deermod.snow_trail"
       },
       "scripts": {
         "scale": "1.15",
@@ -31,12 +32,16 @@
           },
           {
             "fly": "query.has_rider"
-          }
+          },
+          "snow_trail"
         ]
       },
       "render_controllers": [
         "controller.render.deermod.reindeer"
       ],
+      "particle_effects": {
+        "snow_trail": "deermod:snow_trail"
+      },
       "spawn_egg": {
         "texture": "deermod_reindeer_spawn_egg",
         "texture_index": 0

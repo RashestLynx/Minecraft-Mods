@@ -7,7 +7,7 @@ import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "deer_BP"), os.path.join(OUT, "deer_RP")
-FMT = "1.26.30"; VERSION = [1, 0, 0]; ENGINE = [1, 26, 30]
+FMT = "1.26.30"; VERSION = [1, 0, 1]; ENGINE = [1, 26, 30]
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
             rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04")
 
@@ -185,10 +185,39 @@ def client(name, scale, baby):
     a = {"walk": "animation.deermod.walk", "look": "animation.common.look_at_target", "baby_head": "animation.deermod.baby_head"}
     if name == "reindeer":
         a["fly"] = "animation.deermod.fly"; anim[0] = {"walk": "!query.has_rider"}; anim.append({"fly": "query.has_rider"})
+    extra = {}
+    if name == "reindeer":
+        a["snow_trail"] = "controller.animation.deermod.snow_trail"; anim.append("snow_trail")
+        extra["particle_effects"] = {"snow_trail": "deermod:snow_trail"}
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"deermod:{name}", "materials": {"default": "entity_alphatest"},
         "textures": {"default": f"textures/entity/deermod/{name}", "baby": f"textures/entity/deermod/{baby}"}, "geometry": {"default": f"geometry.deermod.{name}"},
         "animations": a, "scripts": {"scale": str(scale), "animate": anim}, "render_controllers": [f"controller.render.deermod.{name}"],
-        "spawn_egg": {"texture": f"deermod_{name}_spawn_egg", "texture_index": 0}}}}
+        **extra, "spawn_egg": {"texture": f"deermod_{name}_spawn_egg", "texture_index": 0}}}}
+
+def snow_trail():
+    """Snowflakes shed under a ridden reindeer. They stay where they fall, so a moving reindeer leaves a trail."""
+    return {"format_version": "1.10.0", "particle_effect": {
+        "description": {"identifier": "deermod:snow_trail", "basic_render_parameters": {"material": "particles_alpha", "texture": "textures/particle/deermod_snowflake"}},
+        "components": {
+            "minecraft:emitter_rate_steady": {"spawn_rate": 40, "max_particles": 100},
+            "minecraft:emitter_lifetime_looping": {"active_time": 1},
+            "minecraft:emitter_shape_box": {"offset": [0, 0.2, 0], "half_dimensions": [0.7, 0.1, 0.7], "direction": [0, -1, 0]},
+            "minecraft:particle_initial_speed": 0.3,
+            "minecraft:particle_initial_spin": {"rotation": "variable.particle_random_1 * 360", "rotation_rate": "(variable.particle_random_2 - 0.5) * 120"},
+            "minecraft:particle_lifetime_expression": {"max_lifetime": "1.2 + variable.particle_random_3 * 0.8"},
+            "minecraft:particle_motion_dynamic": {"linear_acceleration": [0, -0.6, 0], "linear_drag_coefficient": 0.8},
+            "minecraft:particle_appearance_billboard": {
+                "size": ["0.06 + variable.particle_random_4 * 0.05", "0.06 + variable.particle_random_4 * 0.05"], "facing_camera_mode": "lookat_xyz",
+                "uv": {"texture_width": 8, "texture_height": 8, "uv": [0, 0], "uv_size": [8, 8]}},
+            "minecraft:particle_appearance_tinting": {"color": [1, 1, 1, "math.clamp((variable.particle_lifetime - variable.particle_age) * 2.5, 0, 1)"]}}}}
+
+def snowflake():
+    rows = ["...#....", ".#.#.#..", "..###...", "#######.", "..###...", ".#.#.#..", "...#....", "........"]
+    img = A.Image.new("RGBA", (8, 8), (255, 255, 255, 0))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c == "#": img.putpixel((x, y), (255, 255, 255, 255) if abs(x - 3) + abs(y - 3) < 3 else (214, 234, 250, 255))
+    return img
 
 def swing(k, phase): return f"math.cos(query.modified_distance_moved * 38.17 + {phase}) * {k} * query.modified_move_speed"
 
@@ -220,6 +249,12 @@ def main():
         "animation.deermod.walk": {"loop": True, "bones": walk}, "animation.deermod.baby_head": {"loop": True, "bones": {"head": {"scale": 1.35}}},
         "animation.deermod.fly": {"loop": True, "bones": {"right_front_leg": {"rotation": [f"-31 + {s}", 0, 0]}, "left_front_leg": {"rotation": [f"-20 + {s}", 0, 0]},
             "right_hind_leg": {"rotation": [f"31 - {s}", 0, 0]}, "left_hind_leg": {"rotation": [f"20 - {s}", 0, 0]}}}}})
+    w(RP, "animation_controllers/deermod.animation_controllers.json", {"format_version": "1.10.0", "animation_controllers": {"controller.animation.deermod.snow_trail": {
+        "initial_state": "default", "states": {
+            "default": {"transitions": [{"flying": "query.has_rider"}]},
+            "flying": {"particle_effects": [{"effect": "snow_trail"}], "transitions": [{"default": "!query.has_rider"}]}}}}})
+    w(RP, "particles/snow_trail.particle.json", snow_trail())
+    os.makedirs(f"{RP}/textures/particle", exist_ok=True); snowflake().save(f"{RP}/textures/particle/deermod_snowflake.png")
     icons = ["venison", "cooked_venison", "deer_spawn_egg", "reindeer_spawn_egg"]
     w(RP, "textures/item_texture.json", {"resource_pack_name": "deermod", "texture_name": "atlas.items", "texture_data": {f"deermod_{i}": {"textures": f"textures/items/deermod/{i}"} for i in icons}})
     def ev(p): return {"volume": 0.8, "pitch": p, "events": {"hurt": "mob.llama.hurt", "death": "mob.llama.death", "step": {"sound": "mob.llama.step", "volume": 0.15, "pitch": 1.0}}}
@@ -234,7 +269,7 @@ def main():
     for d, t in (("deer", "deer"), ("deer", "fawn"), ("reindeer", "reindeer"), ("reindeer", "calf")): cp(f"{src}/entity/{d}/{t}.png", f"{RP}/textures/entity/deermod/{t}.png")
     for d in (BP, RP): cp(os.path.join(A.RES, "icon.png"), f"{d}/pack_icon.png")
     os.makedirs(f"{ROOT}/dist", exist_ok=True)
-    with zipfile.ZipFile(f"{ROOT}/dist/deer-mod-bedrock-v1.0.0.mcaddon", "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(f"{ROOT}/dist/deer-mod-bedrock-v{'.'.join(map(str, VERSION))}.mcaddon", "w", zipfile.ZIP_DEFLATED) as z:
         for d in (BP, RP):
             for dp, _, fs in sorted(os.walk(d)):
                 for fn in sorted(fs): p = os.path.join(dp, fn); z.write(p, os.path.relpath(p, OUT))

@@ -17,7 +17,7 @@ Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. O
 
 **Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; tested on 1.26.71)
 
-1. Open `dist/deer-mod-bedrock-v1.0.0.mcaddon`. Minecraft imports it.
+1. Open `dist/deer-mod-bedrock-v1.0.1.mcaddon`. Minecraft imports it.
 2. Turn on **Deer Mod** under Behavior Packs in your world's settings. No experiments are needed.
 
 Animals appear naturally as you explore. For a quick look, use the spawn eggs in the Creative inventory.
@@ -36,6 +36,7 @@ Animals appear naturally as you explore. For a quick look, use the spawn eggs in
 - **Saddling:** use a saddle on a tame reindeer. Shears take it off.
 - **Flying on Java:** hold jump to take off and climb. Forward flies where you look. Look down and fly to the ground to land; on the ground it rides like a horse.
 - **Flying on Bedrock:** it floats as soon as you mount. Jump climbs, and forward flies where you look.
+- **Snow trail:** a ridden reindeer sheds snowflakes, in the air on Java and whenever you ride on Bedrock.
 - **Falling off:** dismounting in mid-air gives you slow falling, and reindeer never take fall damage.
 
 ## Build from source
