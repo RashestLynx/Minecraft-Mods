@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "deermod.reindeer.chime": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.4
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.6
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.7
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.8
+        }
+      ]
+    }
+  }
+}
