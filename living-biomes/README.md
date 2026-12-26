@@ -10,9 +10,9 @@ A Minecraft mod for Java Edition. A Bedrock version isn't out yet.
 
 ## Download
 
-| | For | File |
+| | For | Direct download |
 |---|---|---|
-| **Java** | Minecraft Java Edition 1.21.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | [living-biomes-1.0.0+mc1.21.1.jar](download/living-biomes-1.0.0+mc1.21.1.jar) |
+| **Java** | Minecraft Java Edition 1.21.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | [living-biomes-1.0.0+mc1.21.1.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0+mc1.21.1.jar) |
 
 Put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
 

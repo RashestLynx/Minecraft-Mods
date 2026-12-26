@@ -5,7 +5,7 @@ slides and breaks roofs, spring floods the valley, and summer drought catches fi
 spoils, winter is a fight, and storms bring tornadoes. With heaters and furniture for the house you sit it out in. For Java and Bedrock.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) ·
+[The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
@@ -18,13 +18,13 @@ spoils, winter is a fight, and storms bring tornadoes. With heaters and furnitur
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters and furniture.
+These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer and dunes.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.11.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.13.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.14.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.16.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -33,15 +33,17 @@ tornadoes? Switch them off in the settings. Every older version, with and withou
 **Living Furniture is part of it now, too.** On Java, take the old Living Furniture jar out of your `mods` folder. On Bedrock, take
 Living Furniture out of your world's packs when you add this. Furniture that already stands in your world stays.
 
-**Coming in the next version: [deer and reindeer](#deer-and-reindeer).** The Deer Mod is moving in as well. It is already in the
-source here, but not in the downloads above yet.
+**So is the Deer Mod.** On Java, take the old Deer Mod jar out of your `mods` folder. On Bedrock, take the Deer Mod out of your world's
+packs when you add this. Deer and reindeer that are already in your world stay.
 
 ## What is new
 
 | Java | Bedrock | |
 |---|---|---|
-| Next | Next | [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
-| **1.11.0** | **1.14.0** | [Heaters](#heaters), and two side by side make a long one. [Furniture](#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
+| **1.13.1** | | Footprints stay on full snow blocks too, not only on layers of snow |
+| 1.13.0 | **1.16.0** | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
+| 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
+| 1.11.0 | 1.14.0 | [Heaters](#heaters), and two side by side make a long one. [Furniture](#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
 | | 1.13.1 | A first try at that warning. It could still come up in big worlds |
 | 1.10.0 | 1.13.0 | Twelve stages in a year, [each with its own weather](#weather-and-wind). Snow showers in March and November, [light frost](#light-frost) at night, and [wildfires](#wildfires) mostly in August |
 | 1.9.2 | 1.12.1 | Worlds from an older version get their glaciers within minutes of being opened, not hours later |
@@ -59,14 +61,16 @@ source here, but not in the downloads above yet.
 |---|---|
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
+| **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
-| **[Furniture](#furniture)** | Couches that join up, chairs to sit on, tables, nightstands, lamps and chandeliers: 68 pieces |
-| **[Deer and reindeer](#deer-and-reindeer)** (next version) | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
+| **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
+| **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
+| **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
 
@@ -133,7 +137,7 @@ down, takes more with it, and buries what is at the bottom. Trees hold the snow 
 |---|---|
 | Plains, forests, taiga, swamps, meadows and the like | The full year |
 | Snowy land and cold mountains | The full year, but some snow stays through summer |
-| Deserts, savannas, jungles and badlands | No seasons. It never snows there: they keep their own weather, and you can farm all year |
+| Deserts, savannas, jungles and badlands | No seasons. It never snows there: they keep their own weather, and you can farm all year. Deserts have [dunes](#dunes) |
 | The Nether and the End | Nothing changes |
 
 ## Weather and wind
@@ -298,6 +302,22 @@ split by cracks that move over the year. Its lower edge creeps down in winter an
 stays all year. Where a glacier meets water, pieces break off. It keeps clear of trees and of anything you build.
 Turn it off in the settings and the ice melts away.
 
+### Dunes
+
+![Dunes in a desert](docs/dunes.jpg)
+
+The wind picks up sand, one layer at a time, and drops it five blocks further on. Behind anything that stands up there is no
+wind, so sand collects there, and where it gets too steep it slides. That is all it takes: dunes grow nine blocks tall or more, with a long
+slope facing the wind and a steep one behind, and wander the way the wind blows.
+
+- A dune eight blocks tall moves about half a block in a Minecraft day. Small ones are faster, and run into the big ones.
+- Every desert has dunes from the start. None starts close to a building, but one may come: it piles up against the wall, covers the house, and moves on.
+- Nothing breaks. No sand gets into a room with a roof, fields stay clear, and cactuses and bushes are back once the sand has gone.
+- Only the sand of the dunes moves. The desert under it, and any sand you place, stays as it is.
+- Dig it with a shovel. A full block gives you sand.
+
+To see them move, type `/seasons speed 100` (Bedrock: `/seasonspeed 100`), and set it back to 1 after. Turn **Dunes** off in the settings and the sand goes away wherever you are.
+
 ### Harsh winter
 
 ![Warming up at a campfire indoors, with a fridge and a freezer beside it](docs/campfire.jpg)
@@ -378,7 +398,9 @@ down and the coal it has not burned yet drops out.
 
 ## Furniture
 
-![All the furniture](docs/furniture.png)
+![Couches, chairs, tables, nightstands, lamps and chandeliers](docs/furniture.png)
+
+![The sixteen newer kinds](docs/furniture-new.png)
 
 - **Couches** in 16 colors. Side by side they become one long couch, of any colors. Put one in front of another, facing
   sideways, and you get a corner couch. Use a dye on a couch to recolor it.
@@ -387,6 +409,14 @@ down and the coal it has not burned yet drops out.
 - **Nightstands** have a drawer with 27 slots.
 - **Lamps and chandeliers** turn on and off with a click. Chandeliers are iron, gold or copper and hang from the ceiling.
   A chandelier lights a whole room, about 17 blocks across, but not past its walls.
+- **Stools, benches and armchairs** to sit on as well, and so are the toilet and the bathtub. Benches join into a long one.
+  Armchairs come in 16 colors and take a dye, like couches.
+- **Desks, dressers, bookcases, kitchen counters and wall cabinets** in all 12 kinds of wood. All of them hold things.
+- **Sinks:** click one with an empty bucket or glass bottle to fill it.
+- **TVs** side by side become one wide screen. One click turns all of it on or off.
+- **Bathtubs** side by side make a long one. **Floor lamps** turn on and off with a click.
+- **The trash can** destroys what is in it when you close it. There is no way back.
+- **The stove** [cooks](#cooking).
 
 | | Top row | Middle row | Bottom row | Makes |
 |---|---|---|---|---|
@@ -397,17 +427,64 @@ down and the coal it has not burned yet drops out.
 | Nightstand | planks, planks, planks | planks, chest, planks | stick, –, stick | 1 |
 | Lamp | wool, wool, wool | wool, torch, wool | –, stick, – | 1 |
 | Chandelier | –, ingot, – | torch, ingot, torch | ingot, ingot, ingot | 1 |
+| Stool | planks, planks | stick, stick | | 2 |
+| Bench | slab, slab, slab | stick, –, stick | | 2 |
+| Armchair | wool, – | wool, wool | planks, planks | 1 |
+| Desk | planks, planks, planks | planks, chest, stick | planks, –, stick | 1 |
+| Dresser | planks, planks, planks | chest, planks, chest | planks, planks, planks | 1 |
+| Bookcase | planks, book, planks | planks, –, planks | planks, book, planks | 1 |
+| Kitchen counter | polished andesite ×3 | planks, chest, planks | planks, planks, planks | 1 |
+| Wall cabinet | planks, planks, planks | planks, chest, planks | planks, planks, planks | 1 |
+| Kitchen sink | polished andesite, iron ingot, polished andesite | planks, bucket, planks | planks, planks, planks | 1 |
+| Stove | iron ingot ×3 | iron ingot, furnace, iron ingot | iron ingot ×3 | 1 |
+| Floor lamp | lamp | iron ingot | iron ingot | 1 |
+| TV | iron ingot ×3 | glass pane, redstone, glass pane | iron ingot ×3 | 1 |
+| Toilet | white concrete, –, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
+| Bathtub | iron ingot, –, – | white concrete, bucket, white concrete | white concrete ×3 | 1 |
+| Bathroom sink | –, iron ingot, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
+| Trash can | iron nugget ×3 | iron ingot, –, iron ingot | iron ingot ×3 | 1 |
 
-A couch and a dye together also make a couch of that color. Chandelier ingots are iron, gold or copper. On Bedrock, hit a nightstand
-three times to take it down.
+A couch and a dye together also make a couch of that color. Chandelier ingots are iron, gold or copper. On Bedrock, hit
+furniture that holds things three times to take it down.
 
 The fridge and freezer are the [ones of this mod](#fridge-and-freezer). Those that Living Furniture put in your world keep working.
 
 ![The same room at night](docs/furniture-night.jpg)
 
-## Deer and reindeer
+![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
 
-*In the next version, not in the downloads yet.*
+## Cooking
+
+![A kitchen with a stove, a sink, counters and cabinets](docs/kitchen.jpg)
+
+Open the stove, put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
+eggs and a raw porkchop make bacon and eggs.
+
+- **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
+- Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
+- When the stove is full, it waits until you take something out.
+- Dishes fill you up more than their parts, and [keep](#food) for 8 days.
+- **The cookbook** lists every dish. Craft it from a book and wheat.
+
+![The 26 dishes](docs/dishes.png)
+
+| Dish | What goes in | Dish | What goes in |
+|---|---|---|---|
+| Apple Pie | 2 apples, 1 wheat, 1 sugar | French Toast | 1 bread, 1 egg, 1 sugar |
+| Bacon and Eggs | 2 eggs, 1 raw porkchop | Glow Berry Muffin | 1 glow berries, 1 wheat, 1 egg |
+| Berry Muffin | 1 sweet berries, 1 wheat, 1 egg | Ham Sandwich | 1 raw porkchop, 1 bread |
+| Berry Pie | 2 sweet berries, 1 wheat, 1 sugar | Meat Pie | 1 raw beef, 1 potato, 1 wheat |
+| Brownies | 2 cocoa beans, 1 egg, 1 sugar | Omelet | 2 eggs, 1 brown mushroom |
+| Burger | 1 raw beef, 1 bread | Pancakes | 2 wheat, 1 egg, 1 sugar |
+| Carrot Cake | 2 carrots, 1 wheat, 1 egg, 1 sugar | Pizza | 2 wheat, 1 beetroot, 1 raw porkchop |
+| Chicken Dinner | 1 raw chicken, 1 carrot, 1 potato | Pumpkin Bread | 1 pumpkin, 2 wheat |
+| Chicken Pot Pie | 1 raw chicken, 1 carrot, 1 wheat | Roasted Vegetables | 1 carrot, 1 potato, 1 beetroot |
+| Chicken Sandwich | 1 raw chicken, 1 bread | Salmon Rolls | 1 raw salmon, 1 kelp, 1 wheat |
+| Chocolate Cake | 2 cocoa beans, 2 wheat, 1 egg, 1 sugar | Shepherd's Pie | 1 raw mutton, 2 potatoes |
+| Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
+| Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
+
+## Deer and reindeer
 
 ![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
 
@@ -469,6 +546,7 @@ how harsh winter is, and a switch for each part of the mod.
 | Blizzards | On | Winter storms that freeze you |
 | Spring floods | On | Melting snow turns into water |
 | Glaciers | On | [Ice](#glaciers) in the high mountains |
+| Dunes | On | [Sand](#dunes) that wanders through deserts and can bury a house |
 | Wildfires | On | Lightning sets dry summer grass on fire |
 | Severe storms | On | Half of all thunderstorms |
 | Tornadoes | On | Four in ten severe storms bring one |
@@ -561,6 +639,6 @@ The mod ends up in `java/build/libs`.
 
 ## Good to know
 
-Inspired by the video ["I added seasons to Minecraft"](https://youtube.com/shorts/375YfC_kcas) by Off The Scale
+Inspired by the videos ["I added seasons to Minecraft"](https://youtube.com/shorts/375YfC_kcas) and, for the dunes, "I added wind to Minecraft" by Off The Scale
 ([@offthescaler](https://www.youtube.com/@offthescaler)). This is an unofficial fan mod, not made or approved
 by Mojang or Microsoft.
