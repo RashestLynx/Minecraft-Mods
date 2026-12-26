@@ -1,6 +1,6 @@
 # Minecraft Mods
 
-All of my Minecraft mods in one place. Each one works on Java Edition (Fabric) and Bedrock Edition, except One Rule, which
+All of my Minecraft mods in one place. Each one works on Java Edition (Fabric) and Bedrock Edition, except Living Biomes, which
 is only on Java so far. Open a folder for downloads, install steps and everything the mod does.
 
 | Mod | What it does | Java version |
@@ -9,7 +9,7 @@ is only on Java so far. Open a folder for downloads, install steps and everythin
 | **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer, on their own | 1.21.11 |
 | **[Deer Mod](deer/)** | Deer to hunt, venison to cook, and reindeer you can tame and fly | 26.4.1 |
 | **[Legacy Structures](legacy-structures/)** | Brings back structures Mojang removed or changed | 26.4.1 |
-| **[One Rule](one-rule/)** | Deletes every biome in the Overworld, then lets rain clouds grow them back | 1.21.1 (no Bedrock yet) |
+| **[Living Biomes](living-biomes/)** | Deletes every biome in the Overworld, then lets rain clouds grow them back | 1.21.1 (no Bedrock yet) |
 
 Check the Java version before installing: mods made for 1.21.1, 1.21.11 and 26.4.1 can't be used in the same game.
 Supported Bedrock versions are in each mod's own readme.

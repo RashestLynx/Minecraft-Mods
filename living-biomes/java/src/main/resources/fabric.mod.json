@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "living_biomes",
+  "version": "${version}",
+  "name": "Living Biomes",
+  "description": "Delete every biome, then let clouds regrow them with one rule: fill up over the sea, then give one drop to any block drier than you.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.livingbiomes.LivingBiomes"],
+    "client": ["dev.livingbiomes.client.LivingBiomesClient"]
+  },
+  "mixins": [{ "config": "living_biomes.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+}
