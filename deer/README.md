@@ -2,6 +2,10 @@
 
 Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. One mod, two editions: **Java** (Fabric) and **Bedrock** (add-on).
 
+[![Watch the Deer Mod video](https://i.ytimg.com/vi/78KXSYT-q6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=78KXSYT-q6Y)
+
+**[Watch the video on YouTube](https://www.youtube.com/watch?v=78KXSYT-q6Y)** (0:58) · [Short](https://www.youtube.com/shorts/FIrRqvJJDuo) (0:39)
+
 ![Deer, a fawn, and reindeer](screenshots/lineup.png)
 ![Flying a reindeer](screenshots/flying.png)
 
