@@ -11,17 +11,26 @@ Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. O
 
 *Screenshots are from the Java version.*
 
+## Download
+
+| | For | Direct download |
+|---|---|---|
+| **Java** (1.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-26.4.1-v1.0.0.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar)** |
+| **Bedrock** (1.1.0) | Bedrock 1.26.30 or newer | **[⬇ deer-mod-bedrock-v1.1.0.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon)** |
+
+Playing with [Living Seasons](../living-seasons/)? The deer and reindeer are already in it, so don't install both.
+
 ## Install
 
 **Java Edition 26.4.1**
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.4.1.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and `dist/deer-mod-java-26.4.1-v1.0.0.jar` in your `.minecraft/mods` folder.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and [the Deer Mod jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar) in your `.minecraft/mods` folder.
 3. Start the game with the Fabric profile. On a server, install both files on the server and on every player's game.
 
 **Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; tested on 1.26.71)
 
-1. Open `dist/deer-mod-bedrock-v1.1.0.mcaddon`. Minecraft imports it.
+1. Download and open [the .mcaddon file](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon). Minecraft imports it.
 2. Turn on **Deer Mod** under Behavior Packs in your world's settings. No experiments are needed.
 
 Animals appear naturally as you explore. For a quick look, use the spawn eggs in the Creative inventory.
