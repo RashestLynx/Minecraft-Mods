@@ -5,13 +5,15 @@ downloads, install steps and everything the mod does.
 
 | Mod | What it does | Java version |
 |---|---|---|
-| **[Living Seasons](living-seasons/)** | Seasons that change the world: snow, floods, drought, glaciers, storms and tornadoes | 1.21.11 |
-| **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer | 1.21.11 |
+| **[Living Seasons](living-seasons/)** | Seasons that change the world: snow, floods, drought, glaciers, storms and tornadoes. Heaters and all of Living Furniture are included | 1.21.11 |
+| **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer, on their own | 1.21.11 |
 | **[Deer Mod](deer/)** | Deer to hunt, venison to cook, and reindeer you can tame and fly | 26.4.1 |
 | **[Legacy Structures](legacy-structures/)** | Brings back structures Mojang removed or changed | 26.4.1 |
 
 Check the Java version before installing: mods made for 1.21.11 and for 26.4.1 can't be used in the same game.
 Supported Bedrock versions are in each mod's own readme.
+
+Living Furniture is part of Living Seasons now, so install one or the other, not both.
 
 ## Videos
 
