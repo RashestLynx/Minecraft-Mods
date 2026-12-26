@@ -8,6 +8,10 @@ spoils, winter is a fight, and storms bring tornadoes. For Java and Bedrock.
 [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) ·
 [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
+[![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
+
+**[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)
+
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
 
 [![A tornado under a dark storm cloud, crossing the sea behind a forest](docs/tornado.jpg)](#severe-storms-and-tornadoes)
