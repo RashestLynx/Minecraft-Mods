@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "onerule",
+  "version": "${version}",
+  "name": "One Rule",
+  "description": "Delete every biome, then let clouds regrow them with one rule: fill up over the sea, then give one drop to any block drier than you.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.onerule.OneRule"],
+    "client": ["dev.onerule.client.OneRuleClient"]
+  },
+  "mixins": [{ "config": "onerule.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+}
