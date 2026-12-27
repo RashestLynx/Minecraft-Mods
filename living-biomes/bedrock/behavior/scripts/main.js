@@ -36,6 +36,12 @@ function inRange(n, low, high, say) {
   say(`Give a whole number from ${low} to ${high}.`);
 }
 
+/** The server console lets words through that the chat would refuse. */
+function oneOf(word, choices, say) {
+  if (Object.hasOwn(choices, word)) return true;
+  say(`Choose one of: ${Object.keys(choices).join(", ")}.`);
+}
+
 let starting = false;
 
 async function run(action, value, player, say) {
@@ -70,6 +76,7 @@ async function run(action, value, player, say) {
       say(`Rain now reaches about ${value} blocks inland.`);
       break;
     case "wind":
+      if (!oneOf(value, WINDS, say)) return;
       Climate.setWind(...WINDS[value]);
       say(`The wind now blows ${value}.`);
       break;
@@ -79,6 +86,7 @@ async function run(action, value, player, say) {
       say(state.paused ? "The rain is paused." : "The rain is moving again.");
       break;
     case "numbers":
+      if (!oneOf(value, SIZES, say)) return;
       state.numbers = SIZES[value];
       Show.resetNumbers();
       say(`Numbers: ${value}.`);
@@ -90,7 +98,7 @@ async function run(action, value, player, say) {
     default:
       return say(
         !state.started
-          ? "Not started. Nothing in this world has been changed."
+          ? "The rain hasn't started yet. Land is bare rock wherever nobody has changed anything. To begin: /biomes start confirm"
           : `Day ${sim.day}, ${sim.clouds.length} clouds, ${sim.patches.size} chunks known, ${Climate.pending()} waiting to be painted, reach ${sim.reach}, speed ${state.speed}${state.paused ? ", paused" : ""}`,
       );
   }
