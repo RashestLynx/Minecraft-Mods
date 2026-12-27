@@ -4,7 +4,7 @@ import { BlockPermutation, BlockTypes } from "@minecraft/server";
 const ids = (names) => names.trim().split(/\s+/).map((n) => "minecraft:" + n).filter((id) => BlockTypes.get(id));
 const WOODS = "oak spruce birch jungle acacia dark_oak mangrove cherry pale_oak poplar".split(" ");
 
-export let LOGS, LEAVES, PLANTS, SOIL, ROCK, SUBSOIL, WATER, SEE_THROUGH, WILD_LEAVES, WILD_FILTER, soil, rock, ground, subsoil, water, plants, logs, seeThrough;
+export let LOGS, LEAVES, PLANTS, SOIL, ROCK, SUBSOIL, WATER, SEE_THROUGH, WILD_LEAVES, WILD_FILTER, PLACED_FILTER, soil, rock, ground, subsoil, water, plants, logs, seeThrough;
 export const AIR = "minecraft:air";
 let made = false;
 
@@ -23,7 +23,9 @@ export function load() {
     big_dripleaf small_dripleaf_block`);
   SOIL = ids(`dirt grass_block podzol coarse_dirt mycelium dirt_with_roots moss_block pale_moss_block mud muddy_mangrove_roots sand red_sand
     gravel clay snow powder_snow hardened_clay white_terracotta orange_terracotta yellow_terracotta brown_terracotta red_terracotta light_gray_terracotta`);
-  ROCK = ids("stone granite diorite andesite tuff calcite deepslate");
+  // Ore lies open on the bare rock. The green covers it, like the soil would have.
+  ROCK = ids(`stone granite diorite andesite tuff calcite deepslate cinnabar sulfur
+    coal_ore copper_ore iron_ore gold_ore redstone_ore lit_redstone_ore lapis_ore emerald_ore diamond_ore`);
   SUBSOIL = ids("sandstone red_sandstone");
   WATER = ids("water flowing_water seagrass kelp waterlily bubble_column ice frosted_ice packed_ice blue_ice");
   SEE_THROUGH = [AIR, ...PLANTS, ...LEAVES, ...LOGS];
@@ -32,6 +34,7 @@ export function load() {
   ground = new Set([...SOIL, ...ROCK]);
   // Leaves people placed are marked persistent. Only the others are wild.
   WILD_LEAVES = LEAVES.flatMap((id) => [false, true].map((update_bit) => BlockPermutation.resolve(id, { persistent_bit: false, update_bit })));
+  PLACED_FILTER = { includePermutations: LEAVES.flatMap((id) => [false, true].map((update_bit) => BlockPermutation.resolve(id, { persistent_bit: true, update_bit }))) };
   WILD_FILTER = { includePermutations: WILD_LEAVES };
 }
 
