@@ -31,8 +31,9 @@ final class BiomesCommand {
                     + "Back up the world first, then run /biomes start confirm", k -> {}))
                 .then(literal("confirm").executes(c -> {
                     Climate k = LivingBiomes.climate(c.getSource().getServer());
+                    if (k.data.started) return run(c, "It has already started. To begin again: /biomes wipe confirm", x -> {});
                     var at = c.getSource().getPosition();
-                    boolean sea = k.data.started || k.aimWind((int) at.x, (int) at.z);
+                    boolean sea = k.aimWind((int) at.x, (int) at.z);
                     return run(c, "Every biome is being deleted. Now watch the clouds." + (sea ? ""
                         : " There's no open sea within 500 blocks, so no rain will reach here. Try nearer a coast."), Climate::start);
                 })))
