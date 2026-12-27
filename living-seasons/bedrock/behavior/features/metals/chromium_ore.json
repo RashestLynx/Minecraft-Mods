@@ -1,0 +1,39 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "ls:chromium_ore"
+    },
+    "count": 7,
+    "replace_rules": [
+      {
+        "places_block": "ls:chromium_ore",
+        "may_replace": [
+          {
+            "name": "minecraft:stone"
+          },
+          {
+            "name": "minecraft:granite"
+          },
+          {
+            "name": "minecraft:diorite"
+          },
+          {
+            "name": "minecraft:andesite"
+          }
+        ]
+      },
+      {
+        "places_block": "ls:deepslate_chromium_ore",
+        "may_replace": [
+          {
+            "name": "minecraft:deepslate"
+          },
+          {
+            "name": "minecraft:tuff"
+          }
+        ]
+      }
+    ]
+  }
+}

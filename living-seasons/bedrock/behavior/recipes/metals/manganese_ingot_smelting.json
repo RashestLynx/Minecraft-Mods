@@ -1,0 +1,14 @@
+{
+  "format_version": "1.17",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:manganese_ingot_smelting"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "input": "ls:raw_manganese",
+    "output": "ls:manganese_ingot"
+  }
+}

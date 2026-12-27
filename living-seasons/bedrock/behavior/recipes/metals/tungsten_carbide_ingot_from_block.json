@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:tungsten_carbide_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:tungsten_carbide_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:tungsten_carbide_block"
+      }
+    ],
+    "result": {
+      "item": "ls:tungsten_carbide_ingot",
+      "count": 9
+    }
+  }
+}

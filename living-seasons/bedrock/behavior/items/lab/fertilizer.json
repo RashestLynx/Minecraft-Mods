@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:fertilizer",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_fertilizer",
+      "minecraft:display_name": {
+        "value": "item.ls:fertilizer"
+      },
+      "minecraft:max_stack_size": 64,
+      "ls:fertilizer": {}
+    }
+  }
+}

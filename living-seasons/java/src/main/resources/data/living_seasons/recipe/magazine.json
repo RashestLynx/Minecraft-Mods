@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "DD",
+    "ID",
+    "DD"
+  ],
+  "key": {
+    "D": "living_seasons:duralumin_ingot",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:magazine"
+  }
+}

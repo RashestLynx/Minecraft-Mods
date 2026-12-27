@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:grip"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "PE",
+      "P "
+    ],
+    "key": {
+      "E": {
+        "item": "minecraft:leather"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "ls:grip",
+      "count": 1
+    }
+  }
+}

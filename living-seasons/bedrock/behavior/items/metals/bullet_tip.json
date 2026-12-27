@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:bullet_tip",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_bullet_tip",
+      "minecraft:display_name": {
+        "value": "item.ls:bullet_tip"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

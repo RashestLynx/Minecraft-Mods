@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "EPE",
+    "STS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_block",
+    "R": "minecraft:redstone",
+    "E": "living_seasons:enriched_uranium",
+    "P": "living_seasons:plutonium",
+    "T": "minecraft:tnt"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:nuke"
+  }
+}

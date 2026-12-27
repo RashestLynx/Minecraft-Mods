@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:nuke"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_block"
+      }
+    ],
+    "pattern": [
+      "SRS",
+      "EPE",
+      "STS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_block"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "E": {
+        "item": "ls:enriched_uranium"
+      },
+      "P": {
+        "item": "ls:plutonium"
+      },
+      "T": {
+        "item": "minecraft:tnt"
+      }
+    },
+    "result": {
+      "item": "ls:nuke",
+      "count": 1
+    }
+  }
+}

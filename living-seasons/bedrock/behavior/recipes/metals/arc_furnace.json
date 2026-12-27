@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:arc_furnace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:blast_furnace"
+      }
+    ],
+    "pattern": [
+      "CCC",
+      "IBI",
+      "III"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "B": {
+        "item": "minecraft:blast_furnace"
+      }
+    },
+    "result": {
+      "item": "ls:arc_furnace",
+      "count": 1
+    }
+  }
+}

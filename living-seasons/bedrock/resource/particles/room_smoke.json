@@ -1,0 +1,58 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "ls:room_smoke",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/ls_mist"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "math.random(-1, 1)",
+          "0.1",
+          "math.random(-1, 1)"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(2.5, 5)"
+      },
+      "minecraft:particle_initial_speed": 0.15,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.8 + 0.7 * v.particle_random_1",
+          "0.8 + 0.7 * v.particle_random_1"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 256,
+          "texture_height": 64,
+          "uv": [
+            "64 * math.floor(v.particle_random_2 * 3.99)",
+            0
+          ],
+          "uv_size": [
+            64,
+            64
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "0.32 * v.light",
+          "0.29 * v.light",
+          "0.26 * v.light",
+          "(0.4 + 0.3 * v.particle_random_3) * math.sin(180 * v.particle_age / v.particle_lifetime)"
+        ]
+      }
+    }
+  }
+}

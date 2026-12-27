@@ -41,7 +41,7 @@ public class ModBlocks {
 		.strength(0.5F).sound(SoundType.GRAVEL));
 
 	public static final Block HELD_LIGHT = register("held_light", HeldLightBlock::new, Properties.of()
-		.replaceable().forceSolidOff().noCollision().instabreak().noOcclusion().lightLevel(s -> 14).noLootTable().sound(SoundType.EMPTY).pushReaction(PushReaction.DESTROY));
+		.replaceable().forceSolidOff().noCollision().instabreak().noOcclusion().lightLevel(s -> s.getValue(HeldLightBlock.LEVEL)).noLootTable().sound(SoundType.EMPTY).pushReaction(PushReaction.DESTROY));
 
 	private static final Properties COLD = Properties.of().mapColor(MapColor.QUARTZ).strength(2.5F, 6).sound(SoundType.IRON).noOcclusion()
 		.lightLevel(s -> s.getValue(ColdBoxBlock.OPEN) ? 8 : 0).pushReaction(PushReaction.BLOCK);

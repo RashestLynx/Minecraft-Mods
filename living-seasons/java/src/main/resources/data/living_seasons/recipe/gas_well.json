@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "SDS",
+    "STS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "I": "minecraft:iron_block",
+    "D": "minecraft:diamond",
+    "T": "living_seasons:gas_tank"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:gas_well"
+  }
+}

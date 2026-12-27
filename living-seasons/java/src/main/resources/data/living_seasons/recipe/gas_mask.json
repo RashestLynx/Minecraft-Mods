@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "PCP"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "G": "minecraft:glass_pane",
+    "C": "living_seasons:carbon"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:gas_mask"
+  }
+}

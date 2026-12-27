@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:manganese_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:manganese_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:manganese_block"
+      }
+    ],
+    "result": {
+      "item": "ls:manganese_ingot",
+      "count": 9
+    }
+  }
+}

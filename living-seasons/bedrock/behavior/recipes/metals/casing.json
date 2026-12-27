@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:casing"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "B B",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "ls:brass_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:casing",
+      "count": 16
+    }
+  }
+}

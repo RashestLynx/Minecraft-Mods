@@ -1,0 +1,66 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "Chemistry Handbook",
+        "author": "Living Seasons",
+        "pages": [
+          "Chemistry Handbook\n\nThere are 118 elements. Metals come from ores (see the Metal Handbook). The rest is made in the machines in this book.\n\nHang up a Periodic Table to see what you have found.",
+          "Power\n\nThe Chemistry Lab needs none. The other machines take redstone (4 jobs), redstone blocks (36) or batteries (100), put inside.\n\nWithin 16 blocks of a running Nuclear Reactor they need nothing.\n\nThe Particle Accelerator takes as much as 8 jobs.",
+          "Radiation\n\nThe jars with a yellow lid, enriched uranium, fuel rods and running reactors make you ill. So does the ground where a nuke went off, for about 3 days.\n\nWear a Gas Mask, Hazmat Suit, Pants and Boots. Medicine helps. A Geiger Counter shows how bad it is.",
+          "Useful things\n\nFertilizer: grows 9 crops at once.\nMedicine: cures poison and radiation.\nDry Ice: puts out fires, freezes water.\nGlow Stick: a small light.\nBattery: power for machines.",
+          "Nukes\n\nUse it to pick 30, 60 or 120 seconds. Sneak and use it with an empty hand to start. Do that again to stop it.\n\nThen run. A Nuke reaches 48 blocks, a Hydrogen Bomb 80.\n\nThe settings can keep nukes from breaking land.",
+          "Chemistry Lab\n\nNeeds no power. Splits things into elements and mixes elements into useful things.",
+          "nitrogen tank, phosphorus, potassium\n= 8 fertilizer\n\noxygen tank, carbon, sugar\n= 4 medicine\n\noxygen tank, carbon, ice\n= 4 dry ice",
+          "hydrogen tank, 2 carbon\n= 4 plastic\n\nplastic, phosphorus\n= 4 glow stick\n\nlithium, carbon, copper ingot\n= 2 battery",
+          "chlorine tank, 8 salt, glass bottle\n= bromine\n\n4 sand, coal\n= 2 silicon\n\nwater bucket\n= 2 salt\n\nradium, gas tank\n= radon tank",
+          "4 uranium\n= one of: polonium, astatine, francium, actinium, protactinium\n\n4 thorium\n= one of: polonium, astatine, francium, actinium, protactinium",
+          "8 raw copper\n= arsenic\n\n8 dried kelp\n= iodine\n\n8 clay ball\n= boron\n\n4 bone meal\n= phosphorus",
+          "4 raw zinc\n= germanium\n\n4 raw silver\n= selenium\n\n4 raw gold\n= tellurium\n\n2 gunpowder\n= sulfur",
+          "coal\n= carbon\n\ncharcoal\n= carbon",
+          "Air Separator\n\nTurns empty Gas Tanks into nitrogen, oxygen, argon, neon, krypton or xenon.",
+          "gas tank\n= one of: nitrogen tank, oxygen tank, argon tank, neon tank, krypton tank, xenon tank",
+          "Electrolyzer\n\nSplits water, salt and amethyst with electricity.",
+          "water bucket, 3 gas tank\n= 2 hydrogen tank, oxygen tank\n\n2 salt, gas tank\n= chlorine tank, sodium\n\n2 amethyst shard, gas tank\n= fluorine tank",
+          "Gas Well\n\nFills Gas Tanks with helium. Only works below height 0.",
+          "gas tank\n= helium tank",
+          "Centrifuge\n\nSpins uranium until only the strong part is left.",
+          "4 uranium\n= enriched uranium",
+          "Nuclear Reactor\n\nBurns Fuel Rods, one a day. While it runs, every machine within 16 blocks has free power. Stand back or wear a suit.",
+          "uranium, hydrogen tank\n= neptunium\nneptunium, hydrogen tank\n= plutonium\nplutonium, oxygen tank\n= americium\nplutonium, helium tank\n= curium",
+          "americium, helium tank\n= berkelium\ncurium, helium tank\n= californium\ncalifornium, hydrogen tank\n= einsteinium\neinsteinium, hydrogen tank\n= fermium",
+          "molybdenum, hydrogen tank\n= technetium\nneodymium, hydrogen tank\n= promethium",
+          "Particle Accelerator\n\nShoots elements at each other until they stick. Takes a lot of power.",
+          "einsteinium, boron\n= mendelevium\ncurium, carbon\n= nobelium\ncalifornium, boron\n= lawrencium\ncalifornium, carbon\n= rutherfordium\ncalifornium, phosphorus\n= dubnium\ncalifornium, sulfur\n= seaborgium",
+          "bismuth, chromium\n= bohrium\nlead, iron ingot\n= hassium\nbismuth, iron ingot\n= meitnerium\nlead, nickel\n= darmstadtium\nbismuth, nickel\n= roentgenium\nlead, zinc\n= copernicium",
+          "bismuth, zinc\n= nihonium\nplutonium, calcium\n= flerovium\namericium, calcium\n= moscovium\ncurium, calcium\n= livermorium\nberkelium, calcium\n= tennessine\ncalifornium, calcium\n= oganesson",
+          "Gas Tank (4)\n\n- C -\nS - S\nS S S\n\nC = copper ingot, S = steel",
+          "Chemistry Lab\n\nB C B\nI I I\nP - P\n\nB = glass bottle, C = cauldron, I = iron ingot, P = planks",
+          "Air Separator\n\nT T T\nS P S\nS R S\n\nP = piston, R = redstone, S = steel, T = gas tank",
+          "Electrolyzer\n\nC R C\nG - G\nS S S\n\nC = copper ingot, G = glass, R = redstone, S = steel",
+          "Gas Well\n\nS I S\nS D S\nS T S\n\nD = diamond, I = iron block, S = steel, T = gas tank",
+          "Centrifuge\n\n- C -\nS R S\nS M S\n\nC = copper ingot, M = neodymium magnet, R = redstone block, S = steel",
+          "Nuclear Reactor\n\nL Z L\nB G B\nL C L\n\nB = boron, C = cauldron, G = glass, L = lead block, Z = zirconium",
+          "Particle Accelerator\n\nM S M\nN R N\nM S M\n\nM = neodymium magnet, N = niobium, R = redstone block, S = stainless steel",
+          "Fuel Rod\n\nZ\nE\nZ\n\nE = enriched uranium, Z = zirconium",
+          "Nuke\n\nS R S\nE P E\nS T S\n\nE = enriched uranium, P = plutonium, R = redstone, S = steel block, T = tnt",
+          "Hydrogen Bomb\n\nH H H\nH N H\nH H H\n\nH = hydrogen tank, N = nuke",
+          "Periodic Table\n\nP P P\nP C P\nP P P\n\nC = carbon, P = paper",
+          "Geiger Counter\n\nS G S\nS A S\nS R S\n\nA = argon tank, G = glass pane, R = redstone, S = steel",
+          "Gas Mask\n\nP G P\nP C P\n\nC = carbon, G = glass pane, P = plastic",
+          "Hazmat Suit\n\nP - P\nP L P\nP P P\n\nL = lead, P = plastic",
+          "Hazmat Pants\n\nP P P\nP - P\nP - P\n\nP = plastic",
+          "Hazmat Boots\n\nP - P\nP - P\n\nP = plastic"
+        ]
+      }
+    }
+  }
+}

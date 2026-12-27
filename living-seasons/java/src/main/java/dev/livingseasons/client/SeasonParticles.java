@@ -141,6 +141,74 @@ public class SeasonParticles {
 		}
 	}
 
+	/** Hot air on its way up, for those who can fly on it. */
+	public static class HotAir extends SingleQuadParticle {
+		private final float peak = 0.35F + random.nextFloat() * 0.3F;
+
+		HotAir(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, sprites.get(level.random));
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
+			quadSize = 0.25F + random.nextFloat() * 0.3F;
+			lifetime = 24 + random.nextInt(20);
+			gravity = 0;
+			friction = 1;
+			setAlpha(0);
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			setAlpha(peak * (float) Math.sin(Math.PI * Math.min(1, (age + 1F) / lifetime)));
+		}
+
+		@Override
+		protected Layer getLayer() {
+			return Layer.TRANSLUCENT;
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new HotAir(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
+	/** Brown smoke hanging under a ceiling. */
+	public static class RoomSmoke extends SingleQuadParticle {
+		private final float peak = 0.4F + random.nextFloat() * 0.3F;
+
+		RoomSmoke(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, sprites.get(level.random));
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
+			quadSize = 0.8F + random.nextFloat() * 0.7F;
+			lifetime = 50 + random.nextInt(50);
+			gravity = 0;
+			friction = 1;
+			roll = oRoll = random.nextFloat() * 6.28F;
+			float g = 0.25F + random.nextFloat() * 0.1F;
+			setColor(g * 1.08F, g, g * 0.9F);
+			setAlpha(0);
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			double away = Math.sqrt(net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position().distanceToSqr(x, y, z));
+			setAlpha(peak * (float) (Math.sin(Math.PI * Math.min(1, (age + 1F) / lifetime)) * Math.clamp((away - 0.8) / 1.5, 0, 1)));
+		}
+
+		@Override
+		protected Layer getLayer() {
+			return Layer.TRANSLUCENT;
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new RoomSmoke(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
 	/** Billowing white powder from slides and avalanches. */
 	public static class Powder extends SingleQuadParticle {
 		private final SpriteSet sprites;

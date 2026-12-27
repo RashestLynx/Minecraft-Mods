@@ -17,7 +17,8 @@
   ],
   "client": [
     "client.AtmosphericFogMixin",
-    "client.SkyRendererMixin"
+    "client.SkyRendererMixin",
+    "client.SpecialModelRenderersAccessor"
   ],
   "injectors": { "defaultRequire": 1 }
 }

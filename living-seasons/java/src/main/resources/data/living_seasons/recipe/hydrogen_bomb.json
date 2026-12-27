@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "HNH",
+    "HHH"
+  ],
+  "key": {
+    "H": "living_seasons:hydrogen_tank",
+    "N": "living_seasons:nuke"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hydrogen_bomb"
+  }
+}

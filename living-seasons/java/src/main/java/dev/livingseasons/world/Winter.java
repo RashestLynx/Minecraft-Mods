@@ -7,7 +7,6 @@ import dev.livingseasons.core.SeasonClock;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,8 +19,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -72,16 +69,6 @@ public class Winter {
 			tell(player, Component.translatable(lit ? "living_seasons.fire.lasts" : "living_seasons.fire.out", minutes(fuel)));
 			return InteractionResult.SUCCESS;
 		});
-		// No young in winter. Pets and horses are not farm animals: they still take what they are given.
-		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
-			if (level.isClientSide() || harsh() == 0 || player.isSpectator() || !(entity instanceof Animal a) || !breeds(a, player.getItemInHand(hand)) || !cold(level, a.blockPosition())) return InteractionResult.PASS;
-			tell(player, Component.translatable("living_seasons.winter.breed"));
-			return InteractionResult.FAIL;
-		});
-	}
-
-	private static boolean breeds(Animal a, net.minecraft.world.item.ItemStack food) {
-		return !(a instanceof TamableAnimal) && !(a instanceof net.minecraft.world.entity.animal.equine.AbstractHorse) && a.isFood(food) && a.getAge() == 0 && a.canFallInLove();
 	}
 
 	private static void tell(Player p, Component text) {

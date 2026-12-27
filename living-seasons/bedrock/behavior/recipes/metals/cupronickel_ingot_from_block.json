@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:cupronickel_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:cupronickel_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:cupronickel_block"
+      }
+    ],
+    "result": {
+      "item": "ls:cupronickel_ingot",
+      "count": 9
+    }
+  }
+}

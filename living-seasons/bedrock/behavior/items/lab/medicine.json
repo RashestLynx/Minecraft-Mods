@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:medicine",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_medicine",
+      "minecraft:display_name": {
+        "value": "item.ls:medicine"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

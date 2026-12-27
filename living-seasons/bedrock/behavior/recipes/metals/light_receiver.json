@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:light_receiver"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "DDD",
+      "DI ",
+      "T  "
+    ],
+    "key": {
+      "D": {
+        "item": "ls:duralumin_ingot"
+      },
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "T": {
+        "item": "ls:titanium_alloy_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:light_receiver",
+      "count": 1
+    }
+  }
+}

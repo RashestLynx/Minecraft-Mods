@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:magnesium_ingot",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_magnesium_ingot",
+      "minecraft:display_name": {
+        "value": "item.ls:magnesium_ingot"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

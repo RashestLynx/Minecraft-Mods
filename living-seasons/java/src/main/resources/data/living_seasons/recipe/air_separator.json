@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "SPS",
+    "SRS"
+  ],
+  "key": {
+    "T": "living_seasons:gas_tank",
+    "S": "living_seasons:steel_ingot",
+    "P": "minecraft:piston",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:air_separator"
+  }
+}

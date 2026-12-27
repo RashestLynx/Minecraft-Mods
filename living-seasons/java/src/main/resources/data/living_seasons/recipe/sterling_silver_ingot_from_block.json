@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "living_seasons:sterling_silver_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "living_seasons:sterling_silver_ingot"
+  }
+}

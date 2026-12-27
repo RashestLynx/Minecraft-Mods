@@ -1,0 +1,127 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:gunsmith_table",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.gunsmith_table",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_gun_wood",
+          "render_method": "opaque"
+        },
+        "gun_board": {
+          "texture": "ls_gun_board",
+          "render_method": "opaque"
+        },
+        "gun_brass": {
+          "texture": "ls_gun_brass",
+          "render_method": "opaque"
+        },
+        "gun_drawer": {
+          "texture": "ls_gun_drawer",
+          "render_method": "opaque"
+        },
+        "gun_iron": {
+          "texture": "ls_gun_iron",
+          "render_method": "opaque"
+        },
+        "gun_leg": {
+          "texture": "ls_gun_leg",
+          "render_method": "opaque"
+        },
+        "gun_mat": {
+          "texture": "ls_gun_mat",
+          "render_method": "opaque"
+        },
+        "gun_red": {
+          "texture": "ls_gun_red",
+          "render_method": "opaque"
+        },
+        "gun_wood": {
+          "texture": "ls_gun_wood",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:gunsmith_table.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2.5
+      },
+      "minecraft:map_color": "#8a5f38",
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:crafting_table": {
+        "table_name": "Gunsmith Table",
+        "crafting_tags": [
+          "crafting_table",
+          "gunsmith_table"
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

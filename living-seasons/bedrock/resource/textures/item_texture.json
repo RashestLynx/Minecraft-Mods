@@ -235,6 +235,561 @@
     },
     "lf_cookbook": {
       "textures": "textures/items/lf_cookbook"
+    },
+    "ls_aluminum_ingot": {
+      "textures": "textures/items/metals/aluminum_ingot"
+    },
+    "ls_tin_ingot": {
+      "textures": "textures/items/metals/tin_ingot"
+    },
+    "ls_zinc_ingot": {
+      "textures": "textures/items/metals/zinc_ingot"
+    },
+    "ls_lead_ingot": {
+      "textures": "textures/items/metals/lead_ingot"
+    },
+    "ls_silver_ingot": {
+      "textures": "textures/items/metals/silver_ingot"
+    },
+    "ls_nickel_ingot": {
+      "textures": "textures/items/metals/nickel_ingot"
+    },
+    "ls_manganese_ingot": {
+      "textures": "textures/items/metals/manganese_ingot"
+    },
+    "ls_magnesium_ingot": {
+      "textures": "textures/items/metals/magnesium_ingot"
+    },
+    "ls_lithium_ingot": {
+      "textures": "textures/items/metals/lithium_ingot"
+    },
+    "ls_chromium_ingot": {
+      "textures": "textures/items/metals/chromium_ingot"
+    },
+    "ls_titanium_ingot": {
+      "textures": "textures/items/metals/titanium_ingot"
+    },
+    "ls_molybdenum_ingot": {
+      "textures": "textures/items/metals/molybdenum_ingot"
+    },
+    "ls_tungsten_ingot": {
+      "textures": "textures/items/metals/tungsten_ingot"
+    },
+    "ls_platinum_ingot": {
+      "textures": "textures/items/metals/platinum_ingot"
+    },
+    "ls_uranium_ingot": {
+      "textures": "textures/items/metals/uranium_ingot"
+    },
+    "ls_sodium_ingot": {
+      "textures": "textures/items/metals/sodium_ingot"
+    },
+    "ls_potassium_ingot": {
+      "textures": "textures/items/metals/potassium_ingot"
+    },
+    "ls_rubidium_ingot": {
+      "textures": "textures/items/metals/rubidium_ingot"
+    },
+    "ls_cesium_ingot": {
+      "textures": "textures/items/metals/cesium_ingot"
+    },
+    "ls_beryllium_ingot": {
+      "textures": "textures/items/metals/beryllium_ingot"
+    },
+    "ls_calcium_ingot": {
+      "textures": "textures/items/metals/calcium_ingot"
+    },
+    "ls_strontium_ingot": {
+      "textures": "textures/items/metals/strontium_ingot"
+    },
+    "ls_barium_ingot": {
+      "textures": "textures/items/metals/barium_ingot"
+    },
+    "ls_radium_ingot": {
+      "textures": "textures/items/metals/radium_ingot"
+    },
+    "ls_scandium_ingot": {
+      "textures": "textures/items/metals/scandium_ingot"
+    },
+    "ls_vanadium_ingot": {
+      "textures": "textures/items/metals/vanadium_ingot"
+    },
+    "ls_cobalt_ingot": {
+      "textures": "textures/items/metals/cobalt_ingot"
+    },
+    "ls_zirconium_ingot": {
+      "textures": "textures/items/metals/zirconium_ingot"
+    },
+    "ls_niobium_ingot": {
+      "textures": "textures/items/metals/niobium_ingot"
+    },
+    "ls_ruthenium_ingot": {
+      "textures": "textures/items/metals/ruthenium_ingot"
+    },
+    "ls_rhodium_ingot": {
+      "textures": "textures/items/metals/rhodium_ingot"
+    },
+    "ls_palladium_ingot": {
+      "textures": "textures/items/metals/palladium_ingot"
+    },
+    "ls_cadmium_ingot": {
+      "textures": "textures/items/metals/cadmium_ingot"
+    },
+    "ls_hafnium_ingot": {
+      "textures": "textures/items/metals/hafnium_ingot"
+    },
+    "ls_tantalum_ingot": {
+      "textures": "textures/items/metals/tantalum_ingot"
+    },
+    "ls_rhenium_ingot": {
+      "textures": "textures/items/metals/rhenium_ingot"
+    },
+    "ls_osmium_ingot": {
+      "textures": "textures/items/metals/osmium_ingot"
+    },
+    "ls_iridium_ingot": {
+      "textures": "textures/items/metals/iridium_ingot"
+    },
+    "ls_mercury": {
+      "textures": "textures/items/metals/mercury"
+    },
+    "ls_gallium_ingot": {
+      "textures": "textures/items/metals/gallium_ingot"
+    },
+    "ls_indium_ingot": {
+      "textures": "textures/items/metals/indium_ingot"
+    },
+    "ls_thallium_ingot": {
+      "textures": "textures/items/metals/thallium_ingot"
+    },
+    "ls_bismuth_ingot": {
+      "textures": "textures/items/metals/bismuth_ingot"
+    },
+    "ls_antimony_ingot": {
+      "textures": "textures/items/metals/antimony_ingot"
+    },
+    "ls_thorium_ingot": {
+      "textures": "textures/items/metals/thorium_ingot"
+    },
+    "ls_lanthanum_ingot": {
+      "textures": "textures/items/metals/lanthanum_ingot"
+    },
+    "ls_cerium_ingot": {
+      "textures": "textures/items/metals/cerium_ingot"
+    },
+    "ls_praseodymium_ingot": {
+      "textures": "textures/items/metals/praseodymium_ingot"
+    },
+    "ls_neodymium_ingot": {
+      "textures": "textures/items/metals/neodymium_ingot"
+    },
+    "ls_samarium_ingot": {
+      "textures": "textures/items/metals/samarium_ingot"
+    },
+    "ls_europium_ingot": {
+      "textures": "textures/items/metals/europium_ingot"
+    },
+    "ls_gadolinium_ingot": {
+      "textures": "textures/items/metals/gadolinium_ingot"
+    },
+    "ls_terbium_ingot": {
+      "textures": "textures/items/metals/terbium_ingot"
+    },
+    "ls_dysprosium_ingot": {
+      "textures": "textures/items/metals/dysprosium_ingot"
+    },
+    "ls_holmium_ingot": {
+      "textures": "textures/items/metals/holmium_ingot"
+    },
+    "ls_erbium_ingot": {
+      "textures": "textures/items/metals/erbium_ingot"
+    },
+    "ls_thulium_ingot": {
+      "textures": "textures/items/metals/thulium_ingot"
+    },
+    "ls_ytterbium_ingot": {
+      "textures": "textures/items/metals/ytterbium_ingot"
+    },
+    "ls_lutetium_ingot": {
+      "textures": "textures/items/metals/lutetium_ingot"
+    },
+    "ls_yttrium_ingot": {
+      "textures": "textures/items/metals/yttrium_ingot"
+    },
+    "ls_titanium_alloy_ingot": {
+      "textures": "textures/items/metals/titanium_alloy_ingot"
+    },
+    "ls_chromoly_steel_ingot": {
+      "textures": "textures/items/metals/chromoly_steel_ingot"
+    },
+    "ls_stainless_steel_ingot": {
+      "textures": "textures/items/metals/stainless_steel_ingot"
+    },
+    "ls_inconel_ingot": {
+      "textures": "textures/items/metals/inconel_ingot"
+    },
+    "ls_alnico_ingot": {
+      "textures": "textures/items/metals/alnico_ingot"
+    },
+    "ls_duralumin_ingot": {
+      "textures": "textures/items/metals/duralumin_ingot"
+    },
+    "ls_nichrome_ingot": {
+      "textures": "textures/items/metals/nichrome_ingot"
+    },
+    "ls_bronze_ingot": {
+      "textures": "textures/items/metals/bronze_ingot"
+    },
+    "ls_cupronickel_ingot": {
+      "textures": "textures/items/metals/cupronickel_ingot"
+    },
+    "ls_sterling_silver_ingot": {
+      "textures": "textures/items/metals/sterling_silver_ingot"
+    },
+    "ls_rose_gold_ingot": {
+      "textures": "textures/items/metals/rose_gold_ingot"
+    },
+    "ls_pewter_ingot": {
+      "textures": "textures/items/metals/pewter_ingot"
+    },
+    "ls_hard_lead_ingot": {
+      "textures": "textures/items/metals/hard_lead_ingot"
+    },
+    "ls_tungsten_steel_ingot": {
+      "textures": "textures/items/metals/tungsten_steel_ingot"
+    },
+    "ls_neodymium_magnet": {
+      "textures": "textures/items/metals/neodymium_magnet"
+    },
+    "ls_invar_ingot": {
+      "textures": "textures/items/metals/invar_ingot"
+    },
+    "ls_brass_ingot": {
+      "textures": "textures/items/metals/brass_ingot"
+    },
+    "ls_steel_ingot": {
+      "textures": "textures/items/metals/steel_ingot"
+    },
+    "ls_electrum_ingot": {
+      "textures": "textures/items/metals/electrum_ingot"
+    },
+    "ls_solder_ingot": {
+      "textures": "textures/items/metals/solder_ingot"
+    },
+    "ls_tungsten_carbide_ingot": {
+      "textures": "textures/items/metals/tungsten_carbide_ingot"
+    },
+    "ls_raw_aluminum": {
+      "textures": "textures/items/metals/raw_aluminum"
+    },
+    "ls_raw_tin": {
+      "textures": "textures/items/metals/raw_tin"
+    },
+    "ls_raw_zinc": {
+      "textures": "textures/items/metals/raw_zinc"
+    },
+    "ls_raw_lead": {
+      "textures": "textures/items/metals/raw_lead"
+    },
+    "ls_raw_silver": {
+      "textures": "textures/items/metals/raw_silver"
+    },
+    "ls_raw_nickel": {
+      "textures": "textures/items/metals/raw_nickel"
+    },
+    "ls_raw_manganese": {
+      "textures": "textures/items/metals/raw_manganese"
+    },
+    "ls_raw_magnesium": {
+      "textures": "textures/items/metals/raw_magnesium"
+    },
+    "ls_raw_lithium": {
+      "textures": "textures/items/metals/raw_lithium"
+    },
+    "ls_raw_chromium": {
+      "textures": "textures/items/metals/raw_chromium"
+    },
+    "ls_raw_titanium": {
+      "textures": "textures/items/metals/raw_titanium"
+    },
+    "ls_raw_molybdenum": {
+      "textures": "textures/items/metals/raw_molybdenum"
+    },
+    "ls_raw_tungsten": {
+      "textures": "textures/items/metals/raw_tungsten"
+    },
+    "ls_raw_platinum": {
+      "textures": "textures/items/metals/raw_platinum"
+    },
+    "ls_raw_uranium": {
+      "textures": "textures/items/metals/raw_uranium"
+    },
+    "ls_raw_rare_earth": {
+      "textures": "textures/items/metals/raw_rare_earth"
+    },
+    "ls_gun_barrel": {
+      "textures": "textures/items/metals/gun_barrel"
+    },
+    "ls_long_barrel": {
+      "textures": "textures/items/metals/long_barrel"
+    },
+    "ls_heavy_barrel": {
+      "textures": "textures/items/metals/heavy_barrel"
+    },
+    "ls_receiver": {
+      "textures": "textures/items/metals/receiver"
+    },
+    "ls_light_receiver": {
+      "textures": "textures/items/metals/light_receiver"
+    },
+    "ls_bolt": {
+      "textures": "textures/items/metals/bolt"
+    },
+    "ls_trigger_group": {
+      "textures": "textures/items/metals/trigger_group"
+    },
+    "ls_spring": {
+      "textures": "textures/items/metals/spring"
+    },
+    "ls_grip": {
+      "textures": "textures/items/metals/grip"
+    },
+    "ls_stock": {
+      "textures": "textures/items/metals/stock"
+    },
+    "ls_magazine": {
+      "textures": "textures/items/metals/magazine"
+    },
+    "ls_scope": {
+      "textures": "textures/items/metals/scope"
+    },
+    "ls_casing": {
+      "textures": "textures/items/metals/casing"
+    },
+    "ls_bullet_tip": {
+      "textures": "textures/items/metals/bullet_tip"
+    },
+    "ls_phone": {
+      "textures": "textures/items/phone"
+    },
+    "ls_flashlight": {
+      "textures": "textures/items/metals/flashlight"
+    },
+    "ls_flashlight_on": {
+      "textures": "textures/items/metals/flashlight_on"
+    },
+    "ls_metal_handbook": {
+      "textures": "textures/items/metals/metal_handbook"
+    },
+    "ls_hydrogen_tank": {
+      "textures": "textures/items/lab/hydrogen_tank"
+    },
+    "ls_helium_tank": {
+      "textures": "textures/items/lab/helium_tank"
+    },
+    "ls_nitrogen_tank": {
+      "textures": "textures/items/lab/nitrogen_tank"
+    },
+    "ls_oxygen_tank": {
+      "textures": "textures/items/lab/oxygen_tank"
+    },
+    "ls_fluorine_tank": {
+      "textures": "textures/items/lab/fluorine_tank"
+    },
+    "ls_neon_tank": {
+      "textures": "textures/items/lab/neon_tank"
+    },
+    "ls_chlorine_tank": {
+      "textures": "textures/items/lab/chlorine_tank"
+    },
+    "ls_argon_tank": {
+      "textures": "textures/items/lab/argon_tank"
+    },
+    "ls_krypton_tank": {
+      "textures": "textures/items/lab/krypton_tank"
+    },
+    "ls_xenon_tank": {
+      "textures": "textures/items/lab/xenon_tank"
+    },
+    "ls_radon_tank": {
+      "textures": "textures/items/lab/radon_tank"
+    },
+    "ls_boron": {
+      "textures": "textures/items/lab/boron"
+    },
+    "ls_carbon": {
+      "textures": "textures/items/lab/carbon"
+    },
+    "ls_silicon": {
+      "textures": "textures/items/lab/silicon"
+    },
+    "ls_phosphorus": {
+      "textures": "textures/items/lab/phosphorus"
+    },
+    "ls_sulfur": {
+      "textures": "textures/items/lab/sulfur"
+    },
+    "ls_germanium": {
+      "textures": "textures/items/lab/germanium"
+    },
+    "ls_arsenic": {
+      "textures": "textures/items/lab/arsenic"
+    },
+    "ls_selenium": {
+      "textures": "textures/items/lab/selenium"
+    },
+    "ls_bromine": {
+      "textures": "textures/items/lab/bromine"
+    },
+    "ls_tellurium": {
+      "textures": "textures/items/lab/tellurium"
+    },
+    "ls_iodine": {
+      "textures": "textures/items/lab/iodine"
+    },
+    "ls_polonium": {
+      "textures": "textures/items/lab/polonium"
+    },
+    "ls_astatine": {
+      "textures": "textures/items/lab/astatine"
+    },
+    "ls_francium": {
+      "textures": "textures/items/lab/francium"
+    },
+    "ls_actinium": {
+      "textures": "textures/items/lab/actinium"
+    },
+    "ls_protactinium": {
+      "textures": "textures/items/lab/protactinium"
+    },
+    "ls_technetium": {
+      "textures": "textures/items/lab/technetium"
+    },
+    "ls_promethium": {
+      "textures": "textures/items/lab/promethium"
+    },
+    "ls_neptunium": {
+      "textures": "textures/items/lab/neptunium"
+    },
+    "ls_plutonium": {
+      "textures": "textures/items/lab/plutonium"
+    },
+    "ls_americium": {
+      "textures": "textures/items/lab/americium"
+    },
+    "ls_curium": {
+      "textures": "textures/items/lab/curium"
+    },
+    "ls_berkelium": {
+      "textures": "textures/items/lab/berkelium"
+    },
+    "ls_californium": {
+      "textures": "textures/items/lab/californium"
+    },
+    "ls_einsteinium": {
+      "textures": "textures/items/lab/einsteinium"
+    },
+    "ls_fermium": {
+      "textures": "textures/items/lab/fermium"
+    },
+    "ls_mendelevium": {
+      "textures": "textures/items/lab/mendelevium"
+    },
+    "ls_nobelium": {
+      "textures": "textures/items/lab/nobelium"
+    },
+    "ls_lawrencium": {
+      "textures": "textures/items/lab/lawrencium"
+    },
+    "ls_rutherfordium": {
+      "textures": "textures/items/lab/rutherfordium"
+    },
+    "ls_dubnium": {
+      "textures": "textures/items/lab/dubnium"
+    },
+    "ls_seaborgium": {
+      "textures": "textures/items/lab/seaborgium"
+    },
+    "ls_bohrium": {
+      "textures": "textures/items/lab/bohrium"
+    },
+    "ls_hassium": {
+      "textures": "textures/items/lab/hassium"
+    },
+    "ls_meitnerium": {
+      "textures": "textures/items/lab/meitnerium"
+    },
+    "ls_darmstadtium": {
+      "textures": "textures/items/lab/darmstadtium"
+    },
+    "ls_roentgenium": {
+      "textures": "textures/items/lab/roentgenium"
+    },
+    "ls_copernicium": {
+      "textures": "textures/items/lab/copernicium"
+    },
+    "ls_nihonium": {
+      "textures": "textures/items/lab/nihonium"
+    },
+    "ls_flerovium": {
+      "textures": "textures/items/lab/flerovium"
+    },
+    "ls_moscovium": {
+      "textures": "textures/items/lab/moscovium"
+    },
+    "ls_livermorium": {
+      "textures": "textures/items/lab/livermorium"
+    },
+    "ls_tennessine": {
+      "textures": "textures/items/lab/tennessine"
+    },
+    "ls_oganesson": {
+      "textures": "textures/items/lab/oganesson"
+    },
+    "ls_gas_tank": {
+      "textures": "textures/items/lab/gas_tank"
+    },
+    "ls_salt": {
+      "textures": "textures/items/lab/salt"
+    },
+    "ls_plastic": {
+      "textures": "textures/items/lab/plastic"
+    },
+    "ls_dry_ice": {
+      "textures": "textures/items/lab/dry_ice"
+    },
+    "ls_fertilizer": {
+      "textures": "textures/items/lab/fertilizer"
+    },
+    "ls_medicine": {
+      "textures": "textures/items/lab/medicine"
+    },
+    "ls_battery": {
+      "textures": "textures/items/lab/battery"
+    },
+    "ls_enriched_uranium": {
+      "textures": "textures/items/lab/enriched_uranium"
+    },
+    "ls_fuel_rod": {
+      "textures": "textures/items/lab/fuel_rod"
+    },
+    "ls_geiger_counter": {
+      "textures": "textures/items/lab/geiger_counter"
+    },
+    "ls_gas_mask": {
+      "textures": "textures/items/lab/gas_mask"
+    },
+    "ls_hazmat_suit": {
+      "textures": "textures/items/lab/hazmat_suit"
+    },
+    "ls_hazmat_pants": {
+      "textures": "textures/items/lab/hazmat_pants"
+    },
+    "ls_hazmat_boots": {
+      "textures": "textures/items/lab/hazmat_boots"
+    },
+    "ls_chemistry_handbook": {
+      "textures": "textures/items/lab/chemistry_handbook"
     }
   }
 }

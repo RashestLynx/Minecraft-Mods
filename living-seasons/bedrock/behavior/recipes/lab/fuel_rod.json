@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:fuel_rod"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:zirconium_ingot"
+      }
+    ],
+    "pattern": [
+      "Z",
+      "E",
+      "Z"
+    ],
+    "key": {
+      "Z": {
+        "item": "ls:zirconium_ingot"
+      },
+      "E": {
+        "item": "ls:enriched_uranium"
+      }
+    },
+    "result": {
+      "item": "ls:fuel_rod",
+      "count": 1
+    }
+  }
+}

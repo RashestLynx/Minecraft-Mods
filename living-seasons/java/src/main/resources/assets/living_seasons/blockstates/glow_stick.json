@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_seasons:block/glow_stick"
+    },
+    "facing=east": {
+      "model": "living_seasons:block/glow_stick",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_seasons:block/glow_stick",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_seasons:block/glow_stick",
+      "y": 270
+    }
+  }
+}

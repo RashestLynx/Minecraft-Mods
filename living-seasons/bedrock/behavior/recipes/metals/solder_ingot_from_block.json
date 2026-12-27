@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:solder_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:solder_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:solder_block"
+      }
+    ],
+    "result": {
+      "item": "ls:solder_ingot",
+      "count": 9
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:centrifuge"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:neodymium_magnet"
+      }
+    ],
+    "pattern": [
+      " C ",
+      "SRS",
+      "SMS"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone_block"
+      },
+      "M": {
+        "item": "ls:neodymium_magnet"
+      }
+    },
+    "result": {
+      "item": "ls:centrifuge",
+      "count": 1
+    }
+  }
+}

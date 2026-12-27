@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:particle_accelerator"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:neodymium_magnet"
+      }
+    ],
+    "pattern": [
+      "MSM",
+      "NRN",
+      "MSM"
+    ],
+    "key": {
+      "M": {
+        "item": "ls:neodymium_magnet"
+      },
+      "S": {
+        "item": "ls:stainless_steel_ingot"
+      },
+      "N": {
+        "item": "ls:niobium_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone_block"
+      }
+    },
+    "result": {
+      "item": "ls:particle_accelerator",
+      "count": 1
+    }
+  }
+}

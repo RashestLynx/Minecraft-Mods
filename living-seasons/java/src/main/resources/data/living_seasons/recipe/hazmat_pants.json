@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "P": "living_seasons:plastic"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hazmat_pants"
+  }
+}

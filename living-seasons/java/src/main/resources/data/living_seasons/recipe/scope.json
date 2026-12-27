@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "G G",
+    "CCC"
+  ],
+  "key": {
+    "C": "living_seasons:stainless_steel_ingot",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:scope"
+  }
+}

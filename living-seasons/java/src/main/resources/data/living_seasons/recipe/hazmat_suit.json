@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PLP",
+    "PPP"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "L": "living_seasons:lead_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hazmat_suit"
+  }
+}

@@ -26,7 +26,7 @@
           "texture": "textures/ui/hud_tip_text_background",
           "alpha": "@hud.anim_actionbar_text_background_alpha_out",
           "$ls_text": "$actionbar_text",
-          "visible": "((($ls_text - '\ue900' - '\ue901' - '\ue902') = $ls_text) and (not ($ls_text = ' ')))",
+          "visible": "((($ls_text - '\ue900' - '\ue901' - '\ue902' - '\ue92f') = $ls_text) and (not ($ls_text = ' ')))",
           "controls": [
             {
               "actionbar_message": {
@@ -883,6 +883,212 @@
           "alpha": "@hud.anim_actionbar_text_alpha_out",
           "$ls_text": "$actionbar_text",
           "visible": "($ls_text = '\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900\ue900 ')"
+        }
+      },
+      {
+        "ls_phone": {
+          "type": "panel",
+          "size": [
+            120,
+            228
+          ],
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            -24,
+            96
+          ],
+          "layer": 3,
+          "$ls_text": "$actionbar_text",
+          "visible": "(not (($ls_text - '\ue92f') = $ls_text))",
+          "controls": [
+            {
+              "ls_phone_0": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_0",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue920') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_1": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_1",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue921') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_2": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_2",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue922') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_3": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_3",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue923') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_4": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_4",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue924') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_5": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_5",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue925') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_6": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_6",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue926') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_7": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_7",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue927') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_8": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_8",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue928') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_9": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_9",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue929') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_10": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_10",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue92a') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_11": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "texture": "textures/ui/ls_phone_11",
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "$ls_text": "$actionbar_text",
+                "visible": "(not (($ls_text - '\ue92b') = $ls_text))"
+              }
+            },
+            {
+              "ls_phone_text": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  44,
+                  12
+                ],
+                "layer": 31,
+                "color": "$tool_tip_text",
+                "text": "$actionbar_text",
+                "shadow": false,
+                "localize": false,
+                "font_scale_factor": 0.8,
+                "alpha": "@hud.anim_actionbar_text_alpha_out"
+              }
+            }
+          ]
         }
       }
     ]

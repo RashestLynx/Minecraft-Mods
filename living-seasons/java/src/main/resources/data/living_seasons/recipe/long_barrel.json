@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "S S"
+  ],
+  "key": {
+    "M": "living_seasons:chromoly_steel_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:long_barrel"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Z",
+    "E",
+    "Z"
+  ],
+  "key": {
+    "Z": "living_seasons:zirconium_ingot",
+    "E": "living_seasons:enriched_uranium"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:fuel_rod"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hazmat_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plastic"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "P P"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      }
+    },
+    "result": {
+      "item": "ls:hazmat_boots",
+      "count": 1
+    }
+  }
+}

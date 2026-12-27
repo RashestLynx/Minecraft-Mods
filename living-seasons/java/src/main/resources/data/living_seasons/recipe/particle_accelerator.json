@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MSM",
+    "NRN",
+    "MSM"
+  ],
+  "key": {
+    "M": "living_seasons:neodymium_magnet",
+    "S": "living_seasons:stainless_steel_ingot",
+    "N": "living_seasons:niobium_ingot",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:particle_accelerator"
+  }
+}

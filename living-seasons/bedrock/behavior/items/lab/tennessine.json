@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:tennessine",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_tennessine",
+      "minecraft:display_name": {
+        "value": "item.ls:tennessine"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

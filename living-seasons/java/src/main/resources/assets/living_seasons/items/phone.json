@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf",
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "living_seasons:item/phone"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "living_seasons:item/phone_in_hand",
+      "model": {
+        "type": "living_seasons:phone"
+      }
+    }
+  }
+}

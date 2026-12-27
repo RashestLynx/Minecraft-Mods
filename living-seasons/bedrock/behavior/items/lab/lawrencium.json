@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:lawrencium",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_lawrencium",
+      "minecraft:display_name": {
+        "value": "item.ls:lawrencium"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

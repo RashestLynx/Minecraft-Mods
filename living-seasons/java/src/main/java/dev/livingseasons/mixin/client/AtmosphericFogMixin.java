@@ -1,6 +1,8 @@
 package dev.livingseasons.mixin.client;
 
 import dev.livingseasons.client.Ambience;
+import dev.livingseasons.client.Hearths;
+import net.minecraft.util.ARGB;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,6 +28,7 @@ public class AtmosphericFogMixin {
 			fog.skyEnd = Mth.lerp(f, fog.skyEnd, far * 1.5F);
 			fog.cloudEnd = Mth.lerp(f, fog.cloudEnd, far * 1.5F);
 		}
+		smoke(fog);
 		if (b <= 0) return;
 		float end = Math.max(38, Ambience.room + 20);
 		fog.environmentalStart = Mth.lerp(b, Math.min(fog.environmentalStart, 64), 2 + Ambience.room);
@@ -34,9 +37,20 @@ public class AtmosphericFogMixin {
 		fog.cloudEnd = Mth.lerp(b, fog.cloudEnd, end);
 	}
 
+	/** With your head in the smoke of a fire you hardly see across the room. */
+	@org.spongepowered.asm.mixin.Unique
+	private static void smoke(FogData fog) {
+		float s = Hearths.smoke;
+		if (s <= 0) return;
+		fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, 12), 0);
+		fog.environmentalEnd = Mth.lerp(s, Math.min(fog.environmentalEnd, 40), 7);
+		fog.skyEnd = Mth.lerp(s, fog.skyEnd, 7);
+		fog.cloudEnd = Mth.lerp(s, fog.cloudEnd, 7);
+	}
+
 	@Inject(method = "getBaseColor", at = @At("RETURN"), cancellable = true)
 	private void livingSeasons$grey(ClientLevel level, Camera camera, int renderDistance, float partial, CallbackInfoReturnable<Integer> cir) {
-		if (Ambience.veil() <= 0) return;
-		cir.setReturnValue(Ambience.grey(cir.getReturnValue()));
+		if (Ambience.veil() > 0) cir.setReturnValue(Ambience.grey(cir.getReturnValue()));
+		if (Hearths.smoke > 0) cir.setReturnValue(ARGB.srgbLerp(Math.min(1, Hearths.smoke * 1.6F), cir.getReturnValue(), 0xFF2B2622));
 	}
 }

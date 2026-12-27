@@ -474,6 +474,360 @@
     },
     "lf_polished_andesite": {
       "textures": "textures/blocks/stone_andesite_smooth"
+    },
+    "ls_aluminum_ore": {
+      "textures": "textures/blocks/metals/aluminum_ore"
+    },
+    "ls_deepslate_aluminum_ore": {
+      "textures": "textures/blocks/metals/deepslate_aluminum_ore"
+    },
+    "ls_tin_ore": {
+      "textures": "textures/blocks/metals/tin_ore"
+    },
+    "ls_deepslate_tin_ore": {
+      "textures": "textures/blocks/metals/deepslate_tin_ore"
+    },
+    "ls_zinc_ore": {
+      "textures": "textures/blocks/metals/zinc_ore"
+    },
+    "ls_deepslate_zinc_ore": {
+      "textures": "textures/blocks/metals/deepslate_zinc_ore"
+    },
+    "ls_lead_ore": {
+      "textures": "textures/blocks/metals/lead_ore"
+    },
+    "ls_deepslate_lead_ore": {
+      "textures": "textures/blocks/metals/deepslate_lead_ore"
+    },
+    "ls_silver_ore": {
+      "textures": "textures/blocks/metals/silver_ore"
+    },
+    "ls_deepslate_silver_ore": {
+      "textures": "textures/blocks/metals/deepslate_silver_ore"
+    },
+    "ls_nickel_ore": {
+      "textures": "textures/blocks/metals/nickel_ore"
+    },
+    "ls_deepslate_nickel_ore": {
+      "textures": "textures/blocks/metals/deepslate_nickel_ore"
+    },
+    "ls_manganese_ore": {
+      "textures": "textures/blocks/metals/manganese_ore"
+    },
+    "ls_deepslate_manganese_ore": {
+      "textures": "textures/blocks/metals/deepslate_manganese_ore"
+    },
+    "ls_magnesium_ore": {
+      "textures": "textures/blocks/metals/magnesium_ore"
+    },
+    "ls_deepslate_magnesium_ore": {
+      "textures": "textures/blocks/metals/deepslate_magnesium_ore"
+    },
+    "ls_lithium_ore": {
+      "textures": "textures/blocks/metals/lithium_ore"
+    },
+    "ls_deepslate_lithium_ore": {
+      "textures": "textures/blocks/metals/deepslate_lithium_ore"
+    },
+    "ls_chromium_ore": {
+      "textures": "textures/blocks/metals/chromium_ore"
+    },
+    "ls_deepslate_chromium_ore": {
+      "textures": "textures/blocks/metals/deepslate_chromium_ore"
+    },
+    "ls_titanium_ore": {
+      "textures": "textures/blocks/metals/titanium_ore"
+    },
+    "ls_deepslate_titanium_ore": {
+      "textures": "textures/blocks/metals/deepslate_titanium_ore"
+    },
+    "ls_molybdenum_ore": {
+      "textures": "textures/blocks/metals/molybdenum_ore"
+    },
+    "ls_deepslate_molybdenum_ore": {
+      "textures": "textures/blocks/metals/deepslate_molybdenum_ore"
+    },
+    "ls_tungsten_ore": {
+      "textures": "textures/blocks/metals/tungsten_ore"
+    },
+    "ls_deepslate_tungsten_ore": {
+      "textures": "textures/blocks/metals/deepslate_tungsten_ore"
+    },
+    "ls_platinum_ore": {
+      "textures": "textures/blocks/metals/platinum_ore"
+    },
+    "ls_deepslate_platinum_ore": {
+      "textures": "textures/blocks/metals/deepslate_platinum_ore"
+    },
+    "ls_uranium_ore": {
+      "textures": "textures/blocks/metals/uranium_ore"
+    },
+    "ls_deepslate_uranium_ore": {
+      "textures": "textures/blocks/metals/deepslate_uranium_ore"
+    },
+    "ls_rare_earth_ore": {
+      "textures": "textures/blocks/metals/rare_earth_ore"
+    },
+    "ls_deepslate_rare_earth_ore": {
+      "textures": "textures/blocks/metals/deepslate_rare_earth_ore"
+    },
+    "ls_aluminum_block": {
+      "textures": "textures/blocks/metals/aluminum_block"
+    },
+    "ls_tin_block": {
+      "textures": "textures/blocks/metals/tin_block"
+    },
+    "ls_zinc_block": {
+      "textures": "textures/blocks/metals/zinc_block"
+    },
+    "ls_lead_block": {
+      "textures": "textures/blocks/metals/lead_block"
+    },
+    "ls_silver_block": {
+      "textures": "textures/blocks/metals/silver_block"
+    },
+    "ls_nickel_block": {
+      "textures": "textures/blocks/metals/nickel_block"
+    },
+    "ls_manganese_block": {
+      "textures": "textures/blocks/metals/manganese_block"
+    },
+    "ls_magnesium_block": {
+      "textures": "textures/blocks/metals/magnesium_block"
+    },
+    "ls_lithium_block": {
+      "textures": "textures/blocks/metals/lithium_block"
+    },
+    "ls_chromium_block": {
+      "textures": "textures/blocks/metals/chromium_block"
+    },
+    "ls_titanium_block": {
+      "textures": "textures/blocks/metals/titanium_block"
+    },
+    "ls_molybdenum_block": {
+      "textures": "textures/blocks/metals/molybdenum_block"
+    },
+    "ls_tungsten_block": {
+      "textures": "textures/blocks/metals/tungsten_block"
+    },
+    "ls_platinum_block": {
+      "textures": "textures/blocks/metals/platinum_block"
+    },
+    "ls_uranium_block": {
+      "textures": "textures/blocks/metals/uranium_block"
+    },
+    "ls_titanium_alloy_block": {
+      "textures": "textures/blocks/metals/titanium_alloy_block"
+    },
+    "ls_chromoly_steel_block": {
+      "textures": "textures/blocks/metals/chromoly_steel_block"
+    },
+    "ls_stainless_steel_block": {
+      "textures": "textures/blocks/metals/stainless_steel_block"
+    },
+    "ls_inconel_block": {
+      "textures": "textures/blocks/metals/inconel_block"
+    },
+    "ls_alnico_block": {
+      "textures": "textures/blocks/metals/alnico_block"
+    },
+    "ls_duralumin_block": {
+      "textures": "textures/blocks/metals/duralumin_block"
+    },
+    "ls_nichrome_block": {
+      "textures": "textures/blocks/metals/nichrome_block"
+    },
+    "ls_bronze_block": {
+      "textures": "textures/blocks/metals/bronze_block"
+    },
+    "ls_cupronickel_block": {
+      "textures": "textures/blocks/metals/cupronickel_block"
+    },
+    "ls_sterling_silver_block": {
+      "textures": "textures/blocks/metals/sterling_silver_block"
+    },
+    "ls_rose_gold_block": {
+      "textures": "textures/blocks/metals/rose_gold_block"
+    },
+    "ls_pewter_block": {
+      "textures": "textures/blocks/metals/pewter_block"
+    },
+    "ls_hard_lead_block": {
+      "textures": "textures/blocks/metals/hard_lead_block"
+    },
+    "ls_tungsten_steel_block": {
+      "textures": "textures/blocks/metals/tungsten_steel_block"
+    },
+    "ls_invar_block": {
+      "textures": "textures/blocks/metals/invar_block"
+    },
+    "ls_brass_block": {
+      "textures": "textures/blocks/metals/brass_block"
+    },
+    "ls_steel_block": {
+      "textures": "textures/blocks/metals/steel_block"
+    },
+    "ls_electrum_block": {
+      "textures": "textures/blocks/metals/electrum_block"
+    },
+    "ls_solder_block": {
+      "textures": "textures/blocks/metals/solder_block"
+    },
+    "ls_tungsten_carbide_block": {
+      "textures": "textures/blocks/metals/tungsten_carbide_block"
+    },
+    "ls_arc_steel": {
+      "textures": "textures/blocks/metals/arc_steel"
+    },
+    "ls_arc_dark": {
+      "textures": "textures/blocks/metals/arc_dark"
+    },
+    "ls_arc_brick": {
+      "textures": "textures/blocks/metals/arc_brick"
+    },
+    "ls_arc_rod": {
+      "textures": "textures/blocks/metals/arc_rod"
+    },
+    "ls_arc_copper": {
+      "textures": "textures/blocks/metals/arc_copper"
+    },
+    "ls_arc_rod_lit": {
+      "textures": "textures/blocks/metals/arc_rod_lit"
+    },
+    "ls_arc_front": {
+      "textures": "textures/blocks/metals/arc_front"
+    },
+    "ls_arc_front_lit": {
+      "textures": "textures/blocks/metals/arc_front_lit"
+    },
+    "ls_arc_top": {
+      "textures": "textures/blocks/metals/arc_top"
+    },
+    "ls_arc_panel": {
+      "textures": "textures/blocks/metals/arc_panel"
+    },
+    "ls_gun_wood": {
+      "textures": "textures/blocks/metals/gun_wood"
+    },
+    "ls_gun_leg": {
+      "textures": "textures/blocks/metals/gun_leg"
+    },
+    "ls_gun_mat": {
+      "textures": "textures/blocks/metals/gun_mat"
+    },
+    "ls_gun_board": {
+      "textures": "textures/blocks/metals/gun_board"
+    },
+    "ls_gun_iron": {
+      "textures": "textures/blocks/metals/gun_iron"
+    },
+    "ls_gun_brass": {
+      "textures": "textures/blocks/metals/gun_brass"
+    },
+    "ls_gun_red": {
+      "textures": "textures/blocks/metals/gun_red"
+    },
+    "ls_gun_drawer": {
+      "textures": "textures/blocks/metals/gun_drawer"
+    },
+    "ls_c_stickend": {
+      "textures": "textures/blocks/lab/c_stickend"
+    },
+    "ls_c_panel": {
+      "textures": "textures/blocks/lab/c_panel"
+    },
+    "ls_c_fan": {
+      "textures": "textures/blocks/lab/c_fan"
+    },
+    "ls_c_grey": {
+      "textures": "textures/blocks/lab/c_grey"
+    },
+    "ls_c_conc": {
+      "textures": "textures/blocks/lab/c_conc"
+    },
+    "ls_c_glass": {
+      "textures": "textures/blocks/lab/c_glass"
+    },
+    "ls_c_beam": {
+      "textures": "textures/blocks/lab/c_beam"
+    },
+    "ls_c_ring": {
+      "textures": "textures/blocks/lab/c_ring"
+    },
+    "ls_c_liqp": {
+      "textures": "textures/blocks/lab/c_liqp"
+    },
+    "ls_c_copper": {
+      "textures": "textures/blocks/lab/c_copper"
+    },
+    "ls_c_dark": {
+      "textures": "textures/blocks/lab/c_dark"
+    },
+    "ls_c_green": {
+      "textures": "textures/blocks/lab/c_green"
+    },
+    "ls_c_liqb": {
+      "textures": "textures/blocks/lab/c_liqb"
+    },
+    "ls_c_chart": {
+      "textures": "textures/blocks/lab/c_chart"
+    },
+    "ls_c_core": {
+      "textures": "textures/blocks/lab/c_core"
+    },
+    "ls_c_sink": {
+      "textures": "textures/blocks/lab/c_sink"
+    },
+    "ls_c_chartback": {
+      "textures": "textures/blocks/lab/c_chartback"
+    },
+    "ls_c_stick": {
+      "textures": "textures/blocks/lab/c_stick"
+    },
+    "ls_c_white": {
+      "textures": "textures/blocks/lab/c_white"
+    },
+    "ls_c_beam_lit": {
+      "textures": "textures/blocks/lab/c_beam_lit"
+    },
+    "ls_c_yellow": {
+      "textures": "textures/blocks/lab/c_yellow"
+    },
+    "ls_c_top": {
+      "textures": "textures/blocks/lab/c_top"
+    },
+    "ls_c_door": {
+      "textures": "textures/blocks/lab/c_door"
+    },
+    "ls_c_liqo": {
+      "textures": "textures/blocks/lab/c_liqo"
+    },
+    "ls_c_panel_lit": {
+      "textures": "textures/blocks/lab/c_panel_lit"
+    },
+    "ls_c_liqg": {
+      "textures": "textures/blocks/lab/c_liqg"
+    },
+    "ls_c_gauge": {
+      "textures": "textures/blocks/lab/c_gauge"
+    },
+    "ls_c_haz": {
+      "textures": "textures/blocks/lab/c_haz"
+    },
+    "ls_c_steel": {
+      "textures": "textures/blocks/lab/c_steel"
+    },
+    "ls_c_red": {
+      "textures": "textures/blocks/lab/c_red"
+    },
+    "ls_c_blue": {
+      "textures": "textures/blocks/lab/c_blue"
+    },
+    "ls_c_rad": {
+      "textures": "textures/blocks/lab/c_rad"
+    },
+    "ls_c_core_lit": {
+      "textures": "textures/blocks/lab/c_core_lit"
     }
   }
 }

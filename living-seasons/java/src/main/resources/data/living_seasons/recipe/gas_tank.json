@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "S S",
+    "SSS"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:gas_tank"
+  }
+}

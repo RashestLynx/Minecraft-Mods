@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bullet_tip"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      " L ",
+      "L L"
+    ],
+    "key": {
+      "L": {
+        "item": "ls:hard_lead_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:bullet_tip",
+      "count": 16
+    }
+  }
+}

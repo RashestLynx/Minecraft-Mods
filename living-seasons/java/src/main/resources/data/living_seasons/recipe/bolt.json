@@ -1,0 +1,15 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "CCS"
+  ],
+  "key": {
+    "C": "living_seasons:stainless_steel_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bolt"
+  }
+}

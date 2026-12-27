@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:alnico_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:alnico_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:alnico_block"
+      }
+    ],
+    "result": {
+      "item": "ls:alnico_ingot",
+      "count": 9
+    }
+  }
+}
