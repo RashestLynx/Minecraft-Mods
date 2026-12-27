@@ -128,10 +128,6 @@ function cold(p, me, tick) {
       p.applyDamage(1, { cause: "freezing" });
     }
   }
-  if (winter && !me.told && was >= 0.5 && me.left < 0.5) {
-    me.told = true;
-    p.sendMessage("You are getting cold. Warm up beside a fire. Warm armor or a torch in your hand keeps the cold off longer.");
-  }
   if (me.left !== was && tick % 40 === 0) p.setDynamicProperty("ls:warmth", me.left);
   show(p, me);
 }

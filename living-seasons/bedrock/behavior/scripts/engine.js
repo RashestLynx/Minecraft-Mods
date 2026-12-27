@@ -33,7 +33,7 @@ let category;
 const state = { year: START_YEAR, speed: 1, wind: 0, storm: 0, asked: false, wet: false, thunder: false, blizzard: false, severe: false, tornado: -1, total: 0, wall: 0, food: 0, fog: 0, quiet: -1, seed: 0, look: 0, since: 0, flurry: false };
 /** Raised when an update changes how the land looks. Land painted by an older version is painted again once, and not hours later when it next falls behind. */
 const LOOK = 2;
-let windTarget = 0, windLocked = false, expected = "Clear", tick = 0, note, noteUntil = 0, carry = 0, snowCarry = 0;
+let windTarget = 0, windLocked = false, expected = "Clear", tick = 0, carry = 0, snowCarry = 0;
 /** What one visit has been costing lately, in milliseconds. */
 let cost = 0.15;
 /**
@@ -154,15 +154,6 @@ function away(ms) {
   if (!config.timePassesWhileAway || ms <= AWAY_MS || state.speed <= 0) return;
   const days = ms / 50 / 24000;
   skip(days);
-  const passed = Math.floor(days * state.speed);
-  if (passed < 1) return;
-  note = `While you were away ${passed === 1 ? "1 day" : passed + " days"} went by. It is now ${today()}.`;
-  noteUntil = system.currentTick + 1200;
-  for (const p of world.getAllPlayers()) greet(p);
-}
-
-export function greet(player) {
-  if (note && system.currentTick < noteUntil) player.sendMessage(note);
 }
 
 export const today = () => `${now.clock.date()}, ${now.clock.stage()}`;
@@ -418,20 +409,6 @@ function catchUp(until) {
   }
 }
 
-/** Time to fill the pantry, and then the word that it is too late. 0 = nothing to say, 1 = winter is close, 2 = winter, 3 = its last days. */
-let stage;
-function winterIsComing() {
-  const y = state.year, was = stage;
-  stage = y > 2 && now.clock.dormant(66) ? 2 : now.clock.dormant(66) ? 3 : y >= 2.6 && y < 2.88 ? 1 : 0;
-  const harsh = config.winterSurvival > 0, over = was >= 2 && !stage && y < 1;
-  if (was === undefined || stage === was || stage === 3 || (!stage && !(over && harsh))) return;
-  if (over) return world.sendMessage("The ground has thawed. You made it through the winter!");
-  const days = Math.max(1, Math.round(((2.88 - y) / 4) * config.daysPerYear));
-  if (harsh) return world.sendMessage(stage === 2 ? "Winter is here. Nothing grows until spring. Stay near a fire or a heater, keep it fed, and dress warmly to go out."
-    : `Winter is about ${days} days away. Bring in the harvest before the snow kills it. Gather food that keeps, firewood and warm armor: nothing grows, animals are scarce and the cold bites until spring.`);
-  world.sendMessage(stage === 2 ? "Winter is here. The ground is frozen and nothing grows until spring." : `Winter is about ${days} days away. Bring in the harvest and stock up: nothing grows until spring, and snow kills crops left in the field.`);
-}
-
 function step() {
   try {
     advance();
@@ -461,7 +438,6 @@ function advance() {
   if (state.fog > 0) state.fog--;
   severeStorm();
   publish();
-  winterIsComing();
   if (tick % 20 === 1) {
     const t = world.getTimeOfDay();
     now.day = t < 12500 || t > 23500;

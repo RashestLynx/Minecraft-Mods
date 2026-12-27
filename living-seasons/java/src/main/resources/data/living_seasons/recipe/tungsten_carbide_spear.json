@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  X",
+    " # ",
+    "#  "
+  ],
+  "key": {
+    "#": "minecraft:stick",
+    "X": "living_seasons:tungsten_carbide_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:tungsten_carbide_spear"
+  }
+}

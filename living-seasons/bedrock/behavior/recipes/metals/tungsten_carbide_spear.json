@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tungsten_carbide_spear"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:tungsten_carbide_ingot"
+      }
+    ],
+    "pattern": [
+      "  X",
+      " # ",
+      "#  "
+    ],
+    "key": {
+      "#": {
+        "item": "minecraft:stick"
+      },
+      "X": {
+        "item": "ls:tungsten_carbide_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:tungsten_carbide_spear",
+      "count": 1
+    }
+  }
+}

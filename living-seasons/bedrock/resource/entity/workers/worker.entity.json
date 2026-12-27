@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:worker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "farmer": "textures/entity/worker/farmer",
+        "breeder": "textures/entity/worker/breeder",
+        "cook": "textures/entity/worker/cook"
+      },
+      "geometry": {
+        "default": "geometry.ls_worker"
+      },
+      "animations": {
+        "walk": "animation.ls_worker.walk",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_worker"
+      ]
+    }
+  }
+}

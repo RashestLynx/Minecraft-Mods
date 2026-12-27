@@ -219,4 +219,28 @@ public class MetalsTest {
 		player.discard();
 		done(helper);
 	}
+
+	@GameTest
+	public void spears(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		check(Metals.SPEARS.size() == 12, "twelve spears", Metals.SPEARS.size());
+		for (Item spear : Metals.SPEARS) {
+			String name = BuiltInRegistries.ITEM.getKey(spear).getPath();
+			ItemStack ingot = new ItemStack(item(name.replace("_spear", "_ingot"))), stick = new ItemStack(Items.STICK), none = ItemStack.EMPTY, one = new ItemStack(spear);
+			var grid = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, List.of(none, none, ingot, none, stick, none, stick, none, none));
+			ItemStack made = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, level).map(r -> r.value().assemble(grid, level.registryAccess())).orElse(none);
+			check(made.is(spear) && made.getCount() == 1, name + " is crafted", made);
+			check(one.is(net.minecraft.tags.ItemTags.SPEARS) && one.isValidRepairItem(ingot) && !one.isValidRepairItem(stick) && one.getMaxStackSize() == 1 && one.isDamageableItem()
+				&& enchantments.getOrThrow(Enchantments.SHARPNESS).value().canEnchant(one) && enchantments.getOrThrow(Enchantments.LUNGE).value().canEnchant(one), name + " is a spear like the others", one.getComponents().keySet().size());
+			check(one.getComponents().keySet().equals(new ItemStack(Items.IRON_SPEAR).getComponents().keySet()), name + " can do what an iron one can", one.getMaxDamage());
+			// Held, it makes its bearer that much stronger, and it hurts what stands in front.
+			var player = helper.makeMockPlayer(GameType.SURVIVAL);
+			player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, one);
+			one.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (a, m) -> player.getAttribute(a).addOrUpdateTransientModifier(m));
+			double hits = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+			check(hits >= 2 && hits <= 6, name + " hits", hits);
+		}
+		done(helper);
+	}
 }

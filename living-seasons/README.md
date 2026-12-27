@@ -22,9 +22,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.16.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.17.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.19.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.20.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -40,7 +40,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.16.0** | **1.19.0** | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
+| **1.17.0** | **1.20.0** | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
+| 1.16.0 | 1.19.0 | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
 | 1.15.0 | 1.18.0 | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
 | 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
 | 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
@@ -74,8 +75,9 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
 | **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
+| **[Hired villagers](#hired-villagers)** | A farmer, a breeder and a cook who work for gold, emeralds or diamonds |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
-| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, a flashlight, and gun parts for the guns to come |
+| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight, and gun parts for the guns to come |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature and the wind on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
@@ -177,7 +179,8 @@ The fog of a blizzard stays outside: the air in a room is clear, and the whiteou
 ![A phone in the hand, with the season, the temperature and the wind in the top left corner of its screen](docs/phone.jpg)
 
 Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
-see it, and how far the season is. Below that are the time and the date. The dial goes once around in a year. Beside a fire or a heater
+see it, and how far the season is. Below that are the time and the date, and from the middle of fall how many
+days it is to winter, then to spring. The dial goes once around in a year. Beside a fire or a heater
 the temperature goes up. Use it to switch between °C and °F.
 
 ```
@@ -548,6 +551,25 @@ you when to come back.
 
 Turn it off with **Breeding seasons** in the settings. A [harsh winter](#harsh-winter) still stops them.
 
+## Hired villagers
+
+Some villagers sell an egg with a worker in it, for 16 emeralds:
+
+| Worker | Sold by | What it does |
+|---|---|---|
+| **Farmer** | Farmers | Harvests what is ripe, sows it again and sows bare farmland. Also melons, pumpkins and sugar cane |
+| **Breeder** | Shepherds | Feeds two of a kind so that they have young, up to 16 of a kind and only in [their months](#breeding-seasons) |
+| **Cook** | Butchers | Carries food and fuel to a [stove](#cooking), cooks dishes from it and puts them away |
+
+In Java the egg is one of the villager's trades. In Bedrock, sneak and use the villager.
+
+1. Use the egg on the ground where the work is. The worker stays within 12 blocks of that place.
+2. Put a chest, a barrel or a piece of furniture with room in it next to it. Seeds, feed, food and fuel go in there, and so does all it brings in.
+3. Pay it. Use gold for 1 day of work, an emerald for 2 days, a diamond for 5 days, up to 100 days.
+
+Use a worker with anything else in your hand and it tells you how long it is paid for and what it needs. Sneak and use it with an empty
+hand to take it along: it goes back into its egg, with its name and what is left of its pay. One that dies leaves its egg behind.
+
 ## Deer and reindeer
 
 ![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
@@ -581,6 +603,28 @@ They are only in land nobody has explored yet.
 - The **Gunsmith Table** makes gun parts from them. Guns come in a later version.
 - The **flashlight** lights what you point it at. Use it to turn it on and off.
 - The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
+
+### Spears
+
+Twelve spears, made like the game's own: an ingot on two sticks. They stab, charge, lunge and take enchantments like any spear, and
+their own ingot repairs them.
+
+| Spear | Damage | Stabs before it breaks | Seconds between stabs |
+|---|---|---|---|
+| Lead | 2 | 140 | 1.2 |
+| Aluminum | 2 | 220 | 0.75 |
+| Silver | 3 | 180 | 0.85 |
+| Bronze | 3 | 320 | 0.9 |
+| Platinum | 3 | 450 | 0.95 |
+| Steel | 4 | 800 | 1 |
+| Stainless Steel | 4 | 1100 | 1 |
+| Titanium | 4 | 1300 | 0.85 |
+| Titanium Alloy | 5 | 1700 | 0.9 |
+| Uranium | 5 | 600 | 1.2 |
+| Tungsten | 5 | 1900 | 1.25 |
+| Tungsten Carbide | 6 | 2500 | 1.2 |
+
+Silver and platinum take enchantments best.
 
 ## Laboratory
 

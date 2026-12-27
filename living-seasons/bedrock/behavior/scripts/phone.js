@@ -10,7 +10,7 @@ import { flames, underRoof } from "./warmth.js";
  * page of the font: which month it is, and that it is the phone.
  */
 export const PHONE = "ls:phone";
-const MONTH = 0xe920, MARK = "\uE92F", ARROWS = 0xe910, FULL = "\uE918", EMPTY = "\uE919";
+const MONTH = 0xe920, MARK = "\uE92F", ARROWS = 0xe910, FULL = ["\uE918", "\uE91A", "\uE91B", "\uE91C"], EMPTY = "\uE919";
 const COLORS = ["§a", "§e", "§6", "§b"], F = "ls:fahrenheit", EVERY = 5;
 const people = new Map();
 
@@ -49,6 +49,13 @@ function windFor(p) {
   return (((Math.round((to - p.getRotation().y) / 45) % 8) + 8) % 8);
 }
 
+/** How long until the ground freezes, or thaws, in the valley. Nothing in between. */
+export function coming(clock) {
+  const y = clock.year, left = clock.dormant(66) ? (4.12 - y) % 4 : 2.88 - y;
+  if (!clock.dormant(66) && (y < 2.5 || left < 0)) return "";
+  return `§b${clock.dormant(66) ? "Thaw" : "Winter"} in ${Math.max(1, Math.round((left / 4) * 365))} d`;
+}
+
 export function text(p, me) {
   const clock = now.clock, [month, day] = clock.calendar(), season = Math.floor(month / 3);
   let days = day + 1;
@@ -63,9 +70,10 @@ export function text(p, me) {
     line = `${c < 0 ? "§b" : "§f"}${p.getDynamicProperty(F) ? Math.round(me.t * 1.8 + 32) + "°F" : c + "°C"}`;
   }
   const done = clamp(Math.ceil(days / 10.3), 1, 9);
-  const bar = COLORS[season] + FULL.repeat(done) + "§8" + EMPTY.repeat(9 - done);
+  // The game does not tint these signs, so each season has one of its own color.
+  const bar = FULL[season].repeat(done) + EMPTY.repeat(9 - done);
   const minutes = Math.floor((((world.getTimeOfDay() + 6000) % 24000) * 6) / 1000) * 10, time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
-  return `${COLORS[season]}${["Spring", "Summer", "Fall", "Winter"][season]} §7day ${days}\n${line} §f${String.fromCharCode(ARROWS + windFor(p))}\n${bar}\n\n§f${time}  §7${clock.date()}${flames(p)}§r${String.fromCharCode(MONTH + month)}${MARK}`;
+  return `${COLORS[season]}${["Spring", "Summer", "Fall", "Winter"][season]} §7day ${days}\n${line} §f${String.fromCharCode(ARROWS + windFor(p))}\n${bar}\n${coming(clock)}\n§f${time}  §7${clock.date()}${flames(p)}§r${String.fromCharCode(MONTH + month)}${MARK}`;
 }
 
 export function tick() {
