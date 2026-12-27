@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.lb.cloud.fill": {
+      "loop": true,
+      "bones": {
+        "cloud": {
+          "scale": [
+            1,
+            "0.7 + v.full * 0.06",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

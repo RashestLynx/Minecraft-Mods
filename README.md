@@ -1,7 +1,7 @@
 # Minecraft Mods
 
-All of my Minecraft mods in one place. Each one works on Java Edition (Fabric) and Bedrock Edition, except Living Biomes, which
-is only on Java so far. Open a folder for downloads, install steps and everything the mod does.
+All of my Minecraft mods in one place. Each one works on Java Edition (Fabric) and Bedrock Edition.
+Open a folder for downloads, install steps and everything the mod does.
 
 | Mod | What it does | Java version |
 |---|---|---|
@@ -9,7 +9,7 @@ is only on Java so far. Open a folder for downloads, install steps and everythin
 | **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer, on their own | 1.21.11 |
 | **[Deer Mod](deer/)** | Deer to hunt, venison to cook, and reindeer you can tame and fly | 26.4.1 |
 | **[Legacy Structures](legacy-structures/)** | Brings back structures Mojang removed or changed | 26.4.1 |
-| **[Living Biomes](living-biomes/)** | Deletes every biome in the Overworld, then lets rain clouds grow them back | 1.21.1 (no Bedrock yet) |
+| **[Living Biomes](living-biomes/)** | Deletes every biome in the Overworld, then lets rain clouds grow them back | 1.21.1 |
 
 Check the Java version before installing: mods made for 1.21.1, 1.21.11 and 26.4.1 can't be used in the same game.
 Supported Bedrock versions are in each mod's own readme.
@@ -26,7 +26,7 @@ Each link downloads the newest version straight away.
 | **Living Furniture** | [⬇ Java 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon)<br>for 1.26.30 or newer |
 | **Deer Mod** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon)<br>for 1.26.30 or newer |
 | **Legacy Structures** | [⬇ Java 1.2.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/legacy-structures/downloads/legacy-structures-1.2.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/legacy-structures/downloads/legacy-structures-bedrock-full-1.1.0.mcaddon)<br>for 1.26.70 or newer |
-| **Living Biomes** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0+mc1.21.1.jar)<br>for Minecraft 1.21.1 | Not out yet |
+| **Living Biomes** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0+mc1.21.1.jar)<br>for Minecraft 1.21.1 | [⬇ Bedrock 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0-bedrock.mcaddon)<br>for 1.26.30 or newer |
 
 **Java** mods also need [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) for the same Minecraft version. **Bedrock** files open in Minecraft
 by themselves.

@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Living Biomes",
+    "description": "Deletes every biome, then lets rain clouds grow them back. Needs the Living Biomes resources. Start with /biomes start",
+    "uuid": "8d0b6c52-41f7-4e0b-a3c6-7b1e5b100001",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8d0b6c52-41f7-4e0b-a3c6-7b1e5b100002",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "8d0b6c52-41f7-4e0b-a3c6-7b1e5b100003",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8d0b6c52-41f7-4e0b-a3c6-7b1e5b100004",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.8.0"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lb:cloud",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "l0": "textures/entity/lb_cloud_0",
+        "l1": "textures/entity/lb_cloud_1",
+        "l2": "textures/entity/lb_cloud_2",
+        "l3": "textures/entity/lb_cloud_3",
+        "l4": "textures/entity/lb_cloud_4",
+        "l5": "textures/entity/lb_cloud_5",
+        "l6": "textures/entity/lb_cloud_6",
+        "l7": "textures/entity/lb_cloud_7",
+        "l8": "textures/entity/lb_cloud_8"
+      },
+      "geometry": {
+        "default": "geometry.lb.cloud"
+      },
+      "render_controllers": [
+        "controller.render.lb.cloud"
+      ],
+      "animations": {
+        "fill": "animation.lb.cloud.fill"
+      },
+      "scripts": {
+        "initialize": [
+          "v.full = q.property('lb:level');"
+        ],
+        "pre_animation": [
+          "v.full = v.full + math.clamp(q.property('lb:level') - v.full, -4 * q.delta_time, 4 * q.delta_time);"
+        ],
+        "animate": [
+          "fill"
+        ]
+      }
+    }
+  }
+}
