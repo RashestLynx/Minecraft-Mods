@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.lb.cloud": {
+      "arrays": {
+        "textures": {
+          "Array.level": [
+            "Texture.l0",
+            "Texture.l1",
+            "Texture.l2",
+            "Texture.l3",
+            "Texture.l4",
+            "Texture.l5",
+            "Texture.l6",
+            "Texture.l7",
+            "Texture.l8"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.level[q.property('lb:level')]"
+      ]
+    }
+  }
+}

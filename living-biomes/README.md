@@ -4,7 +4,7 @@ Deletes every biome in the overworld, then lets clouds grow them back with one r
 
 > Fill up over the sea, then give one drop to any block drier than you.
 
-A Minecraft mod for Java Edition. A Bedrock version isn't out yet.
+A Minecraft mod for Java and Bedrock.
 
 ![Jungle grown back under the rain clouds](docs/jungle.jpg)
 
@@ -13,28 +13,34 @@ A Minecraft mod for Java Edition. A Bedrock version isn't out yet.
 | | For | Direct download |
 |---|---|---|
 | **Java** | Minecraft Java Edition 1.21.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | [living-biomes-1.0.0+mc1.21.1.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0+mc1.21.1.jar) |
+| **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | [living-biomes-1.0.0-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0-bedrock.mcaddon) |
 
-Put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
+**Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
+
+**Bedrock:** open the file and Minecraft imports it. Then edit your world, add **Living Biomes** under Behavior Packs, and check
+that **Living Biomes Resources** is on under Resource Packs. No experiments needed.
 
 ## Starting
 
 Nothing changes until you ask. **Starting is permanent for that world, so back it up first.** Stand near a coast, then:
 
     /biomes start confirm
-    /biomes speed 20
+    /biomes speed 20      (Bedrock: /biomes_speed 20)
 
 ![The land stripped to stone, with the first sand on the coast](docs/bare-stone.jpg)
 
-| Command | What it does |
-|---|---|
-| `/biomes start confirm` | Strip the land to stone and start the rain. The wind is aimed from the nearest sea. |
-| `/biomes wipe confirm` | Back to bare stone and day 0 |
-| `/biomes speed 1-20` | Fast-forward |
-| `/biomes wind north/south/east/west` | The direction the wind blows towards |
-| `/biomes reach 32-480` | About how many blocks inland the rain gets on flat land (default 300) |
-| `/biomes pause`, `resume`, `status` | |
+| Java | Bedrock | What it does |
+|---|---|---|
+| `/biomes start confirm` | the same | Strip the land to stone and start the rain. The wind is aimed from the nearest sea. |
+| `/biomes wipe confirm` | the same | Back to bare stone and day 0 |
+| `/biomes speed 1-20` | `/biomes_speed 1-20` | Fast-forward |
+| `/biomes wind north/south/east/west` | `/biomes_wind north/south/east/west` | The direction the wind blows towards |
+| `/biomes reach 32-480` | `/biomes_reach 32-480` | About how many blocks inland the rain gets on flat land (default 300) |
+| `/biomes pause`, `resume`, `status` | the same | |
+| **N** key | `/biomes_numbers off/small/normal/big` | The moisture numbers |
+| **H** key | `/biomes hud` | The day counter and wind arrow |
 
-**N** toggles the moisture numbers, **H** the day counter and wind arrow. Both can be rebound in Controls.
+The Java keys can be rebound in Controls. On Bedrock you need to be an operator to use the commands.
 
 ## How it works
 
@@ -43,19 +49,32 @@ Land slowly dries out, so rain only gets so far inland. Clouds can carry less th
 soak one side and leave a desert on the other. Drying slows every summer, so the rain line creeps forward and
 falls back over a 360-day year.
 
-The whole overworld is affected. Weather is simulated live within 512 blocks of each player; anywhere further is
-stripped and grown to the current day as soon as someone gets there. The Nether and End are left alone.
+The whole overworld is affected. Weather is simulated live around each player, within 512 blocks on Java and about 100
+on Bedrock; anywhere further is stripped and grown to the current day as soon as someone gets there. The Nether and End are left alone.
 
 ![Land nobody had visited before, reached on day 1,991](docs/new-land.jpg)
 
 Only natural blocks are changed, and anything built shields the ground beneath it. Raw dirt, sand, stone, snow or
 leaves used in a build count as natural. The lists are block tags in [`data/living_biomes/tags/block`](java/src/main/resources/data/living_biomes/tags/block), so a data pack can change them.
+On Bedrock they are in [`blocks.js`](bedrock/behavior/scripts/blocks.js).
+
+### What is different on Bedrock
+
+- Bedrock doesn't let add-ons change a biome itself, only its blocks. The old biome's name, grass color, weather and animals stay.
+- Land is stripped as you get near it, out to about 220 blocks, so you can see the old world in the distance for a moment.
+- There are half as many clouds, and the normal Minecraft clouds are hidden while the resource pack is on.
+- The trees are Bedrock's own, so a jungle looks a little different.
 
 ## Build it yourself
 
 ```
 cd java
 ./gradlew build      # needs Java 21, writes the jar to java/build/libs
+```
+
+```
+python3 tools/package.py                      # writes the Bedrock .mcaddon to download
+node --test bedrock/test/rule.test.mjs        # checks the rain rule
 ```
 
 This is an unofficial fan mod, not made or approved by Mojang or Microsoft.
