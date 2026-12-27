@@ -26,8 +26,12 @@ const SWITCHES = [
   ["severeStorms", "Severe storms"],
   ["tornadoes", "Tornadoes (tear up the land, never buildings)"],
   ["foodSpoils", "Food spoils"],
+  ["breedingSeasons", "Breeding seasons (each farm animal has its own months)"],
   ["foggyMornings", "Foggy mornings"],
   ["footprints", "Footprints in the snow"],
+  ["hotAir", "Hot air over lava and fire lifts an elytra"],
+  ["smoke", "Campfires fill rooms without a chimney with smoke (it only blocks the view)"],
+  ["nukesBreakLand", "Nukes break land (off: they still hurt and leave radiation)"],
 ];
 
 function real(minutes) {

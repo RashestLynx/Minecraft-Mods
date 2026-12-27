@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hydrogen_bomb"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:hydrogen_tank"
+      }
+    ],
+    "pattern": [
+      "HHH",
+      "HNH",
+      "HHH"
+    ],
+    "key": {
+      "H": {
+        "item": "ls:hydrogen_tank"
+      },
+      "N": {
+        "item": "ls:nuke"
+      }
+    },
+    "result": {
+      "item": "ls:hydrogen_bomb",
+      "count": 1
+    }
+  }
+}

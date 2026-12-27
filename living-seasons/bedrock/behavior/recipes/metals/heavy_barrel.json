@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:heavy_barrel"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "WWW"
+    ],
+    "key": {
+      "W": {
+        "item": "ls:tungsten_steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:heavy_barrel",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:plutonium",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_plutonium",
+      "minecraft:display_name": {
+        "value": "item.ls:plutonium"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

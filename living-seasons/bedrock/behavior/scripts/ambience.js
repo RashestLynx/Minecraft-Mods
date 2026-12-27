@@ -6,6 +6,7 @@ import { players, pace } from "./engine.js";
 import { wind } from "./weather.js";
 import { underRoof, inBlizzard } from "./warmth.js";
 import { walk } from "./prints.js";
+import * as Smoke from "./smoke.js";
 
 /** Falling snow, whiteouts, leaves in the air and the wind. Everyone gets their own, just around them. */
 const views = new Map();
@@ -62,7 +63,8 @@ export function tickAmbience() {
       if (misty && tick % 20 === 0) survey(v, ex, ez);
       const room = (v.snow && clock.blizzard) || misty ? W.room(ex, ey, ez) : 0;
       v.misty = misty && v.low !== undefined;
-      fog(p, v, room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.misty ? mist(v, y + 1.6, room) : "");
+      const smoke = Smoke.levelFor(p);
+      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.misty ? mist(v, y + 1.6, room) : "");
       // Bedrock's own weather stays clear in winter, so a blizzard brings its own grey clouds to hide the blue.
       if (v.snow && clock.blizzard && room !== W.DEEP) overcast(p, x, y + 1.6, z);
     }

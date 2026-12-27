@@ -621,5 +621,245 @@
   },
   "lf:floor_lamp": {
     "sound": "wood"
+  },
+  "ls:aluminum_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_aluminum_ore": {
+    "sound": "deepslate"
+  },
+  "ls:tin_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_tin_ore": {
+    "sound": "deepslate"
+  },
+  "ls:zinc_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_zinc_ore": {
+    "sound": "deepslate"
+  },
+  "ls:lead_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_lead_ore": {
+    "sound": "deepslate"
+  },
+  "ls:silver_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_silver_ore": {
+    "sound": "deepslate"
+  },
+  "ls:nickel_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_nickel_ore": {
+    "sound": "deepslate"
+  },
+  "ls:manganese_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_manganese_ore": {
+    "sound": "deepslate"
+  },
+  "ls:magnesium_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_magnesium_ore": {
+    "sound": "deepslate"
+  },
+  "ls:lithium_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_lithium_ore": {
+    "sound": "deepslate"
+  },
+  "ls:chromium_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_chromium_ore": {
+    "sound": "deepslate"
+  },
+  "ls:titanium_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_titanium_ore": {
+    "sound": "deepslate"
+  },
+  "ls:molybdenum_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_molybdenum_ore": {
+    "sound": "deepslate"
+  },
+  "ls:tungsten_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_tungsten_ore": {
+    "sound": "deepslate"
+  },
+  "ls:platinum_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_platinum_ore": {
+    "sound": "deepslate"
+  },
+  "ls:uranium_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_uranium_ore": {
+    "sound": "deepslate"
+  },
+  "ls:rare_earth_ore": {
+    "sound": "stone"
+  },
+  "ls:deepslate_rare_earth_ore": {
+    "sound": "deepslate"
+  },
+  "ls:aluminum_block": {
+    "sound": "metal"
+  },
+  "ls:tin_block": {
+    "sound": "metal"
+  },
+  "ls:zinc_block": {
+    "sound": "metal"
+  },
+  "ls:lead_block": {
+    "sound": "metal"
+  },
+  "ls:silver_block": {
+    "sound": "metal"
+  },
+  "ls:nickel_block": {
+    "sound": "metal"
+  },
+  "ls:manganese_block": {
+    "sound": "metal"
+  },
+  "ls:magnesium_block": {
+    "sound": "metal"
+  },
+  "ls:lithium_block": {
+    "sound": "metal"
+  },
+  "ls:chromium_block": {
+    "sound": "metal"
+  },
+  "ls:titanium_block": {
+    "sound": "metal"
+  },
+  "ls:molybdenum_block": {
+    "sound": "metal"
+  },
+  "ls:tungsten_block": {
+    "sound": "metal"
+  },
+  "ls:platinum_block": {
+    "sound": "metal"
+  },
+  "ls:uranium_block": {
+    "sound": "metal"
+  },
+  "ls:titanium_alloy_block": {
+    "sound": "metal"
+  },
+  "ls:chromoly_steel_block": {
+    "sound": "metal"
+  },
+  "ls:stainless_steel_block": {
+    "sound": "metal"
+  },
+  "ls:inconel_block": {
+    "sound": "metal"
+  },
+  "ls:alnico_block": {
+    "sound": "metal"
+  },
+  "ls:duralumin_block": {
+    "sound": "metal"
+  },
+  "ls:nichrome_block": {
+    "sound": "metal"
+  },
+  "ls:bronze_block": {
+    "sound": "metal"
+  },
+  "ls:cupronickel_block": {
+    "sound": "metal"
+  },
+  "ls:sterling_silver_block": {
+    "sound": "metal"
+  },
+  "ls:rose_gold_block": {
+    "sound": "metal"
+  },
+  "ls:pewter_block": {
+    "sound": "metal"
+  },
+  "ls:hard_lead_block": {
+    "sound": "metal"
+  },
+  "ls:tungsten_steel_block": {
+    "sound": "metal"
+  },
+  "ls:invar_block": {
+    "sound": "metal"
+  },
+  "ls:brass_block": {
+    "sound": "metal"
+  },
+  "ls:steel_block": {
+    "sound": "metal"
+  },
+  "ls:electrum_block": {
+    "sound": "metal"
+  },
+  "ls:solder_block": {
+    "sound": "metal"
+  },
+  "ls:tungsten_carbide_block": {
+    "sound": "metal"
+  },
+  "ls:arc_furnace": {
+    "sound": "iron"
+  },
+  "ls:gunsmith_table": {
+    "sound": "wood"
+  },
+  "ls:chemistry_lab": {
+    "sound": "iron"
+  },
+  "ls:air_separator": {
+    "sound": "iron"
+  },
+  "ls:electrolyzer": {
+    "sound": "iron"
+  },
+  "ls:gas_well": {
+    "sound": "iron"
+  },
+  "ls:centrifuge": {
+    "sound": "iron"
+  },
+  "ls:nuclear_reactor": {
+    "sound": "iron"
+  },
+  "ls:particle_accelerator": {
+    "sound": "iron"
+  },
+  "ls:nuke": {
+    "sound": "iron"
+  },
+  "ls:hydrogen_bomb": {
+    "sound": "iron"
+  },
+  "ls:glow_stick": {
+    "sound": "candle"
+  },
+  "ls:periodic_table": {
+    "sound": "wood"
   }
 }

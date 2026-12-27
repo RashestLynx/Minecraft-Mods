@@ -328,9 +328,40 @@ public class WinterTest {
 
 			SeasonClock.current = new SeasonClock(1.4, 0, 1, 0, false);
 			check(!Winter.gone(cow, level, EntitySpawnReason.NATURAL) && !Winter.cold(level, at) && UseEntityCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, cow, null) == InteractionResult.PASS, "in summer everything is as ever", "");
+
+			SeasonConfig.INSTANCE.winterSurvival = 0;
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 5));
+			var sheep = EntityType.SHEEP.create(level, EntitySpawnReason.COMMAND);
+			sheep.snapTo(Vec3.atCenterOf(at.above()));
+			java.util.function.BiPredicate<Mob, Integer> takes = (mob, month) -> {
+				SeasonClock.current = new SeasonClock(SeasonClock.stageStart(month, 0.5), 0, 1, 0, false);
+				return UseEntityCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, mob, null) == InteractionResult.PASS;
+			};
+			String lambs = "", calves = "";
+			for (int m = 0; m < 12; m++) {
+				lambs += takes.test(sheep, m) ? "+" : "-";
+				calves += takes.test(cow, m) ? "+" : "-";
+			}
+			check(lambs.equals("+++---------") && calves.equals("+++++-------"), "lambs in spring, calves until July", lambs + " " + calves);
+			check(player.getItemInHand(InteractionHand.MAIN_HAND).getCount() == 5, "the food stays in the hand", player.getItemInHand(InteractionHand.MAIN_HAND));
+			sheep.setAge(-1000);
+			check(takes.test(sheep, 6), "a lamb may be fed in any month", "");
+			sheep.setAge(0);
+			var wolf = EntityType.WOLF.create(level, EntitySpawnReason.COMMAND);
+			wolf.snapTo(Vec3.atCenterOf(at.above()));
+			wolf.setTame(true, false);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 5));
+			check(takes.test(wolf, 10), "pets eat all year", "");
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 5));
+			check(dev.livingseasons.world.Breeding.when(EntityType.PIG).equals("March to May, September to November"), "pigs twice a year", dev.livingseasons.world.Breeding.when(EntityType.PIG));
+			for (var kind : List.of(EntityType.COW, EntityType.SHEEP, EntityType.PIG, EntityType.CHICKEN, EntityType.RABBIT, EntityType.GOAT, EntityType.BEE, dev.livingdeer.LivingDeer.DEER))
+				check(!dev.livingseasons.world.Breeding.inSeason(kind, 9) && !dev.livingseasons.world.Breeding.inSeason(kind, 11) && dev.livingseasons.world.Breeding.inSeason(kind, 2), kind + " has young in May, none in winter", "");
+			SeasonConfig.INSTANCE.breedingSeasons = false;
+			check(takes.test(sheep, 6) && takes.test(cow, 10), "switched off: any month", "");
 		} finally {
 			SeasonClock.current = clock;
 			SeasonConfig.INSTANCE.winterSurvival = was;
+			SeasonConfig.INSTANCE.breedingSeasons = true;
 		}
 		String all = wrong.toString();
 		wrong.clear();

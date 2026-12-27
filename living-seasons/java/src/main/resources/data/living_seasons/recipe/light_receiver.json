@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "DI ",
+    "T  "
+  ],
+  "key": {
+    "D": "living_seasons:duralumin_ingot",
+    "I": "minecraft:iron_nugget",
+    "T": "living_seasons:titanium_alloy_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:light_receiver"
+  }
+}

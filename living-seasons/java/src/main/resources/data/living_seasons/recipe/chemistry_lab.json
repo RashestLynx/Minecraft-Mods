@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "III",
+    "P P"
+  ],
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "C": "minecraft:cauldron",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:chemistry_lab"
+  }
+}

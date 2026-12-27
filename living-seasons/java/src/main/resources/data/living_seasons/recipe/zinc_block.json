@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "living_seasons:zinc_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:zinc_block"
+  }
+}

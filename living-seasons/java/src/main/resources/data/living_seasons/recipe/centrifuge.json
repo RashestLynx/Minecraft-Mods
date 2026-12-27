@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "SRS",
+    "SMS"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "S": "living_seasons:steel_ingot",
+    "R": "minecraft:redstone_block",
+    "M": "living_seasons:neodymium_magnet"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:centrifuge"
+  }
+}

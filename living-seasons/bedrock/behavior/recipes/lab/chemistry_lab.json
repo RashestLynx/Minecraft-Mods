@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:chemistry_lab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:glass_bottle"
+      }
+    ],
+    "pattern": [
+      "BCB",
+      "III",
+      "P P"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:glass_bottle"
+      },
+      "C": {
+        "item": "minecraft:cauldron"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "ls:chemistry_lab",
+      "count": 1
+    }
+  }
+}

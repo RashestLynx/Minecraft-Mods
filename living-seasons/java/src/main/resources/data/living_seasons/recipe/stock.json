@@ -1,0 +1,15 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "  P"
+  ],
+  "key": {
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:stock"
+  }
+}

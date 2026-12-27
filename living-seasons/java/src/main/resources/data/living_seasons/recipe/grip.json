@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "PE",
+    "P "
+  ],
+  "key": {
+    "E": "minecraft:leather",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:grip"
+  }
+}

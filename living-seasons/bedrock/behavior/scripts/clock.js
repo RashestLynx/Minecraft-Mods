@@ -6,7 +6,7 @@ const COLDEST = 3.5, WARMEST = 1.5, MAX_SHIFT = 0.5;
 export const SEASONS = ["Spring", "Summer", "Fall", "Winter"];
 /** One for every month. */
 export const STAGES = ["Early Spring", "Mid-Spring", "Late Spring", "Early Summer", "Midsummer", "Late Summer", "Early Fall", "Mid-Fall", "Late Fall", "Early Winter", "Midwinter", "Late Winter"];
-const MONTHS = ["March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February"];
+export const MONTHS = ["March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February"];
 const DAYS = [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28];
 /** How heavily it snows in each of them: lightly in the snow showers of March and November, most of all in January. */
 const SNOWS = [0.6, 1, 1, 1, 1, 1, 1, 1, 0.6, 0.8, 1.4, 1];
@@ -33,6 +33,11 @@ export class Clock {
     let day = Math.min(364, Math.floor((this.year / 4) * 365)), m = 0;
     while (day >= DAYS[m]) day -= DAYS[m++];
     return [m, day];
+  }
+
+  /** Days in a month. */
+  daysIn(m) {
+    return DAYS[m];
   }
 
   month() {

@@ -20,7 +20,11 @@ public class StoveBlock extends CaseBlock {
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
 	public StoveBlock(Properties props) {
-		super(props, Shapes.or(Block.box(0, 0, 1, 16, 16, 16), Block.box(0, 16, 14, 16, 20, 16)));
+		this(props, Shapes.or(Block.box(0, 0, 1, 16, 16, 16), Block.box(0, 16, 14, 16, 20, 16)));
+	}
+
+	protected StoveBlock(Properties props, VoxelShape shape) {
+		super(props, shape);
 		registerDefaultState(defaultBlockState().setValue(LIT, false));
 	}
 

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:platinum_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:platinum_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:platinum_block"
+      }
+    ],
+    "result": {
+      "item": "ls:platinum_ingot",
+      "count": 9
+    }
+  }
+}

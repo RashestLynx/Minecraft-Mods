@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "Metal Handbook",
+        "author": "Living Seasons",
+        "pages": [
+          "Metal Handbook\n\nPut ore or metals into an Arc Furnace with fuel, then close it. Coal, charcoal and coal blocks do for most things. Tungsten, molybdenum and anything marked HOT need blaze rods or lava buckets.",
+          "One raw lump in three has a second metal in it, but only in an Arc Furnace. That is the way to the rarest ones.\n\nGun parts are made at the Gunsmith Table: 2 steel over planks and a crafting table, planks below.",
+          "Aluminum\n\nBetween height -16 and 120. Stone pickaxe or better.\n\nMay also hold gallium, scandium.",
+          "Tin\n\nBetween height -24 and 90. Stone pickaxe or better.\n\nMay also hold indium, niobium, tantalum.",
+          "Zinc\n\nBetween height -16 and 100. Stone pickaxe or better.\n\nMay also hold cadmium, gallium, indium.",
+          "Lead\n\nBetween height -64 and 40. Iron pickaxe or better.\n\nMay also hold silver, bismuth, thallium.",
+          "Silver\n\nBetween height -64 and 32. Iron pickaxe or better.\n\nMay also hold mercury, antimony.",
+          "Nickel\n\nBetween height -64 and 50. Stone pickaxe or better.\n\nMay also hold cobalt, palladium.",
+          "Manganese\n\nBetween height -40 and 60. Stone pickaxe or better.\n\nMay also hold barium, cobalt.",
+          "Magnesium\n\nBetween height -32 and 100. Stone pickaxe or better.\n\nMay also hold calcium, strontium, barium.",
+          "Lithium\n\nBetween height -32 and 60. Stone pickaxe or better.\n\nMay also hold sodium, potassium, beryllium, rubidium, cesium.",
+          "Chromium\n\nBetween height -64 and 30. Iron pickaxe or better.\n\nMay also hold vanadium.",
+          "Titanium\n\nBetween height -64 and 40. Iron pickaxe or better.\n\nMay also hold vanadium, zirconium, hafnium, scandium.",
+          "Molybdenum\n\nBetween height -64 and 10. Iron pickaxe or better. HOT.\n\nMay also hold rhenium.",
+          "Tungsten\n\nBetween height -64 and 8. Iron pickaxe or better. HOT.\n\nMay also hold bismuth, tantalum.",
+          "Platinum\n\nBetween height -64 and 0. Iron pickaxe or better.\n\nMay also hold palladium, rhodium, ruthenium, iridium, osmium.",
+          "Uranium\n\nBetween height -64 and 0. Iron pickaxe or better.\n\nMay also hold thorium, radium.",
+          "Rare Earth\n\nBetween height -64 and 20. Iron pickaxe or better.\n\nGives one of: lanthanum, cerium, praseodymium, neodymium, samarium, europium, gadolinium, terbium, dysprosium, holmium, erbium, thulium, ytterbium, lutetium, yttrium, thorium.",
+          "Alnico\n1 aluminum, 1 nickel, 1 cobalt, makes 3\n\nBrass\n2 copper, 1 zinc, makes 3\n\nBronze\n3 copper, 1 tin, makes 4",
+          "Chromoly Steel\n3 steel, 1 chromium, 1 molybdenum (HOT), makes 5\n\nCupronickel\n3 copper, 1 nickel, makes 4\n\nDuralumin\n3 aluminum, 1 copper, makes 4",
+          "Electrum\n1 gold, 1 silver, makes 2\n\nHard Lead\n3 lead, 1 antimony, makes 4\n\nInconel\n2 nickel, 1 chromium, 1 molybdenum (HOT), makes 4",
+          "Invar\n2 iron, 1 nickel, makes 3\n\nNeodymium Magnet\n2 iron, 1 neodymium, makes 3\n\nNichrome\n3 nickel, 1 chromium, makes 4",
+          "Pewter\n3 tin, 1 antimony, makes 4\n\nRose Gold\n3 gold, 1 copper, makes 4\n\nSolder\n1 tin, 1 lead, makes 2",
+          "Stainless Steel\n2 steel, 1 chromium, 1 nickel, makes 4\n\nSteel\n2 iron, 1 coal, makes 2\n\nSterling Silver\n3 silver, 1 copper, makes 4",
+          "Titanium Alloy\n3 titanium, 1 aluminum, 1 vanadium, makes 5\n\nTungsten Carbide\n1 tungsten, 1 coal (HOT), makes 1\n\nTungsten Steel\n2 steel, 1 tungsten (HOT), makes 3",
+          "Gun Barrel\n\nS S S\n\nS = steel",
+          "Long Barrel\n\nM M M\nS - S\n\nM = chromoly steel, S = steel",
+          "Heavy Barrel\n\nW W W\nW W W\n\nW = tungsten steel",
+          "Receiver\n\nS S S\nS I -\nS - -\n\nI = iron nugget, S = steel",
+          "Light Receiver\n\nD D D\nD I -\nT - -\n\nD = duralumin, I = iron nugget, T = titanium alloy",
+          "Bolt\n\nC C S\n\nC = stainless steel, S = steel",
+          "Trigger Group\n\nS I S\n- S -\n\nI = iron nugget, S = steel",
+          "Spring (2)\n\n- I -\nI - I\n- I -\n\nI = iron nugget",
+          "Grip\n\nP E\nP -\n\nE = leather, P = planks",
+          "Stock\n\nP P P\n- - P\n\nP = planks",
+          "Magazine\n\nD D\nI D\nD D\n\nD = duralumin, I = iron nugget",
+          "Scope\n\nC C C\nG - G\nC C C\n\nC = stainless steel, G = glass pane",
+          "Casing (16)\n\nB - B\nB B B\n\nB = brass",
+          "Bullet Tip (16)\n\n- L -\nL - L\n\nL = hard lead"
+        ]
+      }
+    }
+  }
+}

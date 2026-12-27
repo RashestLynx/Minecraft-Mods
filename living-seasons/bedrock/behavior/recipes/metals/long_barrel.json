@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:long_barrel"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "MMM",
+      "S S"
+    ],
+    "key": {
+      "M": {
+        "item": "ls:chromoly_steel_ingot"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:long_barrel",
+      "count": 1
+    }
+  }
+}

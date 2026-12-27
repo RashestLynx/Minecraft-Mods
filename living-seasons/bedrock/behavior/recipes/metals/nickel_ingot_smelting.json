@@ -1,0 +1,14 @@
+{
+  "format_version": "1.17",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:nickel_ingot_smelting"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "input": "ls:raw_nickel",
+    "output": "ls:nickel_ingot"
+  }
+}

@@ -5,7 +5,7 @@ Open a folder for downloads, install steps and everything the mod does.
 
 | Mod | What it does | Java version |
 |---|---|---|
-| **[Living Seasons](living-seasons/)** | Seasons that change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer and reindeer are included | 1.21.11 |
+| **[Living Seasons](living-seasons/)** | Seasons that change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes and a phone that shows the weather are included | 1.21.11 |
 | **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer, on their own | 1.21.11 |
 | **[Deer Mod](deer/)** | Deer to hunt, venison to cook, and reindeer you can tame and fly | 26.4.1 |
 | **[Legacy Structures](legacy-structures/)** | Brings back structures Mojang removed or changed | 26.4.1 |
@@ -22,7 +22,7 @@ Each link downloads the newest version straight away.
 
 | Mod | Java | Bedrock |
 |---|---|---|
-| **Living Seasons** | [⬇ Java 1.13.1](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.16.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Living Seasons** | [⬇ Java 1.16.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.19.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)<br>for 1.26.30 or newer |
 | **Living Furniture** | [⬇ Java 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon)<br>for 1.26.30 or newer |
 | **Deer Mod** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon)<br>for 1.26.30 or newer |
 | **Legacy Structures** | [⬇ Java 1.2.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/legacy-structures/downloads/legacy-structures-1.2.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/legacy-structures/downloads/legacy-structures-bedrock-full-1.1.0.mcaddon)<br>for 1.26.70 or newer |

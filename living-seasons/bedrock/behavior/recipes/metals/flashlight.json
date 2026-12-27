@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:flashlight"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "pattern": [
+      " G ",
+      "ALA",
+      " R "
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "L": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "ls:flashlight",
+      "count": 1
+    }
+  }
+}

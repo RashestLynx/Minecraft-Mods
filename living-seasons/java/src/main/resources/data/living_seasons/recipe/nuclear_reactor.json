@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LZL",
+    "BGB",
+    "LCL"
+  ],
+  "key": {
+    "L": "living_seasons:lead_block",
+    "Z": "living_seasons:zirconium_ingot",
+    "B": "living_seasons:boron",
+    "G": "minecraft:glass",
+    "C": "minecraft:cauldron"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:nuclear_reactor"
+  }
+}

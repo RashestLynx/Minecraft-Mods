@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:lead_ingot_from_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:lead_block"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:lead_block"
+      }
+    ],
+    "result": {
+      "item": "ls:lead_ingot",
+      "count": 9
+    }
+  }
+}

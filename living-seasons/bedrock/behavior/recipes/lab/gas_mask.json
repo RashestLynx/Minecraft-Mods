@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:gas_mask"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plastic"
+      }
+    ],
+    "pattern": [
+      "PGP",
+      "PCP"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "C": {
+        "item": "ls:carbon"
+      }
+    },
+    "result": {
+      "item": "ls:gas_mask",
+      "count": 1
+    }
+  }
+}

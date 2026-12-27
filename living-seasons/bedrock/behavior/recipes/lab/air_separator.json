@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:air_separator"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:gas_tank"
+      }
+    ],
+    "pattern": [
+      "TTT",
+      "SPS",
+      "SRS"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:gas_tank"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "P": {
+        "item": "minecraft:piston"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "ls:air_separator",
+      "count": 1
+    }
+  }
+}

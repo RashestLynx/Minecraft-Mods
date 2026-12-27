@@ -1,0 +1,15 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": "living_seasons:tungsten_steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:heavy_barrel"
+  }
+}

@@ -13,8 +13,8 @@ export const some = (x) => Math.floor(x) + (Math.random() < x - Math.floor(x) ? 
 export const AIR = "minecraft:air", GRASS = "minecraft:grass_block", DRY = "ls:dry_grass", BURNED = "ls:burned_ground", FROZEN = "ls:frozen_ground", FIELD = "ls:frozen_field", FROZEN_CROP = "ls:frozen_crop";
 export const SNOW = "ls:snow", PILE = "ls:leaf_pile", FLOOD = "ls:floodwater", FIRE = "ls:wildfire", THIN = "ls:thin_ice", LEAF = "ls:leaves", GLACIER = "ls:glacier", SAND = "ls:dune_sand";
 /** Lies on the ground without being ground. */
-const LIGHT = "minecraft:light_block_14";
-const LOOSE = new Set([SNOW, SAND, PILE, FLOOD, FIRE, LIGHT, "minecraft:snow_layer"]);
+const LIGHT = "minecraft:light_block_14", BEAM = "minecraft:light_block_8";
+const LOOSE = new Set([SNOW, SAND, PILE, FLOOD, FIRE, LIGHT, BEAM, "minecraft:snow_layer"]);
 const TALL = new Set(["tall_grass", "large_fern", "lilac", "peony", "rose_bush", "sunflower"].map((n) => "minecraft:" + n));
 /** Leaves that turn and drop. The position in this list is the ls:kind state of our own leaf block. */
 export const KINDS = ["oak_leaves", "dark_oak_leaves", "birch_leaves", "cherry_leaves", "azalea_leaves", "azalea_leaves_flowered",
@@ -35,7 +35,7 @@ export const isPlant = (t) => PLANTS.has(t);
 export const isCrop = (t) => CROPS.has(t);
 export const isSown = (t) => CROPS.has(t) || /_stem$/.test(t);
 export const isLoose = (t) => LOOSE.has(t);
-export const isLight = (t) => t === LIGHT;
+export const isLight = (t) => t === LIGHT || t === BEAM;
 export const isTall = (t) => TALL.has(t);
 export const isTuft = (t) => TUFTS.has(t);
 export const isLeaf = (t) => t === LEAF || leafSet.has(t);
@@ -49,8 +49,8 @@ export function initWorld() {
   for (const { id } of BlockTypes.getAll()) {
     if (/leaves(_flowered)?$/.test(id) && id !== LEAF) leafSet.add(id);
     if (/(_log|_wood)$/.test(id)) logSet.add(id);
-    if (/door$|chest$|planks$|torch$|lantern$|bed$|furnace$|crafting_table|glass|campfire|rail$|fence|ladder|bricks$|_sign$|farmland|grass_path|^ls:(fridge|freezer|heater)|^lf:/.test(id)) homeTypes.push(id);
-    if (/^minecraft:(torch|lantern|copper_torch|.*copper_lantern|campfire|glowstone|sea_lantern|shroomlight|lit_pumpkin|lit_redstone_lamp|lava|flowing_lava|fire|beacon|.*froglight|lit_.*furnace|end_rod|soul_.*nothing)$/.test(id) || id === "ls:heater" || /^lf:(lamp$|floor_lamp$|.*_chandelier$)/.test(id)) lightTypes.push(id);
+    if (/door$|chest$|planks$|torch$|lantern$|bed$|furnace$|crafting_table|glass|campfire|rail$|fence|ladder|bricks$|_sign$|farmland|grass_path|^ls:(fridge|freezer|heater|gunsmith_table|chemistry_lab|air_separator|electrolyzer|gas_well|centrifuge|nuclear_reactor|particle_accelerator|periodic_table)|^lf:/.test(id)) homeTypes.push(id);
+    if (/^minecraft:(torch|lantern|copper_torch|.*copper_lantern|campfire|glowstone|sea_lantern|shroomlight|lit_pumpkin|lit_redstone_lamp|lava|flowing_lava|fire|beacon|.*froglight|lit_.*furnace|end_rod|soul_.*nothing)$/.test(id) || /^ls:(heater|glow_stick)$/.test(id) || /^lf:(lamp$|floor_lamp$|.*_chandelier$)/.test(id)) lightTypes.push(id);
   }
   leafTypes = [LEAF, ...leafSet];
   logTypes = [...logSet];

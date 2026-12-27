@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "living_seasons:inconel_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "living_seasons:inconel_ingot"
+  }
+}

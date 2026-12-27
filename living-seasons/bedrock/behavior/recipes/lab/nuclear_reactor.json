@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:nuclear_reactor"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:lead_block"
+      }
+    ],
+    "pattern": [
+      "LZL",
+      "BGB",
+      "LCL"
+    ],
+    "key": {
+      "L": {
+        "item": "ls:lead_block"
+      },
+      "Z": {
+        "item": "ls:zirconium_ingot"
+      },
+      "B": {
+        "item": "ls:boron"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "C": {
+        "item": "minecraft:cauldron"
+      }
+    },
+    "result": {
+      "item": "ls:nuclear_reactor",
+      "count": 1
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { now } from "./clock.js";
+import { now, MONTHS } from "./clock.js";
 import { config } from "./config.js";
 import * as W from "./world.js";
 import { later } from "./later.js";
@@ -29,6 +29,12 @@ const BREEDS = {
   "minecraft:rabbit": food("carrot", "golden_carrot", "dandelion"), "deermod:deer": food("apple", "wheat", "carrot"),
 };
 const ANIMALS = new Set([...Object.keys(BREEDS), ...["horse", "donkey", "llama", "fox", "wolf", "armadillo"].map((n) => "minecraft:" + n)]);
+
+/** When each has its young: first and last month of each stretch, 0 is March. */
+const MATING = {
+  "minecraft:cow": [0, 4], "minecraft:mooshroom": [0, 4], "minecraft:sheep": [0, 2], "minecraft:goat": [0, 2],
+  "minecraft:pig": [0, 2, 6, 8], "minecraft:chicken": [0, 6], "minecraft:rabbit": [0, 6], "deermod:deer": [2, 4],
+};
 
 /** 0 = off, 1 = easy, 2 = normal, 3 = hard. */
 export const harsh = () => config.winterSurvival;
@@ -135,12 +141,30 @@ function pay(player, slot, id) {
 
 // ---------------------------------------------------------------- animals
 
-/** No young in winter. Pets and horses are not farm animals: they still take what they are given. */
+export function inSeason(type, month) {
+  const m = MATING[type];
+  return m.some((from, i) => i % 2 === 0 && month >= from && month <= m[i + 1]);
+}
+
+/** "March to May, September to November". */
+export function mating(type) {
+  const m = MATING[type], parts = [];
+  for (let i = 0; i < m.length; i += 2) parts.push(`${MONTHS[m[i]]} to ${MONTHS[m[i + 1]]}`);
+  return parts.join(", ");
+}
+
+/**
+ * No young in winter, and each animal only in its own months. Pets, horses and reindeer still take what they are given:
+ * food tames and heals them as well. Deserts, badlands, savannas and jungles have no seasons, so there it is always time.
+ */
 export function refuses(player, target, itemStack) {
-  if (!harsh() || !itemStack || !BREEDS[target.typeId]?.has(itemStack.typeId) || target.dimension.id !== "minecraft:overworld") return false;
+  if (!itemStack || !BREEDS[target.typeId]?.has(itemStack.typeId) || target.dimension.id !== "minecraft:overworld") return false;
   const { x, y, z } = target.location;
-  if (target.getComponent("minecraft:is_baby") || !coldAt(Math.floor(x), Math.floor(y), Math.floor(z))) return false;
-  later(0, () => player.isValid && player.sendMessage("Animals have no young in winter."));
+  if (target.getComponent("minecraft:is_baby")) return false;
+  const at = [Math.floor(x), Math.floor(y), Math.floor(z)], cold = harsh() > 0 && coldAt(...at);
+  if (!cold && (!config.breedingSeasons || inSeason(target.typeId, now.clock.month()) || !(W.climate(...at) & 3))) return false;
+  const name = target.typeId.split(":")[1];
+  later(0, () => player.isValid && player.sendMessage(cold ? "Animals have no young in winter." : `Not now. ${name[0].toUpperCase()}${name.slice(1)} breeding season: ${mating(target.typeId)}.`));
   return true;
 }
 

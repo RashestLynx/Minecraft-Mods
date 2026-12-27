@@ -11,14 +11,20 @@
       "dev.livingseasons.test.WeatherTest",
       "dev.livingseasons.test.StraySnowTest",
       "dev.livingseasons.test.DunesTest",
+      "dev.livingseasons.test.AirTest",
       "dev.livingseasons.test.FoodTest",
       "dev.livingseasons.test.WinterTest",
+      "dev.livingseasons.test.MetalsTest",
+      "dev.livingseasons.test.ChemistryTest",
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingdeer.test.DeerTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
       "dev.livingseasons.test.DunesClientTest",
+      "dev.livingseasons.test.AirClientTest",
+      "dev.livingseasons.test.MetalsClientTest",
+      "dev.livingseasons.test.ChemistryClientTest",
       "dev.livingseasons.test.FootprintsClientTest",
       "dev.livingdeer.test.FlightClientTest"
     ]

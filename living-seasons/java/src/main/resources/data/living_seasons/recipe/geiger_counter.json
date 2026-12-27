@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SAS",
+    "SRS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "G": "minecraft:glass_pane",
+    "A": "living_seasons:argon_tank",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:geiger_counter"
+  }
+}

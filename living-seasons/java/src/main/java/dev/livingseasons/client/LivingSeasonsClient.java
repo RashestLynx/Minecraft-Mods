@@ -29,9 +29,13 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.FLOODWATER, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILDFIRE, ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.THIN_ICE, ChunkSectionLayer.TRANSLUCENT);
+		dev.livingseasons.metal.Metals.ORE_BLOCKS.forEach(b -> BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT));
 		SeasonColors.register();
 		WarmthBar.register();
+		PhoneScreen.register();
 		ColdBoxDoors.register();
+		MushroomCloud.register();
+		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 
 		var particles = ParticleFactoryRegistry.getInstance();
@@ -41,6 +45,9 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		particles.register(LivingSeasons.MIST, SeasonParticles.Mist::provider);
 		particles.register(LivingSeasons.FOOTPRINT, Footprints.Print::provider);
 		particles.register(LivingSeasons.SNOW_POWDER, SeasonParticles.Powder::provider);
+
+		particles.register(LivingSeasons.HOT_AIR, SeasonParticles.HotAir::provider);
+		particles.register(LivingSeasons.ROOM_SMOKE, SeasonParticles.RoomSmoke::provider);
 
 		particles.register(LivingSeasons.FUNNEL, Funnel.Ring::provider);
 		particles.register(LivingSeasons.DEBRIS, Funnel.Debris::provider);
@@ -77,7 +84,11 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			if (t != null && !mc.hasSingleplayerServer()) Tornado.current = t.over() ? null : t.older();
 			SeasonColors.refresh(mc, level);
 			Ambience.tick(mc, level);
+			Hearths.tick(mc, level);
+			PhoneScreen.tick(mc, level);
+			HotAir.tick(mc, level);
 			Funnel.show(mc, level);
+			MushroomCloud.tick(mc, level);
 			WindSound.keepPlaying(mc, level);
 		});
 	}

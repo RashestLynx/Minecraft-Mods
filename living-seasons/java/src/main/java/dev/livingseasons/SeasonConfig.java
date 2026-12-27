@@ -18,6 +18,8 @@ public class SeasonConfig {
 	public boolean foodSpoils = true;
 	/** Getting through the winter: the cold outside, firewood, scarce animals. 0 = off, 1 = easy, 2 = normal, 3 = hard. */
 	public int winterSurvival = 2;
+	/** Every animal has its own months for young. */
+	public boolean breedingSeasons = true;
 	public boolean leavesFall = true;
 	public boolean roofsCollapse = true;
 	public boolean avalanches = true;
@@ -34,8 +36,14 @@ public class SeasonConfig {
 	public boolean tornadoes = true;
 	/** Fog that gathers before dawn in low land and over water, mostly in spring and fall. */
 	public boolean foggyMornings = true;
+	/** Air rises over lava and fire and lifts an elytra. */
+	public boolean hotAir = true;
+	/** A campfire fills a room with smoke that has no way out. */
+	public boolean smoke = true;
 	/** Everybody who walks through snow leaves a trail. */
 	public boolean footprints = true;
+	/** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
+	public boolean nukesBreakLand = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */

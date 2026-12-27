@@ -1,6 +1,9 @@
 import { system, ItemStack } from "@minecraft/server";
 import * as Food from "../food.js";
 import { cook } from "./stove.js";
+import { ARC } from "../metals/arc.js";
+import { work } from "../lab/machine.js";
+import { MACHINES } from "../lab/table.js";
 
 /**
  * Fridges, freezers, nightstands and everything else with room inside. A block of our own cannot hold things on Bedrock, so the blocks are only what people see: what
@@ -10,7 +13,8 @@ import { cook } from "./stove.js";
 const FRIDGE = "lf:fridge", FREEZER = "lf:freezer";
 const WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"];
 /** The one-block kinds that are not cold, and the helper of each. */
-const HOME = { "lf:stove": "lf:stove_store", "lf:trash_can": "lf:trash_can_store" };
+const HOME = { "lf:stove": "lf:stove_store", "ls:arc_furnace": "ls:arc_furnace_store", "lf:trash_can": "lf:trash_can_store" };
+for (const id of Object.keys(MACHINES)) HOME[id] = `${id}_store`;
 for (const kind of ["nightstand", "desk", "dresser", "bookcase", "kitchen_counter", "wall_cabinet"]) for (const w of WOODS) HOME[`lf:${w}_${kind}`] = `lf:${kind}_store`;
 /** Everything that holds things, and how many times slower food ages in it. */
 const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])) };
@@ -19,7 +23,7 @@ const PLAIN = new Set(Object.values(HOME)), TRASH = "lf:trash_can_store";
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
 const belongs = (entity, id) => (PLAIN.has(entity.typeId) ? HOME[id] === entity.typeId : HELPER[entity.typeId] === id);
 const isHelper = (entity) => PLAIN.has(entity.typeId) || entity.typeId in HELPER;
-const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash/.test(entity.typeId);
+const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash|^ls:/.test(entity.typeId);
 const TOP = "lf:top", OPEN = "lf:open", SIDE = "lf:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 const LEFT = 1, RIGHT = 2, BESIDE = { north: [1, 0], east: [0, 1], south: [-1, 0], west: [0, -1] };
@@ -123,6 +127,8 @@ export function register(registry) {
       // Left open with nobody at it: it falls shut.
       if (!block.permutation.getState(OPEN)) {
         if (block.typeId === "lf:stove") cook(block, find(block.dimension, block.typeId, [cell(block)]));
+        if (block.typeId === "ls:arc_furnace") cook(block, find(block.dimension, block.typeId, [cell(block)]), ARC);
+        if (MACHINES[block.typeId]) work(block, find(block.dimension, block.typeId, [cell(block)]));
         return;
       }
       const all = cells(block, block.permutation);

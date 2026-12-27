@@ -22,12 +22,20 @@ export const DEFAULTS = {
   tornadoes: true,
   /** Fog that gathers before dawn in low land and over water, mostly in spring and fall. */
   foggyMornings: true,
+  /** Air rises over lava and fire and lifts an elytra. */
+  hotAir: true,
+  /** A campfire fills a room with smoke that has no way out. */
+  smoke: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
+  /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
+  nukesBreakLand: true,
   /** Food goes bad with the time played. */
   foodSpoils: true,
   /** How hard winter is on people: 0 off, 1 easy, 2 normal, 3 hard. */
   winterSurvival: 2,
+  /** Every animal has its own months for young. */
+  breedingSeasons: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */

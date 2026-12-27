@@ -15,7 +15,7 @@ import java.util.List;
 public class Meals {
 	/** So many of any of these. */
 	public record Need(int count, Item... any) {
-		boolean is(ItemStack s) {
+		public boolean is(ItemStack s) {
 			for (Item i : any) if (s.is(i)) return true;
 			return false;
 		}

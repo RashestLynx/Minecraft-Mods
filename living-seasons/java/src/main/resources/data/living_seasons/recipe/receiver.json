@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SI ",
+    "S  "
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:receiver"
+  }
+}

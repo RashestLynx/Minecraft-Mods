@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hazmat_suit"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plastic"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PLP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "L": {
+        "item": "ls:lead_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:hazmat_suit",
+      "count": 1
+    }
+  }
+}

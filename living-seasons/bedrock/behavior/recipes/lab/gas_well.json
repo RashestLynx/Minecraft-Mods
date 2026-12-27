@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:gas_well"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:gas_tank"
+      }
+    ],
+    "pattern": [
+      "SIS",
+      "SDS",
+      "STS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "I": {
+        "item": "minecraft:iron_block"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "T": {
+        "item": "ls:gas_tank"
+      }
+    },
+    "result": {
+      "item": "ls:gas_well",
+      "count": 1
+    }
+  }
+}

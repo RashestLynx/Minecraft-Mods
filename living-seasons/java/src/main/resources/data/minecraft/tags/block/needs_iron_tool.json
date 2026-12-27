@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "living_seasons:lead_ore",
+    "living_seasons:deepslate_lead_ore",
+    "living_seasons:silver_ore",
+    "living_seasons:deepslate_silver_ore",
+    "living_seasons:chromium_ore",
+    "living_seasons:deepslate_chromium_ore",
+    "living_seasons:titanium_ore",
+    "living_seasons:deepslate_titanium_ore",
+    "living_seasons:molybdenum_ore",
+    "living_seasons:deepslate_molybdenum_ore",
+    "living_seasons:tungsten_ore",
+    "living_seasons:deepslate_tungsten_ore",
+    "living_seasons:platinum_ore",
+    "living_seasons:deepslate_platinum_ore",
+    "living_seasons:uranium_ore",
+    "living_seasons:deepslate_uranium_ore",
+    "living_seasons:rare_earth_ore",
+    "living_seasons:deepslate_rare_earth_ore"
+  ]
+}

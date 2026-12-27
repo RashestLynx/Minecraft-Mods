@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:gunsmith_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "SS",
+      "PT",
+      "PP"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "T": {
+        "item": "minecraft:crafting_table"
+      }
+    },
+    "result": {
+      "item": "ls:gunsmith_table",
+      "count": 1
+    }
+  }
+}

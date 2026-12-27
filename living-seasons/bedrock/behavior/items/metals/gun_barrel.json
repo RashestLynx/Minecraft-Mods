@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:gun_barrel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_gun_barrel",
+      "minecraft:display_name": {
+        "value": "item.ls:gun_barrel"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

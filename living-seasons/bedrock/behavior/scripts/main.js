@@ -6,7 +6,7 @@ import * as Fire from "./fire.js";
 import * as Ice from "./ice.js";
 import * as Leaves from "./leaves.js";
 import { tickWarmth, sweepLights } from "./warmth.js";
-import { tickAmbience } from "./ambience.js";
+import { tickAmbience, daylight } from "./ambience.js";
 import { registerCommands } from "./menu.js";
 import { later } from "./later.js";
 import * as Frost from "./frost.js";
@@ -15,17 +15,25 @@ import * as Fridge from "./fridge.js";
 import * as Heater from "./heater.js";
 import * as Furniture from "./furniture/main.js";
 import { read } from "./cookbook.js";
+import { read as readMetals } from "./metals/handbook.js";
+import * as Ores from "./metals/ores.js";
+import * as Flashlight from "./flashlight.js";
+import * as Lab from "./lab/main.js";
 import * as Reindeer from "./reindeer.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
+import * as Phone from "./phone.js";
+import * as HotAir from "./hotair.js";
+import * as Smoke from "./smoke.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry, customCommandRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
   Fire.registerFire(blockComponentRegistry);
   Fridge.register(blockComponentRegistry);
   Heater.register(blockComponentRegistry);
   Furniture.register(blockComponentRegistry);
+  Lab.register(blockComponentRegistry, itemComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -50,6 +58,13 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Fridge.tickDoors);
   every(Reindeer.tick);
   every(tickWinter);
+  Flashlight.start();
+  every(Flashlight.tick);
+  every(Phone.tick);
+  every(HotAir.tick);
+  every(() => Smoke.tick(daylight));
+  Lab.start();
+  every(Lab.tick);
 });
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
@@ -124,7 +139,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({ block, itemStack }) => {
 });
 
 /** Anything built or dug changes what the seasons see there. */
-world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
+world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
+  Lab.placed(player, block);
   Fridge.placed(block);
   Heater.placedHeater(block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
@@ -133,7 +149,9 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation }) => {
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
+world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
+  Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   broken(block);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
@@ -179,4 +197,8 @@ function walkOnIce() {
 
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
+  if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
+  Flashlight.used(source, itemStack);
+  Phone.used(source, itemStack);
+  Lab.used(source, itemStack);
 });

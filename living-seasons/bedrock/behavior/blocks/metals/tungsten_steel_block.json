@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:tungsten_steel_block",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_tungsten_steel_block",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:tungsten_steel_block.name",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 16.67,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.all_tags('minecraft:is_pickaxe') && q.any_tag('minecraft:stone_tier', 'minecraft:copper_tier', 'minecraft:iron_tier', 'minecraft:diamond_tier', 'minecraft:netherite_tier')"
+            },
+            "destroy_speed": 5
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:loot": "loot_tables/blocks/lf_none.json",
+      "minecraft:map_color": "#55606e",
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "tag:minecraft:stone_tier_destructible": {}
+    }
+  }
+}

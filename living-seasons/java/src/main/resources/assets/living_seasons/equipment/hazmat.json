@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_seasons:hazmat"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "living_seasons:hazmat"
+      }
+    ]
+  }
+}

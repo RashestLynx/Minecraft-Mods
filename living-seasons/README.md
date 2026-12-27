@@ -18,13 +18,13 @@ spoils, winter is a fight, and storms bring tornadoes. With heaters and furnitur
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer and dunes.
+These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer, dunes, metals and a laboratory.
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.13.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.16.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.16.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.19.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -40,8 +40,11 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.13.1** | | Footprints stay on full snow blocks too, not only on layers of snow |
-| 1.13.0 | **1.16.0** | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
+| **1.16.0** | **1.19.0** | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
+| 1.15.0 | 1.18.0 | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
+| 1.14.0 | 1.17.0 | [Breeding seasons](#breeding-seasons): farm animals and deer only have young in their own months |
+| 1.13.1 | | Footprints stay on full snow blocks too, not only on layers of snow |
+| 1.13.0 | 1.16.0 | [Sixteen new kinds of furniture](#furniture) for the kitchen, bathroom, living room and study. [A stove that cooks](#cooking) 26 dishes, and a cookbook. On Java, walking on a dune no longer leaves blue snow prints |
 | 1.12.0 | 1.15.0 | [Dunes](#dunes) that wander through the desert. [Deer and reindeer](#deer-and-reindeer): the Deer Mod becomes part of this mod |
 | 1.11.0 | 1.14.0 | [Heaters](#heaters), and two side by side make a long one. [Furniture](#furniture): Living Furniture is part of this mod now. Snow and leaves pile up against the side of a house the wind hits. On Bedrock, the "MB of dynamic properties were saved" warning is really gone: what the mod remembers is packed five times smaller and saved once a minute |
 | | 1.13.1 | A first try at that warning. It could still come up in big worlds |
@@ -70,7 +73,13 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
 | **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
+| **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
+| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, a flashlight, and gun parts for the guns to come |
+| **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
+| **[Phone](#phone)** | The season, the temperature and the wind on a phone in your hand |
+| **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
+| **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
 
@@ -162,6 +171,29 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
+
+### Phone
+
+![A phone in the hand, with the season, the temperature and the wind in the top left corner of its screen](docs/phone.jpg)
+
+Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
+see it, and how far the season is. Below that are the time and the date. The dial goes once around in a year. Beside a fire or a heater
+the temperature goes up. Use it to switch between °C and °F.
+
+```
+I G I     I = Iron Ingot     G = Glass Pane
+I K I     K = Compass
+I R I     R = Redstone Dust
+```
+
+On Java you see it in your hand. On Bedrock it shows on the right side of the screen while you hold it.
+
+### Hot air
+
+![Gliding over lava, with the rising air drawn as pale arrows](docs/hot-air.jpg)
+
+Air rises over lava, fire, wildfires, magma blocks and campfires. Glide through it with an elytra and it carries you up: about 40 blocks above
+a single campfire, 64 above a pool of lava. While you wear an elytra you can see it rise. A roof stops it, and it only works in the Overworld.
 
 ### Wildfires
 
@@ -359,6 +391,19 @@ takes 5. A torch in your hand also lights the way.
 On Bedrock, a normal torch only fits the main hand. Turn it into a **Hand Torch** by putting it alone in a crafting grid,
 and it goes in the other hand too.
 
+### Smoke
+
+![The same room full of smoke, and with a hole in the roof](docs/smoke.jpg)
+
+A campfire in a closed room fills it with smoke, from the ceiling down, in a minute and a half. It does not hurt you, but you can
+hardly see. Smoke leaves through the highest way out:
+
+- A hole in the roof, or a chimney, clears the room. It does not have to be right above the fire.
+- An open door or a hole in the wall clears it down to the top of the opening.
+- Glass, closed doors and closed trapdoors keep it in. Bars and fences do not.
+
+Heaters and furnaces do not smoke, and big halls and caves never fill up.
+
 ### Warm armor
 
 ![Warm armor in leather, copper, iron, gold and diamond](docs/warm-armor.jpg)
@@ -484,6 +529,25 @@ eggs and a raw porkchop make bacon and eggs.
 | Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
 | Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
 
+## Breeding seasons
+
+Farm animals and deer only have young in their own months. Feed one at another time and the food stays in your hand, and the game tells
+you when to come back.
+
+| Animal | Months |
+|---|---|
+| Sheep, goat | March to May |
+| Cow, mooshroom | March to July |
+| Pig | March to May, September to November |
+| Chicken, rabbit | March to September |
+| Deer | May to July |
+
+- **Pets, horses and reindeer** still take their food all year.
+- **Young animals** can be fed in any month to make them grow faster.
+- **Deserts, badlands, savannas and jungles** have no seasons, so animals breed there all year.
+
+Turn it off with **Breeding seasons** in the settings. A [harsh winter](#harsh-winter) still stops them.
+
 ## Deer and reindeer
 
 ![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
@@ -499,11 +563,67 @@ eggs and a raw porkchop make bacon and eggs.
 - **Tame a reindeer** with the food it likes. Each try works one time in three. Then put a saddle on it. Shears take the saddle off.
 - **Fly it.** Hold jump to take off and climb, and go forward to fly where you look. Look down and fly to the ground to land. On the ground it rides like a horse.
 - **Falling off** in the air gives you slow falling, and reindeer never get hurt by a fall.
-- **In winter** deer are as scarce as other animals and have no young. Reindeer do not mind the cold at all.
+- **Fawns** are born from May to July, see [Breeding seasons](#breeding-seasons). In winter deer are as scarce as other animals. Reindeer do not mind the cold at all.
 
 ![Flying a reindeer, with snowflakes behind it](docs/reindeer.jpg)
 
 The names in the game are those of the Deer Mod, so on Bedrock the animals already in your world stay when you take that pack out and use this one.
+
+## Metals
+
+16 new ores lie in the ground, in stone and in deepslate: aluminum, tin, zinc, lead, silver, nickel, manganese, magnesium, lithium,
+chromium, titanium, molybdenum, tungsten, platinum, uranium and rare earth. Mine them with a stone pickaxe; the hard ones need an iron one.
+They are only in land nobody has explored yet.
+
+- Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
+  it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
+- It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
+- The **Gunsmith Table** makes gun parts from them. Guns come in a later version.
+- The **flashlight** lights what you point it at. Use it to turn it on and off.
+- The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
+
+## Laboratory
+
+![The machines of the laboratory, with two bombs beside them](docs/laboratory.jpg)
+
+Metals are 63 of the 118 elements. These machines make the rest:
+
+| Machine | What it does | Power |
+|---|---|---|
+| **Chemistry Lab** | Splits things into elements and mixes elements into useful things | None |
+| **Air Separator** | Fills empty Gas Tanks with nitrogen, oxygen, argon, neon, krypton or xenon | Yes |
+| **Electrolyzer** | Splits water into hydrogen and oxygen, and salt into chlorine and sodium | Yes |
+| **Gas Well** | Fills Gas Tanks with helium. Only below height 0 | Yes |
+| **Centrifuge** | Enriches uranium | Yes |
+| **Nuclear Reactor** | Burns one Fuel Rod a day and makes the heavy elements | Makes it |
+| **Particle Accelerator** | Shoots elements at each other and makes the 18 heaviest | A lot |
+
+Put what they need inside and close them. For power, put in redstone (4 jobs), a redstone block (36) or a battery (100). Within 16 blocks of a
+running reactor all machines have free power.
+
+- Hang up a **Periodic Table** and use it. Every element you have carried lights up, and it says where the others come from.
+- The **Chemistry Handbook**, a book and a glass bottle, has every recipe of every machine.
+- The Chemistry Lab also makes **fertilizer** (grows nine crops at once), **medicine**, **batteries**, **plastic**, **glow sticks** and
+  **dry ice** (puts out fires and freezes water).
+
+**Radiation:** jars with a yellow lid, enriched uranium, fuel rods and running reactors make you ill, and so does the ground where a nuke went off. A
+**Gas Mask**, **Hazmat Suit**, **Pants** and **Boots** together keep all of it out. Medicine helps, and a **Geiger Counter** in your hand
+shows how bad it is.
+
+![Every recipe for the crafting table](docs/recipes-lab.png)
+
+## Nukes
+
+![A mushroom cloud over a jungle](docs/nuke.jpg)
+
+Set one down and choose 30, 60 or 120 seconds. On Java, use it to choose, and sneak and use it with an empty hand to start or stop it. On Bedrock,
+use it and pick from the menu; use it again to stop it. Then run.
+
+A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
+around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
+
+**A crater is for good.** Back up your world first, or turn off **Nukes break land** in the [settings](#settings). On a server, anybody who can
+craft one can set it off, so turn it off there if you do not trust everybody.
 
 ## How to keep your roof
 
@@ -539,6 +659,7 @@ how harsh winter is, and a switch for each part of the mod.
 | Time passes while you are away | On | The calendar follows the real clock when nobody plays |
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
+| Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
 | Roofs break | On | Flat roofs give way under eight layers of snow |
@@ -551,6 +672,9 @@ how harsh winter is, and a switch for each part of the mod.
 | Severe storms | On | Half of all thunderstorms |
 | Tornadoes | On | Four in ten severe storms bring one |
 | Foggy mornings | On | [Fog](#foggy-mornings) before sunrise |
+| Hot air | On | [Lava and fire](#hot-air) lift an elytra. On a Java server each player's own setting counts |
+| Smoky rooms | On | Campfires fill rooms without a chimney with [smoke](#smoke). On a Java server each player's own setting counts |
+| Nukes break land | On | Off, [nukes](#nukes) still hurt and leave radiation, but break nothing |
 | Footprints | On | [Tracks](#footprints) in the snow |
 
 **How far the seasons reach (Java):** as far as you can see. Land in the distance gets its snow, ice and bare trees a piece at
