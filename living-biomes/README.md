@@ -6,6 +6,10 @@ Deletes every biome in the overworld, then lets clouds grow them back with one r
 
 A Minecraft mod for Java and Bedrock.
 
+[![Watch the Living Biomes video](https://i.ytimg.com/vi/ZjeweiTVG8Q/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZjeweiTVG8Q)
+
+**[Watch the video on YouTube](https://www.youtube.com/watch?v=ZjeweiTVG8Q)** (1:01, filmed in the Java version) · [Short](https://www.youtube.com/shorts/AoxwZIuxN1M) (0:21)
+
 ![Jungle grown back under the rain clouds](docs/jungle.jpg)
 
 ## Download

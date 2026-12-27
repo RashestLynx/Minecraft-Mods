@@ -40,6 +40,8 @@ Click a picture to watch it on YouTube.
 | [![Watch the Living Seasons video](https://i.ytimg.com/vi/2lexAzcjuJM/mqdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM) | [![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/mqdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ) |
 | **Deer Mod** | **Legacy Structures** |
 | [![Watch the Deer Mod video](https://i.ytimg.com/vi/78KXSYT-q6Y/mqdefault.jpg)](https://www.youtube.com/watch?v=78KXSYT-q6Y) | [![Watch the Legacy Structures video](https://i.ytimg.com/vi/-NGUos3eMVE/mqdefault.jpg)](https://www.youtube.com/watch?v=-NGUos3eMVE) |
+| **Living Biomes** | |
+| [![Watch the Living Biomes video](https://i.ytimg.com/vi/ZjeweiTVG8Q/mqdefault.jpg)](https://www.youtube.com/watch?v=ZjeweiTVG8Q) | |
 
 ## Building
 
