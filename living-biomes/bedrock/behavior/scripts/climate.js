@@ -8,8 +8,13 @@ export const sim = new RainSim();
 /** Nothing in the world is touched until someone starts it. `numbers` is the size of the floating numbers, 0 for none. */
 export const state = { started: false, paused: false, speed: 1, numbers: 1, hud: true };
 
-/** Chunks looked after in every direction from a player. Nearer ones first. */
-const RADIUS = 14;
+/**
+ * Chunks looked after in every direction from a player, nearer ones first. New land already generates as bare rock at
+ * any distance (see the biomes folder); this is for land from before the add-on, and for growing it all back.
+ */
+const RADIUS = 32;
+/** Beyond this many chunks, land is repainted less often. */
+const NEARBY = 14, FAR_STALE_STEPS = 2000;
 /**
  * The game lets add-ons touch only the few chunks around a player that it simulates, and lets them keep 300 more awake.
  * That is split into a square around each player where the weather is live, one box that visits the land further out in
@@ -137,7 +142,7 @@ async function visit() {
       const far = x * x + z * z, k = key(px + x, pz + z);
       if (far >= nearest || loaded.has(k) || later.get(k) > system.currentTick) continue;
       const p = sim.patches.get(k);
-      if (p?.stripped && !sim.isStale(p)) continue;
+      if (p?.stripped && p.lastStep >= 0 && sim.steps - p.lastStep <= (far > NEARBY * NEARBY ? FAR_STALE_STEPS : 400)) continue;
       nearest = far;
       // Reach outward, so the box covers as much new land as it can. Its rim only has to be there for the neighbours.
       best = { x: px + x - (x < 0 ? BOX - 2 : 1), z: pz + z - (z < 0 ? BOX - 2 : 1) };

@@ -279,9 +279,12 @@ function plantTree(x0, z0, m, p) {
   if (!kind || Math.random() >= CHANCE[kind]) return;
   const x = x0 + int(4), z = z0 + int(4), y = p.ground[((z & 15) << 4) | (x & 15)];
   if (y === NONE || typeAt(x, y, z) !== "minecraft:grass_block") return;
-  for (let up = 2; up >= 1; up--) if (B.plants.has(typeAt(x, y + up, z))) dim.setBlockType({ x, y: y + up, z }, B.AIR);
   const r = int(10);
   const tree = kind === 1 ? "savanna_tree" : kind === 2 ? (r < 2 ? "birch_tree" : "oak_tree") : r === 0 ? "mega_jungle_tree" : r < 5 ? "jungle_tree" : "jungle_bush";
+  // A tree would push its leaves and trunk into a hedge or a roof, so none grow next to anything built.
+  const wide = r === 0 && kind === 3 ? 8 : 5, room = box(x - wide, y + 1, z - wide, x + wide, Math.min(TOP, y + 20), z + wide);
+  if (dim.containsBlock(room, wild, true) || dim.containsBlock(room, B.PLACED_FILTER, true)) return;
+  for (let up = 2; up >= 1; up--) if (B.plants.has(typeAt(x, y + up, z))) dim.setBlockType({ x, y: y + up, z }, B.AIR);
   dim.placeFeature(`minecraft:${tree}_feature`, { x, y: y + 1, z });
 }
 

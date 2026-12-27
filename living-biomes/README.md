@@ -13,7 +13,7 @@ A Minecraft mod for Java and Bedrock.
 | | For | Direct download |
 |---|---|---|
 | **Java** | Minecraft Java Edition 1.21.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | [living-biomes-1.0.0+mc1.21.1.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0+mc1.21.1.jar) |
-| **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | [living-biomes-1.0.0-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.0.0-bedrock.mcaddon) |
+| **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | [living-biomes-1.1.0-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-biomes/download/living-biomes-1.1.0-bedrock.mcaddon) |
 
 **Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
 
@@ -22,7 +22,7 @@ that **Living Biomes Resources** is on under Resource Packs. No experiments need
 
 ## Starting
 
-Nothing changes until you ask. **Starting is permanent for that world, so back it up first.** Stand near a coast, then:
+On Java nothing changes until you ask. On Bedrock, land that hasn't been explored yet is bare rock as soon as you add the pack. **Starting is permanent for that world, so back it up first.** Stand near a coast, then:
 
     /biomes start confirm
     /biomes speed 20      (Bedrock: /biomes_speed 20)
@@ -61,7 +61,11 @@ On Bedrock they are in [`blocks.js`](bedrock/behavior/scripts/blocks.js).
 ### What is different on Bedrock
 
 - Bedrock doesn't let add-ons change a biome itself, only its blocks. The old biome's name, grass color, weather and animals stay.
-- Land is stripped as you get near it, out to about 220 blocks, so you can see the old world in the distance for a moment.
+- **New land generates as bare rock everywhere**, as soon as the add-on is on the world, even before `/biomes start confirm`.
+  Start a new world with it and the whole overworld is stone from the first second, all the way to the horizon.
+- In a world you already played in, land you explored before is stripped out to about 500 blocks around you, nearest first. That
+  takes a few minutes. Land further away follows when you get there.
+- Snowy land is just warm enough for rain, so snow doesn't cover the rock again. Frozen seas and rivers can still hold ice.
 - There are half as many clouds, and the normal Minecraft clouds are hidden while the resource pack is on.
 - The trees are Bedrock's own, so a jungle looks a little different.
 
@@ -74,6 +78,7 @@ cd java
 
 ```
 python3 tools/package.py                      # writes the Bedrock .mcaddon to download
+python3 tools/bare_world.py <server folder>   # after a game update: rebuilds the bare biomes from the game's own files
 node --test bedrock/test/rule.test.mjs        # checks the rain rule
 ```
 
