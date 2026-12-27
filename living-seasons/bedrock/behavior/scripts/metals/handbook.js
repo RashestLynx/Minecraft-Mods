@@ -1,9 +1,9 @@
 import { ActionFormData } from "@minecraft/server-ui";
-import { HOW, SIDE, ORE_PAGES, MIX_PAGES, PART_PAGES } from "./table.js";
+import { HOW, SIDE, ORE_PAGES, MIX_PAGES, PART_PAGES, SPEAR_PAGES } from "./table.js";
 
 const mix = ([name, picture, needs, n]) => [name, picture, `Put into an Arc Furnace, with fuel:\n\n- ${needs.split(", ").join("\n- ")}\n\nMakes ${n}.\n`];
 const part = ([name, picture, shape, n]) => [name, picture, `At the Gunsmith Table:\n\n${shape}\n\nMakes ${n}.\n`];
-const CHAPTERS = [["Ores", "textures/items/metals/raw_tungsten", ORE_PAGES], ["Mixed metals", "textures/items/metals/steel_ingot", MIX_PAGES.map(mix)], ["Gun parts", "textures/items/metals/receiver", PART_PAGES.map(part)]];
+const CHAPTERS = [["Ores", "textures/items/metals/raw_tungsten", ORE_PAGES], ["Mixed metals", "textures/items/metals/steel_ingot", MIX_PAGES.map(mix)], ["Gun parts", "textures/items/metals/receiver", PART_PAGES.map(part)], ["Spears", "textures/items/metals/steel_spear", SPEAR_PAGES]];
 const show = (f, player, then) => void f.show(player).then((r) => r.selection !== undefined && then(r.selection)).catch(() => {});
 
 export const read = (player) => open(player, ["Metal Handbook", `${HOW}\n\n${SIDE}`, CHAPTERS]);

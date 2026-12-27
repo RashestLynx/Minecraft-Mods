@@ -5,6 +5,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -16,7 +18,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.ToIntFunction;
 
 /** Cooks what lies in it, while nobody has it open: dishes first, then whatever is raw. */
@@ -44,7 +48,7 @@ public class StoveEntity extends StorageEntity {
 	}
 
 	/** How many things one piece of this cooks. */
-	static int fuel(ItemStack s) {
+	public static int fuel(ItemStack s) {
 		if (s.is(Items.COAL) || s.is(Items.CHARCOAL)) return 8;
 		if (s.is(Items.COAL_BLOCK)) return 80;
 		if (s.is(Items.BLAZE_ROD)) return 12;
@@ -111,6 +115,42 @@ public class StoveEntity extends StorageEntity {
 			return n;
 		}
 		return 0;
+	}
+
+	/** For whoever works at it: whether somebody has it open, whether there is something in it to cook, and a fire for that. */
+	public boolean isOpen() {
+		return getBlockState().getValue(StorageBlock.OPEN);
+	}
+
+	public boolean cooks(ServerLevel level) {
+		return job(level) != null;
+	}
+
+	public boolean burns() {
+		return heat > 0 || getItems().stream().anyMatch(s -> burns(s) > 0);
+	}
+
+	/** What to bring from there for the best that can be made of it: a dish up to four times, or up to 16 of something raw. */
+	public Map<Item, Integer> shopping(ServerLevel level, Container from) {
+		List<ItemStack> in = new ArrayList<>();
+		for (int i = 0; from != null && i < from.getContainerSize(); i++) in.add(from.getItem(i));
+		Map<Item, Integer> list = new LinkedHashMap<>();
+		for (Meals.Meal m : Meals.ALL) {
+			int[] take = new int[in.size()];
+			for (int times = 0; times < 4; times++) {
+				int[] more = take.clone();
+				if (!m.needs().stream().allMatch(n -> gather(in, n, more))) break;
+				take = more;
+			}
+			for (int i = 0; i < take.length; i++) if (take[i] > 0) list.merge(in.get(i).getItem(), take[i], Integer::sum);
+			if (!list.isEmpty()) return list;
+		}
+		for (ItemStack raw : in) {
+			if (raw.isEmpty() || fuel(raw) > 0 || level.recipeAccess().getRecipeFor(RecipeType.SMOKING, new SingleRecipeInput(raw), level).isEmpty()) continue;
+			list.put(raw.getItem(), Math.min(16, raw.getCount()));
+			return list;
+		}
+		return list;
 	}
 
 	protected Job job(ServerLevel level) {

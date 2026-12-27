@@ -1,0 +1,33 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ls_worker": {
+      "arrays": {
+        "textures": {
+          "Array.jobs": [
+            "Texture.farmer",
+            "Texture.breeder",
+            "Texture.cook"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.jobs[query.property('ls:job')]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "brim": "query.property('ls:job') != 2"
+        }
+      ]
+    }
+  }
+}

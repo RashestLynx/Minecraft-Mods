@@ -42,7 +42,7 @@ public class PhoneScreen implements SpecialModelRenderer<PhoneScreen.Reading> {
 	private static final int[] COLORS = {0xFF7EDC5A, 0xFFFFD84A, 0xFFFF8A3C, 0xFF9FE4F6};
 	private static final Identifier BACK = texture("back"), MARK = texture("mark"), ARROW = texture("arrow");
 
-	public record Reading(int month, int turn, int day, int part, int wind, Component line, String time, Component date) {
+	public record Reading(int month, int turn, int day, int part, int wind, Component line, String time, Component date, Component coming) {
 	}
 
 	/** The air around you as the thermometer has it: that takes a moment to follow. */
@@ -118,7 +118,14 @@ public class PhoneScreen implements SpecialModelRenderer<PhoneScreen.Reading> {
 			double t = Double.isNaN(degrees) ? 0 : degrees;
 			line = Component.literal((f ? Thermometer.fahrenheit(t) : Math.round(t)) + (f ? "°F" : "°C")).withStyle(s -> s.withColor(Math.round(t) < 0 ? 0x9FE4F6 : 0xFFFFFF));
 		}
-		return new Reading(clock.month(), turn, clock.dayOfSeason(), Math.min(68, clock.dayOfSeason() * 69 / 92), wind(mc), line, time(mc.level.getDayTime()), Component.literal(clock.date()));
+		return new Reading(clock.month(), turn, clock.dayOfSeason(), Math.min(68, clock.dayOfSeason() * 69 / 92), wind(mc), line, time(mc.level.getDayTime()), Component.literal(clock.date()), coming(clock));
+	}
+
+	/** How long until the ground freezes, or thaws, in the valley. Null in between. */
+	private static Component coming(SeasonClock clock) {
+		double y = SeasonClock.wrap(clock.year()), left = clock.dormant(66) ? (4.12 - y) % 4 : 2.88 - y;
+		if (!clock.dormant(66) && (y < 2.5 || left < 0)) return null;
+		return Component.translatable("living_seasons.phone." + (clock.dormant(66) ? "thaw" : "winter"), Math.max(1, Math.round(left / 4 * 365)));
 	}
 
 	// ---------------------------------------------------------------- how it looks
@@ -170,6 +177,7 @@ public class PhoneScreen implements SpecialModelRenderer<PhoneScreen.Reading> {
 		int ink = season == 3 ? 0x2A3A52 : 0xFFFFFF;
 		text(font, Component.literal(r.time).withStyle(s -> s.withColor(ink)), 0, y + 72, 3, W - 24, true, pose, out, lit);
 		text(font, r.date.copy().withStyle(s -> s.withColor(ink)), 0, y + 100, 1, W - 24, true, pose, out, lit);
+		if (r.coming != null) text(font, r.coming.copy().withStyle(s -> s.withColor(ink)), 0, y + 112, 1, W - 24, true, pose, out, lit);
 		pose.popPose();
 	}
 

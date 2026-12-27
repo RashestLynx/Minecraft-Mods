@@ -790,6 +790,51 @@
     },
     "ls_chemistry_handbook": {
       "textures": "textures/items/lab/chemistry_handbook"
+    },
+    "ls_farmer_egg": {
+      "textures": "textures/items/ls_farmer_egg"
+    },
+    "ls_breeder_egg": {
+      "textures": "textures/items/ls_breeder_egg"
+    },
+    "ls_cook_egg": {
+      "textures": "textures/items/ls_cook_egg"
+    },
+    "ls_lead_spear": {
+      "textures": "textures/items/metals/lead_spear"
+    },
+    "ls_aluminum_spear": {
+      "textures": "textures/items/metals/aluminum_spear"
+    },
+    "ls_bronze_spear": {
+      "textures": "textures/items/metals/bronze_spear"
+    },
+    "ls_silver_spear": {
+      "textures": "textures/items/metals/silver_spear"
+    },
+    "ls_platinum_spear": {
+      "textures": "textures/items/metals/platinum_spear"
+    },
+    "ls_steel_spear": {
+      "textures": "textures/items/metals/steel_spear"
+    },
+    "ls_stainless_steel_spear": {
+      "textures": "textures/items/metals/stainless_steel_spear"
+    },
+    "ls_titanium_spear": {
+      "textures": "textures/items/metals/titanium_spear"
+    },
+    "ls_titanium_alloy_spear": {
+      "textures": "textures/items/metals/titanium_alloy_spear"
+    },
+    "ls_uranium_spear": {
+      "textures": "textures/items/metals/uranium_spear"
+    },
+    "ls_tungsten_spear": {
+      "textures": "textures/items/metals/tungsten_spear"
+    },
+    "ls_tungsten_carbide_spear": {
+      "textures": "textures/items/metals/tungsten_carbide_spear"
     }
   }
 }

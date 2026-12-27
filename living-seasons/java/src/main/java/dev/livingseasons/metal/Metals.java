@@ -11,10 +11,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -57,6 +60,7 @@ public class Metals {
 	/** In the order of the creative tab. */
 	private static final List<Item> TAB = new ArrayList<>();
 	public static final List<Block> ORE_BLOCKS = new ArrayList<>();
+	public static final List<Item> SPEARS = new ArrayList<>();
 
 	public static final Block ARC_FURNACE = register("arc_furnace", ArcFurnaceBlock::new, Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.5F, 6).sound(SoundType.IRON).noOcclusion()
 		.lightLevel(s -> s.getValue(ArcFurnaceBlock.LIT) ? 14 : 0).pushReaction(PushReaction.BLOCK));
@@ -91,6 +95,18 @@ public class Metals {
 			if (!m.equals("rare_earth") && !m.equals("neodymium_magnet")) TAB.add(register(m + "_block", Block::new, Properties.ofFullCopy(Blocks.IRON_BLOCK)).asItem());
 		}
 		PARTS.forEach(Metals::item);
+		spear("lead", 140, 1, 8, 1.2F, 1.0F, 0);
+		spear("aluminum", 220, 1, 12, 0.75F, 0.75F, 0);
+		spear("bronze", 320, 2, 14, 0.9F, 0.9F, 1);
+		spear("silver", 180, 2, 22, 0.85F, 0.85F, 1);
+		spear("platinum", 450, 2, 25, 0.95F, 1.0F, 1);
+		spear("steel", 800, 3, 12, 1.0F, 1.0F, 2);
+		spear("stainless_steel", 1100, 3, 13, 1.0F, 1.0F, 2);
+		spear("titanium", 1300, 3, 14, 0.85F, 0.95F, 2);
+		spear("titanium_alloy", 1700, 4, 14, 0.9F, 1.05F, 2);
+		spear("uranium", 600, 4, 10, 1.2F, 1.2F, 2);
+		spear("tungsten", 1900, 4, 9, 1.25F, 1.25F, 3);
+		spear("tungsten_carbide", 2500, 5, 10, 1.2F, 1.3F, 3);
 	}
 
 	/** The bigger ones come first. */
@@ -158,6 +174,17 @@ public class Metals {
 		Item i = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id(name)), Item::new, new Item.Properties());
 		TAB.add(i);
 		return i;
+	}
+
+	/** A spear with a tip of that metal: for how many stabs, how much stronger than bare wood, how well it takes enchanting, seconds a stab, how hard a charge hits, and how good it is, 0 to 3. */
+	private static void spear(String metal, int lasts, float damage, int magic, float seconds, float charge, int tier) {
+		String name = metal + "_spear";
+		ToolMaterial m = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, lasts, 6, damage, magic, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/" + name)));
+		// How long to hold it first, then for how long and how fast it unseats, pushes and hurts. Like copper, iron, diamond and netherite.
+		float[] t = new float[][]{{0.65F, 4, 9, 8.25F, 12.5F}, {0.6F, 2.5F, 8, 6.75F, 11.25F}, {0.5F, 3, 7.5F, 6.5F, 10}, {0.4F, 2.5F, 7, 5.5F, 8.75F}}[tier];
+		Item i = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id(name)), Item::new, new Item.Properties().spear(m, seconds, charge, t[0], t[1], t[2], t[3], 5.1F, t[4], 4.6F));
+		TAB.add(i);
+		SPEARS.add(i);
 	}
 
 	private static Block register(String name, Function<Properties, Block> factory, Properties props) {

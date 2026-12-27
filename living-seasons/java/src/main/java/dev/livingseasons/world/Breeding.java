@@ -34,6 +34,16 @@ public class Breeding {
 		});
 	}
 
+	/** Whether this one is kept for its young. Pets, horses and reindeer are not. */
+	public static boolean farmed(Animal a) {
+		return !(a instanceof TamableAnimal) && !(a instanceof AbstractHorse) && !(a instanceof dev.livingdeer.Reindeer);
+	}
+
+	/** Whether it is the time for it here and now. */
+	public static boolean now(Level level, Animal a) {
+		return !(Winter.harsh() != 0 && Winter.cold(level, a.blockPosition())) && inSeason(level, a);
+	}
+
 	private static boolean breeds(Animal a, ItemStack food) {
 		return !(a instanceof TamableAnimal) && !(a instanceof AbstractHorse) && a.isFood(food) && a.getAge() == 0 && a.canFallInLove();
 	}

@@ -71,6 +71,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.Flashlight.init();
 		dev.livingseasons.item.Phone.init();
 		dev.livingseasons.lab.Chemistry.init();
+		dev.livingseasons.worker.Workers.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
 		Spoilage.init();
@@ -110,7 +111,6 @@ public class LivingSeasons implements ModInitializer {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayNetworking.send(handler.player, SeasonPayload.of(SeasonClock.current));
 			ServerPlayNetworking.send(handler.player, TornadoPayload.of(Tornado.current));
-			SeasonEngine.greet(handler.player);
 		});
 
 		// "Deep enough to land in."

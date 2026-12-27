@@ -1,0 +1,108 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:platinum_spear",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_platinum_spear",
+      "minecraft:display_name": {
+        "value": "item.ls:platinum_spear"
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_spear"
+        ]
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 450,
+        "damage_chance": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "ls:platinum_spear"
+            ],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": [
+              "ls:platinum_ingot"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "melee_spear",
+        "value": 25
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "emit_vibrations": false,
+        "start_sound": "item.iron_spear.use",
+        "movement_modifier": 1.0
+      },
+      "minecraft:cooldown": {
+        "category": "spear",
+        "duration": 0.95,
+        "type": "attack"
+      },
+      "minecraft:swing_duration": {
+        "value": 0.95
+      },
+      "minecraft:swing_sounds": {
+        "attack_miss": "item.iron_spear.attack_miss",
+        "attack_hit": "item.iron_spear.attack_hit"
+      },
+      "minecraft:damage": {
+        "value": 3
+      },
+      "minecraft:piercing_weapon": {
+        "reach": {
+          "min": 2.0,
+          "max": 4.5
+        },
+        "creative_reach": {
+          "min": 2.0,
+          "max": 7.5
+        },
+        "hitbox_margin": 0.25
+      },
+      "minecraft:kinetic_weapon": {
+        "delay": 12,
+        "reach": {
+          "min": 2.0,
+          "max": 4.5
+        },
+        "creative_reach": {
+          "min": 2.0,
+          "max": 7.5
+        },
+        "hitbox_margin": 0.25,
+        "damage_multiplier": 1.0,
+        "damage_conditions": {
+          "max_duration": 225,
+          "min_relative_speed": 4.6
+        },
+        "knockback_conditions": {
+          "max_duration": 135,
+          "min_speed": 5.1
+        },
+        "dismount_conditions": {
+          "max_duration": 50,
+          "min_speed": 10.5
+        }
+      }
+    }
+  }
+}

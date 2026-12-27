@@ -347,3 +347,17 @@ export const PART_PAGES = [
   16
  ]
 ];
+export const SPEAR_PAGES = [
+ ["Lead", "textures/items/metals/lead_spear", "Lead ingot on two sticks, like any spear.\n\nDamage: 2\nStabs before it breaks: 140\nSeconds between stabs: 1.2\nCharging: 100% of your speed"],
+ ["Aluminum", "textures/items/metals/aluminum_spear", "Aluminum ingot on two sticks, like any spear.\n\nDamage: 2\nStabs before it breaks: 220\nSeconds between stabs: 0.75\nCharging: 75% of your speed"],
+ ["Bronze", "textures/items/metals/bronze_spear", "Bronze ingot on two sticks, like any spear.\n\nDamage: 3\nStabs before it breaks: 320\nSeconds between stabs: 0.9\nCharging: 90% of your speed"],
+ ["Silver", "textures/items/metals/silver_spear", "Silver ingot on two sticks, like any spear.\n\nDamage: 3\nStabs before it breaks: 180\nSeconds between stabs: 0.85\nCharging: 85% of your speed"],
+ ["Platinum", "textures/items/metals/platinum_spear", "Platinum ingot on two sticks, like any spear.\n\nDamage: 3\nStabs before it breaks: 450\nSeconds between stabs: 0.95\nCharging: 100% of your speed"],
+ ["Steel", "textures/items/metals/steel_spear", "Steel ingot on two sticks, like any spear.\n\nDamage: 4\nStabs before it breaks: 800\nSeconds between stabs: 1.0\nCharging: 100% of your speed"],
+ ["Stainless Steel", "textures/items/metals/stainless_steel_spear", "Stainless Steel ingot on two sticks, like any spear.\n\nDamage: 4\nStabs before it breaks: 1100\nSeconds between stabs: 1.0\nCharging: 100% of your speed"],
+ ["Titanium", "textures/items/metals/titanium_spear", "Titanium ingot on two sticks, like any spear.\n\nDamage: 4\nStabs before it breaks: 1300\nSeconds between stabs: 0.85\nCharging: 95% of your speed"],
+ ["Titanium Alloy", "textures/items/metals/titanium_alloy_spear", "Titanium Alloy ingot on two sticks, like any spear.\n\nDamage: 5\nStabs before it breaks: 1700\nSeconds between stabs: 0.9\nCharging: 105% of your speed"],
+ ["Uranium", "textures/items/metals/uranium_spear", "Uranium ingot on two sticks, like any spear.\n\nDamage: 5\nStabs before it breaks: 600\nSeconds between stabs: 1.2\nCharging: 120% of your speed"],
+ ["Tungsten", "textures/items/metals/tungsten_spear", "Tungsten ingot on two sticks, like any spear.\n\nDamage: 5\nStabs before it breaks: 1900\nSeconds between stabs: 1.25\nCharging: 125% of your speed"],
+ ["Tungsten Carbide", "textures/items/metals/tungsten_carbide_spear", "Tungsten Carbide ingot on two sticks, like any spear.\n\nDamage: 6\nStabs before it breaks: 2500\nSeconds between stabs: 1.2\nCharging: 130% of your speed"]
+];

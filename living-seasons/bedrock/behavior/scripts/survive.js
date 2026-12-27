@@ -23,7 +23,7 @@ export const CAMPFIRE = "minecraft:campfire";
 const WOOD = /^minecraft:(stripped_)?[a-z_]+_(log|wood)$/;
 const food = (...names) => new Set(names.map((n) => "minecraft:" + n));
 const GRAIN = food("wheat"), SEEDS = food("wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod");
-const BREEDS = {
+export const BREEDS = {
   "minecraft:cow": GRAIN, "minecraft:mooshroom": GRAIN, "minecraft:sheep": GRAIN, "minecraft:goat": GRAIN,
   "minecraft:pig": food("carrot", "potato", "beetroot"), "minecraft:chicken": SEEDS,
   "minecraft:rabbit": food("carrot", "golden_carrot", "dandelion"), "deermod:deer": food("apple", "wheat", "carrot"),
@@ -166,6 +166,14 @@ export function refuses(player, target, itemStack) {
   const name = target.typeId.split(":")[1];
   later(0, () => player.isValid && player.sendMessage(cold ? "Animals have no young in winter." : `Not now. ${name[0].toUpperCase()}${name.slice(1)} breeding season: ${mating(target.typeId)}.`));
   return true;
+}
+
+/** Whether it is the time for it here and now. */
+export function mayBreed(a) {
+  if (a.dimension.id !== "minecraft:overworld") return true;
+  const { x, y, z } = a.location, at = [Math.floor(x), Math.floor(y), Math.floor(z)];
+  if (harsh() > 0 && coldAt(...at)) return false;
+  return !config.breedingSeasons || inSeason(a.typeId, now.clock.month()) || !(W.climate(...at) & 3);
 }
 
 /** Most animals are somewhere warmer. Those already here, and yours above all, are left alone. Reindeer like it here. */

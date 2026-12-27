@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +32,6 @@ public class Warmth {
 		b -> b.persistent(Codec.FLOAT).syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly()));
 
 	/** Who has been told what to do about the cold. */
-	private static final java.util.Set<java.util.UUID> TOLD = new java.util.HashSet<>();
 
 	public static void init() {
 	}
@@ -67,7 +65,6 @@ public class Warmth {
 		}
 		now = Math.clamp(now, 0, 1);
 		if (now != was) p.setAttached(LEFT, now);
-		if (winter && was >= 0.5F && now < 0.5F && TOLD.add(p.getUUID())) p.sendSystemMessage(Component.translatable("living_seasons.winter.cold"));
 		// Frost creeps in from the edges of the screen over the last three flames. All the way only in a blizzard: from there on the game hurts you too.
 		int full = p.getTicksRequiredToFreeze(), frost = now <= 0 ? full + 2 : (int) ((0.3F - now) / 0.3F * full);
 		if (!storm) frost = Math.min(frost, full - 4);

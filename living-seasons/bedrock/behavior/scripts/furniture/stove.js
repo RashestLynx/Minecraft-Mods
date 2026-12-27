@@ -66,6 +66,33 @@ function fireFor(store, items, j, how) {
   }
 }
 
+// For whoever works at it: what a stove would cook, whether it has a fire for that, and what to bring from a chest.
+const stacks = (c) => {
+  const items = new Map();
+  for (let i = 0; c && i < c.size; i++) {
+    const s = c.getItem(i);
+    if (s) items.set(i, s);
+  }
+  return items;
+};
+export const fuelOf = (id) => LOGS[id];
+export const cooks = (c) => !meals(stacks(c)).next().done;
+export const burns = (store) => (store.getDynamicProperty(HEAT) ?? 0) > 0 || [...stacks(store.getComponent("minecraft:inventory")?.container).values()].some((s) => LOGS[s.typeId]);
+/** A dish up to four times, or up to 16 of something raw: how many of what. */
+export function shopping(c) {
+  const items = stacks(c), list = new Map();
+  for (const [, needs] of MEALS) {
+    for (let times = 4; times > 0; times--) {
+      const take = gather(items, needs.map(([ids, n]) => [ids, n * times]));
+      if (!take) continue;
+      for (const [i, n] of take) list.set(items.get(i).typeId, (list.get(items.get(i).typeId) ?? 0) + n);
+      return list;
+    }
+  }
+  for (const s of items.values()) if (RAW[s.typeId]) return list.set(s.typeId, Math.min(16, s.amount));
+  return list;
+}
+
 /** Once a second, for every stove or furnace that is shut. */
 export function cook(block, store, how = STOVE) {
   const c = store?.getComponent("minecraft:inventory")?.container, items = new Map();

@@ -85,7 +85,6 @@ async function season(player) {
   const { canceled, formValues } = await new ModalFormData().title("Change the season").dropdown("Jump ahead to", STAGES).slider("How far into it (percent)", 0, 95, { valueStep: 5, defaultValue: 50 }).submitButton("Go").show(player);
   if (canceled) return;
   Engine.setYear(stageStart(formValues[0], formValues[1] / 100));
-  player.sendMessage(`It is now ${Engine.today()}. Give the land around you a minute to catch up.`);
 }
 
 const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"]];
@@ -149,11 +148,9 @@ export function registerCommands(registry) {
   add("setseason", "Jump ahead to a season or a part of one", GameDirectors, [{ name: "ls:season", type: Enum }], [{ name: "percent", type: Float }], (p, name, percent = 0) => {
     const share = clamp(percent, 0, 99.9) / 100, i = SEASONS.findIndex((s) => word(s) === name);
     Engine.setYear(i >= 0 ? i + share : stageStart(STAGES.findIndex((s) => word(s) === name), share));
-    return `It is now ${Engine.today()}`;
   });
   add("skipdays", "Move ahead this many Minecraft days", GameDirectors, [{ name: "days", type: Float }], [], (p, days) => {
     Engine.skip(Math.max(0, days));
-    return `It is now ${Engine.today()}`;
   });
   add("yearlength", "How many Minecraft days a year lasts", GameDirectors, [{ name: "days", type: Float }], [], (p, days) => {
     Engine.configure({ daysPerYear: clamp(days, 1, 1e6) });
