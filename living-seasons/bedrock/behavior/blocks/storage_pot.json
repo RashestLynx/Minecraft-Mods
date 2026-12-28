@@ -1,0 +1,151 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:storage_pot",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "ls:open": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.ls:storage_pot.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:geometry": {
+        "identifier": "geometry.ls.storage_pot",
+        "bone_visibility": {
+          "lid": true
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_pot_clay",
+          "render_method": "opaque"
+        },
+        "clay": {
+          "texture": "ls_pot_clay",
+          "render_method": "opaque"
+        },
+        "side": {
+          "texture": "ls_pot_side",
+          "render_method": "opaque"
+        },
+        "dark": {
+          "texture": "ls_pot_dark",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          16,
+          12
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          16,
+          12
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:map_color": "#c47856",
+      "minecraft:loot": "loot_tables/blocks/ls_none.json",
+      "ls:cold_box": {},
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          20
+        ],
+        "looping": true
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:open') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.storage_pot",
+            "bone_visibility": {
+              "lid": true
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_pot_clay",
+              "render_method": "opaque"
+            },
+            "clay": {
+              "texture": "ls_pot_clay",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "ls_pot_side",
+              "render_method": "opaque"
+            },
+            "dark": {
+              "texture": "ls_pot_dark",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:open') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.storage_pot",
+            "bone_visibility": {
+              "lid": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_pot_clay",
+              "render_method": "opaque"
+            },
+            "clay": {
+              "texture": "ls_pot_clay",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "ls_pot_side",
+              "render_method": "opaque"
+            },
+            "dark": {
+              "texture": "ls_pot_dark",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

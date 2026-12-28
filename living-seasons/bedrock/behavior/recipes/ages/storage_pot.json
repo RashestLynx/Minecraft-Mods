@@ -1,0 +1,15 @@
+{
+  "format_version": "1.17",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:storage_pot"
+    },
+    "tags": [
+      "furnace",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "ls:raw_storage_pot",
+    "output": "ls:storage_pot"
+  }
+}

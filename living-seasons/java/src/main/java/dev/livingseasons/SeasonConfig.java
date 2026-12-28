@@ -1,10 +1,12 @@
 package dev.livingseasons;
 
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.function.Consumer;
 
 /** config/living_seasons.json */
 public class SeasonConfig {
@@ -14,6 +16,8 @@ public class SeasonConfig {
 	public boolean timePassesWhileAway = true;
 	/** Where a brand new world starts: 0 spring, 1 summer, 2 fall, 3 winter. 0.7 = early May: by then the highest hills are green too, and winter is far off. */
 	public double startYear = 0.7;
+	/** A brand new world starts in the Stone Age: no tree falls to bare hands, and fires are lit by hand. Worlds that exist already stay as they are. */
+	public boolean newWorldsStartInStoneAge = true;
 	/** Food goes bad with the time played. */
 	public boolean foodSpoils = true;
 	/** Getting through the winter: the cold outside, firewood, scarce animals. 0 = off, 1 = easy, 2 = normal, 3 = hard. */
@@ -51,7 +55,47 @@ public class SeasonConfig {
 	/** Fraction of melted layers that runs off as water instead of soaking into the ground. */
 	public double meltwaterRunoff = 0.3;
 
+	/** The world plays like the game without the mod: the seasons are there to look at, and nothing more. Kept with the world, not in the file. */
+	public transient boolean normal;
+
+	/** What counts right now. */
 	public static SeasonConfig INSTANCE = new SeasonConfig();
+	/** What the player chose, while a world that plays like normal Minecraft goes without most of it. */
+	private static SeasonConfig chosen;
+
+	/** The settings as the player chose them. */
+	public static SeasonConfig chosen() {
+		return chosen != null ? chosen : INSTANCE;
+	}
+
+	/** Changes what the player chose. */
+	public static void edit(Consumer<SeasonConfig> how) {
+		how.accept(chosen());
+		chosen().save();
+		if (chosen != null) INSTANCE = chosen.calm();
+	}
+
+	public static void playNormal(boolean on) {
+		if (on == (chosen != null)) return;
+		if (on) {
+			chosen = INSTANCE;
+			INSTANCE = chosen.calm();
+		} else {
+			INSTANCE = chosen;
+			chosen = null;
+		}
+	}
+
+	/** The same without anything that hurts people, breaks things or changes a rule of the game. */
+	private SeasonConfig calm() {
+		Gson gson = new Gson();
+		SeasonConfig c = gson.fromJson(gson.toJson(this), SeasonConfig.class);
+		c.normal = true;
+		c.winterSurvival = 0;
+		c.droughtLightningPerSummer = 0;
+		c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
+		return c;
+	}
 
 	public void save() {
 		try {

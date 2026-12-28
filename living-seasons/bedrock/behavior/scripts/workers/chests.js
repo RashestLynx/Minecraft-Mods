@@ -5,7 +5,57 @@ const NEAR = 10, CHESTS = ["minecraft:chest", "minecraft:trapped_chest", "minecr
 /** Helpers of the furniture with room inside that are no machines and no trash cans. */
 const FURNITURE = /^lf:(fridge|freezer|large_freezer|nightstand|desk|dresser|bookcase|kitchen_counter|wall_cabinet)_store/;
 
-export const bagOf = (e) => e.getComponent("minecraft:inventory").container;
+/** The last row of its window is what it carries for its work. The rows above are for its pay. */
+const BAG = 9;
+export const isPay = (id) => id === "minecraft:gold_ingot" || id === "minecraft:emerald" || id === "minecraft:diamond";
+const all = (e) => e.getComponent("minecraft:inventory").container;
+
+/** Some slots of a container, used like a container of their own. */
+class Part {
+  constructor(c, from, size) {
+    Object.assign(this, { c, from, size });
+  }
+  getItem(i) {
+    return this.c.getItem(this.from + i);
+  }
+  setItem(i, s) {
+    this.c.setItem(this.from + i, s);
+  }
+  get emptySlotsCount() {
+    let n = 0;
+    for (let i = 0; i < this.size; i++) if (!this.getItem(i)) n++;
+    return n;
+  }
+  /** What does not fit comes back, as with a real one. */
+  addItem(what) {
+    let left = what.amount;
+    const put = (i, n, has) => {
+      const s = what.clone();
+      s.amount = has + n;
+      this.setItem(i, s);
+      left -= n;
+    };
+    for (let i = 0; i < this.size && left > 0; i++) {
+      const s = this.getItem(i);
+      if (s?.isStackableWith(what) && s.amount < s.maxAmount) put(i, Math.min(left, s.maxAmount - s.amount), s.amount);
+    }
+    for (let i = 0; i < this.size && left > 0; i++) if (!this.getItem(i)) put(i, Math.min(left, what.maxAmount), 0);
+    if (left <= 0) return undefined;
+    const over = what.clone();
+    over.amount = left;
+    return over;
+  }
+}
+
+export const bagOf = (e) => new Part(all(e), all(e).size - BAG, BAG);
+export const pocketOf = (e) => new Part(all(e), 0, all(e).size - BAG);
+
+/** Pay that lies among its work goes up to the rest, and what is no pay down to where it can work with it. */
+export function tidy(e, busy) {
+  const bag = bagOf(e), pocket = pocketOf(e);
+  if (!busy) move(pocket, bag, (id) => !isPay(id));
+  move(bag, pocket, isPay);
+}
 export const inside = (thing) => (thing?.isValid ? thing.getComponent("minecraft:inventory")?.container : undefined);
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
@@ -86,7 +136,7 @@ export function store({ dim, bag, chest }) {
 
 /** Lets fall what it carries. */
 export function empty(e) {
-  const c = bagOf(e);
+  const c = all(e);
   for (const [i, s] of slots(c)) {
     c.setItem(i, undefined);
     e.dimension.spawnItem(s, e.location);

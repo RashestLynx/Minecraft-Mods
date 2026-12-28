@@ -1,0 +1,121 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:quern",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ls:turn": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.ls:quern.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:geometry": "geometry.ls.quern",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_quern_stone",
+          "render_method": "opaque"
+        },
+        "stone": {
+          "texture": "ls_quern_stone",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "ls_quern_wood",
+          "render_method": "opaque"
+        },
+        "dark": {
+          "texture": "ls_pot_dark",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          9,
+          14
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          9,
+          14
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:map_color": "#86898f"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:turn') == 0",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:turn') == 1",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:turn') == 2",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:turn') == 3",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

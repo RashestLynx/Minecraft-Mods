@@ -99,6 +99,7 @@ public class SeasonEngine {
 	public static void start(MinecraftServer server) {
 		overworld = server.overworld();
 		Save s = overworld.getAttached(SAVE);
+		dev.livingseasons.age.Ages.start(overworld, s == null && overworld.getGameTime() < 200);
 		if (s == null) s = new Save(SeasonConfig.INSTANCE.startYear, 1, Dunes.heading(overworld), 0, false, 0, 0, false, false, -1, 0, LOOK, 0, false);
 		year = SeasonClock.wrap(s.year);
 		speed = s.speed;
@@ -215,8 +216,12 @@ public class SeasonEngine {
 
 	/** Changes settings while the game runs. The date stays put; only the pace from here on changes. */
 	public static void configure(java.util.function.Consumer<SeasonConfig> edit) {
-		edit.accept(SeasonConfig.INSTANCE);
-		SeasonConfig.INSTANCE.save();
+		SeasonConfig.edit(edit);
+		changed();
+	}
+
+	/** Other rules than a moment ago. */
+	public static void changed() {
 		if (overworld == null) return;
 		if (!SeasonConfig.INSTANCE.blizzards) blizzard = false;
 		sync();

@@ -30,6 +30,10 @@ export const DEFAULTS = {
   footprints: true,
   /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
   nukesBreakLand: true,
+  /** No tree falls to bare hands, and fires are lit by hand. A brand new world turns it on, see engine.js. */
+  stoneAge: false,
+  /** The world plays like the game without the mod: the seasons are there to look at, and nothing more. */
+  normal: false,
   /** Food goes bad with the time played. */
   foodSpoils: true,
   /** How hard winter is on people: 0 off, 1 easy, 2 normal, 3 hard. */
@@ -52,7 +56,21 @@ export const DEFAULTS = {
 /** Where a brand new world starts: early May. By then the highest hills are green too, and winter is far off. */
 export const START_YEAR = 0.7;
 
+/** What counts right now. */
 export const config = { ...DEFAULTS };
+/** What the players chose. In a world that plays like normal Minecraft, most of it has to wait. */
+export const chosen = { ...DEFAULTS };
+/** Without anything that hurts people, breaks things or changes a rule of the game. */
+const CALM = { winterSurvival: 0, droughtLightningPerSummer: 0 };
+for (const k of ["stoneAge", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke"]) CALM[k] = false;
+
+export function change(changes) {
+  const was = chosen.normal;
+  Object.assign(chosen, changes);
+  if (was || chosen.normal) Object.assign(config, chosen, chosen.normal ? CALM : {});
+  else Object.assign(config, changes);
+  world.setDynamicProperty("config", JSON.stringify(chosen));
+}
 
 export const FARTHEST = 12;
 export const reach = (chunks) => Math.min(FARTHEST, Math.max(1, Math.round(chunks) || DEFAULTS.radius));
@@ -64,15 +82,12 @@ export const toughness = (n) => Math.min(3, Math.max(0, Number.isFinite(n) ? Mat
 
 export function loadConfig() {
   try {
-    Object.assign(config, JSON.parse(world.getDynamicProperty("config") ?? "{}"));
+    Object.assign(chosen, DEFAULTS, JSON.parse(world.getDynamicProperty("config") ?? "{}"));
   } catch (e) {
     console.warn("Living Seasons: could not read the settings, using defaults");
   }
-  config.radius = reach(config.radius);
-  config.view = sight(config.view);
-  config.winterSurvival = toughness(config.winterSurvival);
-}
-
-export function saveConfig() {
-  world.setDynamicProperty("config", JSON.stringify(config));
+  chosen.radius = reach(chosen.radius);
+  chosen.view = sight(chosen.view);
+  chosen.winterSurvival = toughness(chosen.winterSurvival);
+  Object.assign(config, chosen, chosen.normal ? CALM : {});
 }

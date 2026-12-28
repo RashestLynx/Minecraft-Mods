@@ -79,6 +79,8 @@ public class WorkersTest {
 			int grows = 0;
 			String ground = "";
 			for (int x = 3; x <= 5; x++) for (int z = 3; z <= 5; z++) {
+				// Tests share one sky: another one may just have made it snow.
+				if (level.getBlockState(o.offset(x, 0, z)).is(Blocks.SNOW)) level.setBlockAndUpdate(o.offset(x, 0, z), Blocks.AIR.defaultBlockState());
 				if (level.getBlockState(o.offset(x, 0, z)).getBlock() instanceof CropBlock) grows++;
 				else ground += level.getBlockState(o.offset(x, -1, z)) + " under " + level.getBlockState(o.offset(x, 0, z)) + ", ";
 			}
@@ -123,20 +125,49 @@ public class WorkersTest {
 		});
 	}
 
+	@GameTest(maxTicks = 1200)
+	public void thePocket(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos o = floor(level, 6608);
+		Container c = chest(level, o.offset(-3, 0, 0));
+		Worker w = hire(level, o, Job.FARMER, 0);
+		for (int i = 0; i < 17; i++) w.pocket().setItem(i, new ItemStack(Items.DIAMOND, 64));
+		w.pocket().setItem(17, new ItemStack(Items.COBBLESTONE, 5));
+		w.bag().setItem(0, new ItemStack(Items.GOLD_INGOT, 7));
+		long all = w.covers();
+		helper.assertTrue(all == 17L * 64 * 5 * Worker.DAY, Component.literal("covers " + all));
+		// It keeps all of it over a restart.
+		var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess());
+		w.saveWithoutId(out);
+		Worker again = Workers.WORKER.create(level, EntitySpawnReason.COMMAND);
+		again.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess(), out.buildResult()));
+		helper.assertTrue(again.covers() == all && count(again.pocket(), Items.COBBLESTONE) == 5 && count(again.bag(), Items.GOLD_INGOT) == 7, Component.literal("after a restart " + again.pocket() + again.bag()));
+		boolean[] next = {false};
+		helper.succeedWhen(() -> {
+			String seen = count(w.pocket(), Items.DIAMOND) + " diamonds, " + count(w.pocket(), Items.GOLD_INGOT) + " gold, " + count(c, Items.COBBLESTONE) + " stones in the chest, paid " + w.paid();
+			helper.assertTrue(count(c, Items.COBBLESTONE) == 5 && count(w.pocket(), Items.GOLD_INGOT) == 7 && w.bag().isEmpty(), Component.literal(seen));
+			if (!next[0]) {
+				helper.assertTrue(count(w.pocket(), Items.DIAMOND) == 17 * 64 - 1 && w.paid() > 4 * Worker.DAY && w.paid() < 5 * Worker.DAY, Component.literal(seen));
+				next[0] = true;
+				w.hire(Job.FARMER, o, 3);
+			}
+			helper.assertTrue(count(w.pocket(), Items.DIAMOND) == 17 * 64 - 2 && w.paid() > 4 * Worker.DAY, Component.literal(seen));
+			System.out.println("[claim ok]   a pocket full of pay, one at a time, and what is no pay goes to the chest  (" + seen + ")");
+		});
+	}
+
 	@GameTest
 	public void theDeal(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos o = helper.absolutePos(new BlockPos(2, 2, 2));
 		var player = helper.makeMockPlayer(GameType.SURVIVAL);
 		Worker w = hire(level, o, Job.COOK, 0);
-		int[] days = {0};
-		var pays = java.util.Map.of(Items.GOLD_INGOT, 1, Items.EMERALD, 2, Items.DIAMOND, 5);
-		pays.forEach((item, n) -> {
-			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item, 3));
-			w.interact(player, InteractionHand.MAIN_HAND);
-			days[0] += n;
-			helper.assertTrue(w.paid() == days[0] * Worker.DAY && player.getMainHandItem().getCount() == 2, Component.literal(item + " " + w.paid()));
-		});
+		w.pocket().addItem(new ItemStack(Items.GOLD_INGOT, 2));
+		w.pocket().addItem(new ItemStack(Items.EMERALD, 3));
+		w.pocket().addItem(new ItemStack(Items.DIAMOND, 4));
+		helper.assertTrue(w.covers() == 28L * Worker.DAY, Component.literal("covers " + w.covers()));
+		w.pocket().clearContent();
+		w.hire(Job.COOK, o, 8 * Worker.DAY);
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		player.setShiftKeyDown(true);
 		w.interact(player, InteractionHand.MAIN_HAND);
@@ -152,7 +183,7 @@ public class WorkersTest {
 		Workers.offer(v);
 		Workers.offer(v);
 		helper.assertTrue(v.getOffers().stream().filter(x -> x.getResult().is(Workers.EGGS.get(Job.BREEDER)) && x.getCostA().is(Items.EMERALD) && x.getCostA().getCount() == 16).count() == 1, Component.literal("one offer"));
-		System.out.println("[claim ok]   gold 1 day, emerald 2, diamond 5; the egg keeps the pay; a shepherd sells one");
+		System.out.println("[claim ok]   gold 1 day, emerald 2, diamond 5, any number at once; the egg keeps the pay; a shepherd sells one");
 		helper.succeed();
 	}
 }

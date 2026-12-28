@@ -72,7 +72,7 @@ export function text(p, me) {
   const done = clamp(Math.ceil(days / 10.3), 1, 9);
   // The game does not tint these signs, so each season has one of its own color.
   const bar = FULL[season].repeat(done) + EMPTY.repeat(9 - done);
-  const minutes = Math.floor((((world.getTimeOfDay() + 6000) % 24000) * 6) / 1000) * 10, time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
+  const minutes = Math.floor((((world.getTimeOfDay() + 6000) % 24000) * 60) / 1000), time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
   return `${COLORS[season]}${["Spring", "Summer", "Fall", "Winter"][season]} §7day ${days}\n${line} §f${String.fromCharCode(ARROWS + windFor(p))}\n${bar}\n${coming(clock)}\n§f${time}  §7${clock.date()}${flames(p)}§r${String.fromCharCode(MONTH + month)}${MARK}`;
 }
 

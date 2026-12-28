@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:plant_fiber",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_plant_fiber",
+      "minecraft:display_name": {
+        "value": "item.ls:plant_fiber"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

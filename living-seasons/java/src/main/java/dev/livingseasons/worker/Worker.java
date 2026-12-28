@@ -18,11 +18,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
@@ -39,6 +42,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,8 +82,6 @@ public class Worker extends PathfinderMob {
 	public static final int DAY = 24000;
 	/** How far from home it works, up and down, and how far off its chest and stove may be. */
 	private static final int AROUND = 12, TALL = 4, NEAR = 10;
-	/** Nobody can pay for longer than this ahead. */
-	private static final int MOST = 100 * DAY;
 	/** Where it stops bringing up more of one kind. */
 	private static final int FULL_PEN = 16;
 	/** Ticks until it takes the shortest way over a fence, and until it tries something again that did not work. */
@@ -87,7 +89,29 @@ public class Worker extends PathfinderMob {
 
 	private static final EntityDataAccessor<Integer> JOB = SynchedEntityData.defineId(Worker.class, EntityDataSerializers.INT);
 
+	/** What it carries for its work: the last row of its window. */
 	private final SimpleContainer bag = new SimpleContainer(9);
+	/** Its pay, as much as fits: the rows above. */
+	private final SimpleContainer pocket = new SimpleContainer(18) {
+		@Override
+		public boolean stillValid(Player p) {
+			return isAlive() && !isRemoved() && p.distanceToSqr(Worker.this) < 64;
+		}
+
+		@Override
+		public void startOpen(ContainerUser user) {
+			had = covers();
+		}
+
+		@Override
+		public void stopOpen(ContainerUser user) {
+			if (isAlive() && !isRemoved() && user.getLivingEntity() instanceof Player p) closed(p);
+		}
+	};
+	private final Container pockets = new CompoundContainer(pocket, bag);
+	/** Who looks into its pockets, and what it was paid for before that. */
+	private @Nullable Player guest;
+	private long had;
 	private BlockPos home = BlockPos.ZERO;
 	private int paid;
 	/** What the cook has in its bag belongs into the stove, not into the chest. */
@@ -154,6 +178,10 @@ public class Worker extends PathfinderMob {
 		return bag;
 	}
 
+	public SimpleContainer pocket() {
+		return pocket;
+	}
+
 	// ---------------------------------------------------------------- pay
 
 	/** Ticks of work one of these buys. */
@@ -174,28 +202,61 @@ public class Worker extends PathfinderMob {
 			discard();
 			return InteractionResult.SUCCESS;
 		}
-		int worth = worth(held);
-		if (worth > 0 && paid + worth > MOST) {
-			tell(player, "enough");
-			return InteractionResult.SUCCESS;
-		}
-		if (worth > 0) {
-			paid += worth;
-			held.consume(1, player);
-			playSound(SoundEvents.VILLAGER_YES, 1, getVoicePitch());
-			((ServerLevel) level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.5, getZ(), 8, 0.4, 0.5, 0.4, 0);
-			player.displayClientMessage(Component.translatable("living_seasons.worker.thanks", days()), true);
-			return InteractionResult.SUCCESS;
-		}
-		playSound(paid > 0 ? SoundEvents.VILLAGER_AMBIENT : SoundEvents.VILLAGER_NO, 1, getVoicePitch());
-		if (paid <= 0) tell(player, "unpaid");
-		else player.displayClientMessage(Component.translatable("living_seasons.worker.status", days(), Component.translatable("living_seasons.worker." + note)), false);
+		if (player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.threeRows(id, inventory, pockets), getDisplayName())).isPresent()) guest = player;
 		return InteractionResult.SUCCESS;
 	}
 
-	private String days() {
-		double d = Math.max(0.1, Math.round(paid * 10.0 / DAY) / 10.0);
-		return d == Math.rint(d) ? String.valueOf((int) d) : String.valueOf(d);
+	/** Somebody looks into its pockets. It stands still for that, and takes nothing until they are done. */
+	private boolean visited() {
+		if (guest != null && !(guest.containerMenu instanceof ChestMenu m && m.getContainer() == pockets && !guest.isRemoved())) guest = null;
+		return guest != null;
+	}
+
+	private void closed(Player p) {
+		guest = null;
+		tidy();
+		long has = covers();
+		playSound(has > had ? SoundEvents.VILLAGER_YES : has > 0 ? SoundEvents.VILLAGER_AMBIENT : SoundEvents.VILLAGER_NO, 1, getVoicePitch());
+		if (has > had) ((ServerLevel) level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.5, getZ(), 8, 0.4, 0.5, 0.4, 0);
+		if (has <= 0) tell(p, "unpaid");
+		else p.displayClientMessage(Component.translatable("living_seasons.worker.status", days(has), Component.translatable("living_seasons.worker." + note)), false);
+	}
+
+	/** How long it works for all it has: what it has taken already and what is still in its pocket. */
+	public long covers() {
+		long n = paid;
+		for (ItemStack s : pocket.getItems()) n += (long) worth(s) * s.getCount();
+		return n;
+	}
+
+	/** It takes one more out of its pocket. Whether there was one. */
+	private boolean payday() {
+		for (int i = 0; i < pocket.getContainerSize(); i++) {
+			int worth = worth(pocket.getItem(i));
+			if (worth == 0) continue;
+			paid += worth;
+			pocket.removeItem(i, 1);
+			return true;
+		}
+		return false;
+	}
+
+	/** Pay that lies among its work goes up to the rest, and what is no pay down to where it can work with it. */
+	private void tidy() {
+		if (!loading) shift(pocket, bag, false);
+		shift(bag, pocket, true);
+	}
+
+	private static void shift(SimpleContainer from, SimpleContainer to, boolean pay) {
+		for (int i = 0; i < from.getContainerSize(); i++) {
+			ItemStack s = from.getItem(i);
+			if (!s.isEmpty() && worth(s) > 0 == pay) from.setItem(i, to.addItem(s));
+		}
+	}
+
+	private static String days(long ticks) {
+		double d = Math.max(0.1, Math.round(ticks * 10.0 / DAY) / 10.0);
+		return d == Math.rint(d) ? String.valueOf((long) d) : String.valueOf(d);
 	}
 
 	private static void tell(Player p, String what) {
@@ -205,7 +266,11 @@ public class Worker extends PathfinderMob {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		if (paid <= 0 || --paid > 0) return;
+		if (visited()) {
+			getNavigation().stop();
+			return;
+		}
+		if (paid <= 0 && !payday() || --paid > 0 || payday()) return;
 		for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 48 * 48) p.displayClientMessage(Component.translatable("living_seasons.worker.over", getDisplayName()), false);
 	}
 
@@ -229,7 +294,9 @@ public class Worker extends PathfinderMob {
 	}
 
 	private void empty() {
-		if (level() instanceof ServerLevel level) bag.removeAllItems().forEach(s -> spawnAtLocation(level, s));
+		if (!(level() instanceof ServerLevel level)) return;
+		bag.removeAllItems().forEach(s -> spawnAtLocation(level, s));
+		pocket.removeAllItems().forEach(s -> spawnAtLocation(level, s));
 	}
 
 	@Override
@@ -272,6 +339,7 @@ public class Worker extends PathfinderMob {
 		out.putInt("paid", paid);
 		out.putBoolean("loading", loading);
 		bag.storeAsItemList(out.list("bag", ItemStack.CODEC));
+		pocket.storeAsItemList(out.list("pay", ItemStack.CODEC));
 	}
 
 	@Override
@@ -280,6 +348,7 @@ public class Worker extends PathfinderMob {
 		hire(Job.of(in.getStringOr("job", "farmer")), BlockPos.of(in.getLongOr("work", blockPosition().asLong())), in.getIntOr("paid", 0));
 		loading = in.getBooleanOr("loading", false);
 		bag.fromItemList(in.listOrEmpty("bag", ItemStack.CODEC));
+		pocket.fromItemList(in.listOrEmpty("pay", ItemStack.CODEC));
 	}
 
 	// ---------------------------------------------------------------- work
@@ -298,7 +367,7 @@ public class Worker extends PathfinderMob {
 
 		@Override
 		public boolean canUse() {
-			if (paid <= 0 || --wait > 0) return false;
+			if (paid <= 0 || visited() || --wait > 0) return false;
 			task = find();
 			// Goals are looked at every other tick.
 			if (task == null) wait = 30;
@@ -307,7 +376,7 @@ public class Worker extends PathfinderMob {
 
 		@Override
 		public boolean canContinueToUse() {
-			return task != null && paid > 0;
+			return task != null && paid > 0 && !visited();
 		}
 
 		@Override
@@ -364,6 +433,7 @@ public class Worker extends PathfinderMob {
 
 	private @Nullable Task find() {
 		if (skip.size() > 200) skip.clear();
+		tidy();
 		ServerLevel level = (ServerLevel) level();
 		BlockEntity chest = nearest(level, Worker::holds);
 		if (chest == null) return idle("no_chest");
@@ -468,7 +538,7 @@ public class Worker extends PathfinderMob {
 
 	/** Nothing is sown into frozen ground. */
 	private static boolean frozen(Level level, BlockPos p) {
-		return level.dimension() == Level.OVERWORLD && SeasonClock.current.dormant(p.getY()) && Seasonal.is(level.getBiome(p).value());
+		return !dev.livingseasons.SeasonConfig.INSTANCE.normal && level.dimension() == Level.OVERWORLD && SeasonClock.current.dormant(p.getY()) && Seasonal.is(level.getBiome(p).value());
 	}
 
 	private static boolean ripe(Level level, BlockPos p, BlockState s) {

@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/bronze",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "living_seasons.ages.iron"
+    },
+    "description": {
+      "translate": "living_seasons.ages.iron.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

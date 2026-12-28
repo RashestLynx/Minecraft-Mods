@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/fire",
+  "display": {
+    "icon": {
+      "id": "living_seasons:bronze_ingot"
+    },
+    "title": {
+      "translate": "living_seasons.ages.bronze"
+    },
+    "description": {
+      "translate": "living_seasons.ages.bronze.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/axe",
+  "display": {
+    "icon": {
+      "id": "living_seasons:hide"
+    },
+    "title": {
+      "translate": "living_seasons.ages.hides"
+    },
+    "description": {
+      "translate": "living_seasons.ages.hides.goal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

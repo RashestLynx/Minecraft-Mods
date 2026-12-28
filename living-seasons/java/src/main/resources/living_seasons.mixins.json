@@ -11,6 +11,8 @@
     "SnowballMixin",
     "ServerExplosionMixin",
     "PlayerMixin",
+    "PlayerDigMixin",
+    "CampfireBlockMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
     "CompoundContainerAccessor"

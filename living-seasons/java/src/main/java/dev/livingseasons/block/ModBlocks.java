@@ -47,8 +47,9 @@ public class ModBlocks {
 		.lightLevel(s -> s.getValue(ColdBoxBlock.OPEN) ? 8 : 0).pushReaction(PushReaction.BLOCK);
 	public static final Block FRIDGE = register("fridge", FridgeBlock::new, COLD);
 	public static final Block FREEZER = register("freezer", FreezerBlock::new, COLD);
+	public static final Block STORAGE_POT = register("storage_pot", PotBlock::new, Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.25F, 3).sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.BLOCK));
 	public static final BlockEntityType<ColdBoxEntity> COLD_BOX = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("cold_box"),
-		FabricBlockEntityTypeBuilder.create(ColdBoxEntity::new, FRIDGE, FREEZER).build());
+		FabricBlockEntityTypeBuilder.create(ColdBoxEntity::new, FRIDGE, FREEZER, STORAGE_POT).build());
 
 	public static final Block HEATER = register("heater", HeaterBlock::new, Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2.5F, 6).sound(SoundType.IRON).noOcclusion()
 		.lightLevel(s -> s.getValue(HeaterBlock.LIT) ? 14 : 0).pushReaction(PushReaction.BLOCK));
@@ -80,10 +81,12 @@ public class ModBlocks {
 		Items.registerBlock(DUNE_SAND);
 		Items.registerBlock(FRIDGE);
 		Items.registerBlock(FREEZER);
+		Items.registerBlock(STORAGE_POT);
 		Items.registerBlock(HEATER);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> {
 			e.accept(FRIDGE);
 			e.accept(FREEZER);
+			e.accept(STORAGE_POT);
 			e.accept(HEATER);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(e -> {

@@ -1,0 +1,360 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:drying_rack",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "ls:hung": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ls:done": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ls.drying_rack",
+        "bone_visibility": {
+          "meat1": false,
+          "meat2": false,
+          "meat3": false
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_rack_wood",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "ls_rack_wood",
+          "render_method": "opaque"
+        },
+        "meat": {
+          "texture": "ls_rack_raw",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:drying_rack.name",
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -3
+        ],
+        "size": [
+          16,
+          16,
+          6
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -3
+        ],
+        "size": [
+          16,
+          16,
+          6
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.8
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:map_color": "#85613a",
+      "ls:drying_rack": {},
+      "minecraft:tick": {
+        "interval_range": [
+          100,
+          100
+        ],
+        "looping": true
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:hung') == 0 && q.block_state('ls:done') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": false,
+              "meat2": false,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_raw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 0 && q.block_state('ls:done') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": false,
+              "meat2": false,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_dry",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 1 && q.block_state('ls:done') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": false,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_raw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 1 && q.block_state('ls:done') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": false,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_dry",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 2 && q.block_state('ls:done') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": true,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_raw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 2 && q.block_state('ls:done') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": true,
+              "meat3": false
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_dry",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 3 && q.block_state('ls:done') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": true,
+              "meat3": true
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_raw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:hung') == 3 && q.block_state('ls:done') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.ls.drying_rack",
+            "bone_visibility": {
+              "meat1": true,
+              "meat2": true,
+              "meat3": true
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "wood": {
+              "texture": "ls_rack_wood",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "ls_rack_dry",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

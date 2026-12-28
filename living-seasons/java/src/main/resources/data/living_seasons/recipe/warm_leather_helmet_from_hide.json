@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "living_seasons:hide"
+  },
+  "pattern": [
+    "HHH",
+    "H H"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:warm_leather_helmet"
+  }
+}

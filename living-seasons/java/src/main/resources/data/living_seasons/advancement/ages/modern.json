@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/electric",
+  "display": {
+    "icon": {
+      "id": "living_seasons:phone"
+    },
+    "title": {
+      "translate": "living_seasons.ages.modern"
+    },
+    "description": {
+      "translate": "living_seasons.ages.modern.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

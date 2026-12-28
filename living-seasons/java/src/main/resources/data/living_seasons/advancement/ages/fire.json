@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/axe",
+  "display": {
+    "icon": {
+      "id": "living_seasons:fire_drill"
+    },
+    "title": {
+      "translate": "living_seasons.ages.fire"
+    },
+    "description": {
+      "translate": "living_seasons.ages.fire.goal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

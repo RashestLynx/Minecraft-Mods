@@ -9,13 +9,13 @@
     ],
     "unlock": [
       {
-        "item": "minecraft:iron_ingot"
+        "item": "ls:battery"
       }
     ],
     "pattern": [
       "IGI",
       "IKI",
-      "IRI"
+      "IBI"
     ],
     "key": {
       "I": {
@@ -27,8 +27,8 @@
       "K": {
         "item": "minecraft:compass"
       },
-      "R": {
-        "item": "minecraft:redstone"
+      "B": {
+        "item": "ls:battery"
       }
     },
     "result": {
