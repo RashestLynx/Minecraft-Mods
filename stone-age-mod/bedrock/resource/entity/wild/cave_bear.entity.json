@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:cave_bear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_cave_bear"
+      },
+      "geometry": {
+        "default": "geometry.ls.cave_bear"
+      },
+      "animations": {
+        "walk": "animation.ls.beast.walk",
+        "look": "animation.common.look_at_target",
+        "crouch": "animation.ls.beast.crouch"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ],
+      "spawn_egg": {
+        "texture": "ls_cave_bear_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

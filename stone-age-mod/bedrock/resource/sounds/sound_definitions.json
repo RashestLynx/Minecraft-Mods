@@ -137,6 +137,27 @@
           "is3D": true
         }
       ]
+    },
+    "ls.beast.howl": {
+      "category": "hostile",
+      "max_distance": 64,
+      "sounds": [
+        "sounds/beasts/beast_howl"
+      ]
+    },
+    "ls.beast.roar": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_roar"
+      ]
+    },
+    "ls.beast.whisper": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_whisper"
+      ]
     }
   }
 }

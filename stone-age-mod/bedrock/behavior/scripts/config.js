@@ -28,6 +28,10 @@ export const DEFAULTS = {
   hotAir: true,
   /** A campfire fills a room with smoke that has no way out. */
   smoke: true,
+  /** Dire wolves, sabertooths and cave bears. */
+  predators: true,
+  /** More of them after dark, and night stalkers. */
+  darkNights: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
   /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
@@ -64,7 +68,7 @@ export const START_YEAR = 0.7;
 export const config = { ...DEFAULTS };
 /** What was chosen, which waits while the world is played as the Stone Age. */
 export const chosen = { ...DEFAULTS };
-const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke"];
+const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "predators", "darkNights"];
 /** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 /** The Stone Age. */
@@ -101,6 +105,8 @@ export function loadConfig() {
   try {
     const { normal, ...saved } = JSON.parse(world.getDynamicProperty("config") ?? "{}");
     Object.assign(chosen, DEFAULTS, saved);
+    // What was chosen before there were animals that hunt says nothing about them. They do not come unasked.
+    if (saved.mode && !("predators" in saved)) chosen.predators = chosen.darkNights = false;
     // From the first version with ages. A world from before that keeps everything the way it was set.
     if (!saved.mode && (normal || saved.stoneAge)) Object.assign(chosen, CALM, { mode: normal ? "normal" : "stone" });
   } catch (e) {

@@ -14,7 +14,7 @@ const GRASS = new Set(["minecraft:short_grass", "minecraft:tall_grass", "minecra
 const LEAVES = /^minecraft:.*leaves(_flowered)?$|^ls:leaves$/;
 const EARTH = /^minecraft:(dirt|grass_block|coarse_dirt|podzol|rooted_dirt|mud)$|^ls:(dry_grass|frozen_ground)$/;
 const ROCK = /^minecraft:(stone|cobblestone|mossy_cobblestone|cobbled_deepslate|deepslate|granite|diorite|andesite|tuff|sandstone|red_sandstone)$/;
-const FURRY = new Set(["minecraft:cow", "minecraft:mooshroom", "minecraft:pig", "minecraft:sheep", "minecraft:goat", "deermod:deer", "deermod:reindeer"]);
+const FURRY = new Set(["minecraft:cow", "minecraft:mooshroom", "minecraft:pig", "minecraft:sheep", "minecraft:goat", "deermod:deer", "deermod:reindeer", "ls:dire_wolf", "ls:sabertooth", "ls:cave_bear"]);
 const KNIFE = "ls:flint_knife", AXE = "ls:flint_axe", DRILL = "ls:fire_drill", FIBER = "ls:plant_fiber", CAMPFIRE = /^minecraft:(soul_)?campfire$/;
 
 const IRON = /^minecraft:((deepslate_)?iron_ore|raw_iron_block)$/, SOFT = /^minecraft:(wooden|stone|golden|copper)_pickaxe$/;
@@ -216,7 +216,7 @@ export function placed(player, block) {
 }
 
 const RACK = "ls:drying_rack", HUNG = "ls:hung", DONE = "ls:done";
-const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "minecraft:cod", "minecraft:salmon", "deermod:venison"]);
+const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "minecraft:cod", "minecraft:salmon", "deermod:venison", "ls:game_meat"]);
 /** Ticks until meat is dry, seven and a half minutes, and how often a rack looks. */
 export const TAKES = 9000;
 const STEP = 100;

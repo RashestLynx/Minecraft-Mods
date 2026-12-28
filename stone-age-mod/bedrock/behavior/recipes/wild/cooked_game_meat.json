@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:cooked_game_meat"
+    },
+    "unlock": [
+      {
+        "item": "ls:game_meat"
+      }
+    ],
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "ls:game_meat",
+    "output": "ls:cooked_game_meat"
+  }
+}

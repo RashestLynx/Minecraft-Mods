@@ -33,6 +33,73 @@
           },
           "ambient": "mob.horse.breathe"
         }
+      },
+      "ls:dire_wolf": {
+        "volume": 1,
+        "pitch": [
+          0.6,
+          0.7
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "mob.wolf.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:sabertooth": {
+        "volume": 1,
+        "pitch": [
+          0.45,
+          0.55
+        ],
+        "events": {
+          "hurt": "mob.cat.hit",
+          "death": "mob.cat.hit",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:cave_bear": {
+        "volume": 1,
+        "pitch": [
+          0.7,
+          0.8
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "mob.polarbear.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:night_stalker": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.65
+        ],
+        "events": {
+          "ambient": "ls.beast.whisper",
+          "hurt": "mob.phantom.hurt",
+          "death": "mob.phantom.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
       }
     }
   }

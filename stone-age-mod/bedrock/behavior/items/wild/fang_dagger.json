@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:fang_dagger",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_fang_dagger",
+      "minecraft:display_name": {
+        "value": "item.ls:fang_dagger"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_tool",
+          "minecraft:is_sword"
+        ]
+      },
+      "minecraft:durability": {
+        "max_durability": 160
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "ls:fang"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:damage": {
+        "value": 5
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 5
+      }
+    }
+  }
+}

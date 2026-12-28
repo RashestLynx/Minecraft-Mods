@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:sabertooth",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/ls_sabertooth"
+      },
+      "geometry": {
+        "default": "geometry.ls.sabertooth"
+      },
+      "animations": {
+        "walk": "animation.ls.beast.walk",
+        "look": "animation.common.look_at_target",
+        "crouch": "animation.ls.beast.crouch"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look",
+          {
+            "crouch": "query.property('ls:stalking')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ],
+      "spawn_egg": {
+        "texture": "ls_sabertooth_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

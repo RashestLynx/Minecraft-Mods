@@ -16,9 +16,9 @@ const SPOILED = "ls:spoiled_food";
 /** Minecraft days each food keeps. What is not here keeps for good. */
 const DAYS = new Map();
 const keeps = (days, names) => names.split(" ").forEach((n) => DAYS.set(n.includes(":") ? n : "minecraft:" + n, days));
-keeps(3, "beef porkchop chicken mutton rabbit cod salmon tropical_fish pufferfish deermod:venison");
+keeps(3, "beef porkchop chicken mutton rabbit cod salmon tropical_fish pufferfish deermod:venison ls:game_meat");
 keeps(5, "sweet_berries glow_berries melon_slice mushroom_stew beetroot_soup rabbit_stew suspicious_stew");
-keeps(8, "cooked_beef cooked_porkchop cooked_chicken cooked_mutton cooked_rabbit cooked_cod cooked_salmon deermod:cooked_venison");
+keeps(8, "cooked_beef cooked_porkchop cooked_chicken cooked_mutton cooked_rabbit cooked_cod cooked_salmon deermod:cooked_venison ls:cooked_game_meat");
 // The dishes of the stove.
 for (const [dish] of MEALS) DAYS.set(dish, 8);
 keeps(10, "bread baked_potato pumpkin_pie");

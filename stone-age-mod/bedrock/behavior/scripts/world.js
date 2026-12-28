@@ -548,6 +548,15 @@ export function reminder(name) {
   return typeof s === "string" ? JSON.parse(s) : undefined;
 }
 
+/** Whether anything here gives off light. */
+export function lights(x0, y0, z0, x1, y1, z1) {
+  try {
+    return dim.containsBlock(new BlockVolume({ x: x0, y: y0, z: z0 }, { x: x1, y: y1, z: z1 }), { includeTypes: lightTypes }, true);
+  } catch (e) {
+    return false;
+  }
+}
+
 const HOT = ["fire", "soul_fire", "lava", "flowing_lava", "lit_furnace", "lit_smoker", "lit_blast_furnace"].map((n) => "minecraft:" + n);
 const CAMPFIRES = ["minecraft:campfire", "minecraft:soul_campfire"];
 /** Is there anything here to warm your hands at? */

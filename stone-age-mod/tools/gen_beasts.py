@@ -58,7 +58,7 @@ COLORS = {
 # On a person: the body reaches from y=0 at the neck to 12, and the back is z=2.
 WORN = (64, 32, [('pack', None, (0, 0, 0), (0, 0, 0), [('bag', -4, 1, 2.1, 8, 10, 4), ('pocket', -3, 6, 6.1, 6, 4, 1), ('roll', -5, -1.5, 2.6, 10, 3, 3), ('strap', -3.5, -0.1, -2.6, 1, 10, 5), ('strap', 2.5, -0.1, -2.6, 1, 10, 5)])])
 # Where the neck of its owner is from the seat it rides on.
-SEAT = (0, 0, 0)
+SEAT = (-6.4, 0, -1.6)
 GLOWS = ('dire_wolf', 'sabertooth', 'night_stalker')
 
 def size(b): return tuple(math.ceil(v) for v in b[4:7])
@@ -441,6 +441,8 @@ def bedrock_data():
     write(RP/'animations/ls_beasts.animation.json', {'format_version': '1.8.0', 'animations': {
         'animation.ls.beast.walk': {'loop': True, 'bones': {'right_hind_leg': {'rotation': swing(0)}, 'left_hind_leg': {'rotation': swing(180)}, 'right_front_leg': {'rotation': swing(180)}, 'left_front_leg': {'rotation': swing(0)},
             'tail': {'rotation': ['math.sin(query.life_time * 90) * 6', 'math.sin(query.life_time * 130) * 10', 0]}}},
+        # The game turns a rider along with what it rides, but only 85 degrees, and past 50 a fifth less. This adds what is missing.
+        'animation.ls.backpack.worn': {'loop': True, 'bones': {'pack': {'rotation': [0, 'variable.missing', 0]}}},
         'animation.ls.beast.crouch': {'loop': True, 'bones': {'body': {'position': [0, -2.5, 0]}, 'head': {'position': [0, -4, 0]}}}}})
     write(RP/'render_controllers/ls_beasts.render_controllers.json', {'format_version': '1.8.0', 'render_controllers': {'controller.render.ls.beast': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default']}}})
     merge(RP/'sounds/sound_definitions.json', lambda d: d['sound_definitions'].update({f'ls.beast.{s}': {'category': 'hostile', 'max_distance': 64 if s == 'howl' else 24, 'sounds': [f'sounds/beasts/beast_{s}']} for s in ('howl', 'roar', 'whisper')}))
@@ -453,11 +455,10 @@ def bedrock_data():
 def bedrock_minds():
     """What the animals do. Tags on people say who has a fire (ls_fire) and who stands in the light (ls_lit); beasts.js sees to them."""
     is_ = lambda what, who='other': {'test': 'is_family', 'subject': who, 'value': what}
-    without = lambda tag: {'test': 'has_tag', 'subject': 'other', 'operator': '!=', 'value': tag}
     def hunts(far, tag=None, deer=False):
-        kinds = [{'filters': {'all_of': [is_('player'), without(tag)]} if tag else is_('player'), 'max_dist': far}]
+        kinds = [{'filters': {'all_of': [is_('player')], 'none_of': [{'test': 'has_tag', 'subject': 'other', 'value': tag}]} if tag else is_('player'), 'max_dist': far, **({'reevaluate_description': True} if tag else {})}]
         if deer: kinds.append({'filters': {'test': 'is_family', 'subject': 'other', 'value': 'deer'}, 'max_dist': 16})
-        return {'minecraft:behavior.nearest_attackable_target': {'priority': 2, 'must_see': True, 'must_see_forget_duration': 6, 'reselect_targets': True, 'within_radius': far, 'entity_types': kinds, **({'reevaluate_description': True} if tag else {})}}
+        return {'minecraft:behavior.nearest_attackable_target': {'priority': 2, 'must_see': True, 'must_see_forget_duration': 6, 'reselect_targets': True, 'within_radius': far, 'entity_types': kinds}}
     def shy(tag, far): return {'minecraft:behavior.avoid_mob_type': {'priority': 1, 'max_dist': far, 'max_flee': 16, 'entity_types': [{'filters': {'all_of': [is_('player'), {'test': 'has_tag', 'subject': 'other', 'value': tag}]}, 'max_dist': far, 'walk_speed_multiplier': 1.3, 'sprint_speed_multiplier': 1.4}]}}
     # health, damage, speed, how far it sees, what keeps it away, hunts deer, width, height, experience
     minds = {'dire_wolf': (20, 3, .32, 20, 'ls_fire', True, .9, 1.15, 6), 'sabertooth': (36, 6, .31, 24, None, True, 1.1, 1.25, 10), 'cave_bear': (60, 9, .26, 8, None, False, 1.5, 1.6, 15), 'night_stalker': (24, 6, .3, 28, 'ls_lit', False, .8, 1.3, 8)}
@@ -510,7 +511,7 @@ def bedrock_minds():
         'minecraft:type_family': {'family': ['inanimate', 'parrot_tame']}, 'minecraft:health': {'value': 20, 'max': 20}, 'minecraft:collision_box': {'width': .01, 'height': .01}, 'minecraft:custom_hit_test': {'hitboxes': [{'width': 0, 'height': 0, 'pivot': [0, 100, 0]}]},
         'minecraft:physics': {'has_gravity': False, 'has_collision': False}, 'minecraft:damage_sensor': {'triggers': [{'cause': 'all', 'deals_damage': 'no'}]}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False},
         'minecraft:fire_immune': {}, 'minecraft:persistent': {}, 'minecraft:breathable': {'breathes_water': True}}}})
-    write(RP/'entity/wild/backpack_worn.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': 'ls:backpack_worn', 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/entity/ls_backpack'}, 'geometry': {'default': 'geometry.ls.backpack'}, 'render_controllers': ['controller.render.default']}}})
+    write(RP/'entity/wild/backpack_worn.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': 'ls:backpack_worn', 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/entity/ls_backpack'}, 'geometry': {'default': 'geometry.ls.backpack'}, 'animations': {'worn': 'animation.ls.backpack.worn'}, 'scripts': {'pre_animation': ['variable.off = math.min_angle(query.ride_body_y_rotation - query.body_y_rotation);', 'variable.along = math.clamp(variable.off, -85, 85);', 'variable.missing = variable.off - variable.along + (math.abs(variable.along) > 50 ? 0.2 * variable.along : 0);'], 'animate': ['worn']}, 'render_controllers': ['controller.render.default']}}})
     tw, th, parts = WORN; uv = pack(parts, tw, th)
     write(RP/'models/entity/ls_backpack.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.ls.backpack', 'texture_width': tw, 'texture_height': th, 'visible_bounds_width': 3, 'visible_bounds_height': 3, 'visible_bounds_offset': [0, 0, 0]},
         'bones': [{'name': 'pack', 'pivot': [0, 0, 0], 'cubes': [{'origin': [num(b[1] + SEAT[0]), num(SEAT[1] - b[2] - b[5]), num(b[3] + SEAT[2])], 'size': list(b[4:7]), 'uv': list(uv[(b[0], *size(b))])} for b in parts[0][4]]}]}]})

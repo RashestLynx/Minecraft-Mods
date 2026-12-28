@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:backpack_worn",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_backpack"
+      },
+      "geometry": {
+        "default": "geometry.ls.backpack"
+      },
+      "animations": {
+        "worn": "animation.ls.backpack.worn"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.off = math.min_angle(query.ride_body_y_rotation - query.body_y_rotation);",
+          "variable.along = math.clamp(variable.off, -85, 85);",
+          "variable.missing = variable.off - variable.along + (math.abs(variable.along) > 50 ? 0.2 * variable.along : 0);"
+        ],
+        "animate": [
+          "worn"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

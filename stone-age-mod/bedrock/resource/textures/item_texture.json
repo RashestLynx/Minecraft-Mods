@@ -1030,6 +1030,33 @@
     },
     "ls_gun_handbook": {
       "textures": "textures/items/guns/gun_handbook"
+    },
+    "ls_fang": {
+      "textures": "textures/items/ls_fang"
+    },
+    "ls_fang_dagger": {
+      "textures": "textures/items/ls_fang_dagger"
+    },
+    "ls_game_meat": {
+      "textures": "textures/items/ls_game_meat"
+    },
+    "ls_cooked_game_meat": {
+      "textures": "textures/items/ls_cooked_game_meat"
+    },
+    "ls_backpack": {
+      "textures": "textures/items/ls_backpack"
+    },
+    "ls_dire_wolf_spawn_egg": {
+      "textures": "textures/items/ls_dire_wolf_spawn_egg"
+    },
+    "ls_sabertooth_spawn_egg": {
+      "textures": "textures/items/ls_sabertooth_spawn_egg"
+    },
+    "ls_cave_bear_spawn_egg": {
+      "textures": "textures/items/ls_cave_bear_spawn_egg"
+    },
+    "ls_night_stalker_spawn_egg": {
+      "textures": "textures/items/ls_night_stalker_spawn_egg"
     }
   }
 }

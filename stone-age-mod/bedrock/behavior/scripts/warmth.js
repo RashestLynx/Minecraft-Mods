@@ -43,7 +43,7 @@ export function protection(p) {
   return Math.min(1, w);
 }
 
-function holdsTorch(p) {
+export function holdsTorch(p) {
   const worn = p.getComponent("minecraft:equippable");
   return !!worn && (TORCH.test(worn.getEquipment(EquipmentSlot.Mainhand)?.typeId ?? "") || TORCH.test(worn.getEquipment(EquipmentSlot.Offhand)?.typeId ?? ""));
 }

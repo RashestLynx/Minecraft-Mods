@@ -33,6 +33,7 @@ world before you go back to one. The Stone Age Mod was called Living Seasons the
 
 | Version | Download |
 |---|---|
+| 1.23.0 | [stone-age-mod-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/b4a96d8/stone-age-mod/download/stone-age-mod-bedrock.mcaddon) |
 | 1.22.1 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/6a46ddeb22c5bf8e7bb5cff96b0cc078090a02f0/living-seasons/download/living-seasons-bedrock.mcaddon) |
 | 1.22.0 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/5db2a824cb630888d13da33c2eb48ba9b38c7bb8/download/living-seasons-bedrock.mcaddon) |
 | 1.21.1 | [living-seasons-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/7fd0b817887cb4446fc36e9d8a1adebd9c84a835/download/living-seasons-bedrock.mcaddon) |

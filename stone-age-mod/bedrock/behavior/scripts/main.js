@@ -29,6 +29,8 @@ import * as StoneAge from "./stoneage.js";
 import * as Phone from "./phone.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
+import * as Beasts from "./beasts.js";
+import * as Backpack from "./backpack.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -70,6 +72,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Phone.tick);
   every(StoneAge.tick);
   every(HotAir.tick);
+  every(Beasts.tick);
+  every(Backpack.tick);
   every(() => Smoke.tick(daylight));
   Lab.start();
   every(Lab.tick);
@@ -123,19 +127,27 @@ world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
 world.afterEvents.entityContainerOpened?.subscribe((e) => {
   Fridge.touched(e.openSource?.entity, e.entity);
   Workers.opened(e.openSource?.entity, e.entity);
+  Backpack.opened(e.openSource?.entity, e.entity);
 });
 world.afterEvents.entityContainerClosed?.subscribe((e) => {
   Fridge.left(e.closeSource?.entity, e.entity);
   Workers.closed(e.closeSource?.entity, e.entity);
+  Backpack.closed(e.closeSource?.entity, e.entity);
 });
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Backpack.loaded(entity));
+world.beforeEvents.playerLeave.subscribe(({ player }) => Backpack.leaving(player));
+world.afterEvents.entityHurt.subscribe(Beasts.hurt);
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Fridge.struck(damagingEntity, hitEntity);
   Guns.struck(damagingEntity, hitEntity);
+  Beasts.bit({ damagingEntity, hitEntity });
+  Backpack.struck(damagingEntity, hitEntity);
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
@@ -239,4 +251,5 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Flashlight.used(source, itemStack);
   Phone.used(source, itemStack);
   Lab.used(source, itemStack);
+  Backpack.used(source, itemStack);
 });
