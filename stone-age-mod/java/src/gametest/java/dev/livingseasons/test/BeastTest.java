@@ -185,6 +185,63 @@ public class BeastTest {
 	}
 
 	@GameTest
+	public void hyenasSmellRawMeat(GameTestHelper h) {
+		floor(h);
+		ServerLevel l = h.getLevel();
+		Player p = person(h, 1, 1);
+		Hyena y = put(h, Beasts.HYENA, 1, 1);
+		y.setNoAi(true);
+		p.setPos(y.getX() + 10, y.getY(), y.getZ());
+		check(h, y.dares(p, l), "10 blocks are near enough");
+		p.setPos(y.getX() + 32, y.getY(), y.getZ());
+		check(h, !y.dares(p, l), "32 are too far");
+		p.getInventory().setItem(20, new ItemStack(Items.COOKED_BEEF));
+		check(h, !y.dares(p, l), "cooked meat does not smell");
+		p.getInventory().setItem(21, new ItemStack(Beasts.GAME_MEAT));
+		check(h, y.dares(p, l), "but raw meat does, from 32 blocks away");
+		p.getInventory().setItem(0, new ItemStack(Items.TORCH));
+		p.getInventory().setSelectedSlot(0);
+		check(h, !y.dares(p, l), "a torch keeps it away all the same");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 100)
+	public void aHerdOfMammothsChargesTogether(GameTestHelper h) {
+		floor(h);
+		ServerLevel l = h.getLevel();
+		Mammoth a = put(h, Beasts.MAMMOTH, 2, 2), b = put(h, Beasts.MAMMOTH, 6, 6), calf = put(h, Beasts.MAMMOTH, 6, 2);
+		calf.young();
+		check(h, calf.getMaxHealth() == 30, "a calf is weaker");
+		LivingEntity golem = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 2, 4));
+		h.runAfterDelay(30, () -> {
+			check(h, calf.getBbHeight() < a.getBbHeight() * 0.6, "a calf is small");
+			check(h, a.getTarget() == null && b.getTarget() == null && !a.dares(golem, l), "they mind nobody at first");
+			// Even one that dies at once has the others after its killer.
+			calf.hurtServer(l, l.damageSources().mobAttack(golem), 1000);
+			check(h, !calf.isAlive() && a.getTarget() == golem && b.getTarget() == golem, "who hurts one has the whole herd after them");
+			float before = golem.getHealth();
+			h.runAfterDelay(50, () -> {
+				check(h, golem.getHealth() < before, "and they do hit");
+				h.succeed();
+			});
+		});
+	}
+
+	@GameTest
+	public void hyenasAndMammothsLiveApart(GameTestHelper h) {
+		SeasonConfig c = new SeasonConfig();
+		check(h, seen(h, Biomes.DESERT, false, true, c).equals(Set.of(Beasts.HYENA, Beasts.NIGHT_STALKER)), "hyenas in the desert at night");
+		check(h, !seen(h, Biomes.SAVANNA, false, false, c).contains(Beasts.HYENA) && seen(h, Biomes.SAVANNA, false, true, c).contains(Beasts.HYENA), "and on the savanna, but not by day");
+		check(h, seen(h, Biomes.SNOWY_PLAINS, true, false, c).contains(Beasts.MAMMOTH), "mammoths in the snow");
+		check(h, !seen(h, Biomes.PLAINS, true, false, c).contains(Beasts.MAMMOTH), "and not on the plains, even in winter");
+		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) h.setBlock(x, 1, z, Blocks.SNOW_BLOCK);
+		List<Beast> herd = Beasts.bring(h.getLevel(), Beasts.MAMMOTH, h.absolutePos(new BlockPos(3, 2, 3)), 3);
+		check(h, herd.size() == 3 && herd.get(0).getScale() == 1 && herd.get(2).getScale() == 0.5F, "a herd with a calf");
+		herd.forEach(Beast::discard);
+		h.succeed();
+	}
+
+	@GameTest
 	public void settings(GameTestHelper h) throws IOException {
 		Path file = Files.createTempFile("living_seasons", ".json");
 		Files.writeString(file, "{\"daysPerYear\": 40}");
@@ -207,6 +264,9 @@ public class BeastTest {
 		Set<Item> left = new HashSet<>();
 		for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(6))) left.add(e.getItem().getItem());
 		check(h, left.contains(Beasts.GAME_MEAT) && left.contains(dev.livingseasons.age.StoneAge.HIDE), "bears leave meat and hides, not " + left);
+		Mammoth m = put(h, Beasts.MAMMOTH, 3, 3);
+		m.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(person(h, 1, 1)), 1000);
+		check(h, h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(6)).stream().anyMatch(e -> e.getItem().is(Beasts.TUSK)), "a mammoth leaves a tusk");
 		h.succeed();
 	}
 
@@ -221,6 +281,7 @@ public class BeastTest {
 		check(h, craft(h, 3, 3, f, d, f, d, null, d, d, d, d).is(Backpack.BACKPACK), "a backpack of hides and plant fiber");
 		check(h, craft(h, 3, 3, s, l, s, l, null, l, l, l, l).is(Backpack.BACKPACK), "a backpack of leather and string");
 		check(h, craft(h, 1, 3, Beasts.FANG, f, Items.STICK).is(Beasts.FANG_DAGGER), "a dagger of a fang");
+		check(h, craft(h, 1, 3, Beasts.TUSK, s, Items.STICK).is(Beasts.TUSK_CLUB), "a club of a tusk");
 		h.succeed();
 	}
 

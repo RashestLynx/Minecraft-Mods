@@ -35,7 +35,7 @@ public class BeastClientTest implements FabricClientGameTest {
 				l.setDayTime(6000);
 				l.setWeatherParameters(12000, 0, false, false);
 				for (int x = -12; x <= 12; x++) for (int z = -6; z <= 14; z++) l.setBlockAndUpdate(o.offset(x, -1, z), Blocks.GRASS_BLOCK.defaultBlockState());
-				List<EntityType<? extends Mob>> all = List.of(EntityType.WOLF, Beasts.DIRE_WOLF, Beasts.SABERTOOTH, Beasts.CAVE_BEAR, Beasts.NIGHT_STALKER, EntityType.POLAR_BEAR);
+				List<EntityType<? extends Mob>> all = List.of(Beasts.DIRE_WOLF, Beasts.SABERTOOTH, Beasts.HYENA, Beasts.CAVE_BEAR, Beasts.NIGHT_STALKER, EntityType.POLAR_BEAR);
 				for (int i = 0; i < all.size(); i++) {
 					Mob m = all.get(i).create(l, EntitySpawnReason.COMMAND);
 					m.setNoAi(true);
@@ -44,7 +44,16 @@ public class BeastClientTest implements FabricClientGameTest {
 					m.setYBodyRot(215);
 					l.addFreshEntity(m);
 				}
-				player.teleportTo(l, o.getX() + 0.5, 200, o.getZ() - 2.5, Set.of(), 0, 14, true);
+				for (int i = 0; i < 2; i++) {
+					Mammoth m = Beasts.MAMMOTH.create(l, EntitySpawnReason.COMMAND);
+					m.setNoAi(true);
+					if (i == 1) m.young();
+					m.snapTo(o.getX() + 0.4 - i * 4.8, 200, o.getZ() + 6.5, 235, 0);
+					m.setYHeadRot(215);
+					m.setYBodyRot(235);
+					l.addFreshEntity(m);
+				}
+				player.teleportTo(l, o.getX() + 0.5, 200, o.getZ() - 3, Set.of(), 0, 8, true);
 				var pockets = player.getInventory();
 				ItemStack pack = new ItemStack(Backpack.BACKPACK);
 				Backpack.Contents in = new Backpack.Contents(pack);
@@ -55,6 +64,8 @@ public class BeastClientTest implements FabricClientGameTest {
 				pockets.setItem(2, new ItemStack(Beasts.FANG_DAGGER));
 				pockets.setItem(3, new ItemStack(Beasts.GAME_MEAT, 3));
 				pockets.setItem(4, new ItemStack(Beasts.COOKED_GAME_MEAT, 3));
+				pockets.setItem(5, new ItemStack(Beasts.TUSK, 2));
+				pockets.setItem(6, new ItemStack(Beasts.TUSK_CLUB));
 			});
 			context.runOnClient(mc -> mc.options.hideGui = true);
 			context.waitTicks(160);

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tusk_club"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:tusk"
+      }
+    ],
+    "pattern": [
+      "T",
+      "F",
+      "/"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:tusk"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:tusk_club",
+      "count": 1
+    }
+  }
+}

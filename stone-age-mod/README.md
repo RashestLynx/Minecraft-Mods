@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.21.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.22.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.24.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.25.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.21.0** | **1.24.0** | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots |
+| **1.22.0** | **1.25.0** | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
+| 1.21.0 | 1.24.0 | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots |
 | 1.20.0 | 1.23.0 | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
 | 1.19.0 | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
@@ -79,7 +80,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
-| **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, and night stalkers that only come out in the dark |
+| **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, hyenas, herds of mammoths, and night stalkers that only come out in the dark |
 | **[Backpack](#backpack)** | Wear it on your back for 27 more slots |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
@@ -732,7 +733,7 @@ The names in the game are those of the Deer Mod, so on Bedrock the animals alrea
 
 ## Dangerous animals
 
-![A dire wolf, a sabertooth, a cave bear and a night stalker](docs/beasts.jpg)
+![A dire wolf, a sabertooth, a hyena, a cave bear and a night stalker, with a mammoth and its calf behind them](docs/beasts.jpg)
 
 | | Where | How it hunts | What helps |
 |---|---|---|---|
@@ -740,11 +741,14 @@ The names in the game are those of the Deer Mod, so on Bedrock the animals alrea
 | **Sabertooth** | Plains, savanna, snow | Creeps up without a sound, then leaps. The leap hurts most | Fire does not scare it. Look around you |
 | **Cave bear** | Forests, mountains, dark caves | Leaves you alone until you come within 8 blocks, 12 at night | Keep your distance. It is slow to start and hits very hard |
 | **Night stalker** | Anywhere, only at night | Black, with glowing eyes. Its bite makes everything go dark | It never steps into the light, and is gone by morning |
+| **Cave hyena** | Deserts, savanna, badlands, only at night | In groups of 2 to 4. Smells raw meat in your pockets from 40 blocks away | Cook your meat or put it in your backpack. Fire keeps it away |
+| **Woolly mammoth** | Snow, day and night | Leaves you alone until you hurt one. Then the whole herd charges and throws you far | Keep your hands off them, above all off the calf. They calm down after half a minute |
 
 - **At night** more animals are out, they notice you from farther away, and wolves come in bigger numbers. Your very first night is a gentle one.
 - **In winter** they are hungry and come closer.
 - One that you hurt is furious for a few seconds and does not mind fire.
 - They leave **fangs**, hide and **game meat** to cook. A fang, plant fiber or string and a stick, one above the other, make a **Fang Dagger**, which hits fast.
+- A mammoth leaves a lot of hide and meat, and a **tusk** or two. A tusk, plant fiber or string and a stick make a **Tusk Club**: slow on Java, but it hits hard.
 
 Turn them off with **Dangerous animals** and **Dangerous nights** in the settings, in a world on [Normal](#stone-age-or-normal). None come on Peaceful.
 
@@ -968,7 +972,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
-| Dangerous animals | On | [Dire wolves, sabertooths and cave bears](#dangerous-animals) |
+| Dangerous animals | On | [Dire wolves, sabertooths, cave bears, hyenas and mammoths](#dangerous-animals) |
 | Dangerous nights | On | More animals hunt in the dark, and [night stalkers](#dangerous-animals) come out |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |

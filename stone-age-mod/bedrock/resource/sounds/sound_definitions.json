@@ -158,6 +158,20 @@
       "sounds": [
         "sounds/beasts/beast_whisper"
       ]
+    },
+    "ls.beast.laugh": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_laugh"
+      ]
+    },
+    "ls.beast.trumpet": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/beasts/beast_trumpet"
+      ]
     }
   }
 }

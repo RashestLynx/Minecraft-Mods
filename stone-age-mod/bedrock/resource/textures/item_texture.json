@@ -1057,6 +1057,18 @@
     },
     "ls_night_stalker_spawn_egg": {
       "textures": "textures/items/ls_night_stalker_spawn_egg"
+    },
+    "ls_tusk": {
+      "textures": "textures/items/ls_tusk"
+    },
+    "ls_tusk_club": {
+      "textures": "textures/items/ls_tusk_club"
+    },
+    "ls_hyena_spawn_egg": {
+      "textures": "textures/items/ls_hyena_spawn_egg"
+    },
+    "ls_mammoth_spawn_egg": {
+      "textures": "textures/items/ls_mammoth_spawn_egg"
     }
   }
 }

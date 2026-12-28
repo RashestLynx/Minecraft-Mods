@@ -44,16 +44,22 @@ import java.util.function.Function;
  * seconds each player has a small chance that some turn up out of sight, a larger one after dark.
  */
 public class Beasts {
-	public static final SoundEvent HOWL = sound("howl"), ROAR = sound("roar"), WHISPER = sound("whisper");
+	public static final SoundEvent HOWL = sound("howl"), ROAR = sound("roar"), WHISPER = sound("whisper"), LAUGH = sound("laugh"), TRUMPET = sound("trumpet");
 
 	public static final EntityType<DireWolf> DIRE_WOLF = type("dire_wolf", EntityType.Builder.of(DireWolf::new, MobCategory.MONSTER).sized(0.9F, 1.15F).eyeHeight(1));
 	public static final EntityType<Sabertooth> SABERTOOTH = type("sabertooth", EntityType.Builder.of(Sabertooth::new, MobCategory.MONSTER).sized(1.1F, 1.25F).eyeHeight(1.1F));
 	public static final EntityType<CaveBear> CAVE_BEAR = type("cave_bear", EntityType.Builder.of(CaveBear::new, MobCategory.MONSTER).sized(1.5F, 1.6F).eyeHeight(1.2F));
 	public static final EntityType<NightStalker> NIGHT_STALKER = type("night_stalker", EntityType.Builder.of(NightStalker::new, MobCategory.MONSTER).sized(0.8F, 1.3F).eyeHeight(1.2F));
+	public static final EntityType<Hyena> HYENA = type("hyena", EntityType.Builder.of(Hyena::new, MobCategory.MONSTER).sized(0.9F, 1.2F).eyeHeight(1.1F));
+	public static final EntityType<Mammoth> MAMMOTH = type("mammoth", EntityType.Builder.of(Mammoth::new, MobCategory.MONSTER).sized(2.2F, 2.7F).eyeHeight(2));
 
 	private static final ToolMaterial TOOTH = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 160, 3, 1, 5, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/fang")));
 	public static final Item FANG = item("fang", Item::new, new Item.Properties());
 	public static final Item FANG_DAGGER = item("fang_dagger", Item::new, new Item.Properties().sword(TOOTH, 3, -1.6F));
+	private static final ToolMaterial IVORY = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 240, 3, 1, 5, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/tusk")));
+	public static final Item TUSK = item("tusk", Item::new, new Item.Properties());
+	/** Slow, but nothing of the Stone Age hits harder. */
+	public static final Item TUSK_CLUB = item("tusk_club", Item::new, new Item.Properties().sword(IVORY, 7, -3.1F));
 	public static final Item GAME_MEAT = item("game_meat", Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
 	public static final Item COOKED_GAME_MEAT = item("cooked_game_meat", Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build()));
 
@@ -80,12 +86,20 @@ public class Beasts {
 		FabricDefaultAttributeRegistry.register(SABERTOOTH, Sabertooth.attributes());
 		FabricDefaultAttributeRegistry.register(CAVE_BEAR, CaveBear.attributes());
 		FabricDefaultAttributeRegistry.register(NIGHT_STALKER, NightStalker.attributes());
+		FabricDefaultAttributeRegistry.register(HYENA, Hyena.attributes());
+		FabricDefaultAttributeRegistry.register(MAMMOTH, Mammoth.attributes());
 		List<Item> eggs = new ArrayList<>();
-		for (EntityType<? extends Beast> t : List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER))
+		for (EntityType<? extends Beast> t : List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH))
 			eggs.add(item(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath() + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(t)));
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(e -> eggs.forEach(e::accept));
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e -> e.accept(FANG));
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e -> e.accept(FANG_DAGGER));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e -> {
+			e.accept(FANG);
+			e.accept(TUSK);
+		});
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e -> {
+			e.accept(FANG_DAGGER);
+			e.accept(TUSK_CLUB);
+		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(e -> {
 			e.accept(GAME_MEAT);
 			e.accept(COOKED_GAME_MEAT);
@@ -107,7 +121,10 @@ public class Beasts {
 			boolean night = night(level), first = level.getGameTime() < 24000;
 			// The very first night is a gentle one.
 			int most = !night || first ? BY_DAY : BY_NIGHT;
-			if (level.getEntitiesOfClass(Beast.class, p.getBoundingBox().inflate(AROUND)).size() >= most) continue;
+			// A peaceful herd keeps no hunters away.
+			List<Beast> around = level.getEntitiesOfClass(Beast.class, p.getBoundingBox().inflate(AROUND));
+			long herd = around.stream().filter(b -> b instanceof Mammoth).count();
+			if (around.size() - herd >= most) continue;
 			boolean below = level.getBrightness(LightLayer.SKY, p.blockPosition()) == 0 && p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8;
 			if (below) {
 				if (!config.predators || random.nextFloat() >= CAVE_CHANCE) continue;
@@ -117,13 +134,17 @@ public class Beasts {
 			}
 			if (random.nextFloat() >= (night ? NIGHT_CHANCE : DAY_CHANCE)) continue;
 			boolean hungry = Winter.cold(level, p.blockPosition());
-			BlockPos at = spot(level, p, random, hungry ? 18 : 26, hungry ? 34 : 48);
+			BlockPos at = spot(level, p, random, near(hungry), hungry ? 34 : 48);
 			if (at == null) continue;
 			EntityType<? extends Beast> kind = pick(level.getBiome(at), hungry, night, config, random);
-			if (kind == null) continue;
-			int n = kind == DIRE_WOLF ? first ? 2 : 2 + random.nextInt(hungry ? 4 : 3) : 1;
+			if (kind == null || kind == MAMMOTH && (herd > 0 || !fits(level, at, near(hungry), MAMMOTH))) continue;
+			int n = kind == DIRE_WOLF ? first ? 2 : 2 + random.nextInt(hungry ? 4 : 3) : kind == HYENA ? first ? 2 : 3 + random.nextInt(2) : kind == MAMMOTH ? 2 + random.nextInt(2) : 1;
 			bring(level, kind, at, Math.min(n, most));
 		}
+	}
+
+	private static int near(boolean hungry) {
+		return hungry ? 18 : 26;
 	}
 
 	/** Who lives here and is out at this hour. */
@@ -136,6 +157,9 @@ public class Beasts {
 			for (int i = snowy || woods ? night || hungry ? 4 : 1 : night && open ? 2 : 0; i > 0; i--) all.add(DIRE_WOLF);
 			for (int i = snowy || open ? 2 : 0; i > 0; i--) all.add(SABERTOOTH);
 			if (woods || biome.is(BiomeTags.IS_MOUNTAIN)) all.add(CAVE_BEAR);
+			if (night && (biome.is(ConventionalBiomeTags.IS_DESERT) || biome.is(BiomeTags.IS_SAVANNA) || biome.is(BiomeTags.IS_BADLANDS))) for (int i = 0; i < 5; i++) all.add(HYENA);
+			// They stay in the lands of snow, whatever the season.
+			if (biome.is(ConventionalBiomeTags.IS_SNOWY) && !biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_RIVER)) for (int i = 0; i < 2; i++) all.add(MAMMOTH);
 		}
 		if (night) for (int i = 0; i < 3; i++) all.add(NIGHT_STALKER);
 		return all.isEmpty() ? null : all.get(random.nextInt(all.size()));
@@ -166,11 +190,16 @@ public class Beasts {
 
 	/** Whether something as big as a bear could stand here without being seen to appear. */
 	public static boolean fits(ServerLevel level, BlockPos at, int near) {
+		return fits(level, at, near, CAVE_BEAR);
+	}
+
+	private static boolean fits(ServerLevel level, BlockPos at, int near, EntityType<? extends Beast> kind) {
+		double half = kind == MAMMOTH ? 1.2 : 0.7, tall = kind == MAMMOTH ? 2.8 : 1.6;
 		BlockState under = level.getBlockState(at.below());
 		if (!under.is(GROUND) || under.is(BlockTags.LEAVES) || !level.getFluidState(at).isEmpty() || level.getBrightness(LightLayer.BLOCK, at) > 0) return false;
 		if (level.hasNearbyAlivePlayer(at.getX(), at.getY(), at.getZ(), near * 0.9)) return false;
 		Vec3 feet = feet(level, at);
-		return level.noCollision(new AABB(feet.x - 0.7, feet.y + 0.05, feet.z - 0.7, feet.x + 0.7, feet.y + 1.6, feet.z + 0.7)) && Beast.campfire(level, at, 12) == null;
+		return level.noCollision(new AABB(feet.x - half, feet.y + 0.05, feet.z - half, feet.x + half, feet.y + tall, feet.z + half)) && Beast.campfire(level, at, 12) == null;
 	}
 
 	/** On top of the snow that may lie here. */
@@ -179,27 +208,29 @@ public class Beasts {
 		return new Vec3(at.getX() + 0.5, at.getY() + (shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y)), at.getZ() + 0.5);
 	}
 
-	/** Puts them there. The first wolf of a pack leads it. */
+	/** Puts them there. The first wolf of a pack leads it, and the last of three mammoths is a calf. */
 	public static List<Beast> bring(ServerLevel level, EntityType<? extends Beast> kind, BlockPos at, int n) {
 		List<Beast> came = new ArrayList<>();
 		for (int i = 0; i < n; i++) {
-			BlockPos here = i == 0 ? at : beside(level, at);
+			BlockPos here = i == 0 ? at : beside(level, at, kind);
 			Beast b = kind.create(level, EntitySpawnReason.NATURAL);
 			if (b == null) break;
 			Vec3 feet = feet(level, here);
 			b.snapTo(feet.x, feet.y, feet.z, level.getRandom().nextFloat() * 360, 0);
 			b.finalizeSpawn(level, level.getCurrentDifficultyAt(here), EntitySpawnReason.NATURAL, null);
 			if (i == 0 && n > 1 && b instanceof DireWolf w) w.lead();
+			if (i == 2 && b instanceof Mammoth m) m.young();
 			if (level.addFreshEntity(b)) came.add(b);
 		}
 		return came;
 	}
 
-	private static BlockPos beside(ServerLevel level, BlockPos at) {
+	private static BlockPos beside(ServerLevel level, BlockPos at, EntityType<? extends Beast> kind) {
+		int far = kind == MAMMOTH ? 6 : 3;
 		for (int i = 0; i < 6; i++) {
-			int x = at.getX() + level.getRandom().nextInt(7) - 3, z = at.getZ() + level.getRandom().nextInt(7) - 3;
+			int x = at.getX() + level.getRandom().nextInt(2 * far + 1) - far, z = at.getZ() + level.getRandom().nextInt(2 * far + 1) - far;
 			BlockPos p = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-			if (Math.abs(p.getY() - at.getY()) < 4 && fits(level, p, 10)) return p;
+			if (Math.abs(p.getY() - at.getY()) < 4 && fits(level, p, 10, kind)) return p;
 		}
 		return at;
 	}

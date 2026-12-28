@@ -10,14 +10,18 @@ import * as W from "./world.js";
  * big the pack is, what time it is. They do not come with the game's own monsters: every few seconds each player has a
  * small chance that some turn up out of sight, a larger one after dark.
  */
-const WOLF = "ls:dire_wolf", CAT = "ls:sabertooth", BEAR = "ls:cave_bear", STALKER = "ls:night_stalker";
-const KINDS = new Set([WOLF, CAT, BEAR, STALKER]);
-const FIRE = 8, PACK = 16, HOWL = 600, CREEPS = 9;
+const WOLF = "ls:dire_wolf", CAT = "ls:sabertooth", BEAR = "ls:cave_bear", STALKER = "ls:night_stalker", HYENA = "ls:hyena", MAMMOTH = "ls:mammoth";
+const KINDS = new Set([WOLF, CAT, BEAR, STALKER, HYENA]);
+/** What hyenas smell in the pockets. */
+const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "deermod:venison", "ls:game_meat"]);
+const FIRE = 8, PACK = 16, HOWL = 600, CREEPS = 9, HERD = 32, ANGRY = 600;
 const EVERY = 200, BY_DAY = 3, BY_NIGHT = 8, AROUND = 80;
 const DAY_CHANCE = 0.05, NIGHT_CHANCE = 0.22, CAVE_CHANCE = 0.05;
 const GROUND = /^(minecraft:(grass_block|dirt|coarse_dirt|podzol|mycelium|.*dirt|mud|moss_block|sand|red_sand|gravel|clay|snow|snow_block|powder_snow|stone|deepslate|granite|diorite|andesite|tuff|calcite|dripstone_block|sandstone|red_sandstone|.*terracotta)|ls:(dry_grass|frozen_ground|burned_ground|dune_sand|glacier))$/;
 /** What each one is doing. */
 const minds = new Map();
+/** Who hurt a mammoth, and until when the herd is after them. */
+const foes = new Map();
 
 const dark = () => {
   const t = world.getTimeOfDay();
@@ -31,6 +35,12 @@ function mark(p, tag, on) {
   if (on !== p.hasTag(tag)) on ? p.addTag(tag) : p.removeTag(tag);
 }
 
+function carriesMeat(p) {
+  const pockets = p.getComponent("minecraft:inventory")?.container;
+  for (let i = 0; i < (pockets?.size ?? 0); i++) if (MEAT.has(pockets.getItem(i)?.typeId)) return true;
+  return false;
+}
+
 export function tick() {
   const t = system.currentTick;
   if (t % 10 === 0)
@@ -38,7 +48,10 @@ export function tick() {
       const [x, y, z] = cell(p.location), up = p.dimension.id === "minecraft:overworld", torch = holdsTorch(p);
       mark(p, "ls_fire", torch || (up && W.hearth(x - FIRE, y - 3, z - FIRE, x + FIRE, y + 3, z + FIRE)));
       mark(p, "ls_lit", torch || (up && W.lights(x - 5, y - 3, z - 5, x + 5, y + 4, z + 5)));
+      if (t >= (foes.get(p.id) ?? 0)) foes.delete(p.id);
+      mark(p, "ls_foe", foes.has(p.id));
     }
+  if (t % 40 === 0) for (const p of world.getAllPlayers()) mark(p, "ls_meat", carriesMeat(p));
   if (t % 10 === 5) for (const e of W.dim.getEntities({ families: ["beast"] })) think(e, t);
   if (t % 200 === 0) for (const [id, m] of minds) if (t - m.seen > 200) minds.delete(id);
   if (t % EVERY === 0) look();
@@ -49,6 +62,13 @@ function think(e, t) {
   if (!m) minds.set(e.id, (m = { howl: t + 60, rest: 0, pack: -1, dark: undefined }));
   m.seen = t;
   if (e.hasTag("ls_wild") && !e.nameTag && (world.getDifficulty() === Difficulty.Peaceful || !(e.typeId === STALKER ? config.darkNights : config.predators))) return e.remove();
+  if (e.typeId === MAMMOTH) {
+    if (m.charge && t > m.charge) {
+      m.charge = 0;
+      e.triggerEvent("ls:settle");
+    }
+    return;
+  }
   const at = e.location, n = night();
   if (m.dark !== n) e.triggerEvent((m.dark = n) ? "ls:at_night" : "ls:by_day");
   const prey = e.target;
@@ -75,6 +95,9 @@ function think(e, t) {
   } else if (e.typeId === BEAR) {
     if (prey && !m.angry) e.dimension.playSound("mob.polarbear.warning", at, { volume: 1.5, pitch: 0.7 });
     m.angry = !!prey;
+  } else if (e.typeId === HYENA) {
+    if (prey && !m.angry) e.dimension.playSound("ls.beast.laugh", at, { volume: 1.5, pitch: 0.95 + Math.random() * 0.1 });
+    m.angry = !!prey;
   } else if (!dark() && e.hasTag("ls_wild") && !e.nameTag && !W.roofOver({ x: Math.floor(at.x), y: Math.floor(at.y) + 1, z: Math.floor(at.z) })) {
     W.puff("minecraft:large_explosion", at.x, at.y + 0.6, at.z);
     e.remove();
@@ -83,10 +106,33 @@ function think(e, t) {
 
 /** A hurt one minds neither fire nor light for a while. */
 export function hurt({ hurtEntity: e, damageSource }) {
+  if (e?.typeId === MAMMOTH && damageSource?.damagingEntity) return charge(e, damageSource.damagingEntity);
   if (KINDS.has(e?.typeId) && e.isValid && damageSource?.damagingEntity) e.triggerEvent("ls:furious");
 }
 
+/** The whole herd goes for whoever hurt one of them, even when that one is dead already. */
+function charge(e, who) {
+  if (who.typeId === MAMMOTH) return;
+  const t = system.currentTick, at = e.location;
+  if (who.typeId === "minecraft:player") {
+    foes.set(who.id, t + ANGRY);
+    mark(who, "ls_foe", true);
+  }
+  who.dimension.playSound("ls.beast.trumpet", at, { volume: 3, pitch: 0.95 + Math.random() * 0.1 });
+  for (const other of who.dimension.getEntities({ type: MAMMOTH, location: at, maxDistance: HERD })) {
+    let m = minds.get(other.id);
+    if (!m) minds.set(other.id, (m = {}));
+    m.seen = t;
+    m.charge = t + ANGRY;
+    other.triggerEvent("ls:charge");
+  }
+}
+
 export function bit({ damagingEntity, hitEntity }) {
+  if (damagingEntity?.typeId === MAMMOTH && hitEntity?.isValid) {
+    const a = damagingEntity.location, b = hitEntity.location, d = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+    hitEntity.applyKnockback({ x: ((b.x - a.x) / d) * 1.6, z: ((b.z - a.z) / d) * 1.6 }, 0.45);
+  }
   if (damagingEntity?.typeId === STALKER && hitEntity?.isValid) hitEntity.addEffect("darkness", 80, { showParticles: false });
 }
 
@@ -99,7 +145,8 @@ function look() {
     if (p.getGameMode() === "Spectator") continue;
     // The very first night is a gentle one.
     const most = !n || first ? BY_DAY : BY_NIGHT, [x, y, z] = cell(p.location);
-    if (W.dim.getEntities({ families: ["beast"], location: p.location, maxDistance: AROUND }).length >= most) continue;
+    // A peaceful herd keeps no hunters away.
+    if (W.dim.getEntities({ families: ["beast"], excludeTypes: [MAMMOTH], location: p.location, maxDistance: AROUND }).length >= most) continue;
     const top = W.dim.getTopmostBlock({ x, z })?.y ?? y;
     if (y < top - 8 && y < 60) {
       if (config.predators && Math.random() < CAVE_CHANCE) {
@@ -113,7 +160,8 @@ function look() {
     if (!at) continue;
     const kind = pick(biome(at), hungry, n);
     if (!kind) continue;
-    const many = kind !== WOLF ? 1 : first ? 2 : 2 + W.rnd(hungry ? 4 : 3);
+    if (kind === MAMMOTH && (W.dim.getEntities({ type: MAMMOTH, location: p.location, maxDistance: AROUND }).length || !fits(at.x, at.y, at.z, hungry ? 18 : 26, 3))) continue;
+    const many = kind === WOLF ? (first ? 2 : 2 + W.rnd(hungry ? 4 : 3)) : kind === HYENA ? (first ? 2 : 3 + W.rnd(2)) : kind === MAMMOTH ? 2 + W.rnd(2) : 1;
     bring(kind, at, Math.min(many, most));
   }
 }
@@ -129,7 +177,7 @@ const biome = (at) => {
 /** Who lives here and is out at this hour. */
 export function pick(id, hungry, n) {
   if (/mushroom|ocean|river/.test(id)) return undefined;
-  const snowy = hungry || /frozen|cold|ice|snowy|grove|_peaks|_slopes/.test(id), woods = /forest|taiga|grove|birch|pale_garden/.test(id), open = /plains|savanna|meadow/.test(id), all = [];
+  const snow = /frozen|cold|ice|snowy|grove|_peaks|_slopes/.test(id), snowy = hungry || snow, woods = /forest|taiga|grove|birch|pale_garden/.test(id), open = /plains|savanna|meadow/.test(id), all = [];
   const add = (kind, times) => {
     for (; times > 0; times--) all.push(kind);
   };
@@ -137,6 +185,9 @@ export function pick(id, hungry, n) {
     add(WOLF, snowy || woods ? (n || hungry ? 4 : 1) : n && open ? 2 : 0);
     add(CAT, snowy || open ? 2 : 0);
     add(BEAR, woods || /hills|_peaks|_slopes|mountain/.test(id) ? 1 : 0);
+    add(HYENA, n && /desert|savanna|mesa|badlands/.test(id) ? 5 : 0);
+    // They stay in the lands of snow, whatever the season.
+    add(MAMMOTH, snow && !/stony/.test(id) ? 2 : 0);
   }
   add(STALKER, n ? 3 : 0);
   return all[W.rnd(all.length)];
@@ -144,11 +195,11 @@ export function pick(id, hungry, n) {
 
 const open = (b) => !!b && (b.isAir || W.isPlant(b.typeId) || W.isSnow(b.typeId) || b.typeId === W.PILE);
 
-/** Room for something as big as a bear, on natural ground and away from any light and anybody. */
-function fits(x, y, z, near) {
+/** Room for something as big as a bear, or taller, on natural ground and away from any light and anybody. */
+function fits(x, y, z, near, tall = 2) {
   try {
     if (!GROUND.test(W.dim.getBlock({ x, y: y - 1, z })?.typeId ?? "")) return false;
-    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = dx || dz ? 1 : 0; dy < 2; dy++) if (!open(W.dim.getBlock({ x: x + dx, y: y + dy, z: z + dz }))) return false;
+    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = dx || dz ? 1 : 0; dy < tall; dy++) if (!open(W.dim.getBlock({ x: x + dx, y: y + dy, z: z + dz }))) return false;
   } catch (e) {
     return false;
   }
@@ -194,14 +245,15 @@ function cave(p) {
   return undefined;
 }
 
-/** Puts them there. The first wolf of a pack leads it. */
+/** Puts them there. The first wolf of a pack leads it, and the last of three mammoths is a calf. */
 export function bring(kind, { x, y, z }, n) {
+  const wide = kind === MAMMOTH ? 6 : 3;
   const came = [];
   for (let i = 0; i < n; i++) {
     let at = { x: x + 0.5, y, z: z + 0.5 };
     for (let k = 0; i && k < 6; k++) {
-      const a = x + W.rnd(7) - 3, c = z + W.rnd(7) - 3, b = y > 60 ? ground(a, c) : y;
-      if (b === undefined || Math.abs(b - y) > 3 || !fits(a, b, c, 10)) continue;
+      const a = x + W.rnd(2 * wide + 1) - wide, c = z + W.rnd(2 * wide + 1) - wide, b = y > 60 ? ground(a, c) : y;
+      if (b === undefined || Math.abs(b - y) > 3 || !fits(a, b, c, 10, wide > 3 ? 3 : 2)) continue;
       at = { x: a + 0.5, y: b, z: c + 0.5 };
       break;
     }
@@ -209,6 +261,7 @@ export function bring(kind, { x, y, z }, n) {
       const e = W.dim.spawnEntity(kind, at);
       e.addTag("ls_wild");
       if (kind === WOLF && n > 1 && i === 0) e.triggerEvent("ls:lead");
+      if (kind === MAMMOTH && i === 2) e.triggerEvent("ls:young");
       came.push(e);
     } catch (err) {
       break;

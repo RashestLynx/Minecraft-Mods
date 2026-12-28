@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "living_seasons:tusk",
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ],
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "T",
+    "F",
+    "/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:tusk_club"
+  }
+}

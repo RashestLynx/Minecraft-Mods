@@ -77,6 +77,11 @@ public abstract class Beast extends Monster {
 		goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12));
 		goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+		addTargets();
+	}
+
+	/** Whom it goes for. */
+	protected void addTargets() {
 		targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
 		targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::dares));
 	}

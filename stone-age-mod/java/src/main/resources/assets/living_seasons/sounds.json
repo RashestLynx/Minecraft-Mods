@@ -70,5 +70,17 @@
     "sounds": [
       "living_seasons:beast_whisper"
     ]
+  },
+  "beast.laugh": {
+    "subtitle": "subtitles.living_seasons.laugh",
+    "sounds": [
+      "living_seasons:beast_laugh"
+    ]
+  },
+  "beast.trumpet": {
+    "subtitle": "subtitles.living_seasons.trumpet",
+    "sounds": [
+      "living_seasons:beast_trumpet"
+    ]
   }
 }

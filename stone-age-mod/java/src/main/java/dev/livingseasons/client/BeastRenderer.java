@@ -20,6 +20,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.function.Supplier;
 
 /** Draws the animals that hunt. The eyes of most of them shine in the dark. */
@@ -30,16 +32,22 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 
 	public static class Model extends QuadrupedModel<State> {
 		private final ModelPart tail;
+		private final @Nullable ModelPart trunk;
 
 		Model(ModelPart root) {
 			super(root);
 			tail = body.getChild("tail");
+			trunk = head.hasChild("trunk") ? head.getChild("trunk") : null;
 		}
 
 		@Override
 		public void setupAnim(State s) {
 			super.setupAnim(s);
 			tail.yRot += Mth.sin(s.ageInTicks * 0.11F) * 0.18F;
+			if (trunk != null) {
+				trunk.xRot += Mth.sin(s.ageInTicks * 0.05F) * 0.09F;
+				trunk.zRot += Mth.sin(s.ageInTicks * 0.04F) * 0.07F;
+			}
 			for (ModelPart leg : new ModelPart[]{leftFrontLeg, rightFrontLeg, leftHindLeg, rightHindLeg}) leg.xRot *= 0.7F;
 			if (!s.stalking) return;
 			body.y += 2.5F;
@@ -67,6 +75,8 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 		one(Beasts.SABERTOOTH, "sabertooth", BeastShapes::sabertooth, 0.7F, true);
 		one(Beasts.CAVE_BEAR, "cave_bear", BeastShapes::caveBear, 0.9F, false);
 		one(Beasts.NIGHT_STALKER, "night_stalker", BeastShapes::nightStalker, 0, true);
+		one(Beasts.HYENA, "hyena", BeastShapes::hyena, 0.6F, true);
+		one(Beasts.MAMMOTH, "mammoth", BeastShapes::mammoth, 1.4F, false);
 	}
 
 	private static void one(EntityType<? extends Beast> type, String name, Supplier<LayerDefinition> shape, float shadow, boolean shines) {

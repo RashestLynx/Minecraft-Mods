@@ -812,10 +812,18 @@
   "item.living_seasons.backpack": "Backpack",
   "key.living_seasons.backpack": "Put on / take off backpack",
   "living_seasons.settings.predators": "Dangerous animals",
-  "living_seasons.settings.predators.tip": "Dire wolves, sabertooths and cave bears hunt in the wild. Wolves keep away from a campfire and from a torch in your hand. The others do not.",
+  "living_seasons.settings.predators.tip": "Dire wolves, sabertooths, cave bears and hyenas hunt in the wild, and mammoths roam the snow. Wolves and hyenas keep away from a campfire and from a torch in your hand. The others do not.",
   "living_seasons.settings.nights": "Dangerous nights",
   "living_seasons.settings.nights.tip": "More animals hunt after dark and notice you from farther away, and night stalkers come out. A stalker never steps into the light.",
   "subtitles.living_seasons.howl": "Dire wolf howls",
   "subtitles.living_seasons.roar": "Sabertooth roars",
-  "subtitles.living_seasons.whisper": "Night stalker whispers"
+  "subtitles.living_seasons.whisper": "Night stalker whispers",
+  "entity.living_seasons.hyena": "Cave Hyena",
+  "entity.living_seasons.mammoth": "Woolly Mammoth",
+  "item.living_seasons.hyena_spawn_egg": "Cave Hyena Spawn Egg",
+  "item.living_seasons.mammoth_spawn_egg": "Woolly Mammoth Spawn Egg",
+  "item.living_seasons.tusk": "Tusk",
+  "item.living_seasons.tusk_club": "Tusk Club",
+  "subtitles.living_seasons.laugh": "Hyena laughs",
+  "subtitles.living_seasons.trumpet": "Mammoth trumpets"
 }

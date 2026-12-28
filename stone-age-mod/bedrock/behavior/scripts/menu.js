@@ -36,7 +36,7 @@ const SWITCHES = [
   ["footprints", "Footprints in the snow"],
   ["hotAir", "Hot air over lava and fire lifts an elytra"],
   ["smoke", "Campfires fill rooms without a chimney with smoke (it only blocks the view)"],
-  ["predators", "Dangerous animals: dire wolves, sabertooths and cave bears"],
+  ["predators", "Dangerous animals: dire wolves, sabertooths, cave bears, hyenas and mammoths"],
   ["darkNights", "Dangerous nights: more of them after dark, and night stalkers"],
   ["nukesBreakLand", "Nukes break land (off: they still hurt and leave radiation)"],
 ];
