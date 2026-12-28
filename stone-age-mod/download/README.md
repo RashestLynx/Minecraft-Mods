@@ -7,6 +7,7 @@ world before you go back to one. The Stone Age Mod was called Living Seasons the
 
 | Version | Download |
 |---|---|
+| 1.20.0 | [stone-age-mod-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/b4a96d8/stone-age-mod/download/stone-age-mod-java.jar) |
 | 1.19.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/6a46ddeb22c5bf8e7bb5cff96b0cc078090a02f0/living-seasons/download/living-seasons-java.jar) |
 | 1.18.1 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/7fd0b817887cb4446fc36e9d8a1adebd9c84a835/download/living-seasons-java.jar) |
 | 1.18.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/b4990ced714f832da6527172a9c73b35e2172ae5/download/living-seasons-java.jar) |

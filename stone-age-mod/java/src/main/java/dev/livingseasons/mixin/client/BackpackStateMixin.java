@@ -1,0 +1,23 @@
+package dev.livingseasons.mixin.client;
+
+import dev.livingseasons.client.BackpackLayer;
+import dev.livingseasons.item.Backpack;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Who wears a backpack. It covers a cape. */
+@Mixin(AvatarRenderer.class)
+public class BackpackStateMixin {
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
+	private void livingSeasons$backpack(Avatar who, AvatarRenderState s, float partial, CallbackInfo info) {
+		boolean worn = who instanceof Player p && !Backpack.worn(p).isEmpty();
+		s.setData(BackpackLayer.WORN, worn);
+		if (worn) s.showCape = false;
+	}
+}

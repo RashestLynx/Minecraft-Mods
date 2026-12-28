@@ -1,6 +1,8 @@
 {
   "values": [
     "deermod:venison",
-    "deermod:cooked_venison"
+    "deermod:cooked_venison",
+    "living_seasons:game_meat",
+    "living_seasons:cooked_game_meat"
   ]
 }

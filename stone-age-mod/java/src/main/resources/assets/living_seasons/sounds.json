@@ -52,5 +52,23 @@
     "sounds": [
       "living_seasons:gun_empty"
     ]
+  },
+  "beast.howl": {
+    "subtitle": "subtitles.living_seasons.howl",
+    "sounds": [
+      "living_seasons:beast_howl"
+    ]
+  },
+  "beast.roar": {
+    "subtitle": "subtitles.living_seasons.roar",
+    "sounds": [
+      "living_seasons:beast_roar"
+    ]
+  },
+  "beast.whisper": {
+    "subtitle": "subtitles.living_seasons.whisper",
+    "sounds": [
+      "living_seasons:beast_whisper"
+    ]
   }
 }

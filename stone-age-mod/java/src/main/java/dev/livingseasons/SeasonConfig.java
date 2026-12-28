@@ -52,6 +52,10 @@ public class SeasonConfig {
 	public boolean footprints = true;
 	/** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
 	public boolean nukesBreakLand = true;
+	/** Dire wolves, sabertooths and cave bears. */
+	public boolean predators = true;
+	/** More of them after dark, and night stalkers. */
+	public boolean darkNights = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */
@@ -73,7 +77,7 @@ public class SeasonConfig {
 
 	/** The way this world is played, with what was chosen for Normal. */
 	public static void play(boolean normal, String chosen) {
-		choices = GSON.fromJson(chosen, SeasonConfig.class);
+		choices = parse(chosen);
 		play(normal);
 	}
 
@@ -119,8 +123,15 @@ public class SeasonConfig {
 	public static String calm() {
 		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.noWinterFarming = c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
+		c.noWinterFarming = c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = c.predators = c.darkNights = false;
 		return GSON.toJson(c);
+	}
+
+	/** What was chosen before there were animals that hunt says nothing about them. They do not come unasked. */
+	private static SeasonConfig parse(String json) {
+		SeasonConfig c = GSON.fromJson(json, SeasonConfig.class);
+		if (c != null && !json.contains("\"predators\"")) c.predators = c.darkNights = false;
+		return c;
 	}
 
 	private SeasonConfig copy() {
@@ -159,7 +170,7 @@ public class SeasonConfig {
 	public static SeasonConfig read(Path file) {
 		SeasonConfig c = null;
 		try {
-			if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), SeasonConfig.class);
+			if (Files.exists(file)) c = parse(Files.readString(file));
 		} catch (Exception e) {
 			LivingSeasons.LOG.warn("Could not read {}, using defaults", file, e);
 			keep(file);

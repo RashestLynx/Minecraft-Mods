@@ -74,6 +74,8 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.gun.ShotPayload.register();
 		dev.livingseasons.item.Flashlight.init();
 		dev.livingseasons.item.Phone.init();
+		dev.livingseasons.item.Backpack.init();
+		dev.livingseasons.beast.Beasts.init();
 		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.worker.Workers.init();
 		dev.livingseasons.age.StoneAge.init();
@@ -119,7 +121,10 @@ public class LivingSeasons implements ModInitializer {
 			}
 			dev.livingseasons.lab.Nukes.tick(level);
 			dev.livingseasons.lab.Radiation.tick(level);
-			if (level.dimension() == ServerLevel.OVERWORLD) SeasonEngine.tick(level);
+			if (level.dimension() == ServerLevel.OVERWORLD) {
+				SeasonEngine.tick(level);
+				dev.livingseasons.beast.Beasts.tick(level);
+			}
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayNetworking.send(handler.player, SeasonPayload.of(SeasonClock.current));

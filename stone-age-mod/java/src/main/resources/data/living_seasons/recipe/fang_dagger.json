@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "living_seasons:fang",
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ],
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "G",
+    "F",
+    "/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:fang_dagger"
+  }
+}

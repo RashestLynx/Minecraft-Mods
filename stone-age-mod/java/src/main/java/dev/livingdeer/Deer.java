@@ -62,6 +62,7 @@ public class Deer extends Animal {
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, this::isFood, false));
 		this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, Player.class, this::isSpookedBy, ALERT_RANGE, 1.5, 1.9, EntitySelector.NO_CREATIVE_OR_SPECTATOR));
 		this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, Wolf.class, 10.0F, 1.5, 1.9));
+		this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, dev.livingseasons.beast.Beast.class, 12.0F, 1.5, 1.9));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.2));
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.9));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0F));

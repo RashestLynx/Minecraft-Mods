@@ -26,7 +26,7 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.20.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.21.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Stone Age Mod, Bedrock** (1.23.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.20.0** | **1.23.0** | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
+| **1.21.0** | | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots. Only on Java for now |
+| 1.20.0 | **1.23.0** | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
 | 1.19.0 | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
 | 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
@@ -78,6 +79,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
+| **[Dangerous animals](#dangerous-animals)** (Java) | Dire wolves, sabertooths, cave bears, and night stalkers that only come out in the dark |
+| **[Backpack](#backpack)** (Java) | Wear it on your back for 27 more slots in your inventory |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
@@ -146,10 +149,11 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Settings and season menu** | Esc, then **Seasons...** | Type `/seasons` |
 | **Get up from a seat** | Left Shift | The same |
 | **Flashlight on and off** | Right mouse button | The same |
+| **Put the backpack on, take it off** | B, or right-click with it in your hand, or use its slot in the inventory | Not there yet |
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
-On Java you can change the reload key under Options, Controls, Key Binds.
+On Java you can change the reload and backpack keys under Options, Controls, Key Binds.
 
 ### Controller
 
@@ -167,7 +171,7 @@ On Java you can change the reload key under Options, Controls, Key Binds.
 An empty gun reloads by itself.
 
 **Java** has no controller support of its own. You need a separate mod for it, such as [Controlify](https://modrinth.com/mod/controlify). Shooting is
-its button for use, and aiming its button for sneak. Reload is a key of this mod, so add it to Controlify's radial menu.
+its button for use, and aiming its button for sneak. Reload and the backpack are keys of this mod, so add them to Controlify's radial menu.
 
 ## Stone Age or Normal
 
@@ -722,6 +726,48 @@ hand to take it along: it goes back into its egg, with its name and what is left
 
 The names in the game are those of the Deer Mod, so on Bedrock the animals already in your world stay when you take that pack out and use this one.
 
+## Dangerous animals
+
+*Only on Java for now.*
+
+![A dire wolf, a sabertooth, a cave bear and a night stalker](docs/beasts.jpg)
+
+| | Where | How it hunts | What helps |
+|---|---|---|---|
+| **Dire wolf** | Forests, taiga, snow. At night on plains too | In packs. Each wolf bites harder with others next to it, and the leader's howl makes them all faster | A torch in your hand or a burning campfire keeps it away |
+| **Sabertooth** | Plains, savanna, snow | Creeps up without a sound, then leaps. The leap hurts most | Fire does not scare it. Look around you |
+| **Cave bear** | Forests, mountains, dark caves | Leaves you alone until you come within 8 blocks, 12 at night | Keep your distance. It is slow to start and hits very hard |
+| **Night stalker** | Anywhere, only at night | Black, with glowing eyes. Its bite makes everything go dark | It never steps into the light, and is gone by morning |
+
+- **At night** more animals are out, they notice you from farther away, and wolves come in bigger numbers. Your very first night is a gentle one.
+- **In winter** they are hungry and come closer.
+- One that you hurt is furious for a few seconds and does not mind fire.
+- They leave **fangs**, hide and **game meat** to cook. A fang, plant fiber or string and a stick, one above the other, make a **Fang Dagger**, which hits fast.
+
+Turn them off with **Dangerous animals** and **Dangerous nights** in the settings, in a world on [Normal](#stone-age-or-normal). None come on Peaceful.
+
+## Backpack
+
+*Only on Java for now.*
+
+![The inventory with a backpack on: three more rows of slots above the hotbar](docs/backpack.jpg)
+
+Craft it from 6 hide or leather and 2 plant fiber or string:
+
+| | | |
+|---|---|---|
+| Fiber | Hide | Fiber |
+| Hide | | Hide |
+| Hide | Hide | Hide |
+
+- **Wear it** in its own slot in the inventory, above the one for the shield. Or press **B**, or right-click with it in your hand.
+- While it is on, your inventory has **27 more slots**, right above the hotbar.
+- **Take it off** and everything in those 27 slots stays in the backpack. Put it on again and it is all there.
+- What you pick up goes into the backpack when your pockets are full.
+- When you die it drops with everything in it, unless you keep your inventory.
+
+The extra slots are in your own inventory screen, not in the screens of chests and crafting tables. In Creative, use **B** or right-click: the slot is only in the Survival inventory.
+
 ## Falling trees
 
 Cut the lowest log of a tree and the whole tree comes down. All of its logs drop at the stump, and the leaves drop their saplings and
@@ -916,6 +962,8 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
+| Dangerous animals (Java) | On | [Dire wolves, sabertooths and cave bears](#dangerous-animals) |
+| Dangerous nights (Java) | On | More animals hunt in the dark, and [night stalkers](#dangerous-animals) come out |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
 | Trees fall | On | [Whole trees](#falling-trees) come down when you cut the bottom |

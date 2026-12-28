@@ -14,14 +14,18 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
-/** How many shots are left, next to the hotbar, and the key that reloads. */
+/** How many shots are left, next to the hotbar, and the keys that reload and put the backpack on. */
 public class GunHud {
 	public static final KeyMapping RELOAD = new KeyMapping("key.living_seasons.reload", InputConstants.KEY_R, KeyMapping.Category.GAMEPLAY);
 
+	public static final KeyMapping BACKPACK = new KeyMapping("key.living_seasons.backpack", InputConstants.KEY_B, KeyMapping.Category.INVENTORY);
+
 	public static void register() {
 		KeyBindingHelper.registerKeyBinding(RELOAD);
+		KeyBindingHelper.registerKeyBinding(BACKPACK);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (RELOAD.consumeClick()) if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof Gun) ClientPlayNetworking.send(new ReloadPayload());
+			while (BACKPACK.consumeClick()) if (mc.player != null) ClientPlayNetworking.send(new dev.livingseasons.item.Backpack.Key());
 		});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, LivingSeasons.id("gun"), (g, delta) -> {
 			Minecraft mc = Minecraft.getInstance();

@@ -94,9 +94,9 @@ public class Spoilage {
 	}
 
 	static {
-		keeps(3, Items.BEEF, Items.PORKCHOP, Items.CHICKEN, Items.MUTTON, Items.RABBIT, Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.PUFFERFISH, LivingDeer.VENISON);
+		keeps(3, Items.BEEF, Items.PORKCHOP, Items.CHICKEN, Items.MUTTON, Items.RABBIT, Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.PUFFERFISH, LivingDeer.VENISON, dev.livingseasons.beast.Beasts.GAME_MEAT);
 		keeps(5, Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Items.MUSHROOM_STEW, Items.BEETROOT_SOUP, Items.RABBIT_STEW, Items.SUSPICIOUS_STEW);
-		keeps(8, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON, LivingDeer.COOKED_VENISON);
+		keeps(8, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON, LivingDeer.COOKED_VENISON, dev.livingseasons.beast.Beasts.COOKED_GAME_MEAT);
 		keeps(10, Items.BREAD, Items.BAKED_POTATO, Items.PUMPKIN_PIE);
 		keeps(20, Items.APPLE, Items.CARROT, Items.POTATO, Items.BEETROOT);
 		keeps(40, Items.COOKIE);

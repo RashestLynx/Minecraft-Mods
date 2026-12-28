@@ -56,7 +56,8 @@ public class Ages {
 	/** Has been told how to begin. */
 	private static final AttachmentType<Boolean> MET = AttachmentRegistry.create(LivingSeasons.id("met_stone_age"), b -> b.persistent(Codec.BOOL).copyOnDeath());
 
-	private static final Set<String> FURRY = Set.of("minecraft:cow", "minecraft:mooshroom", "minecraft:pig", "minecraft:sheep", "minecraft:goat", "deermod:deer", "deermod:reindeer");
+	private static final Set<String> FURRY = Set.of("minecraft:cow", "minecraft:mooshroom", "minecraft:pig", "minecraft:sheep", "minecraft:goat", "deermod:deer", "deermod:reindeer",
+		"living_seasons:dire_wolf", "living_seasons:sabertooth", "living_seasons:cave_bear");
 
 	/** Has seen winter. */
 	private static final AttachmentType<Boolean> WINTERED = AttachmentRegistry.create(LivingSeasons.id("wintered"), b -> b.persistent(Codec.BOOL).copyOnDeath());

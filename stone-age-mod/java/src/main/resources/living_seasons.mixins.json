@@ -15,7 +15,9 @@
     "CampfireBlockMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
-    "CompoundContainerAccessor"
+    "CompoundContainerAccessor",
+    "InventoryMixin",
+    "InventoryMenuMixin"
   ],
   "client": [
     "client.AtmosphericFogMixin",
@@ -24,7 +26,13 @@
     "client.AvatarRendererMixin",
     "client.ItemInHandRendererMixin",
     "client.SkyRendererMixin",
-    "client.SpecialModelRenderersAccessor"
+    "client.SpecialModelRenderersAccessor",
+    "client.InventoryScreenMixin",
+    "client.AbstractContainerScreenMixin",
+    "client.CreativeModeInventoryScreenMixin",
+    "client.BackpackStateMixin",
+    "client.RecipeBookComponentMixin",
+    "client.SlotAccessor"
   ],
   "injectors": { "defaultRequire": 1 }
 }

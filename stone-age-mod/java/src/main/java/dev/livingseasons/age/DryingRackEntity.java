@@ -19,7 +19,7 @@ import java.util.Set;
 public class DryingRackEntity extends BlockEntity {
 	/** Ticks until meat is dry: seven and a half minutes. */
 	public static final int TAKES = 9000;
-	private static final Set<Item> RAW_MEAT = Set.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.CHICKEN, Items.RABBIT, Items.COD, Items.SALMON, LivingDeer.VENISON);
+	private static final Set<Item> RAW_MEAT = Set.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.CHICKEN, Items.RABBIT, Items.COD, Items.SALMON, LivingDeer.VENISON, dev.livingseasons.beast.Beasts.GAME_MEAT);
 
 	private final List<ItemStack> meat = new ArrayList<>();
 	private int dry;
