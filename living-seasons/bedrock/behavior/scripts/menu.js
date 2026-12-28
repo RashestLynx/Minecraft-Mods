@@ -53,7 +53,7 @@ const inCharge = (p) => p.playerPermissionLevel === PlayerPermissionLevel.Operat
 
 export async function open(player) {
   if (!inCharge(player)) return player.sendMessage(Engine.status(player));
-  const form = new ActionFormData().title("Living Seasons").body(Engine.status(player))
+  const form = new ActionFormData().title("Stone Age Mod").body(Engine.status(player))
     .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("The way back to today").button("Close");
   const { canceled, selection } = await form.show(player);
   if (!canceled) await [settings, season, weather, speed, avalanche, ages][selection]?.(player);
@@ -73,7 +73,7 @@ async function ages(player) {
 
 async function settings(player) {
   const at = closest(YEARS, config.daysPerYear), far = closest(REACHES, config.radius), see = Math.round(config.view / VIEW_STEP) * VIEW_STEP;
-  const form = new ModalFormData().title("Living Seasons")
+  const form = new ModalFormData().title("Stone Age Mod")
     .dropdown("How to play this world. The Stone Age is the full challenge. Normal starts out like Minecraft always was", PLAY, { defaultValueIndex: MODES.indexOf(config.mode) })
     .dropdown("How long a season lasts, in real time", YEARS.map((d) => `${real((d / 4) * 20)} (${Math.round(d / 4)} Minecraft days)`), { defaultValueIndex: at })
     .slider("Chunks away the land looks like the season (40 is normal, 0 is only close to you)", 0, FARTHEST_VIEW, { valueStep: VIEW_STEP, defaultValue: see })
@@ -166,7 +166,7 @@ export function registerCommands(registry) {
     });
   add("seasons", "The date and weather. For operators, all settings too.", Any, [], [], (p) => {
     if (!p) return Engine.today();
-    open(p).catch((e) => console.warn(`Living Seasons: ${e}`));
+    open(p).catch((e) => console.warn(`Stone Age Mod: ${e}`));
   });
   add("setseason", "Jump ahead to a season or a part of one", GameDirectors, [{ name: "ls:season", type: Enum }], [{ name: "percent", type: Float }], (p, name, percent = 0) => {
     const share = clamp(percent, 0, 99.9) / 100, i = SEASONS.findIndex((s) => word(s) === name);

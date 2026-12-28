@@ -248,7 +248,7 @@ function sky() {
   try {
     W.dim.setWeather(want, clamp(state.storm + 400, 400, 900000));
   } catch (e) {
-    console.warn(`Living Seasons: could not set the weather: ${e}`);
+    console.warn(`Stone Age Mod: could not set the weather: ${e}`);
   }
 }
 
@@ -414,7 +414,7 @@ function step() {
   try {
     advance();
   } catch (e) {
-    console.warn(`Living Seasons: ${e} ${e.stack}`);
+    console.warn(`Stone Age Mod: ${e} ${e.stack}`);
   }
 }
 

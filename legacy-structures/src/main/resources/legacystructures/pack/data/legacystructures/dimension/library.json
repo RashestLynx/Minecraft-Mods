@@ -1,8 +1,0 @@
-{
-  "type": "legacystructures:library",
-  "generator": {
-    "type": "legacystructures:legacy",
-    "kind": "library",
-    "biome": "minecraft:the_void"
-  }
-}

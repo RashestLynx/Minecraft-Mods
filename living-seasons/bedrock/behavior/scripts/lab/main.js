@@ -7,7 +7,7 @@ import { read } from "./handbook.js";
 
 /** The laboratory: what its blocks and the useful things out of it do. */
 export function register(blocks, items) {
-  blocks.registerCustomComponent("ls:nuke", { onPlayerInteract: ({ player, block }) => void (player && Nukes.used(player, block).catch((e) => console.warn(`Living Seasons: ${e}`))) });
+  blocks.registerCustomComponent("ls:nuke", { onPlayerInteract: ({ player, block }) => void (player && Nukes.used(player, block).catch((e) => console.warn(`Stone Age Mod: ${e}`))) });
   blocks.registerCustomComponent("ls:periodic_table", { onPlayerInteract: ({ player }) => player && chart(player) });
   items.registerCustomComponent("ls:fertilizer", { onUseOn: ({ source, block }) => fertilize(source, block) });
 }

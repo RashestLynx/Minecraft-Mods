@@ -104,7 +104,7 @@ export function loadConfig() {
     // From the first version with ages. A world from before that keeps everything the way it was set.
     if (!saved.mode && (normal || saved.stoneAge)) Object.assign(chosen, CALM, { mode: normal ? "normal" : "stone" });
   } catch (e) {
-    console.warn("Living Seasons: could not read the settings, using defaults");
+    console.warn("Stone Age Mod: could not read the settings, using defaults");
   }
   chosen.radius = reach(chosen.radius);
   chosen.view = sight(chosen.view);

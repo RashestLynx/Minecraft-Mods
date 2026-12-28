@@ -6,7 +6,7 @@ export function later(ticks, run) {
     try {
       run();
     } catch (e) {
-      console.warn(`Living Seasons: ${e} ${e.stack}`);
+      console.warn(`Stone Age Mod: ${e} ${e.stack}`);
     }
   }, ticks);
 }

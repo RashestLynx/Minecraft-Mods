@@ -11,7 +11,7 @@
     "components": {
       "minecraft:written_book_content": {
         "title": "Gun Handbook",
-        "author": "Living Seasons",
+        "author": "Stone Age Mod",
         "pages": [
           "Gun Handbook\n\nEverything in here is made at the Gunsmith Table. A - means that place stays empty.\n\nHold use to shoot. An empty gun reloads by itself.",
           "Attachments\n\nPut a gun and its attachments on the Gunsmith Table together to join them. Put the gun there alone to take them off again.\n\nCrouch to aim. With a scope you also zoom in.",

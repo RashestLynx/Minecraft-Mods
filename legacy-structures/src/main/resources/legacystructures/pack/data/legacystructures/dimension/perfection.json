@@ -1,8 +1,0 @@
-{
-  "type": "legacystructures:perfection",
-  "generator": {
-    "type": "legacystructures:legacy",
-    "kind": "perfection",
-    "biome": "minecraft:the_void"
-  }
-}

@@ -22,11 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Living Seasons, dir: living-seasons/java, java: 21 }
+          - { name: Stone Age Mod, dir: living-seasons/java, java: 21 }
           - { name: Living Furniture, dir: living-furniture/java, java: 21 }
-          - { name: Living Biomes, dir: living-biomes/java, java: 21 }
           - { name: Deer Mod, dir: deer/java, java: 25 }
-          - { name: Legacy Structures, dir: legacy-structures, java: 25 }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
@@ -61,9 +59,6 @@ jobs:
             node --input-type=module --check < "$f" || { echo "::error file=$f::does not parse"; bad=1; }
           done < <(git ls-files '*/bedrock/*.js')
           exit $bad
-      - name: Living Biomes rain rule
-        if: always()
-        run: node --test living-biomes/bedrock/test/rule.test.mjs
       - name: Living Furniture scripts
         if: always()
         run: node living-furniture/bedrock/test/simulate.mjs

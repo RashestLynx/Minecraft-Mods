@@ -1,16 +1,18 @@
-# Living Seasons
+# Stone Age Mod
 
-A Minecraft mod where the seasons change the world, not just its colors. Fall rolls down the mountain, snow piles up,
+Start in the Stone Age and climb back up to today, in a world where the seasons change the land, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
 spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole, villagers work for pay, and at the end of the
 road are 30 guns, a laboratory and nukes. You start in the Stone Age with nothing in your hands and climb back up to the
 modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
+This mod was called **Living Seasons** until now. It is the same mod, with everything in it, and your worlds go on as they were.
+
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
-[![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
+[![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
 **[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
 Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
@@ -25,13 +27,16 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.19.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Stone Age Mod, Java** (1.20.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.22.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.23.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/stone-age-mod-bedrock.mcaddon)** |
 
-Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
+If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
 **[old versions page](download/README.md)**.
+
+**Only want a part of it?** The parts also come as mods of their own: [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) with only the seasons,
+[Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod) and [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). Use either this mod or those, never both in the same game: they are made of the same blocks and items.
 
 **Living Furniture is part of it now, too.** On Java, take the old Living Furniture jar out of your `mods` folder. On Bedrock, take
 Living Furniture out of your world's packs when you add this. Furniture that already stands in your world stays.
@@ -43,8 +48,9 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| | **1.22.1** | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
-| **1.19.0** | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
+| **1.20.0** | **1.23.0** | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
+| | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
+| 1.19.0 | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
 | 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
 | 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
 | 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
@@ -99,8 +105,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 ## Install (Java)
 
 1. Run the Fabric installer from [fabricmc.net/use](https://fabricmc.net/use/) and pick Minecraft **1.21.11**.
-2. Download Fabric API and Living Seasons for Java with the links above. Fabric API is a helper mod this one needs.
-3. Put both jars in your `mods` folder, and take out any older Living Seasons jar.
+2. Download Fabric API and the Stone Age Mod for Java with the links above. Fabric API is a helper mod this one needs.
+3. Put both jars in your `mods` folder, and take out any Living Seasons jar.
    On Windows, press Win+R and type `%appdata%\.minecraft\mods`. If the folder is not there, make it.
 4. Start Minecraft with the **Fabric 1.21.11** profile.
 
@@ -109,11 +115,11 @@ On a server, both the server and every player need the mod.
 ## Install (Bedrock)
 
 1. Download the `.mcaddon` file above and open it. Minecraft starts and imports it.
-2. Make a new world, or edit one you have. Under **Behavior Packs**, activate **Living Seasons**.
-   Under **Resource Packs**, check that **Living Seasons Resources** is active too.
+2. Make a new world, or edit one you have. Under **Behavior Packs**, activate **Stone Age Mod**.
+   Under **Resource Packs**, check that **Stone Age Mod Resources** is active too.
 3. Play, and type `/seasons` for the menu. No experiments or cheats are needed.
 
-**Updating from an older version:** import the new file, then open your world's settings and swap the old Living Seasons
+**Updating from an older version:** import the new file, then open your world's settings and swap the Living Seasons
 packs for the new ones. The calendar and your settings stay.
 
 Friends who join your world get the packs from it. Consoles cannot open the file themselves, but they can join a world

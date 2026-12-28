@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "living_seasons",
   "version": "${version}",
-  "name": "Living Seasons",
-  "description": "Seasons that change the world, not just its colours: fall rolls down the mountain, snow stacks, slides and avalanches, meltwater floods, drought burns, and severe storms bring tornadoes.",
+  "name": "Stone Age Mod",
+  "description": "Start in the Stone Age and climb back up to today while the seasons change the world: heaters, cooking, furniture, deer, metals, guns, a laboratory and nukes.",
   "authors": [
-    "Living Seasons contributors"
+    "Stone Age Mod contributors"
   ],
   "license": "MIT",
   "icon": "assets/living_seasons/icon.png",

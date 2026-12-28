@@ -11,7 +11,7 @@
     "components": {
       "minecraft:written_book_content": {
         "title": "Chemistry Handbook",
-        "author": "Living Seasons",
+        "author": "Stone Age Mod",
         "pages": [
           "Chemistry Handbook\n\nThere are 118 elements. Metals come from ores (see the Metal Handbook). The rest is made in the machines in this book.\n\nHang up a Periodic Table to see what you have found.",
           "Power\n\nThe Chemistry Lab needs none. The other machines take redstone (4 jobs), redstone blocks (36) or batteries (100), put inside.\n\nWithin 16 blocks of a running Nuclear Reactor they need nothing.\n\nThe Particle Accelerator takes as much as 8 jobs.",

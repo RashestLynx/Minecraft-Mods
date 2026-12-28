@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Living Seasons",
-    "description": "Seasons that change the world: food, winter, severe storms and tornadoes. Needs the Living Seasons resources.",
+    "name": "Stone Age Mod",
+    "description": "Start in the Stone Age and climb back up to today while the seasons change the world: heaters, cooking, furniture, deer, metals, guns, a laboratory and nukes. Needs the Stone Age Mod resources.",
     "uuid": "6c1f4b1e-7a52-4c0e-9d35-3f1a5ea50001",
     "version": [
       1,
-      22,
-      1
+      23,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "6c1f4b1e-7a52-4c0e-9d35-3f1a5ea50002",
       "version": [
         1,
-        22,
-        1
+        23,
+        0
       ]
     },
     {
@@ -32,8 +32,8 @@
       "uuid": "6c1f4b1e-7a52-4c0e-9d35-3f1a5ea50003",
       "version": [
         1,
-        22,
-        1
+        23,
+        0
       ]
     }
   ],
@@ -42,8 +42,8 @@
       "uuid": "6c1f4b1e-7a52-4c0e-9d35-3f1a5ea50004",
       "version": [
         1,
-        22,
-        1
+        23,
+        0
       ]
     },
     {

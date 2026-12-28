@@ -49,7 +49,7 @@ function every(run) {
     try {
       run();
     } catch (e) {
-      if (told++ < 20) console.warn(`Living Seasons: ${e} ${e.stack}`);
+      if (told++ < 20) console.warn(`Stone Age Mod: ${e} ${e.stack}`);
     }
   }, 1);
 }
