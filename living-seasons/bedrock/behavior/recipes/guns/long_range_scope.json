@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:long_range_scope"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "CSC",
+      "G G",
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "ls:stainless_steel_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:long_range_scope",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/desert_eagle/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/desert_eagle/drum_magazine"
+  }
+}

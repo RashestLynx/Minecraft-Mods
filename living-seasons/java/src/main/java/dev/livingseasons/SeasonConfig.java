@@ -27,6 +27,8 @@ public class SeasonConfig {
 	/** Every animal has its own months for young. */
 	public boolean breedingSeasons = true;
 	public boolean leavesFall = true;
+	/** Cutting through the foot of a tree brings all of it down. */
+	public boolean treesFall = true;
 	public boolean roofsCollapse = true;
 	public boolean avalanches = true;
 	public boolean blizzards = true;

@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:brown_bess_musket"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "FSl",
+      "kt ",
+      "PPP"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:flint"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:brown_bess_musket",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "living_seasons:item/gun/uzi"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_sight",
+        "cases": [
+          {
+            "when": "red_dot_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/red_dot_sight"
+            }
+          },
+          {
+            "when": "scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/scope"
+            }
+          },
+          {
+            "when": "long_range_scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/long_range_scope"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_muzzle",
+        "cases": [
+          {
+            "when": "suppressor",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/suppressor"
+            }
+          },
+          {
+            "when": "compensator",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/compensator"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_magazine",
+        "cases": [
+          {
+            "when": "extended_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/extended_magazine"
+            }
+          },
+          {
+            "when": "drum_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/uzi/drum_magazine"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": [
+              "firstperson_righthand",
+              "firstperson_lefthand",
+              "thirdperson_righthand",
+              "thirdperson_lefthand"
+            ],
+            "model": {
+              "type": "minecraft:range_dispatch",
+              "property": "living_seasons:gun_fire",
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "living_seasons:item/gun/uzi",
+                    "model": {
+                      "type": "living_seasons:gun_fire",
+                      "x": 11.0,
+                      "y": 7.9,
+                      "wide": 2.667,
+                      "length": 3.2
+                    }
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

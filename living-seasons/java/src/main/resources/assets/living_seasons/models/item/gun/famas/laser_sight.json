@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/famas/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/famas/laser_sight"
+  }
+}

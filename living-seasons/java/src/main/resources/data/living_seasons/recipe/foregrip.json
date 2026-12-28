@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "SL",
+    "P "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "P": "#minecraft:planks",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:foregrip"
+  }
+}

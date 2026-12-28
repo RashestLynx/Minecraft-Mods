@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:mauser_98k",
+      "materials": {
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/guns/mauser_98k"
+      },
+      "geometry": {
+        "default": "geometry.ls.mauser_98k"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_mauser_98k",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts_mauser_98k"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

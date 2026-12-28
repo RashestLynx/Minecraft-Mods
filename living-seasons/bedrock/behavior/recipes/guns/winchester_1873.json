@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:winchester_1873"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Bbb",
+      "krt",
+      "Ps "
+    ],
+    "key": {
+      "B": {
+        "item": "ls:brass_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "b": {
+        "item": "ls:gun_barrel"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:winchester_1873",
+      "count": 1
+    }
+  }
+}

@@ -19,6 +19,8 @@ import { read as readMetals } from "./metals/handbook.js";
 import * as Ores from "./metals/ores.js";
 import * as Flashlight from "./flashlight.js";
 import * as Lab from "./lab/main.js";
+import * as Guns from "./guns/main.js";
+import * as Timber from "./timber.js";
 import * as Reindeer from "./reindeer.js";
 import * as Workers from "./workers/main.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
@@ -64,6 +66,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(tickWinter);
   Flashlight.start();
   every(Flashlight.tick);
+  every(Guns.tick);
   every(Phone.tick);
   every(StoneAge.tick);
   every(HotAir.tick);
@@ -130,15 +133,26 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
-world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => Fridge.struck(damagingEntity, hitEntity));
-world.afterEvents.itemStartUse.subscribe(({ source }) => eating(source, true));
-world.afterEvents.itemStopUse.subscribe(({ source }) => eating(source, false));
+world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
+  Fridge.struck(damagingEntity, hitEntity);
+  Guns.struck(damagingEntity, hitEntity);
+});
+world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+  eating(source, true);
+  Guns.held(source, itemStack);
+});
+world.afterEvents.itemStopUse.subscribe(({ source }) => {
+  eating(source, false);
+  Guns.letGo(source);
+});
+world.afterEvents.itemReleaseUse.subscribe(({ source }) => Guns.letGo(source));
+world.afterEvents.playerSwingStart?.subscribe(({ player }) => Guns.swung(player));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => ate(source, itemStack));
 
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (Guns.atTable(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack || !tooCold(block, itemStack.typeId)) return;
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
@@ -173,6 +187,7 @@ world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) =
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
+  Timber.cut(player, block, brokenBlockPermutation);
   broken(block);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
@@ -220,6 +235,7 @@ function walkOnIce() {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
+  Guns.used(source, itemStack);
   Flashlight.used(source, itemStack);
   Phone.used(source, itemStack);
   Lab.used(source, itemStack);

@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:mg_42"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Sol",
+      "krt",
+      "msm"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:mg_42",
+      "count": 1
+    }
+  }
+}

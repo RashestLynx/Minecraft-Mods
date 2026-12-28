@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:minigun"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "hhh",
+      "NrN",
+      "mtm"
+    ],
+    "key": {
+      "N": {
+        "item": "ls:neodymium_magnet"
+      },
+      "h": {
+        "item": "ls:heavy_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:minigun",
+      "count": 1
+    }
+  }
+}

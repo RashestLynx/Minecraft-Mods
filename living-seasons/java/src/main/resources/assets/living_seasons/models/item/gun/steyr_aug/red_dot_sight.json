@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/steyr_aug/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/steyr_aug/red_dot_sight"
+  }
+}

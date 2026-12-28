@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/remington_870/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/remington_870/long_range_scope"
+  }
+}

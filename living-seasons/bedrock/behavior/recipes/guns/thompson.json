@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:thompson"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Pob",
+      "krt",
+      "Pm "
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "b": {
+        "item": "ls:gun_barrel"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:thompson",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_eagle"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "hC",
+      "rt",
+      "gm"
+    ],
+    "key": {
+      "C": {
+        "item": "ls:stainless_steel_ingot"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "h": {
+        "item": "ls:heavy_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:desert_eagle",
+      "count": 1
+    }
+  }
+}

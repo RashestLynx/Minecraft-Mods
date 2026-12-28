@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "uX",
+    "P "
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "X": "minecraft:gunpowder",
+    "u": "living_seasons:bullet_tip"
+  },
+  "result": {
+    "count": 12,
+    "id": "living_seasons:musket_ball"
+  }
+}

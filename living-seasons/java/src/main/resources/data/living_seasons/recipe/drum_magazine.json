@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "SmS",
+    "sms",
+    "SSS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "m": "living_seasons:magazine",
+    "s": "living_seasons:spring"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:drum_magazine"
+  }
+}

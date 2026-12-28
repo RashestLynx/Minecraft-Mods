@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:musket_ball"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "uX",
+      "P "
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "X": {
+        "item": "minecraft:gunpowder"
+      },
+      "u": {
+        "item": "ls:bullet_tip"
+      }
+    },
+    "result": {
+      "item": "ls:musket_ball",
+      "count": 12
+    }
+  }
+}

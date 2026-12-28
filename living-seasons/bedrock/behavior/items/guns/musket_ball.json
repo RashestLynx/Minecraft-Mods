@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:musket_ball",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_musket_ball",
+      "minecraft:display_name": {
+        "value": "item.ls:musket_ball"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

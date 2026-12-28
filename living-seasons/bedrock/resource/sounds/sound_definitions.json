@@ -47,6 +47,96 @@
           "pitch": 1.8
         }
       ]
+    },
+    "ls.gun.pistol": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_pistol",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.smg": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_smg",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.rifle": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_rifle",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.shotgun": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_shotgun",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.heavy": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_heavy",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.musket": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_musket",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.suppressed": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_suppressed",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.reload": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_reload",
+          "is3D": true
+        }
+      ]
+    },
+    "ls.gun.empty": {
+      "category": "player",
+      "max_distance": 48,
+      "sounds": [
+        {
+          "name": "sounds/guns/gun_empty",
+          "is3D": true
+        }
+      ]
     }
   }
 }

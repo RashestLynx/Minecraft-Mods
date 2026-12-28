@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:suppressor"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "SwS",
+      "SwS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "w": {
+        "item": "minecraft:white_wool"
+      }
+    },
+    "result": {
+      "item": "ls:suppressor",
+      "count": 1
+    }
+  }
+}

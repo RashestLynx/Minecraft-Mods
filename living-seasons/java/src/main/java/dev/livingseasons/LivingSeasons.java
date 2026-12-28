@@ -68,6 +68,10 @@ public class LivingSeasons implements ModInitializer {
 		SeasonConfig.load();
 		ModBlocks.init();
 		dev.livingseasons.metal.Metals.init();
+		dev.livingseasons.gun.Guns.init();
+		dev.livingseasons.world.Timber.init();
+		dev.livingseasons.gun.ReloadPayload.register();
+		dev.livingseasons.gun.ShotPayload.register();
 		dev.livingseasons.item.Flashlight.init();
 		dev.livingseasons.item.Phone.init();
 		dev.livingseasons.lab.Chemistry.init();

@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:scar_l"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Tol",
+      "kit",
+      "gm "
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_alloy_ingot"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "i": {
+        "item": "ls:light_receiver"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:scar_l",
+      "count": 1
+    }
+  }
+}

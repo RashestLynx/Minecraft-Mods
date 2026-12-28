@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "Gun Handbook",
+        "author": "Living Seasons",
+        "pages": [
+          "Gun Handbook\n\nEverything in here is made at the Gunsmith Table. A - means that place stays empty.\n\nHold use to shoot. An empty gun reloads by itself.",
+          "Attachments\n\nPut a gun and its attachments on the Gunsmith Table together to join them. Put the gun there alone to take them off again.\n\nCrouch to aim. With a scope you also zoom in.",
+          "Pistol Round (8)\n\nTop: bullet tip\nMiddle: gunpowder\nBottom: casing",
+          "Rifle Round (12)\n\nTop: bullet tip, bullet tip\nMiddle: gunpowder, gunpowder\nBottom: casing, casing",
+          "Heavy Round (6)\n\nTop: bullet tip, bullet tip, bullet tip\nMiddle: gunpowder, gunpowder, gunpowder\nBottom: tungsten steel, casing, tungsten steel",
+          "Shotgun Shell (8)\n\nTop: bullet tip, bullet tip\nMiddle: gunpowder, planks\nBottom: brass, -",
+          "Musket Ball (12)\n\nTop: bullet tip, gunpowder\nMiddle: planks, -",
+          "Colt Single Action Army\n\nTop: gun barrel, steel, -\nMiddle: trigger group, receiver, -\nBottom: planks, -, -\n\nShoots: pistol round",
+          "Colt Python\n\nTop: gun barrel, stainless steel, -\nMiddle: trigger group, receiver, -\nBottom: planks, -, -\n\nShoots: pistol round",
+          "Colt 1911\n\nTop: gun barrel, bolt, -\nMiddle: receiver, trigger group, -\nBottom: magazine, planks, -\n\nShoots: pistol round",
+          "Luger P08\n\nTop: gun barrel, brass, -\nMiddle: receiver, trigger group, -\nBottom: magazine, planks, -\n\nShoots: pistol round",
+          "Glock 17\n\nTop: gun barrel, light receiver, -\nMiddle: trigger group, bolt, -\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "Beretta 92\n\nTop: gun barrel, stainless steel, -\nMiddle: receiver, trigger group, -\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "Desert Eagle\n\nTop: heavy barrel, stainless steel, -\nMiddle: receiver, trigger group, -\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "Thompson\n\nTop: planks, bolt, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, magazine, -\n\nShoots: pistol round",
+          "MP40\n\nTop: steel, bolt, gun barrel\nMiddle: steel, receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "MP5\n\nTop: duralumin, bolt, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "Uzi\n\nTop: spring, gun barrel, -\nMiddle: receiver, trigger group, -\nBottom: grip, magazine, -\n\nShoots: pistol round",
+          "P90\n\nTop: magazine, duralumin, gun barrel\nMiddle: light receiver, bolt, trigger group\nBottom: grip, grip, -\n\nShoots: pistol round",
+          "Double Barrel\n\nTop: steel, gun barrel, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, -, -\n\nShoots: shotgun shell",
+          "Remington 870\n\nTop: steel, long barrel, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, -, -\n\nShoots: shotgun shell",
+          "SPAS-12\n\nTop: stainless steel, long barrel, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: grip, spring, -\n\nShoots: shotgun shell",
+          "Brown Bess Musket\n\nTop: flint, steel, long barrel\nMiddle: stock, trigger group, -\nBottom: planks, planks, planks\n\nShoots: musket ball",
+          "Winchester 1873\n\nTop: brass, gun barrel, gun barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, spring, -\n\nShoots: rifle round",
+          "Mauser 98k\n\nTop: planks, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, steel, -\n\nShoots: rifle round",
+          "Lee-Enfield\n\nTop: planks, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, magazine, -\n\nShoots: rifle round",
+          "M1 Garand\n\nTop: planks, spring, long barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, bolt, -\n\nShoots: rifle round",
+          "Dragunov SVD\n\nTop: chromoly steel, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: grip, magazine, planks\n\nShoots: rifle round",
+          "StG 44\n\nTop: tungsten steel, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: rifle round",
+          "AK-47\n\nTop: planks, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: planks, magazine, spring\n\nShoots: rifle round",
+          "M16\n\nTop: duralumin, bolt, long barrel\nMiddle: stock, light receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: rifle round",
+          "FAMAS\n\nTop: black dye, bolt, long barrel\nMiddle: stock, light receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: rifle round",
+          "Steyr AUG\n\nTop: green dye, bolt, long barrel\nMiddle: stock, light receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: rifle round",
+          "SCAR-L\n\nTop: titanium alloy, bolt, long barrel\nMiddle: stock, light receiver, trigger group\nBottom: grip, magazine, -\n\nShoots: rifle round",
+          "MG 42\n\nTop: steel, bolt, long barrel\nMiddle: stock, receiver, trigger group\nBottom: magazine, spring, magazine\n\nShoots: rifle round",
+          "Minigun\n\nTop: heavy barrel, heavy barrel, heavy barrel\nMiddle: neodymium magnet, receiver, neodymium magnet\nBottom: magazine, trigger group, magazine\n\nShoots: rifle round",
+          "Barrett M82\n\nTop: stainless steel, heavy barrel, tungsten steel\nMiddle: stock, receiver, trigger group\nBottom: grip, magazine, spring\n\nShoots: heavy round",
+          "Red Dot Sight\nAims 30% straighter.\n\nTop: stainless steel, red dye, stainless steel\nMiddle: redstone, glass pane, -",
+          "Scope\nZooms in 3 times when you crouch.\n\nTop: stainless steel, stainless steel, stainless steel\nMiddle: glass pane, -, glass pane\nBottom: stainless steel, stainless steel, stainless steel",
+          "Long Range Scope\nZooms in 8 times when you crouch.\n\nTop: stainless steel, steel, stainless steel\nMiddle: glass pane, -, glass pane\nBottom: stainless steel, steel, stainless steel",
+          "Suppressor\nMobs far away do not hear it.\n\nTop: steel, white wool, steel\nMiddle: steel, white wool, steel",
+          "Compensator\nKicks half as much.\n\nTop: steel, iron nugget, steel\nMiddle: iron nugget, -, iron nugget",
+          "Bayonet\nHit things with the gun: 7 damage.\n\nTop: -, -, iron ingot\nMiddle: -, iron ingot, -\nBottom: steel, -, -",
+          "Extended Magazine\nHalf as many shots again.\n\nTop: magazine, spring\nMiddle: magazine, spring",
+          "Drum Magazine\nTwo and a half times the shots.\n\nTop: steel, magazine, steel\nMiddle: spring, magazine, spring\nBottom: steel, steel, steel",
+          "Foregrip\nKicks a third less.\n\nTop: steel, leather\nMiddle: planks, -",
+          "Bipod\nCrouch: hardly any spread or kick.\n\nTop: steel, steel, steel\nMiddle: steel, -, steel\nBottom: steel, -, steel",
+          "Laser Sight\nShoots straight from the hip.\n\nTop: steel, redstone, steel\nMiddle: glass pane, red dye, steel"
+        ]
+      }
+    }
+  }
+}

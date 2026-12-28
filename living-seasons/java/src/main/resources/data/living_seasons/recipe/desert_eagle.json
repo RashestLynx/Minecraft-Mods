@@ -1,0 +1,21 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "hC ",
+    "rt ",
+    "gm "
+  ],
+  "key": {
+    "C": "living_seasons:stainless_steel_ingot",
+    "g": "living_seasons:grip",
+    "h": "living_seasons:heavy_barrel",
+    "m": "living_seasons:magazine",
+    "r": "living_seasons:receiver",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:desert_eagle"
+  }
+}

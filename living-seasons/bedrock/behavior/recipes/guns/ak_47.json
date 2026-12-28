@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:ak_47"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Pol",
+      "krt",
+      "Pms"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:ak_47",
+      "count": 1
+    }
+  }
+}

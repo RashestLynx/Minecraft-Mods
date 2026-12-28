@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/brown_bess_musket/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/brown_bess_musket/bayonet"
+  }
+}

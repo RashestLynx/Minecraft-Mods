@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:m16"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Dol",
+      "kit",
+      "gm "
+    ],
+    "key": {
+      "D": {
+        "item": "ls:duralumin_ingot"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "i": {
+        "item": "ls:light_receiver"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:m16",
+      "count": 1
+    }
+  }
+}

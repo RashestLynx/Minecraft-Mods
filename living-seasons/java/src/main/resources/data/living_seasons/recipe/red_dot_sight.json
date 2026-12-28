@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "RG "
+  ],
+  "key": {
+    "C": "living_seasons:stainless_steel_ingot",
+    "E": "minecraft:red_dye",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:red_dot_sight"
+  }
+}

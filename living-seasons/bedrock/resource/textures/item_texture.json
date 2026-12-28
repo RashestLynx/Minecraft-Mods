@@ -892,6 +892,144 @@
     },
     "ls_raw_storage_pot": {
       "textures": "textures/items/ls_raw_storage_pot"
+    },
+    "ls_colt_single_action_army": {
+      "textures": "textures/items/guns/colt_single_action_army"
+    },
+    "ls_colt_python": {
+      "textures": "textures/items/guns/colt_python"
+    },
+    "ls_colt_1911": {
+      "textures": "textures/items/guns/colt_1911"
+    },
+    "ls_luger_p08": {
+      "textures": "textures/items/guns/luger_p08"
+    },
+    "ls_glock_17": {
+      "textures": "textures/items/guns/glock_17"
+    },
+    "ls_beretta_92": {
+      "textures": "textures/items/guns/beretta_92"
+    },
+    "ls_desert_eagle": {
+      "textures": "textures/items/guns/desert_eagle"
+    },
+    "ls_thompson": {
+      "textures": "textures/items/guns/thompson"
+    },
+    "ls_mp40": {
+      "textures": "textures/items/guns/mp40"
+    },
+    "ls_mp5": {
+      "textures": "textures/items/guns/mp5"
+    },
+    "ls_uzi": {
+      "textures": "textures/items/guns/uzi"
+    },
+    "ls_p90": {
+      "textures": "textures/items/guns/p90"
+    },
+    "ls_double_barrel": {
+      "textures": "textures/items/guns/double_barrel"
+    },
+    "ls_remington_870": {
+      "textures": "textures/items/guns/remington_870"
+    },
+    "ls_spas_12": {
+      "textures": "textures/items/guns/spas_12"
+    },
+    "ls_brown_bess_musket": {
+      "textures": "textures/items/guns/brown_bess_musket"
+    },
+    "ls_winchester_1873": {
+      "textures": "textures/items/guns/winchester_1873"
+    },
+    "ls_mauser_98k": {
+      "textures": "textures/items/guns/mauser_98k"
+    },
+    "ls_lee_enfield": {
+      "textures": "textures/items/guns/lee_enfield"
+    },
+    "ls_m1_garand": {
+      "textures": "textures/items/guns/m1_garand"
+    },
+    "ls_dragunov_svd": {
+      "textures": "textures/items/guns/dragunov_svd"
+    },
+    "ls_stg_44": {
+      "textures": "textures/items/guns/stg_44"
+    },
+    "ls_ak_47": {
+      "textures": "textures/items/guns/ak_47"
+    },
+    "ls_m16": {
+      "textures": "textures/items/guns/m16"
+    },
+    "ls_famas": {
+      "textures": "textures/items/guns/famas"
+    },
+    "ls_steyr_aug": {
+      "textures": "textures/items/guns/steyr_aug"
+    },
+    "ls_scar_l": {
+      "textures": "textures/items/guns/scar_l"
+    },
+    "ls_mg_42": {
+      "textures": "textures/items/guns/mg_42"
+    },
+    "ls_minigun": {
+      "textures": "textures/items/guns/minigun"
+    },
+    "ls_barrett_m82": {
+      "textures": "textures/items/guns/barrett_m82"
+    },
+    "ls_red_dot_sight": {
+      "textures": "textures/items/guns/red_dot_sight"
+    },
+    "ls_long_range_scope": {
+      "textures": "textures/items/guns/long_range_scope"
+    },
+    "ls_suppressor": {
+      "textures": "textures/items/guns/suppressor"
+    },
+    "ls_compensator": {
+      "textures": "textures/items/guns/compensator"
+    },
+    "ls_bayonet": {
+      "textures": "textures/items/guns/bayonet"
+    },
+    "ls_extended_magazine": {
+      "textures": "textures/items/guns/extended_magazine"
+    },
+    "ls_drum_magazine": {
+      "textures": "textures/items/guns/drum_magazine"
+    },
+    "ls_foregrip": {
+      "textures": "textures/items/guns/foregrip"
+    },
+    "ls_bipod": {
+      "textures": "textures/items/guns/bipod"
+    },
+    "ls_laser_sight": {
+      "textures": "textures/items/guns/laser_sight"
+    },
+    "ls_pistol_round": {
+      "textures": "textures/items/guns/pistol_round"
+    },
+    "ls_rifle_round": {
+      "textures": "textures/items/guns/rifle_round"
+    },
+    "ls_heavy_round": {
+      "textures": "textures/items/guns/heavy_round"
+    },
+    "ls_shotgun_shell": {
+      "textures": "textures/items/guns/shotgun_shell"
+    },
+    "ls_musket_ball": {
+      "textures": "textures/items/guns/musket_ball"
+    },
+    "ls_gun_handbook": {
+      "textures": "textures/items/guns/gun_handbook"
     }
   }
 }

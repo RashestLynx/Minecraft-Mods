@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "GES"
+  ],
+  "key": {
+    "E": "minecraft:red_dye",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:laser_sight"
+  }
+}

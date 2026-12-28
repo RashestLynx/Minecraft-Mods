@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:pistol_round"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "u",
+      "X",
+      "c"
+    ],
+    "key": {
+      "X": {
+        "item": "minecraft:gunpowder"
+      },
+      "c": {
+        "item": "ls:casing"
+      },
+      "u": {
+        "item": "ls:bullet_tip"
+      }
+    },
+    "result": {
+      "item": "ls:pistol_round",
+      "count": 8
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/m16/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/m16/long_range_scope"
+  }
+}
