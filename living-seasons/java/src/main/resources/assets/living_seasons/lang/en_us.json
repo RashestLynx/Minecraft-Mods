@@ -685,8 +685,8 @@
   "living_seasons.drill.smoke": "It smokes. Try again.",
   "living_seasons.drill.wet": "Too wet to catch fire",
   "living_seasons.rack.wait": "Dry in about %s minutes. Sneak to take it down now.",
-  "living_seasons.settings.stoneAge": "Start in the Stone Age",
-  "living_seasons.settings.stoneAge.tip": "For this world: trees need an axe, iron ore needs a bronze pickaxe, a new campfire has to be lit by hand, and grass, leaves and animals give what a flint toolmaker needs. New worlds start with this on.",
+  "living_seasons.settings.stoneAge": "Ages",
+  "living_seasons.settings.stoneAge.tip": "Trees need an axe, iron needs a bronze pickaxe, and fires are lit by hand.",
   "living_seasons.ages.stone": "Stone Age",
   "living_seasons.ages.stone.goal": "You start with nothing. Get through your first winter.",
   "living_seasons.ages.axe": "First Axe",
@@ -725,6 +725,8 @@
   "living_seasons.age.iron": "Iron ore is too hard for this pickaxe. Make one of bronze.",
   "living_seasons.settings.play": "How to play",
   "living_seasons.settings.play.normal": "Normal",
-  "living_seasons.settings.play.survival": "Survival",
-  "living_seasons.settings.play.tip": "For this world. Survival: everything you choose here. Normal: plays like Minecraft always did. The seasons change how the world looks, crops grow all year, and there are no ages, no cold, no spoiled food and no disasters."
+  "living_seasons.settings.play.tip": "For this world. Stone Age: the full challenge. Everything is on and stays on. Normal: starts out like Minecraft always was, and you choose what is on.",
+  "living_seasons.settings.play.stone": "Stone Age",
+  "living_seasons.settings.farming": "No winter farming",
+  "living_seasons.settings.farming.tip": "Fields freeze in winter: nothing grows, and snow kills crops."
 }

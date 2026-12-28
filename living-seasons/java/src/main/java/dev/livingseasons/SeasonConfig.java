@@ -16,8 +16,10 @@ public class SeasonConfig {
 	public boolean timePassesWhileAway = true;
 	/** Where a brand new world starts: 0 spring, 1 summer, 2 fall, 3 winter. 0.7 = early May: by then the highest hills are green too, and winter is far off. */
 	public double startYear = 0.7;
-	/** A brand new world starts in the Stone Age: no tree falls to bare hands, and fires are lit by hand. Worlds that exist already stay as they are. */
+	/** A brand new world is played as the Stone Age, where everything is on. Without this it is Normal, with what this file says. Worlds that exist already stay as they are. */
 	public boolean newWorldsStartInStoneAge = true;
+	/** Fields freeze in winter: nothing grows, and snow kills crops. */
+	public boolean noWinterFarming = true;
 	/** Food goes bad with the time played. */
 	public boolean foodSpoils = true;
 	/** Getting through the winter: the cold outside, firewood, scarce animals. 0 = off, 1 = easy, 2 = normal, 3 = hard. */
@@ -55,46 +57,83 @@ public class SeasonConfig {
 	/** Fraction of melted layers that runs off as water instead of soaking into the ground. */
 	public double meltwaterRunoff = 0.3;
 
-	/** The world plays like the game without the mod: the seasons are there to look at, and nothing more. Kept with the world, not in the file. */
+	/** This world is played as Normal: everything can be chosen. Otherwise it is played as the Stone Age, where everything is on. Kept with the world, not in the file. */
 	public transient boolean normal;
+
+	private static final Gson GSON = new Gson();
 
 	/** What counts right now. */
 	public static SeasonConfig INSTANCE = new SeasonConfig();
-	/** What the player chose, while a world that plays like normal Minecraft goes without most of it. */
-	private static SeasonConfig chosen;
+	/** What the file says. */
+	private static SeasonConfig file = new SeasonConfig();
+	/** What was chosen in this world, which waits while it is played as the Stone Age. */
+	private static SeasonConfig choices = new SeasonConfig();
 
-	/** The settings as the player chose them. */
-	public static SeasonConfig chosen() {
-		return chosen != null ? chosen : INSTANCE;
+	/** The way this world is played, with what was chosen for Normal. */
+	public static void play(boolean normal, String chosen) {
+		choices = GSON.fromJson(chosen, SeasonConfig.class);
+		play(normal);
 	}
 
-	/** Changes what the player chose. */
+	public static void play(boolean normal) {
+		SeasonConfig c = normal ? choices.copy() : new SeasonConfig();
+		c.share(file);
+		c.normal = normal;
+		INSTANCE = c;
+	}
+
+	/** Changes a setting. As the Stone Age only those count that make nothing easier. */
 	public static void edit(Consumer<SeasonConfig> how) {
-		how.accept(chosen());
-		chosen().save();
-		if (chosen != null) INSTANCE = chosen.calm();
+		SeasonConfig c = INSTANCE.copy();
+		how.accept(c);
+		file.share(c);
+		file.save();
+		if (INSTANCE.normal) choices = c;
+		play(INSTANCE.normal);
 	}
 
-	public static void playNormal(boolean on) {
-		if (on == (chosen != null)) return;
-		if (on) {
-			chosen = INSTANCE;
-			INSTANCE = chosen.calm();
-		} else {
-			INSTANCE = chosen;
-			chosen = null;
-		}
+	/** Makes the choices of this world those of the file: on a server the file is where they are looked up. */
+	public static void intoFile() {
+		SeasonConfig c = choices.copy();
+		c.share(file);
+		file = c;
+		file.save();
 	}
 
-	/** The same without anything that hurts people, breaks things or changes a rule of the game. */
-	private SeasonConfig calm() {
-		Gson gson = new Gson();
-		SeasonConfig c = gson.fromJson(gson.toJson(this), SeasonConfig.class);
-		c.normal = true;
+	public static String choices() {
+		return GSON.toJson(choices);
+	}
+
+	public static String fromFile() {
+		return GSON.toJson(file);
+	}
+
+	/** The world is closed. */
+	public static void leave() {
+		INSTANCE = file.copy();
+	}
+
+	/** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
+	public static String calm() {
+		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.droughtLightningPerSummer = 0;
-		c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
-		return c;
+		c.noWinterFarming = c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = false;
+		return GSON.toJson(c);
+	}
+
+	private SeasonConfig copy() {
+		return GSON.fromJson(GSON.toJson(this), SeasonConfig.class);
+	}
+
+	/** Takes over what is the same however a world is played. */
+	private void share(SeasonConfig from) {
+		daysPerYear = from.daysPerYear;
+		timePassesWhileAway = from.timePassesWhileAway;
+		startYear = from.startYear;
+		newWorldsStartInStoneAge = from.newWorldsStartInStoneAge;
+		seasonDistance = from.seasonDistance;
+		droughtLightningPerSummer = from.droughtLightningPerSummer;
+		meltwaterRunoff = from.meltwaterRunoff;
 	}
 
 	public void save() {
@@ -122,5 +161,6 @@ public class SeasonConfig {
 			LivingSeasons.LOG.warn("Could not read {}, using defaults", file, e);
 			INSTANCE = new SeasonConfig();
 		}
+		SeasonConfig.file = INSTANCE.copy();
 	}
 }

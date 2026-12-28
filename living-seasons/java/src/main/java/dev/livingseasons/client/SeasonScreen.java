@@ -42,8 +42,8 @@ public class SeasonScreen extends Screen {
 
 	@Override
 	protected void init() {
-		SeasonConfig config = SeasonConfig.chosen();
-		boolean normal = SeasonConfig.INSTANCE.normal;
+		SeasonConfig config = SeasonConfig.INSTANCE;
+		boolean normal = config.normal;
 		rules.clear();
 		layout = new HeaderAndFooterLayout(this, 20, 28);
 		wide = Math.min(150, width / 3 - 6);
@@ -51,20 +51,27 @@ public class SeasonScreen extends Screen {
 		GridLayout grid = layout.addToContents(new GridLayout());
 		grid.defaultCellSetting().padding(2, 1, 2, 0).alignHorizontallyCenter();
 		var rows = grid.createRowHelper(3);
-		rows.addChild(CycleButton.<Boolean>builder(v -> Component.translatable("living_seasons.settings.play." + (v ? "normal" : "survival")), normal).withValues(false, true)
+		rows.addChild(CycleButton.<Boolean>builder(v -> Component.translatable("living_seasons.settings.play." + (v ? "normal" : "stone")), normal).withValues(false, true)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.play.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.play"), (button, value) -> {
-				for (AbstractWidget w : rules) w.active = !value;
 				var server = minecraft.getSingleplayerServer();
-				if (server != null) server.execute(() -> dev.livingseasons.age.Ages.playNormal(value));
+				if (server == null) return;
+				server.execute(() -> {
+					dev.livingseasons.age.Ages.playNormal(value);
+					// Everything else shows what counts now.
+					minecraft.execute(() -> {
+						if (minecraft.screen == this) rebuildWidgets();
+					});
+				});
 			}));
 		rows.addChild(new LengthSlider(config.daysPerYear));
 		rows.addChild(toggle("away", config.timePassesWhileAway, wide, (c, on) -> c.timePassesWhileAway = on));
 		rows.addChild(new DistanceSlider(config.seasonDistance));
-		rows.addChild(rule(toggle("stoneAge", dev.livingseasons.age.Ages.chosen(), wide, (c, on) -> dev.livingseasons.age.Ages.set(on))));
+		rows.addChild(rule(toggle("stoneAge", dev.livingseasons.age.Ages.on(), wide, (c, on) -> dev.livingseasons.age.Ages.set(on))));
+		rows.addChild(rule(toggle("farming", config.noWinterFarming, wide, (c, on) -> c.noWinterFarming = on)));
 		rows.addChild(rule(toggle("food", config.foodSpoils, wide, (c, on) -> c.foodSpoils = on)));
 		rows.addChild(rule(toggle("breeding", config.breedingSeasons, wide, (c, on) -> c.breedingSeasons = on)));
-		rows.addChild(toggle("leaves", config.leavesFall, wide, (c, on) -> c.leavesFall = on));
+		rows.addChild(rule(toggle("leaves", config.leavesFall, wide, (c, on) -> c.leavesFall = on)));
 		rows.addChild(rule(toggle("roofs", config.roofsCollapse, wide, (c, on) -> c.roofsCollapse = on)));
 		rows.addChild(rule(toggle("avalanches", config.avalanches, wide, (c, on) -> c.avalanches = on)));
 		rows.addChild(rule(toggle("blizzards", config.blizzards, wide, (c, on) -> c.blizzards = on)));
@@ -74,21 +81,21 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("wildfires", config.wildfires, wide, (c, on) -> c.wildfires = on)));
 		rows.addChild(rule(toggle("severe", config.severeStorms, wide, (c, on) -> c.severeStorms = on)));
 		rows.addChild(rule(toggle("tornadoes", config.tornadoes, wide, (c, on) -> c.tornadoes = on)));
-		rows.addChild(toggle("fog", config.foggyMornings, wide, (c, on) -> c.foggyMornings = on));
-		rows.addChild(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on));
+		rows.addChild(rule(toggle("fog", config.foggyMornings, wide, (c, on) -> c.foggyMornings = on)));
+		rows.addChild(rule(toggle("footprints", config.footprints, wide, (c, on) -> c.footprints = on)));
 		rows.addChild(rule(toggle("hotAir", config.hotAir, wide, (c, on) -> c.hotAir = on)));
 		rows.addChild(rule(toggle("smoke", config.smoke, wide, (c, on) -> c.smoke = on)));
-		rows.addChild(toggle("nukes", config.nukesBreakLand, wide, (c, on) -> c.nukesBreakLand = on));
+		rows.addChild(rule(toggle("nukes", config.nukesBreakLand, wide, (c, on) -> c.nukesBreakLand = on)));
 		rows.addChild(rule(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value))));
-		for (AbstractWidget w : rules) w.active = !normal;
+		for (AbstractWidget w : rules) w.active = normal;
 		layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(200).build());
 		layout.visitWidgets(this::addRenderableWidget);
 		layout.arrangeElements();
 	}
 
-	/** Counts in survival only. */
+	/** Can be chosen in Normal only. In the Stone Age it is on. */
 	private <T extends AbstractWidget> T rule(T widget) {
 		rules.add(widget);
 		return widget;
