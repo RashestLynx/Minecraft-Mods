@@ -1,10 +1,11 @@
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, PlayerPermissionLevel, Player, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
-import { config, reach, sight, FARTHEST, FARTHEST_VIEW } from "./config.js";
+import { config, chosen, reach, sight, FARTHEST, FARTHEST_VIEW } from "./config.js";
 import { clamp, SEASONS, STAGES, stageStart } from "./clock.js";
 import * as Engine from "./engine.js";
 import * as Avalanche from "./avalanche.js";
 import { LEVELS } from "./survive.js";
+import { progress } from "./stoneage.js";
 
 /** Settings and controls, all inside the game: type /seasons. Works without cheats for whoever runs the world. */
 const YEARS = [12, 28, 60, 120, 180, 270, 365, 540, 864, 2016, 4032, 8760, 26280];
@@ -12,6 +13,7 @@ const YEARS = [12, 28, 60, 120, 180, 270, 365, 540, 864, 2016, 4032, 8760, 26280
 const REACHES = [2, 4, 6, 8, 10, 12];
 const VIEW_STEP = 4;
 const SPEEDS = [0, 1, 2, 5, 10, 50, 100, 500];
+const PLAY = ["Survival", "Normal Minecraft"];
 const COMPASS = ["east", "south", "west", "north"];
 const SWITCHES = [
   ["timePassesWhileAway", "Time passes while you are away"],
@@ -25,6 +27,7 @@ const SWITCHES = [
   ["wildfires", "Wildfires"],
   ["severeStorms", "Severe storms"],
   ["tornadoes", "Tornadoes (tear up the land, never buildings)"],
+  ["stoneAge", "Stone Age: trees need an axe, iron needs a bronze pickaxe, fires are lit by hand (new worlds start with it on)"],
   ["foodSpoils", "Food spoils"],
   ["breedingSeasons", "Breeding seasons (each farm animal has its own months)"],
   ["foggyMornings", "Foggy mornings"],
@@ -49,9 +52,9 @@ const inCharge = (p) => p.playerPermissionLevel === PlayerPermissionLevel.Operat
 export async function open(player) {
   if (!inCharge(player)) return player.sendMessage(Engine.status(player));
   const form = new ActionFormData().title("Living Seasons").body(Engine.status(player))
-    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("Close");
+    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("The way back to today").button("Close");
   const { canceled, selection } = await form.show(player);
-  if (!canceled) await [settings, season, weather, speed, avalanche][selection]?.(player);
+  if (!canceled) await [settings, season, weather, speed, avalanche, ages][selection]?.(player);
 }
 
 /** Which choice is the closest to what is set now. */
@@ -61,18 +64,24 @@ const reachNote = () => `Seasons now reach ${config.radius} chunks (${config.rad
 
 const viewNote = () => (config.view > config.radius ? `The land now looks like the season up to ${config.view} chunks (${config.view * 16} blocks) away. Give it a few minutes.` : "Only the land close to you now changes with the seasons.");
 
+/** Every step from the Stone Age to today, done or still to do. */
+async function ages(player) {
+  await new ActionFormData().title("The way back to today").body(progress(player)).button("Close").show(player);
+}
+
 async function settings(player) {
   const at = closest(YEARS, config.daysPerYear), far = closest(REACHES, config.radius), see = Math.round(config.view / VIEW_STEP) * VIEW_STEP;
   const form = new ModalFormData().title("Living Seasons")
+    .dropdown("How to play. In Normal Minecraft the seasons only change how the world looks: crops grow all year, and there are no ages, no cold, no spoiled food and no disasters, whatever is chosen below", PLAY, { defaultValueIndex: chosen.normal ? 1 : 0 })
     .dropdown("How long a season lasts, in real time", YEARS.map((d) => `${real((d / 4) * 20)} (${Math.round(d / 4)} Minecraft days)`), { defaultValueIndex: at })
     .slider("Chunks away the land looks like the season (40 is normal, 0 is only close to you)", 0, FARTHEST_VIEW, { valueStep: VIEW_STEP, defaultValue: see })
     .dropdown("How far snowfall, wind and melting reach around you. Never past the world's Simulation Distance", REACHES.map((r) => `${r} chunks (${r * 16} blocks)${r === 4 ? ", normal" : r === 2 ? ", for slow devices" : r === FARTHEST ? ", for fast devices" : ""}`), { defaultValueIndex: far });
-  form.dropdown("Harsh winter: the cold drains you, fires need logs, animals are scarce and berry bushes are bare", LEVELS, { defaultValueIndex: config.winterSurvival });
-  for (const [key, label] of SWITCHES) form.toggle(label, { defaultValue: config[key] });
+  form.dropdown("Harsh winter: the cold drains you, fires need logs, animals are scarce and berry bushes are bare", LEVELS, { defaultValueIndex: chosen.winterSurvival });
+  for (const [key, label] of SWITCHES) form.toggle(label, { defaultValue: chosen[key] });
   form.submitButton("Save");
   const { canceled, formValues } = await form.show(player);
   if (canceled) return;
-  const [length, view, distance, winterSurvival, ...on] = formValues, changes = { winterSurvival };
+  const [play, length, view, distance, winterSurvival, ...on] = formValues, changes = { normal: play === 1, winterSurvival };
   if (length !== at) changes.daysPerYear = YEARS[length];
   if (view !== see) changes.view = view;
   if (distance !== far) changes.radius = REACHES[distance];
@@ -129,6 +138,7 @@ export function registerCommands(registry) {
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
   registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow"]);
   registry.registerEnum("ls:direction", COMPASS);
+  registry.registerEnum("ls:play", ["survival", "normal"]);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
   const add = (name, description, permissionLevel, mandatoryParameters, optionalParameters, run) =>
     registry.registerCommand({ name: "ls:" + name, description, permissionLevel, cheatsRequired: false, mandatoryParameters, optionalParameters }, (origin, ...args) => {
@@ -159,6 +169,10 @@ export function registerCommands(registry) {
   add("harshwinter", "How hard winter is on people", GameDirectors, [{ name: "ls:toughness", type: Enum }], [], (p, level) => {
     Engine.configure({ winterSurvival: LEVELS.findIndex((l) => l.toLowerCase() === level) });
     return `Harsh winter: ${level}`;
+  });
+  add("playstyle", "Survival, or like normal Minecraft with seasons only to look at", GameDirectors, [{ name: "ls:play", type: Enum }], [], (p, how) => {
+    Engine.configure({ normal: how === "normal" });
+    return how === "normal" ? "This world now plays like normal Minecraft. The seasons only change how it looks" : "This world is now about survival, with all of your own settings";
   });
   add("seasondistance", "How many chunks around each player have seasons", GameDirectors, [{ name: "chunks", type: Float }], [], (p, chunks) => {
     Engine.configure({ radius: reach(chunks) });

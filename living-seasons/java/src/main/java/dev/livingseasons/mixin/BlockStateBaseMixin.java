@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BlockStateBaseMixin {
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
 	private void livingSeasons$dormant(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-		if (level.dimension() == ServerLevel.OVERWORLD && SeasonClock.current.dormant(pos.getY())
+		if (!dev.livingseasons.SeasonConfig.INSTANCE.normal && level.dimension() == ServerLevel.OVERWORLD && SeasonClock.current.dormant(pos.getY())
 			&& ((BlockState) (Object) this).is(ModBlocks.WINTER_DORMANT) && Seasonal.is(level.getBiome(pos).value())) {
 			// Berries do not last into the winter either.
 			BlockState s = (BlockState) (Object) this;

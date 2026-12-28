@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/meat",
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "living_seasons.ages.winter"
+    },
+    "description": {
+      "translate": "living_seasons.ages.winter.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

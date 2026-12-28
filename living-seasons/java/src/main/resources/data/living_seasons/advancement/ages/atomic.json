@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/modern",
+  "display": {
+    "icon": {
+      "id": "living_seasons:nuclear_reactor"
+    },
+    "title": {
+      "translate": "living_seasons.ages.atomic"
+    },
+    "description": {
+      "translate": "living_seasons.ages.atomic.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

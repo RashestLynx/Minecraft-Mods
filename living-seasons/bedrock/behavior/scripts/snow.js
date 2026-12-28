@@ -31,6 +31,8 @@ const coverable = (t) => t === AIR || W.isLight(t) || W.isSnow(t) || t === PILE 
 /** Can snow lie here at all? Not on water or ice, not next to a torch. */
 export function canLie(x, z) {
   const c = col(x, z);
+  // A field is safe from it in normal Minecraft.
+  if (config.normal && W.isSown(typeAt(x, c.g, z))) return false;
   return W.flatTop(c) && coverable(typeAt(x, c.g, z)) && !W.warm(x, z);
 }
 

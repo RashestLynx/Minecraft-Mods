@@ -82,6 +82,16 @@ public class SeasonCommands {
 				return say(c, "Harsh winter: " + Winter.LEVELS[how]);
 			}));
 		}
+		var stone = literal("stoneage");
+		for (boolean on : new boolean[]{true, false}) stone.then(literal(on ? "on" : "off").executes(c -> {
+			dev.livingseasons.age.Ages.set(on);
+			return say(c, on ? "This world is in the Stone Age: trees need an axe" : "The Stone Age is over for this world");
+		}));
+		var play = literal("play");
+		for (boolean normal : new boolean[]{true, false}) play.then(literal(normal ? "normal" : "survival").executes(c -> {
+			dev.livingseasons.age.Ages.playNormal(normal);
+			return say(c, normal ? "This world now plays like normal Minecraft. The seasons only change how it looks" : "This world is now about survival, with all of your own settings");
+		}));
 		var weather = literal("weather")
 			.then(literal("clear").executes(c -> {
 				SeasonEngine.setStorm(level(c), false, false);
@@ -121,6 +131,8 @@ public class SeasonCommands {
 					return say(c, "A year now lasts %.0f Minecraft days, so a season is %.1f real hours".formatted(days, days / 12));
 				})))
 			.then(winter.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+			.then(stone.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
+			.then(play.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
 			.then(literal("skip").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(argument("days", DoubleArgumentType.doubleArg(0, 100000)).executes(c -> {
 					SeasonEngine.skip(DoubleArgumentType.getDouble(c, "days") * 24000);

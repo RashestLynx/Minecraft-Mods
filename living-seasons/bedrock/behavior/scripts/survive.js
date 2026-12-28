@@ -123,7 +123,7 @@ export function tendFire({ player, block, itemStack, isFirstEvent }) {
       saveFires();
       W.sound("dig.wood", at.x, at.y, at.z, 1, 0.8);
     }
-    player.sendMessage(lit ? `This fire burns for about ${minutes(left)}. Add logs to keep it going.` : `There is wood here for about ${minutes(left, "")}. Light it with flint and steel.`);
+    player.sendMessage(lit ? `This fire burns for about ${minutes(left)}. Add logs to keep it going.` : `There is wood here for about ${minutes(left, "")}. Light it with flint and steel or a fire drill.`);
   });
   return true;
 }

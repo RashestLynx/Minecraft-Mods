@@ -96,6 +96,8 @@ public class SnowPhysics {
 	/** Can snow lie here at all? Not on water or ice, not next to a torch. */
 	public static boolean canLie(ServerLevel level, int x, int g, int z) {
 		BlockPos p = new BlockPos(x, g, z);
+		// A field is safe from it in normal Minecraft.
+		if (dev.livingseasons.SeasonConfig.INSTANCE.normal && isCrop(level.getBlockState(p))) return false;
 		if (!coverable(level.getBlockState(p)) || warm(level, x, g, z)) return false;
 		return Blocks.SNOW.defaultBlockState().canSurvive(level, p);
 	}

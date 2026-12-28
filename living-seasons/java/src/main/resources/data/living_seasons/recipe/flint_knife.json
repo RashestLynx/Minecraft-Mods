@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "living_seasons:flint_shard",
+    "F": "living_seasons:plant_fiber",
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "SF",
+    "/ "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:flint_knife"
+  }
+}

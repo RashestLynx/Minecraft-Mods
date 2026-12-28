@@ -3,13 +3,13 @@ import * as Food from "./food.js";
 import { later } from "./later.js";
 
 /**
- * Fridges and freezers. A block of our own cannot hold things on Bedrock, so the blocks are only what people see: what
+ * Fridges, freezers and storage pots. A block of our own cannot hold things on Bedrock, so the blocks are only what people see: what
  * is inside belongs to an unseen helper standing in them, which is also what people touch. A fridge is two blocks tall
  * and two freezers side by side make a large one; either way there is one helper for both blocks.
  */
-const FRIDGE = "ls:fridge", FREEZER = "ls:freezer";
-const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30 };
-const HELPER = { "ls:fridge_store": FRIDGE, "ls:freezer_store": FREEZER, "ls:large_freezer_store_x": FREEZER, "ls:large_freezer_store_z": FREEZER };
+const FRIDGE = "ls:fridge", FREEZER = "ls:freezer", POT = "ls:storage_pot";
+const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, [POT]: 3 };
+const HELPER = { "ls:pot_store": POT, "ls:fridge_store": FRIDGE, "ls:freezer_store": FREEZER, "ls:large_freezer_store_x": FREEZER, "ls:large_freezer_store_z": FREEZER };
 const TOP = "ls:top", OPEN = "ls:open", SIDE = "ls:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 export const LEFT = 1, RIGHT = 2;
@@ -48,6 +48,7 @@ function cells(p, perm) {
 /** Which helper belongs in these blocks, and where it stands. */
 function post(id, all) {
   if (id === FRIDGE) return { type: "ls:fridge_store", location: middle(all[0]) };
+  if (id === POT) return { type: "ls:pot_store", location: middle(all[0]) };
   if (all.length === 1) return { type: "ls:freezer_store", location: middle(all[0]) };
   const [a, b] = all;
   return { type: `ls:large_freezer_store_${a.x === b.x ? "z" : "x"}`, location: { x: (a.x + b.x + 1) / 2, y: a.y, z: (a.z + b.z + 1) / 2 } };
@@ -116,7 +117,7 @@ export function placed(block) {
   if (!SLOWER[id] || perm.getState(TOP)) return;
   const me = cell(block);
   if (id === FRIDGE) at(dim, { ...me, y: me.y + 1 })?.setPermutation(perm.withState(TOP, true));
-  else for (const side of [LEFT, RIGHT]) {
+  else if (id === FREEZER) for (const side of [LEFT, RIGHT]) {
     const facing = perm.getState(FACING), p = beside(me, facing, side), b = at(dim, p);
     if (b?.typeId !== FREEZER || b.permutation.getState(SIDE) || b.permutation.getState(FACING) !== facing) continue;
     return join(dim, me, side, b);
@@ -164,7 +165,8 @@ function door(dim, all, open) {
       setOpen(dim, all, false);
     });
   }
-  dim.playSound(open ? "open.iron_door" : "close.iron_door", middle(all[0]), { volume: 0.35, pitch: 1.4 });
+  if (id === POT) dim.playSound("block.decorated_pot.insert", middle(all[0]), { volume: 0.7, pitch: open ? 1 : 0.8 });
+  else dim.playSound(open ? "open.iron_door" : "close.iron_door", middle(all[0]), { volume: 0.35, pitch: 1.4 });
 }
 
 function setOpen(dim, all, open) {
@@ -233,7 +235,7 @@ export function struck(player, entity) {
   const h = hits.get(entity.id), n = h && t - h.t < 40 ? h.n + 1 : 1;
   if (mode === "Survival" && n < 3) {
     hits.set(entity.id, { t, n });
-    dim.playSound("hit.iron", entity.location);
+    dim.playSound(id === POT ? "hit.stone" : "hit.iron", entity.location);
     return;
   }
   hits.delete(entity.id);

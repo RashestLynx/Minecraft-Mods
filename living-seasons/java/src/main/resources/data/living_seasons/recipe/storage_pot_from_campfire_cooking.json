@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 600,
+  "experience": 0.3,
+  "ingredient": "living_seasons:raw_storage_pot",
+  "result": {
+    "id": "living_seasons:storage_pot"
+  }
+}

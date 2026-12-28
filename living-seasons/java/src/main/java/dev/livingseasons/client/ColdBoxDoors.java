@@ -62,7 +62,7 @@ public class ColdBoxDoors implements BlockEntityRenderer<ColdBoxEntity, ColdBoxD
 	@Override
 	public void submit(State at, PoseStack pose, SubmitNodeCollector to, CameraRenderState camera) {
 		BlockState s = at.blockState;
-		if (!(s.getBlock() instanceof ColdBoxBlock) || !s.getValue(ColdBoxBlock.OPEN)) return;
+		if (!(s.getBlock() instanceof ColdBoxBlock) || s.getBlock() instanceof dev.livingseasons.block.PotBlock || !s.getValue(ColdBoxBlock.OPEN)) return;
 		boolean freezer = s.getBlock() instanceof FreezerBlock;
 		ChestType type = freezer ? s.getValue(FreezerBlock.TYPE) : ChestType.SINGLE;
 		BlockStateModel model = Minecraft.getInstance().getModelManager().getModel(!freezer ? DOOR : type == ChestType.LEFT ? LEFT : type == ChestType.RIGHT ? RIGHT : LID);

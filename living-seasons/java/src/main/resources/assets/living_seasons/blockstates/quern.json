@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "turn=0": {
+      "model": "living_seasons:block/quern"
+    },
+    "turn=1": {
+      "model": "living_seasons:block/quern",
+      "y": 90
+    },
+    "turn=2": {
+      "model": "living_seasons:block/quern",
+      "y": 180
+    },
+    "turn=3": {
+      "model": "living_seasons:block/quern",
+      "y": 270
+    }
+  }
+}

@@ -65,7 +65,7 @@ public class ChemistryTest {
 	}
 
 	/** Like the helper's own, but not in creative mode. */
-	private static ServerPlayer somebody(ServerLevel level) {
+	static ServerPlayer somebody(ServerLevel level) {
 		var profile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), "tester");
 		var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false);
 		ServerPlayer p = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation()) {

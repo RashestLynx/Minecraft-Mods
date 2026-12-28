@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/iron",
+  "display": {
+    "icon": {
+      "id": "living_seasons:steel_ingot"
+    },
+    "title": {
+      "translate": "living_seasons.ages.steel"
+    },
+    "description": {
+      "translate": "living_seasons.ages.steel.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

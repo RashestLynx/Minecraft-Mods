@@ -92,6 +92,8 @@
     "living_seasons:nuclear_reactor",
     "living_seasons:particle_accelerator",
     "living_seasons:nuke",
-    "living_seasons:hydrogen_bomb"
+    "living_seasons:hydrogen_bomb",
+    "living_seasons:quern",
+    "living_seasons:storage_pot"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/steel",
+  "display": {
+    "icon": {
+      "id": "living_seasons:battery"
+    },
+    "title": {
+      "translate": "living_seasons.ages.electric"
+    },
+    "description": {
+      "translate": "living_seasons.ages.electric.goal"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

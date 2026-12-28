@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/fire",
+  "display": {
+    "icon": {
+      "id": "living_seasons:dried_meat"
+    },
+    "title": {
+      "translate": "living_seasons.ages.meat"
+    },
+    "description": {
+      "translate": "living_seasons.ages.meat.goal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

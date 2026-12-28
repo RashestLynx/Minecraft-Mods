@@ -828,6 +828,30 @@
     },
     "ls_c_core_lit": {
       "textures": "textures/blocks/lab/c_core_lit"
+    },
+    "ls_rack_wood": {
+      "textures": "textures/blocks/ls_rack_wood"
+    },
+    "ls_rack_raw": {
+      "textures": "textures/blocks/ls_rack_raw"
+    },
+    "ls_rack_dry": {
+      "textures": "textures/blocks/ls_rack_dry"
+    },
+    "ls_quern_stone": {
+      "textures": "textures/blocks/ls_quern_stone"
+    },
+    "ls_quern_wood": {
+      "textures": "textures/blocks/ls_quern_wood"
+    },
+    "ls_pot_side": {
+      "textures": "textures/blocks/ls_pot_side"
+    },
+    "ls_pot_clay": {
+      "textures": "textures/blocks/ls_pot_clay"
+    },
+    "ls_pot_dark": {
+      "textures": "textures/blocks/ls_pot_dark"
     }
   }
 }

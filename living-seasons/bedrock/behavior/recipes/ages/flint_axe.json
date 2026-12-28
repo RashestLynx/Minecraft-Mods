@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:flint_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:flint_shard"
+      }
+    ],
+    "pattern": [
+      "SS",
+      "F/"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:flint_shard"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:flint_axe",
+      "count": 1
+    }
+  }
+}

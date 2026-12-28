@@ -1,0 +1,22 @@
+{
+  "parent": "living_seasons:ages/stone",
+  "display": {
+    "icon": {
+      "id": "living_seasons:flint_axe"
+    },
+    "title": {
+      "translate": "living_seasons.ages.axe"
+    },
+    "description": {
+      "translate": "living_seasons.ages.axe.goal"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

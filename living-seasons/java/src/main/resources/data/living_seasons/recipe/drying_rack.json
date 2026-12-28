@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "living_seasons:plant_fiber",
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "///",
+    "/F/",
+    "/ /"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:drying_rack"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:fire_drill"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "pattern": [
+      "/F",
+      "/ "
+    ],
+    "key": {
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ls:fire_drill",
+      "count": 1
+    }
+  }
+}

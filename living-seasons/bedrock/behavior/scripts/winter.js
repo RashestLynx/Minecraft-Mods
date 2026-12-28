@@ -1,6 +1,8 @@
 import { saveHeaters } from "./heater.js";
+import { saveRacks } from "./stoneage.js";
 import { system } from "@minecraft/server";
 import { now } from "./clock.js";
+import { config } from "./config.js";
 import * as W from "./world.js";
 import { BlockVolume } from "@minecraft/server";
 import { players, awake } from "./engine.js";
@@ -20,7 +22,7 @@ const LEAN = { 2: [0, -1], 3: [0, 1], 4: [-1, 0], 5: [1, 0] };
 const grown = new Map(), empty = new Map();
 let turn = 0, wintry = true;
 
-const dormant = (x, y, z) => now.clock.dormant(y) && (W.climate(x, y, z) & 3) > 0;
+const dormant = (x, y, z) => !config.normal && now.clock.dormant(y) && (W.climate(x, y, z) & 3) > 0;
 
 /** Sowing on farmland, or bone meal on anything, while it is winter there. */
 export function tooCold(block, item) {
@@ -35,6 +37,7 @@ export function tickWinter() {
   if (system.currentTick % 1200 === 0) {
     Survive.saveFires();
     saveHeaters();
+    saveRacks();
   }
   if (!now.clock.dormant(319) && wintry) {
     wintry = false;
@@ -42,7 +45,7 @@ export function tickWinter() {
   }
   const side = AROUND * 2 + 1, n = turn++ % (side * side * here.length);
   const p = here[Math.floor(n / (side * side))], y = Math.floor(p.location.y);
-  if (!now.clock.dormant(y + TALL)) {
+  if (config.normal || !now.clock.dormant(y + TALL)) {
     if (grown.size) grown.clear();
     empty.clear();
     return;

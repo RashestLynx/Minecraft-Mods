@@ -99,6 +99,10 @@ public class ColdBoxEntity extends RandomizableContainerBlockEntity {
 			shutAt = level.getGameTime() + SWING;
 			level.scheduleTick(worldPosition, s.getBlock(), SWING);
 		}
+		if (s.getBlock() instanceof PotBlock) {
+			level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7F, open ? 1 : 0.8F);
+			return;
+		}
 		level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.35F, level.getRandom().nextFloat() * 0.1F + 1.3F);
 	}
 

@@ -93,7 +93,7 @@ public class PhoneScreen implements SpecialModelRenderer<PhoneScreen.Reading> {
 
 	/** The sun comes up at six. */
 	private static String time(long dayTime) {
-		long minutes = Math.floorMod(dayTime + 6000, 24000L) * 60 / 1000 / 10 * 10;
+		long minutes = Math.floorMod(dayTime + 6000, 24000L) * 60 / 1000;
 		return String.format(java.util.Locale.ROOT, "%d:%02d", minutes / 60, minutes % 60);
 	}
 

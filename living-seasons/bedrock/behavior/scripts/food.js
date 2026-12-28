@@ -24,6 +24,8 @@ for (const [dish] of MEALS) DAYS.set(dish, 8);
 keeps(10, "bread baked_potato pumpkin_pie");
 keeps(20, "apple carrot potato beetroot");
 keeps(40, "cookie");
+// Longer than any winter.
+keeps(120, "ls:dried_meat");
 
 /** The chance that a bite of spoiled food makes you ill. */
 const POISONED = 0.5;

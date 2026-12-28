@@ -64,6 +64,42 @@ public class WorkersClientTest implements FabricClientGameTest {
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("spears");
+			// A real click on a real worker, and pay put in by hand.
+			w.getServer().runOnServer(server -> {
+				ServerLevel l = server.overworld();
+				l.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, new net.minecraft.world.phys.AABB(at[0]).inflate(20)).forEach(k -> k.discard());
+				ServerPlayer player = l.players().getFirst();
+				player.setGameMode(GameType.SURVIVAL);
+				player.getInventory().clearContent();
+				player.getInventory().setItem(0, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 64));
+				player.getInventory().setItem(1, new ItemStack(net.minecraft.world.item.Items.EMERALD, 64));
+				player.getInventory().setItem(2, new ItemStack(net.minecraft.world.item.Items.GOLD_INGOT, 30));
+				player.getInventory().setSelectedSlot(0);
+				Worker k = Workers.WORKER.create(l, EntitySpawnReason.COMMAND);
+				k.hire(Job.FARMER, at[0], 0);
+				k.snapTo(at[0].getX() + 0.5, 200, at[0].getZ() + 0.5, 180, 0);
+				l.addFreshEntity(k);
+				player.teleportTo(l, at[0].getX() + 0.5, 200, at[0].getZ() - 1.5, java.util.Set.of(), 0, 8, true);
+			});
+			context.waitTicks(10);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitForScreen(net.minecraft.client.gui.screens.inventory.ContainerScreen.class);
+			context.runOnClient(mc -> {
+				var menu = mc.player.containerMenu;
+				for (int hot = 0; hot < 3; hot++) mc.gameMode.handleInventoryMouseClick(menu.containerId, 54 + hot, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player);
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("worker_pockets");
+			context.runOnClient(mc -> mc.player.closeContainer());
+			context.waitTicks(10);
+			w.getServer().runOnServer(server -> {
+				Worker k = server.overworld().getEntitiesOfClass(Worker.class, new net.minecraft.world.phys.AABB(at[0]).inflate(8), x -> !x.isNoAi()).getFirst();
+				long days = Math.round(k.covers() / (double) Worker.DAY);
+				if (days != 64 * 5 + 64 * 2 + 30 || k.paid() <= 0 || !server.overworld().players().getFirst().getInventory().isEmpty()) throw new AssertionError("paid for " + days + " days, " + k.pocket());
+				System.out.println("[claim ok]   a real click opens its pockets, and three stacks pay for " + days + " days");
+				server.overworld().players().getFirst().setGameMode(GameType.CREATIVE);
+			});
+			context.takeScreenshot("worker_paid");
 			w.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, new net.minecraft.world.phys.AABB(at[0]).inflate(20)).forEach(k -> k.discard()));
 			w.getServer().runOnServer(server -> {
 				ServerLevel l = server.overworld();

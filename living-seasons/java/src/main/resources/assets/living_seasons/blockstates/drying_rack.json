@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "axis=x,done=false,hung=0": {
+      "model": "living_seasons:block/drying_rack_0"
+    },
+    "axis=x,done=false,hung=1": {
+      "model": "living_seasons:block/drying_rack_1"
+    },
+    "axis=x,done=false,hung=2": {
+      "model": "living_seasons:block/drying_rack_2"
+    },
+    "axis=x,done=false,hung=3": {
+      "model": "living_seasons:block/drying_rack_3"
+    },
+    "axis=x,done=true,hung=0": {
+      "model": "living_seasons:block/drying_rack_0"
+    },
+    "axis=x,done=true,hung=1": {
+      "model": "living_seasons:block/drying_rack_1_dry"
+    },
+    "axis=x,done=true,hung=2": {
+      "model": "living_seasons:block/drying_rack_2_dry"
+    },
+    "axis=x,done=true,hung=3": {
+      "model": "living_seasons:block/drying_rack_3_dry"
+    },
+    "axis=z,done=false,hung=0": {
+      "model": "living_seasons:block/drying_rack_0",
+      "y": 90
+    },
+    "axis=z,done=false,hung=1": {
+      "model": "living_seasons:block/drying_rack_1",
+      "y": 90
+    },
+    "axis=z,done=false,hung=2": {
+      "model": "living_seasons:block/drying_rack_2",
+      "y": 90
+    },
+    "axis=z,done=false,hung=3": {
+      "model": "living_seasons:block/drying_rack_3",
+      "y": 90
+    },
+    "axis=z,done=true,hung=0": {
+      "model": "living_seasons:block/drying_rack_0",
+      "y": 90
+    },
+    "axis=z,done=true,hung=1": {
+      "model": "living_seasons:block/drying_rack_1_dry",
+      "y": 90
+    },
+    "axis=z,done=true,hung=2": {
+      "model": "living_seasons:block/drying_rack_2_dry",
+      "y": 90
+    },
+    "axis=z,done=true,hung=3": {
+      "model": "living_seasons:block/drying_rack_3_dry",
+      "y": 90
+    }
+  }
+}

@@ -861,5 +861,14 @@
   },
   "ls:periodic_table": {
     "sound": "wood"
+  },
+  "ls:drying_rack": {
+    "sound": "wood"
+  },
+  "ls:quern": {
+    "sound": "stone"
+  },
+  "ls:storage_pot": {
+    "sound": "stone"
   }
 }

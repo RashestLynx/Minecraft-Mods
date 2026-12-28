@@ -1,0 +1,15 @@
+{
+  "format_version": "1.17",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:bronze_crucible"
+    },
+    "tags": [
+      "furnace",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "ls:filled_crucible",
+    "output": "ls:bronze_crucible"
+  }
+}

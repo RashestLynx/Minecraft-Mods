@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:campfire_from_plant_fiber"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "pattern": [
+      " / ",
+      "/F/",
+      "LLL"
+    ],
+    "key": {
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      },
+      "L": {
+        "tag": "minecraft:logs"
+      }
+    },
+    "result": {
+      "item": "minecraft:campfire",
+      "count": 1
+    }
+  }
+}

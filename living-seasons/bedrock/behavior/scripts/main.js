@@ -23,6 +23,7 @@ import * as Reindeer from "./reindeer.js";
 import * as Workers from "./workers/main.js";
 import { tickWinter, tooCold, lookAgain } from "./winter.js";
 import * as Survive from "./survive.js";
+import * as StoneAge from "./stoneage.js";
 import * as Phone from "./phone.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
@@ -36,6 +37,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Furniture.register(blockComponentRegistry);
   Lab.register(blockComponentRegistry, itemComponentRegistry);
   Workers.register(itemComponentRegistry);
+  StoneAge.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -63,6 +65,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   Flashlight.start();
   every(Flashlight.tick);
   every(Phone.tick);
+  every(StoneAge.tick);
   every(HotAir.tick);
   every(() => Smoke.tick(daylight));
   Lab.start();
@@ -73,6 +76,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
   Heater.saveHeaters();
+  StoneAge.saveRacks();
   Engine.stop();
 });
 
@@ -113,11 +117,19 @@ world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
-world.afterEvents.entityContainerOpened?.subscribe((e) => Fridge.touched(e.openSource?.entity, e.entity));
-world.afterEvents.entityContainerClosed?.subscribe((e) => Fridge.left(e.closeSource?.entity, e.entity));
+world.afterEvents.entityContainerOpened?.subscribe((e) => {
+  Fridge.touched(e.openSource?.entity, e.entity);
+  Workers.opened(e.openSource?.entity, e.entity);
+});
+world.afterEvents.entityContainerClosed?.subscribe((e) => {
+  Fridge.left(e.closeSource?.entity, e.entity);
+  Workers.closed(e.closeSource?.entity, e.entity);
+});
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
+world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => Fridge.struck(damagingEntity, hitEntity));
 world.afterEvents.itemStartUse.subscribe(({ source }) => eating(source, true));
 world.afterEvents.itemStopUse.subscribe(({ source }) => eating(source, false));
@@ -126,7 +138,7 @@ world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => ate(sourc
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack || !tooCold(block, itemStack.typeId)) return;
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
@@ -150,6 +162,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Lab.placed(player, block);
   Fridge.placed(block);
   Heater.placedHeater(block);
+  StoneAge.placed(player, block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
     Survive.forgetFire(block);
     lookAgain(block.x, block.z);
@@ -159,6 +172,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
 world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
+  StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   broken(block);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
@@ -172,6 +186,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
 /** Frozen farmland and crops are dug up as what they really are, so they drop what they should. */
 world.beforeEvents.playerBreakBlock.subscribe((e) => {
   const { player, block } = e;
+  if (StoneAge.tooHard(player, block, e.itemStack)) return void (e.cancel = true);
   if (block.typeId !== W.FIELD && block.typeId !== W.FROZEN_CROP) return;
   e.cancel = true;
   const { x, y, z } = block, creative = player.getGameMode() === "Creative";

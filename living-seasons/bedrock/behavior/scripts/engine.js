@@ -1,6 +1,6 @@
 import { world, system } from "@minecraft/server";
 import * as Frost from "./frost.js";
-import { config, loadConfig, saveConfig, START_YEAR } from "./config.js";
+import { config, loadConfig, change, START_YEAR } from "./config.js";
 import { Clock, now, noise, clamp, wrap } from "./clock.js";
 import * as W from "./world.js";
 import { col, block, typeAt, perm, NONE, AIR, GRASS, DRY, FLOOD, PILE, SNOW, rnd, some } from "./world.js";
@@ -65,6 +65,8 @@ export function start() {
   if (typeof saved !== "string") {
     state.wind = Dunes.heading();
     state.look = LOOK;
+    // A world nobody has played in yet starts in the Stone Age. Said now, because next time it is not new any more.
+    if (world.getDynamicProperty("config") === undefined && world.getAbsoluteTime?.() < 1200) change({ stoneAge: true });
   }
   if (state.look !== LOOK) {
     state.look = LOOK;
@@ -159,8 +161,7 @@ function away(ms) {
 export const today = () => `${now.clock.date()}, ${now.clock.stage()}`;
 
 export function configure(changes) {
-  Object.assign(config, changes);
-  saveConfig();
+  change(changes);
   if (!config.blizzards) state.blizzard = false;
   publish();
 }

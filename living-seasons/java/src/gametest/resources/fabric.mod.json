@@ -17,6 +17,7 @@
       "dev.livingseasons.test.MetalsTest",
       "dev.livingseasons.test.ChemistryTest",
       "dev.livingseasons.test.WorkersTest",
+      "dev.livingseasons.test.StoneAgeTest",
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingdeer.test.DeerTest"
     ],
@@ -27,6 +28,7 @@
       "dev.livingseasons.test.MetalsClientTest",
       "dev.livingseasons.test.ChemistryClientTest",
       "dev.livingseasons.test.WorkersClientTest",
+      "dev.livingseasons.test.StoneAgeClientTest",
       "dev.livingseasons.test.FootprintsClientTest",
       "dev.livingdeer.test.FlightClientTest"
     ]

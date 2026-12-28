@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "living_seasons:bronze_crucible"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_seasons:bronze_ingot"
+  }
+}

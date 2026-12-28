@@ -835,6 +835,63 @@
     },
     "ls_tungsten_carbide_spear": {
       "textures": "textures/items/metals/tungsten_carbide_spear"
+    },
+    "ls_plant_fiber": {
+      "textures": "textures/items/ls_plant_fiber"
+    },
+    "ls_flint_shard": {
+      "textures": "textures/items/ls_flint_shard"
+    },
+    "ls_flint_knife": {
+      "textures": "textures/items/ls_flint_knife"
+    },
+    "ls_flint_axe": {
+      "textures": "textures/items/ls_flint_axe"
+    },
+    "ls_fire_drill": {
+      "textures": "textures/items/ls_fire_drill"
+    },
+    "ls_dried_meat": {
+      "textures": "textures/items/ls_dried_meat"
+    },
+    "ls_hide": {
+      "textures": "textures/items/ls_hide"
+    },
+    "ls_clay_crucible": {
+      "textures": "textures/items/ls_clay_crucible"
+    },
+    "ls_raw_crucible": {
+      "textures": "textures/items/ls_raw_crucible"
+    },
+    "ls_filled_crucible": {
+      "textures": "textures/items/ls_filled_crucible"
+    },
+    "ls_bronze_crucible": {
+      "textures": "textures/items/ls_bronze_crucible"
+    },
+    "ls_bronze_pickaxe": {
+      "textures": "textures/items/ls_bronze_pickaxe"
+    },
+    "ls_bronze_axe": {
+      "textures": "textures/items/ls_bronze_axe"
+    },
+    "ls_bronze_shovel": {
+      "textures": "textures/items/ls_bronze_shovel"
+    },
+    "ls_bronze_hoe": {
+      "textures": "textures/items/ls_bronze_hoe"
+    },
+    "ls_bronze_sword": {
+      "textures": "textures/items/ls_bronze_sword"
+    },
+    "ls_flour": {
+      "textures": "textures/items/ls_flour"
+    },
+    "ls_bronze_sickle": {
+      "textures": "textures/items/ls_bronze_sickle"
+    },
+    "ls_raw_storage_pot": {
+      "textures": "textures/items/ls_raw_storage_pot"
     }
   }
 }

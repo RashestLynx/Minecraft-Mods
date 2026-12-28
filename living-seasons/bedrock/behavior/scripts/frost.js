@@ -1,3 +1,4 @@
+import { config } from "./config.js";
 import * as W from "./world.js";
 import { block, typeAt, perm, AIR, GRASS, DRY, FROZEN, FIELD, FROZEN_CROP } from "./world.js";
 
@@ -30,7 +31,7 @@ export function thawAt(b) {
 
 /** Farmland, with or without a crop on it. */
 function field(clock, x, bare, z, low, on) {
-  const is = low === FIELD, cold = clock.frosty(bare);
+  const is = low === FIELD, cold = !config.normal && clock.frosty(bare);
   if (!cold) return is && unfreeze(x, bare - 1, z);
   if (is) return true;
   const kind = KINDS.indexOf(on);

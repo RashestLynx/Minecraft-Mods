@@ -100,6 +100,8 @@ public class Spoilage {
 		keeps(10, Items.BREAD, Items.BAKED_POTATO, Items.PUMPKIN_PIE);
 		keeps(20, Items.APPLE, Items.CARROT, Items.POTATO, Items.BEETROOT);
 		keeps(40, Items.COOKIE);
+		// Longer than any winter.
+		keeps(120, dev.livingseasons.age.StoneAge.DRIED_MEAT);
 		keeps(0, Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.GOLDEN_CARROT, Items.HONEY_BOTTLE, Items.DRIED_KELP, Items.CHORUS_FRUIT,
 			Items.ROTTEN_FLESH, Items.SPIDER_EYE, Items.POISONOUS_POTATO, SPOILED);
 	}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "living_seasons:bronze_ingot",
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "B",
+    "B",
+    "/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bronze_sword"
+  }
+}

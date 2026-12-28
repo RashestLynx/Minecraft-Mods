@@ -4,13 +4,13 @@ import { later } from "../later.js";
 import * as Farmer from "./farmer.js";
 import * as Breeder from "./breeder.js";
 import * as Cook from "./cook.js";
-import { bagOf, empty, chestOf } from "./chests.js";
+import { bagOf, pocketOf, tidy, slots, empty, chestOf } from "./chests.js";
 
 /**
  * Hired villagers. Each works around the place where its egg was used, for as long as it is paid, and keeps everything
  * in the nearest chest. Scripts cannot tell a mob where to walk, so it is made to follow an unseen marker.
  */
-const WORKER = "ls:worker", SPOT = "ls:worker_spot", DAY = 24000, MOST = 100 * DAY, PRICE = 16;
+const WORKER = "ls:worker", SPOT = "ls:worker_spot", DAY = 24000, PRICE = 16;
 export const JOBS = ["farmer", "breeder", "cook"];
 const WORK = { farmer: Farmer.find, breeder: Breeder.find, cook: Cook.find };
 /** What one of these pays for. */
@@ -22,9 +22,9 @@ const EACH = 5, STUCK = 160, LATER = 1200;
 
 const TALK = {
   hello: {
-    farmer: "I am your farmer. Pay me gold, emeralds or diamonds and put a chest nearby, with seeds in it. I harvest, sow and put everything away.",
-    breeder: "I am your breeder. Pay me gold, emeralds or diamonds and put a chest nearby, with feed for the animals in it.",
-    cook: "I am your cook. Pay me gold, emeralds or diamonds and put a stove and a chest nearby, with food and fuel in the chest.",
+    farmer: "I am your farmer. Put gold, emeralds or diamonds into my pockets and a chest nearby, with seeds in it. I harvest, sow and put everything away.",
+    breeder: "I am your breeder. Put gold, emeralds or diamonds into my pockets and a chest nearby, with feed for the animals in it.",
+    cook: "I am your cook. Put gold, emeralds or diamonds into my pockets, and a stove and a chest nearby, with food and fuel in the chest.",
   },
   idle: "There is nothing to do right now.", working: "I am working.", cooking: "It is on the stove.", no_chest: "I need a chest or a barrel nearby.",
   full: "The chest is full.", no_seeds: "There are no seeds in the chest.", winter: "The ground is frozen. I start again in spring.",
@@ -37,6 +37,26 @@ const all = new Map();
 const title = (job) => job[0].toUpperCase() + job.slice(1);
 export const jobOf = (e) => JOBS[e.getProperty("ls:job")] ?? "farmer";
 const paid = (e) => e.getDynamicProperty("ls:paid") ?? 0;
+/** How long it works for all it has: what it has taken already and what is still in its pocket. */
+function covers(e) {
+  let n = paid(e);
+  for (const [, s] of slots(pocketOf(e))) n += (WORTH[s.typeId] ?? 0) * s.amount;
+  return n;
+}
+/** It takes one more out of its pocket. Whether there was one. */
+function payday(e) {
+  const c = pocketOf(e);
+  for (const [i, s] of slots(c)) {
+    if (!WORTH[s.typeId]) continue;
+    e.setDynamicProperty("ls:paid", paid(e) + WORTH[s.typeId]);
+    if (s.amount > 1) {
+      s.amount--;
+      c.setItem(i, s);
+    } else c.setItem(i, undefined);
+    return true;
+  }
+  return false;
+}
 const days = (ticks) => String(Math.max(0.1, Math.round((ticks * 10) / DAY) / 10));
 
 function know(e) {
@@ -110,9 +130,9 @@ function forget(id) {
 /** Somebody uses a worker, or one of the villagers that sell the eggs. Whether that was ours. */
 export function touched(player, target, item) {
   if (target.typeId === WORKER) {
-    if (/^minecraft:(lead|name_tag)$/.test(item?.typeId)) return false;
-    const sneaks = player.isSneaking;
-    later(0, () => player.isValid && target.isValid && talk(player, target, item?.typeId, sneaks));
+    // Its window opens by itself. Only with an empty hand it can be taken along.
+    if (item || !player.isSneaking) return false;
+    later(0, () => player.isValid && target.isValid && takeAlong(player, target));
     return true;
   }
   const job = target.typeId === "minecraft:villager_v2" && !target.getComponent("minecraft:is_baby") && SELLS[target.getComponent("minecraft:variant")?.value];
@@ -129,28 +149,41 @@ export function touched(player, target, item) {
   return false;
 }
 
-export function talk(player, e, held, sneaks) {
-  const dim = e.dimension, at = e.location;
-  if (sneaks && !held) {
-    const s = egg(e);
-    empty(e);
-    forget(e.id);
-    e.remove();
-    player.getComponent("minecraft:inventory").container.setItem(player.selectedSlotIndex, s);
-    return;
-  }
-  const worth = WORTH[held];
-  if (worth && paid(e) + worth > MOST) return player.sendMessage("That is more than enough. I am paid for the next 100 days.");
-  if (worth) {
-    if (player.getGameMode() !== "Creative" && !spend(player, held, 1)) return;
-    e.setDynamicProperty("ls:paid", paid(e) + worth);
-    dim.playSound("mob.villager.yes", at);
-    for (let i = 0; i < 6; i++) dim.spawnParticle("minecraft:villager_happy", { x: at.x + Math.random() - 0.5, y: at.y + 1 + Math.random(), z: at.z + Math.random() - 0.5 });
-    return player.onScreenDisplay.setActionBar(`Thank you! Paid for ${days(paid(e))} days.`);
-  }
-  dim.playSound(paid(e) > 0 ? "mob.villager.idle" : "mob.villager.no", at);
-  player.sendMessage(paid(e) > 0 ? `Paid for ${days(paid(e))} days. ${TALK[all.get(e.id)?.note ?? "idle"]}` : "I am not paid. Gold buys 1 day of work, an emerald 2 days, a diamond 5 days.");
+export function takeAlong(player, e) {
+  const s = egg(e);
+  empty(e);
+  forget(e.id);
+  e.remove();
+  player.getComponent("minecraft:inventory").container.setItem(player.selectedSlotIndex, s);
 }
+
+/** Somebody looks into its pockets. It stands still for that, and takes nothing until they are done. */
+export function opened(player, e) {
+  const s = e?.typeId === WORKER && player && all.get(e.id);
+  if (s) Object.assign(s, { guest: player, had: covers(e) });
+}
+
+export function closed(player, e) {
+  const s = e?.isValid && e.typeId === WORKER && all.get(e.id);
+  if (!s) return;
+  s.guest = undefined;
+  tidy(e, e.getDynamicProperty("ls:loading"));
+  const has = covers(e), at = e.location;
+  e.dimension.playSound(has > (s.had ?? has) ? "mob.villager.yes" : has > 0 ? "mob.villager.idle" : "mob.villager.no", at);
+  if (has > (s.had ?? has)) for (let i = 0; i < 6; i++) e.dimension.spawnParticle("minecraft:villager_happy", { x: at.x + Math.random() - 0.5, y: at.y + 1 + Math.random(), z: at.z + Math.random() - 0.5 });
+  if (player?.isValid) tell(player, e);
+}
+
+export function tell(player, e) {
+  const has = covers(e);
+  player.sendMessage(has > 0 ? `Paid for ${days(has)} days. ${TALK[all.get(e.id)?.note ?? "idle"]}` : "I am not paid. Gold buys 1 day of work, an emerald 2 days, a diamond 5 days. Put as much as you like into my pockets.");
+}
+
+const visited = (s) => {
+  const g = s.guest;
+  if (g && (!g.isValid || g.dimension.id !== s.e.dimension.id || Math.hypot(g.location.x - s.e.location.x, g.location.z - s.e.location.z) > 10)) s.guest = undefined;
+  return !!s.guest;
+};
 
 /** Trades cannot be added to a villager here without replacing everything it sells, so this one has a page of its own. */
 export async function offer(player, job) {
@@ -199,13 +232,17 @@ export function tick() {
       forget(id);
       continue;
     }
-    const left = paid(s.e);
-    if (left <= 0) {
+    if (visited(s)) {
       drop(s);
       continue;
     }
-    s.e.setDynamicProperty("ls:paid", Math.max(0, left - EACH));
-    if (left <= EACH) {
+    if (paid(s.e) <= 0 && !payday(s.e)) {
+      drop(s);
+      continue;
+    }
+    const left = paid(s.e) - EACH;
+    s.e.setDynamicProperty("ls:paid", Math.max(0, left));
+    if (left <= 0 && !payday(s.e)) {
       const { x, y, z } = s.e.location;
       for (const p of s.e.dimension.getPlayers({ location: { x, y, z }, maxDistance: 48 })) p.sendMessage(`${s.e.nameTag || `Your ${jobOf(s.e)}`} is not paid any more and has stopped working.`);
       continue;
@@ -216,6 +253,7 @@ export function tick() {
 }
 
 function look(s) {
+  tidy(s.e, s.e.getDynamicProperty("ls:loading"));
   const home = s.e.getDynamicProperty("ls:home") ?? s.e.location;
   for (const [k, until] of s.skip) if (until <= system.currentTick) s.skip.delete(k);
   const me = { e: s.e, dim: s.e.dimension, home, bag: bagOf(s.e), skipped: (p) => s.skip.has(`${Math.floor(p.x)},${Math.floor(p.y)},${Math.floor(p.z)}`) };
