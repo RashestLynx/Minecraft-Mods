@@ -21,7 +21,7 @@ Living Furniture and the Deer Mod are built in. Leave the separate ones out when
 | Mod | What it does |
 |---|---|
 | **[Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season)** | Only the seasons of this mod |
-| **[Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod)** | Only its weapons, metals and laboratory |
+| **[Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons)** | Only its weapons, metals and laboratory |
 | **[Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod)** | Only its furniture, heaters and cooking |
 | **[Deer Mod](https://github.com/RashestLynx/Minecraft-Deer-Mod)** | Only its deer and reindeer |
 | **[Legacy Structures](https://github.com/RashestLynx/Minecraft-Legacy-Mod)** | Brings back structures Mojang removed or changed |
