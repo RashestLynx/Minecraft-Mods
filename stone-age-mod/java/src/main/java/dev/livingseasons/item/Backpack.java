@@ -42,8 +42,8 @@ public class Backpack extends Item {
 	public static final int SLOTS = 27;
 	/** Where its slots are in the inventory: the back right after all of the game's own, and then what is in it. */
 	public static final int BACK = 46, FIRST = 47, END = FIRST + SLOTS;
-	/** Three more rows right under the game's own, which push the hotbar down this far. */
-	public static final int TALLER = 54;
+	/** Three more rows above the game's own, with a title over each three: that is this much taller. */
+	public static final int TALLER = 74;
 	private static final Identifier NOTHING_WORN = LivingSeasons.id("container/slot/backpack");
 
 	/** What somebody wears on the back. Others see it too. */
@@ -288,7 +288,7 @@ public class Backpack extends Item {
 	/** One of the 27, there only while a backpack is worn. */
 	public static class PackSlot extends Slot {
 		public PackSlot(Back back, int i) {
-			super(back, 1 + i, 8 + i % 9 * 18, 84 + TALLER + i / 9 * 18);
+			super(back, 1 + i, 8 + i % 9 * 18, 92 + i / 9 * 18);
 		}
 
 		@Override

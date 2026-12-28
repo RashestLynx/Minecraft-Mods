@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.22.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.23.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.25.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.25.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,8 +44,9 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| | **1.25.1** | Fixes a snow warning when you move fast across the land |
-| **1.22.0** | **1.25.0** | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
+| **1.23.0** | **1.25.2** | The [backpack](#backpack) has its own part at the top of your slots on Java, like its window on Bedrock, which now always carries its name. Fixes a click in the lower rows on Java that threw one item on the ground |
+| | 1.25.1 | Fixes a snow warning when you move fast across the land |
+| 1.22.0 | 1.25.0 | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
 | 1.21.0 | 1.24.0 | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots |
 | 1.20.0 | 1.23.0 | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
 | | 1.22.1 | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
@@ -755,7 +756,7 @@ Turn them off with **Dangerous animals** and **Dangerous nights** in the setting
 
 ## Backpack
 
-![The inventory with a backpack on: three more rows of slots above the hotbar](docs/backpack.jpg)
+![The inventory with a backpack on: its three rows of slots above those of the inventory](docs/backpack.jpg)
 
 Craft it from 6 hide or leather and 2 plant fiber or string:
 
@@ -770,7 +771,7 @@ Craft it from 6 hide or leather and 2 plant fiber or string:
 | | Java | Bedrock |
 |---|---|---|
 | **Put it on** | In its own slot in the inventory, above the one for the shield. Or press **B**, or right-click with it in your hand | Use it with it in your hand |
-| **The 27 slots** | In your inventory, right above the hotbar | In a window of their own: crouch, look at your feet and use the backpack. Bedrock does not let any mod add slots to the inventory |
+| **The 27 slots** | In your inventory, under the word Backpack, above your own slots | In a window of their own: crouch, look at your feet and use the backpack. Bedrock does not let any mod add slots to the inventory |
 | **Take it off** | Out of its slot, or press **B** | Crouch, look at your feet and hit it |
 
 - **Take it off** and everything in those 27 slots stays in the backpack. Put it on again and it is all there.

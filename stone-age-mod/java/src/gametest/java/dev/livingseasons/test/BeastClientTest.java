@@ -85,6 +85,24 @@ public class BeastClientTest implements FabricClientGameTest {
 			context.getInput().pressKey(o -> o.keyInventory);
 			context.waitTicks(10);
 			context.takeScreenshot("backpack-worn");
+			// A real click lands where the slots are drawn: the flint goes from the backpack into the first pocket, and back.
+			for (int[] move : new int[][]{{Backpack.FIRST + 1, 26, 92, net.minecraft.world.inventory.InventoryMenu.INV_SLOT_START, 8, 158}, {net.minecraft.world.inventory.InventoryMenu.INV_SLOT_START, 8, 158, Backpack.FIRST + 1, 26, 92}}) {
+				for (int i = 0; i < 2; i++) {
+					int x = move[i * 3 + 1] + 8, y = move[i * 3 + 2] + 8;
+					double[] at = context.computeOnClient(mc -> {
+						double scale = mc.getWindow().getGuiScale();
+						return new double[]{((mc.screen.width - 176) / 2 + x) * scale, ((mc.screen.height - 166) / 2 - Backpack.TALLER / 2 + y) * scale};
+					});
+					context.getInput().setCursorPos(at[0], at[1]);
+					context.waitTick();
+					context.getInput().pressMouse(0);
+					context.waitTicks(12);
+				}
+				context.runOnClient(mc -> {
+					var slots = mc.player.inventoryMenu.slots;
+					if (slots.get(move[0]).hasItem() || !slots.get(move[3]).getItem().is(Items.FLINT)) throw new AssertionError("the click went elsewhere: " + slots.get(move[0]).getItem() + ", " + slots.get(move[3]).getItem());
+				});
+			}
 			context.runOnClient(mc -> {
 				if (!(mc.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) throw new AssertionError("no inventory: " + mc.screen);
 				var slots = mc.player.inventoryMenu.slots;

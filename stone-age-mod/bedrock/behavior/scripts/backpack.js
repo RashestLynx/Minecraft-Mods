@@ -134,6 +134,9 @@ function arrive(s) {
     for (const e of s.dim.getEntities({ location: { x: s.at.x + 0.5, y: s.at.y + 0.5, z: s.at.z + 0.5 }, maxDistance: 2 }))
       if (!s.there.has(e.id) && e.id !== s.store.id && e.typeId !== "minecraft:player" && s.since === system.currentTick) e.remove();
   }
+  // The title of its window. Without one the game can call it "Unknown".
+  const name = s.p.isValid && s.p.getDynamicProperty(NAME);
+  s.store.nameTag = typeof name === "string" && name ? name : "Backpack";
   s.saved = look(inside(s.store));
 }
 

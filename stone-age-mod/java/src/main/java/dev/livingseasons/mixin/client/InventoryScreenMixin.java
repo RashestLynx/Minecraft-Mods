@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Draws the slot for the back, and three more rows of slots while there is a backpack on it. */
+/** Draws the slot for the back, and the slots of the backpack above those of the pockets while there is one on it. */
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin extends AbstractContainerScreen<InventoryMenu> {
 	@Unique
@@ -44,8 +44,24 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
 		// The frame of the slot for the shield again, one higher.
 		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos + 76, topPos + 43, 76, 61, 18, 18, 256, 256);
 		if (!Backpack.shown(menu)) return;
-		// The three rows of the pockets once more, and under them the hotbar.
-		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos + 137, 0, 83, imageWidth, Backpack.TALLER, 256, 256);
-		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos + 137 + Backpack.TALLER, 0, 137, imageWidth, 29, 256, 256);
+		// Room for a title, the three rows of the pockets, the same again, and the hotbar.
+		livingSeasons$bare(g, 83, 8);
+		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos + 91, 0, 83, imageWidth, 54, 256, 256);
+		livingSeasons$bare(g, 145, 12);
+		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos + 157, 0, 83, imageWidth, 83, 256, 256);
+	}
+
+	/** The empty panel, from one line of it. */
+	@Unique
+	private void livingSeasons$bare(GuiGraphics g, int y, int lines) {
+		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos + y, 0, 81, imageWidth, lines, imageWidth, 1, 256, 256);
+	}
+
+	@Inject(method = "renderLabels", at = @At("TAIL"))
+	private void livingSeasons$titles(GuiGraphics g, int mouseX, int mouseY, CallbackInfo info) {
+		if (!Backpack.shown(menu)) return;
+		String pack = menu.slots.get(Backpack.BACK).getItem().getHoverName().getString();
+		g.drawString(font, font.plainSubstrByWidth(pack, 160), 8, 81, 0xFF404040, false);
+		g.drawString(font, playerInventoryTitle, 8, 147, 0xFF404040, false);
 	}
 }
