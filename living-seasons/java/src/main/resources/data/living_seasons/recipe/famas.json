@@ -1,0 +1,23 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "Kol",
+    "kit",
+    "gm "
+  ],
+  "key": {
+    "K": "minecraft:black_dye",
+    "g": "living_seasons:grip",
+    "i": "living_seasons:light_receiver",
+    "k": "living_seasons:stock",
+    "l": "living_seasons:long_barrel",
+    "m": "living_seasons:magazine",
+    "o": "living_seasons:bolt",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:famas"
+  }
+}

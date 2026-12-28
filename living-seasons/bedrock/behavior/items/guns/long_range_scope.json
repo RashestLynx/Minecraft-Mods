@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:long_range_scope",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_long_range_scope",
+      "minecraft:display_name": {
+        "value": "item.ls:long_range_scope"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

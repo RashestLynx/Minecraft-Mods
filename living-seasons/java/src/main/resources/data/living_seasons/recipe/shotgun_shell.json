@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "uu",
+    "XP",
+    "B "
+  ],
+  "key": {
+    "B": "living_seasons:brass_ingot",
+    "P": "#minecraft:planks",
+    "X": "minecraft:gunpowder",
+    "u": "living_seasons:bullet_tip"
+  },
+  "result": {
+    "count": 8,
+    "id": "living_seasons:shotgun_shell"
+  }
+}

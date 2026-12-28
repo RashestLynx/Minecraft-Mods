@@ -1,0 +1,24 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "Mol",
+    "krt",
+    "gmP"
+  ],
+  "key": {
+    "M": "living_seasons:chromoly_steel_ingot",
+    "P": "#minecraft:planks",
+    "g": "living_seasons:grip",
+    "k": "living_seasons:stock",
+    "l": "living_seasons:long_barrel",
+    "m": "living_seasons:magazine",
+    "o": "living_seasons:bolt",
+    "r": "living_seasons:receiver",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:dragunov_svd"
+  }
+}

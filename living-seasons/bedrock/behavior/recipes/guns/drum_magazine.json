@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:drum_magazine"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "SmS",
+      "sms",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "s": {
+        "item": "ls:spring"
+      }
+    },
+    "result": {
+      "item": "ls:drum_magazine",
+      "count": 1
+    }
+  }
+}

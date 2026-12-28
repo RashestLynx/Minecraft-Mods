@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "SwS",
+    "SwS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "w": "minecraft:white_wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:suppressor"
+  }
+}

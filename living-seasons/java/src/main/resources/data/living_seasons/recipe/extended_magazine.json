@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "ms",
+    "ms"
+  ],
+  "key": {
+    "m": "living_seasons:magazine",
+    "s": "living_seasons:spring"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:extended_magazine"
+  }
+}

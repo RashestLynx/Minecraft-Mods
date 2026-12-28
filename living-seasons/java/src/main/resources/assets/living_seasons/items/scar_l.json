@@ -1,0 +1,162 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "living_seasons:item/gun/scar_l"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_sight",
+        "cases": [
+          {
+            "when": "red_dot_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/red_dot_sight"
+            }
+          },
+          {
+            "when": "scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/scope"
+            }
+          },
+          {
+            "when": "long_range_scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/long_range_scope"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_muzzle",
+        "cases": [
+          {
+            "when": "suppressor",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/suppressor"
+            }
+          },
+          {
+            "when": "compensator",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/compensator"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_magazine",
+        "cases": [
+          {
+            "when": "extended_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/extended_magazine"
+            }
+          },
+          {
+            "when": "drum_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/drum_magazine"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_under",
+        "cases": [
+          {
+            "when": "foregrip",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/foregrip"
+            }
+          },
+          {
+            "when": "bipod",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/bipod"
+            }
+          },
+          {
+            "when": "laser_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/scar_l/laser_sight"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": [
+              "firstperson_righthand",
+              "firstperson_lefthand",
+              "thirdperson_righthand",
+              "thirdperson_lefthand"
+            ],
+            "model": {
+              "type": "minecraft:range_dispatch",
+              "property": "living_seasons:gun_fire",
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "living_seasons:item/gun/scar_l",
+                    "model": {
+                      "type": "living_seasons:gun_fire",
+                      "x": 12.6,
+                      "y": 8.2,
+                      "wide": 3.467,
+                      "length": 4.8
+                    }
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

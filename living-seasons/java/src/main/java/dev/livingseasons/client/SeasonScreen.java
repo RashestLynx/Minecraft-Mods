@@ -72,6 +72,7 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("food", config.foodSpoils, wide, (c, on) -> c.foodSpoils = on)));
 		rows.addChild(rule(toggle("breeding", config.breedingSeasons, wide, (c, on) -> c.breedingSeasons = on)));
 		rows.addChild(rule(toggle("leaves", config.leavesFall, wide, (c, on) -> c.leavesFall = on)));
+		rows.addChild(rule(toggle("timber", config.treesFall, wide, (c, on) -> c.treesFall = on)));
 		rows.addChild(rule(toggle("roofs", config.roofsCollapse, wide, (c, on) -> c.roofsCollapse = on)));
 		rows.addChild(rule(toggle("avalanches", config.avalanches, wide, (c, on) -> c.avalanches = on)));
 		rows.addChild(rule(toggle("blizzards", config.blizzards, wide, (c, on) -> c.blizzards = on)));

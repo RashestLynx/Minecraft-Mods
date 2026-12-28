@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:mauser_98k"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Pol",
+      "krt",
+      "PS "
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "o": {
+        "item": "ls:bolt"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:mauser_98k",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:shotgun_shell"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "uu",
+      "XP",
+      "B "
+    ],
+    "key": {
+      "B": {
+        "item": "ls:brass_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "X": {
+        "item": "minecraft:gunpowder"
+      },
+      "u": {
+        "item": "ls:bullet_tip"
+      }
+    },
+    "result": {
+      "item": "ls:shotgun_shell",
+      "count": 8
+    }
+  }
+}

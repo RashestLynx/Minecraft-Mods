@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:spas_12"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "Clb",
+      "krt",
+      "gs "
+    ],
+    "key": {
+      "C": {
+        "item": "ls:stainless_steel_ingot"
+      },
+      "b": {
+        "item": "ls:gun_barrel"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:spas_12",
+      "count": 1
+    }
+  }
+}

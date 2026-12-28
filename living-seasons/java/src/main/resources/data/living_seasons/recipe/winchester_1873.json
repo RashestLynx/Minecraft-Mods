@@ -1,0 +1,22 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "Bbb",
+    "krt",
+    "Ps "
+  ],
+  "key": {
+    "B": "living_seasons:brass_ingot",
+    "P": "#minecraft:planks",
+    "b": "living_seasons:gun_barrel",
+    "k": "living_seasons:stock",
+    "r": "living_seasons:receiver",
+    "s": "living_seasons:spring",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:winchester_1873"
+  }
+}

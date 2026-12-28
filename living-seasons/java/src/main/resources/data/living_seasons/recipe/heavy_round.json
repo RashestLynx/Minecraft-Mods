@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "uuu",
+    "XXX",
+    "WcW"
+  ],
+  "key": {
+    "W": "living_seasons:tungsten_steel_ingot",
+    "X": "minecraft:gunpowder",
+    "c": "living_seasons:casing",
+    "u": "living_seasons:bullet_tip"
+  },
+  "result": {
+    "count": 6,
+    "id": "living_seasons:heavy_round"
+  }
+}

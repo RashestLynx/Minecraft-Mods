@@ -119,7 +119,7 @@ public class MetalsTest {
 		}
 		Set<Item> seen = new HashSet<>();
 		for (Metals.Ore o : Metals.ORES) {
-			for (int n = 0; n < (o.ingot() == null ? 8 : 4); n++) {
+			for (int n = 0; n < (o.ingot() == null ? 8 : 12); n++) {
 				var out = melt(level, at, 64 * 5, new ItemStack(o.raw(), 64), new ItemStack(Items.BLAZE_ROD, 64));
 				if (o.ingot() != null && n == 0) check(out.getOrDefault(o.ingot(), 0) == 64 && !out.containsKey(o.raw()), "64 " + o.raw() + " make 64 ingots", out);
 				seen.addAll(out.keySet());
@@ -188,7 +188,7 @@ public class MetalsTest {
 		var player = helper.makeMockServerPlayerInLevel();
 		var where = ContainerLevelAccess.create(level, at);
 		var recipes = level.recipeAccess().getRecipes().stream().filter(r -> r.value().getType() == Metals.GUNSMITHING).toList();
-		check(recipes.size() == 14, "14 parts", recipes.size());
+		check(recipes.size() == 59, "59 recipes: 14 parts, 45 guns, attachments and kinds of shots", recipes.size());
 		for (var r : recipes) {
 			var shape = (net.minecraft.world.item.crafting.ShapedRecipe) r.value();
 			var table = new GunsmithMenu(1, player.getInventory(), where);

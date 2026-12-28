@@ -1,0 +1,22 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "mDb",
+    "iot",
+    "gg "
+  ],
+  "key": {
+    "D": "living_seasons:duralumin_ingot",
+    "b": "living_seasons:gun_barrel",
+    "g": "living_seasons:grip",
+    "i": "living_seasons:light_receiver",
+    "m": "living_seasons:magazine",
+    "o": "living_seasons:bolt",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:p90"
+  }
+}

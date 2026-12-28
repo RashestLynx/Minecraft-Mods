@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:shotgun_shell",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_shotgun_shell",
+      "minecraft:display_name": {
+        "value": "item.ls:shotgun_shell"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "gun.pistol": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_pistol"
+    ]
+  },
+  "gun.smg": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_smg"
+    ]
+  },
+  "gun.rifle": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_rifle"
+    ]
+  },
+  "gun.shotgun": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_shotgun"
+    ]
+  },
+  "gun.heavy": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_heavy"
+    ]
+  },
+  "gun.musket": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_musket"
+    ]
+  },
+  "gun.suppressed": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_suppressed"
+    ]
+  },
+  "gun.reload": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_reload"
+    ]
+  },
+  "gun.empty": {
+    "subtitle": "subtitles.living_seasons.gun",
+    "sounds": [
+      "living_seasons:gun_empty"
+    ]
+  }
+}

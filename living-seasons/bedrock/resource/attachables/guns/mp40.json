@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:mp40",
+      "materials": {
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/guns/mp40"
+      },
+      "geometry": {
+        "default": "geometry.ls.mp40"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_mp40",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts_mp40"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:red_dot_sight",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_red_dot_sight",
+      "minecraft:display_name": {
+        "value": "item.ls:red_dot_sight"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

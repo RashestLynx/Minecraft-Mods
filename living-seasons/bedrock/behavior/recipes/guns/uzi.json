@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:uzi"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "sb",
+      "rt",
+      "gm"
+    ],
+    "key": {
+      "b": {
+        "item": "ls:gun_barrel"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:uzi",
+      "count": 1
+    }
+  }
+}

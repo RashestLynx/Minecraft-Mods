@@ -6,7 +6,7 @@ spoils, winter is a fight, and storms bring tornadoes. You start in the Stone Ag
 modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) ·
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Guns](#guns) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
@@ -23,9 +23,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.18.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.19.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.21.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.22.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -41,7 +41,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.18.1** | **1.21.1** | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
+| **1.19.0** | **1.22.0** | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
+| 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
 | 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
 | 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
 | 1.16.0 | 1.19.0 | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
@@ -82,7 +83,9 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Hired villagers](#hired-villagers)** | A farmer, a breeder and a cook who work for gold, emeralds or diamonds |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
-| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight, and gun parts for the guns to come |
+| **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight |
+| **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
+| **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree comes down |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature and the wind on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
@@ -675,6 +678,13 @@ hand to take it along: it goes back into its egg, with its name and what is left
 
 The names in the game are those of the Deer Mod, so on Bedrock the animals already in your world stay when you take that pack out and use this one.
 
+## Falling trees
+
+Cut the lowest log of a tree and the whole tree comes down. All of its logs drop at the stump, and the leaves drop their saplings and
+apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
+
+Turn it off with **Trees Fall** in the settings (on Bedrock: **Whole trees fall**), in a world on [Normal](#stone-age-or-normal).
+
 ## Metals
 
 16 new ores lie in the ground, in stone and in deepslate: aluminum, tin, zinc, lead, silver, nickel, manganese, magnesium, lithium,
@@ -684,7 +694,7 @@ They are only in land nobody has explored yet.
 - Raw ore of the softer metals melts in any furnace. The **Arc Furnace** melts all of them, and rarer metals turn up now and then in what
   it melts: gallium in aluminum, palladium in nickel and platinum, and so on.
 - It also mixes **21 alloys**. Two iron ingots and a coal make steel. Tungsten and a few others take a hotter fire: a blaze rod or lava.
-- The **Gunsmith Table** makes gun parts from them. Guns come in a later version.
+- The **Gunsmith Table** makes [guns](#guns) from them.
 - The **flashlight** lights what you point it at. Use it to turn it on and off.
 - The **Metal Handbook**, a book and an iron ingot, tells where every metal comes from and what goes into every alloy.
 
@@ -709,6 +719,24 @@ their own ingot repairs them.
 | Tungsten Carbide | 6 | 2500 | 1.2 |
 
 Silver and platinum take enchantments best.
+
+### Guns
+
+30 guns, from the Brown Bess Musket to the Minigun. All of them are made at the **Gunsmith Table** (two steel ingots over a crafting table and
+three planks): first the parts, then the gun, its ammo and its attachments.
+
+![The 30 guns](docs/guns.png)
+
+- **Shoot:** hold use. An empty gun loads itself when you have its ammo. To load early, press R (Java) or punch the air (Bedrock).
+- **Ammo:** pistol rounds, rifle rounds, shotgun shells, heavy rounds or musket balls. Without the right one the gun does nothing and tells you what it needs.
+- **Like the real ones:** each fires about as fast and kicks about as hard as the real gun. The musket takes 14 seconds to load.
+- **Fire at the barrel:** bigger for bigger guns, and other players see it too. A suppressor hides it.
+- **11 attachments:** put the gun and up to four of them on the Gunsmith Table, one for each place. They show on the gun in your hand.
+- **Crouch** to aim straighter, and to look through a scope. On Bedrock a scope zooms in less than on Java.
+- On Java, monsters hear shots from far away, unless you use a suppressor.
+- The **Gun Handbook**, a book and gunpowder, has every recipe.
+
+![The attachments and how they look on a gun](docs/attachments.png)
 
 ## Laboratory
 
@@ -795,6 +823,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
+| Trees fall | On | [Whole trees](#falling-trees) come down when you cut the bottom |
 | Roofs break | On | Flat roofs give way under eight layers of snow |
 | Avalanches | On | Loaded slopes slide |
 | Blizzards | On | Winter storms that freeze you |

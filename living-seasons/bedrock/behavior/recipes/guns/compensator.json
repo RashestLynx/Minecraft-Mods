@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:compensator"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "SQS",
+      "Q Q"
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:iron_nugget"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:compensator",
+      "count": 1
+    }
+  }
+}

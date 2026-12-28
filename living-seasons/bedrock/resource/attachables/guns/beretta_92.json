@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:beretta_92",
+      "materials": {
+        "default": "entity_alphatest",
+        "flash": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/guns/beretta_92"
+      },
+      "geometry": {
+        "default": "geometry.ls.beretta_92"
+      },
+      "animations": {
+        "first": "animation.ls.gun.first_beretta_92",
+        "third": "animation.ls.gun.third",
+        "parts": "animation.ls.gun.parts_beretta_92"
+      },
+      "scripts": {
+        "animate": [
+          "parts",
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls_gun"
+      ]
+    }
+  }
+}

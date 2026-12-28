@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/winchester_1873/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/winchester_1873/red_dot_sight"
+  }
+}

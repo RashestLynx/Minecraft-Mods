@@ -1,0 +1,22 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "Pol",
+    "krt",
+    "Pm "
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "k": "living_seasons:stock",
+    "l": "living_seasons:long_barrel",
+    "m": "living_seasons:magazine",
+    "o": "living_seasons:bolt",
+    "r": "living_seasons:receiver",
+    "t": "living_seasons:trigger_group"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:lee_enfield"
+  }
+}

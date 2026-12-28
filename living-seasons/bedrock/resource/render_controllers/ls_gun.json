@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10",
+  "render_controllers": {
+    "controller.render.ls_gun": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        },
+        {
+          "flash": "material.flash"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ]
+    }
+  }
+}

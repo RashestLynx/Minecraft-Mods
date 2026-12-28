@@ -1,0 +1,138 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "living_seasons:item/gun/barrett_m82"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_sight",
+        "cases": [
+          {
+            "when": "red_dot_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/red_dot_sight"
+            }
+          },
+          {
+            "when": "scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/scope"
+            }
+          },
+          {
+            "when": "long_range_scope",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/long_range_scope"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_magazine",
+        "cases": [
+          {
+            "when": "extended_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/extended_magazine"
+            }
+          },
+          {
+            "when": "drum_magazine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/drum_magazine"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "living_seasons:gun_under",
+        "cases": [
+          {
+            "when": "foregrip",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/foregrip"
+            }
+          },
+          {
+            "when": "bipod",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/bipod"
+            }
+          },
+          {
+            "when": "laser_sight",
+            "model": {
+              "type": "minecraft:model",
+              "model": "living_seasons:item/gun/barrett_m82/laser_sight"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": [
+              "firstperson_righthand",
+              "firstperson_lefthand",
+              "thirdperson_righthand",
+              "thirdperson_lefthand"
+            ],
+            "model": {
+              "type": "minecraft:range_dispatch",
+              "property": "living_seasons:gun_fire",
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "living_seasons:item/gun/barrett_m82",
+                    "model": {
+                      "type": "living_seasons:gun_fire",
+                      "x": 13.4,
+                      "y": 8.0,
+                      "wide": 4.533,
+                      "length": 6.933
+                    }
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

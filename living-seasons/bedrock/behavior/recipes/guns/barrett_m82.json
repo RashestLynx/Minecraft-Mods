@@ -1,0 +1,54 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:barrett_m82"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "ChW",
+      "krt",
+      "gms"
+    ],
+    "key": {
+      "C": {
+        "item": "ls:stainless_steel_ingot"
+      },
+      "W": {
+        "item": "ls:tungsten_steel_ingot"
+      },
+      "g": {
+        "item": "ls:grip"
+      },
+      "h": {
+        "item": "ls:heavy_barrel"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "m": {
+        "item": "ls:magazine"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "s": {
+        "item": "ls:spring"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:barrett_m82",
+      "count": 1
+    }
+  }
+}

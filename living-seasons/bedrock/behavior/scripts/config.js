@@ -7,6 +7,8 @@ export const DEFAULTS = {
   /** Keep the calendar moving on the real clock while nobody is playing. */
   timePassesWhileAway: true,
   leavesFall: true,
+  /** Cutting through the foot of a tree brings all of it down. */
+  treesFall: true,
   roofsCollapse: true,
   avalanches: true,
   blizzards: true,
@@ -66,7 +68,7 @@ const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "
 /** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 /** The Stone Age. */
-const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true };
+const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, treesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true };
 for (const k of RULES) {
   CALM[k] = false;
   ALL[k] = true;

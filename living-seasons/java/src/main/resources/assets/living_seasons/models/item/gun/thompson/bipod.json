@@ -1,0 +1,6 @@
+{
+  "parent": "living_seasons:item/gun/thompson/with",
+  "textures": {
+    "layer0": "living_seasons:item/gun/thompson/bipod"
+  }
+}

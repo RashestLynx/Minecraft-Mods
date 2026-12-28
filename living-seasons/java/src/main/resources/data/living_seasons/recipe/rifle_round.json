@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "uu",
+    "XX",
+    "cc"
+  ],
+  "key": {
+    "X": "minecraft:gunpowder",
+    "c": "living_seasons:casing",
+    "u": "living_seasons:bullet_tip"
+  },
+  "result": {
+    "count": 12,
+    "id": "living_seasons:rifle_round"
+  }
+}
