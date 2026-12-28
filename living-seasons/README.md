@@ -854,7 +854,8 @@ Distance** in the world's own settings to the same number or higher, because Min
 
 ![The settings screen](docs/settings.jpg)
 
-On Java the settings are also in `config/living_seasons.json`. A server on Normal takes them from that file when it starts. Four more are only in there:
+On Java the settings are also in `config/living_seasons.json`. If there is a mistake in that file, the mod starts with its normal settings and keeps
+a copy of yours in `living_seasons.json.broken`. A server on Normal takes them from that file when it starts. Four more are only in there:
 
 | In the file | Normally | What it does |
 |---|---|---|

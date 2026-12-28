@@ -1,0 +1,72 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    name: ${{ matrix.name }} (Java)
+    # A pull request from this repository was already tested when its branch was pushed.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Living Seasons, dir: living-seasons/java, java: 21 }
+          - { name: Living Furniture, dir: living-furniture/java, java: 21 }
+          - { name: Living Biomes, dir: living-biomes/java, java: 21 }
+          - { name: Deer Mod, dir: deer/java, java: 25 }
+          - { name: Legacy Structures, dir: legacy-structures, java: 25 }
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: gradle
+          cache-dependency-path: |
+            ${{ matrix.dir }}/*.gradle
+            ${{ matrix.dir }}/gradle.properties
+            ${{ matrix.dir }}/gradle/wrapper/gradle-wrapper.properties
+      # Where a mod has unit tests or server game tests, build runs them too.
+      - run: ./gradlew build --console=plain
+
+  bedrock:
+    name: Bedrock scripts
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Every script parses
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            node --input-type=module --check < "$f" || { echo "::error file=$f::does not parse"; bad=1; }
+          done < <(git ls-files '*/bedrock/*.js')
+          exit $bad
+      - name: Living Biomes rain rule
+        if: always()
+        run: node --test living-biomes/bedrock/test/rule.test.mjs
+      - name: Living Furniture scripts
+        if: always()
+        run: node living-furniture/bedrock/test/simulate.mjs
+      - name: Living Furniture files
+        if: always()
+        run: python3 living-furniture/tools/check.py

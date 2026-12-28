@@ -6,6 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
+      "dev.livingseasons.test.ConfigTest",
       "dev.livingseasons.test.VideoClaimsTest",
       "dev.livingseasons.test.WarmArmorTest",
       "dev.livingseasons.test.WeatherTest",

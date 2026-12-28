@@ -148,21 +148,45 @@ public class SeasonConfig {
 
 	public static void load() {
 		Path file = FabricLoader.getInstance().getConfigDir().resolve("living_seasons.json");
-		var gson = new GsonBuilder().setPrettyPrinting().create();
+		SeasonConfig read = read(file);
+		INSTANCE = read != null ? read : new SeasonConfig();
+		// A file that could not be read stays as it is, so that it can be corrected on the spot.
+		if (read != null) INSTANCE.save();
+		SeasonConfig.file = INSTANCE.copy();
+	}
+
+	/** What a settings file says, or null if it makes no sense. That one is copied first, because the next change of a setting writes over it. */
+	public static SeasonConfig read(Path file) {
+		SeasonConfig c = null;
 		try {
-			if (Files.exists(file)) {
-				SeasonConfig read = gson.fromJson(Files.readString(file), SeasonConfig.class);
-				if (read != null) INSTANCE = read;
-			}
-			// New worlds used to start in late August, and older settings files still say so.
-			if (INSTANCE.startYear == 1.9) INSTANCE.startYear = new SeasonConfig().startYear;
-			if (!(INSTANCE.daysPerYear >= 1)) INSTANCE.daysPerYear = 1;
-			INSTANCE.seasonDistance = Math.clamp(INSTANCE.seasonDistance, 4, 32);
-			Files.writeString(file, gson.toJson(INSTANCE));
+			if (Files.exists(file)) c = GSON.fromJson(Files.readString(file), SeasonConfig.class);
 		} catch (Exception e) {
 			LivingSeasons.LOG.warn("Could not read {}, using defaults", file, e);
-			INSTANCE = new SeasonConfig();
+			keep(file);
+			return null;
 		}
-		SeasonConfig.file = INSTANCE.copy();
+		if (c == null) c = new SeasonConfig();
+		// New worlds used to start in late August, and older settings files still say so.
+		if (c.startYear == 1.9) c.startYear = new SeasonConfig().startYear;
+		if (!(c.daysPerYear >= 1)) c.daysPerYear = 1;
+		c.seasonDistance = Math.clamp(c.seasonDistance, 4, 32);
+		return c;
+	}
+
+	/** Copies a broken settings file to the first free name next to it, unless the same one was kept before. */
+	private static void keep(Path file) {
+		try {
+			for (int i = 1; ; i++) {
+				Path copy = file.resolveSibling(file.getFileName() + ".broken" + (i == 1 ? "" : "-" + i));
+				if (!Files.exists(copy)) {
+					Files.copy(file, copy);
+					LivingSeasons.LOG.warn("Your settings were kept in {}", copy);
+					return;
+				}
+				if (Files.mismatch(file, copy) < 0) return;
+			}
+		} catch (Exception e) {
+			LivingSeasons.LOG.warn("Could not keep a copy of {}", file, e);
+		}
 	}
 }
