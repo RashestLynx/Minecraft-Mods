@@ -34,8 +34,8 @@ If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not wa
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
 **[old versions page](download/README.md)**.
 
-**Only want a part of it?** The parts also come as mods of their own: [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) with only the seasons,
-[Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod) and [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). Use either this mod or those, never both in the same game: they are made of the same blocks and items.
+**Only want a part of it?** The parts also come as mods of their own: [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) with only the seasons and weather,
+[Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons) and [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). Use either this mod or those, never both in the same game: they are made of the same blocks and items.
 
 **Living Furniture and the Deer Mod are built in.** If you have them on their own, take them out of your `mods` folder on Java, or out of your
 world's packs on Bedrock. Furniture, deer and reindeer that are already in your world stay.
