@@ -25,7 +25,7 @@ These links always give you the newest version, with everything in it: seasons, 
 |---|---|---|
 | **Living Seasons, Java** (1.19.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.22.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.22.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -41,7 +41,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.19.0** | **1.22.0** | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
+| | **1.22.1** | The outline goes around all of the Gunsmith Table and six tall machines |
+| **1.19.0** | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
 | 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
 | 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
 | 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |

@@ -16,7 +16,7 @@
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.ls.gunsmith_table",
+      "minecraft:geometry": "geometry.ls.gunsmith_table_placed",
       "minecraft:material_instances": {
         "*": {
           "texture": "ls_gun_wood",
@@ -71,7 +71,49 @@
           "crafting_table",
           "gunsmith_table"
         ]
-      }
+      },
+      "minecraft:item_visual": {
+        "geometry": "geometry.ls.gunsmith_table",
+        "material_instances": {
+          "*": {
+            "texture": "ls_gun_wood",
+            "render_method": "opaque"
+          },
+          "gun_board": {
+            "texture": "ls_gun_board",
+            "render_method": "opaque"
+          },
+          "gun_brass": {
+            "texture": "ls_gun_brass",
+            "render_method": "opaque"
+          },
+          "gun_drawer": {
+            "texture": "ls_gun_drawer",
+            "render_method": "opaque"
+          },
+          "gun_iron": {
+            "texture": "ls_gun_iron",
+            "render_method": "opaque"
+          },
+          "gun_leg": {
+            "texture": "ls_gun_leg",
+            "render_method": "opaque"
+          },
+          "gun_mat": {
+            "texture": "ls_gun_mat",
+            "render_method": "opaque"
+          },
+          "gun_red": {
+            "texture": "ls_gun_red",
+            "render_method": "opaque"
+          },
+          "gun_wood": {
+            "texture": "ls_gun_wood",
+            "render_method": "opaque"
+          }
+        }
+      },
+      "minecraft:selection_box": true
     },
     "permutations": [
       {
@@ -81,6 +123,16 @@
             "rotation": [
               0,
               0,
+              0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
               0
             ]
           }
@@ -94,6 +146,16 @@
               0,
               90,
               0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
+              0
             ]
           }
         }
@@ -106,6 +168,16 @@
               0,
               180,
               0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
+              0
             ]
           }
         }
@@ -117,6 +189,16 @@
             "rotation": [
               0,
               -90,
+              0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
               0
             ]
           }

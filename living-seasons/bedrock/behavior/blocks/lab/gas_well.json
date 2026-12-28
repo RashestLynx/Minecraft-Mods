@@ -26,7 +26,7 @@
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.ls.gas_well",
+      "minecraft:geometry": "geometry.ls.gas_well_placed",
       "minecraft:material_instances": {
         "*": {
           "texture": "ls_c_steel",
@@ -72,7 +72,41 @@
           20
         ],
         "looping": true
-      }
+      },
+      "minecraft:item_visual": {
+        "geometry": "geometry.ls.gas_well",
+        "material_instances": {
+          "*": {
+            "texture": "ls_c_steel",
+            "render_method": "opaque"
+          },
+          "c_dark": {
+            "texture": "ls_c_dark",
+            "render_method": "opaque"
+          },
+          "c_gauge": {
+            "texture": "ls_c_gauge",
+            "render_method": "opaque"
+          },
+          "c_grey": {
+            "texture": "ls_c_grey",
+            "render_method": "opaque"
+          },
+          "c_red": {
+            "texture": "ls_c_red",
+            "render_method": "opaque"
+          },
+          "c_steel": {
+            "texture": "ls_c_steel",
+            "render_method": "opaque"
+          },
+          "c_yellow": {
+            "texture": "ls_c_yellow",
+            "render_method": "opaque"
+          }
+        }
+      },
+      "minecraft:selection_box": true
     },
     "permutations": [
       {
@@ -119,6 +153,16 @@
               0,
               0,
               0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
+              0
             ]
           }
         }
@@ -130,6 +174,16 @@
             "rotation": [
               0,
               90,
+              0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
               0
             ]
           }
@@ -143,6 +197,16 @@
               0,
               180,
               0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
+              0
             ]
           }
         }
@@ -154,6 +218,16 @@
             "rotation": [
               0,
               -90,
+              0
+            ],
+            "scale": [
+              1,
+              1.75,
+              1
+            ],
+            "translation": [
+              0,
+              0.375,
               0
             ]
           }

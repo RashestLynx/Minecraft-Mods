@@ -26,7 +26,7 @@
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.ls.air_separator",
+      "minecraft:geometry": "geometry.ls.air_separator_placed",
       "minecraft:material_instances": {
         "*": {
           "texture": "ls_c_steel",
@@ -80,7 +80,49 @@
           20
         ],
         "looping": true
-      }
+      },
+      "minecraft:item_visual": {
+        "geometry": "geometry.ls.air_separator",
+        "material_instances": {
+          "*": {
+            "texture": "ls_c_steel",
+            "render_method": "opaque"
+          },
+          "c_blue": {
+            "texture": "ls_c_blue",
+            "render_method": "opaque"
+          },
+          "c_copper": {
+            "texture": "ls_c_copper",
+            "render_method": "opaque"
+          },
+          "c_dark": {
+            "texture": "ls_c_dark",
+            "render_method": "opaque"
+          },
+          "c_fan": {
+            "texture": "ls_c_fan",
+            "render_method": "opaque"
+          },
+          "c_grey": {
+            "texture": "ls_c_grey",
+            "render_method": "opaque"
+          },
+          "c_panel": {
+            "texture": "ls_c_panel",
+            "render_method": "opaque"
+          },
+          "c_steel": {
+            "texture": "ls_c_steel",
+            "render_method": "opaque"
+          },
+          "c_white": {
+            "texture": "ls_c_white",
+            "render_method": "opaque"
+          }
+        }
+      },
+      "minecraft:selection_box": true
     },
     "permutations": [
       {
@@ -136,6 +178,16 @@
               0,
               0,
               0
+            ],
+            "scale": [
+              1,
+              1.625,
+              1
+            ],
+            "translation": [
+              0,
+              0.3125,
+              0
             ]
           }
         }
@@ -147,6 +199,16 @@
             "rotation": [
               0,
               90,
+              0
+            ],
+            "scale": [
+              1,
+              1.625,
+              1
+            ],
+            "translation": [
+              0,
+              0.3125,
               0
             ]
           }
@@ -160,6 +222,16 @@
               0,
               180,
               0
+            ],
+            "scale": [
+              1,
+              1.625,
+              1
+            ],
+            "translation": [
+              0,
+              0.3125,
+              0
             ]
           }
         }
@@ -171,6 +243,16 @@
             "rotation": [
               0,
               -90,
+              0
+            ],
+            "scale": [
+              1,
+              1.625,
+              1
+            ],
+            "translation": [
+              0,
+              0.3125,
               0
             ]
           }
