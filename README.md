@@ -1,4 +1,4 @@
-# Minecraft Mods
+# Stone Age Mod
 
 The Stone Age Mod, and the furniture and the deer from it as small mods. Each one works on Java Edition (Fabric) and Bedrock Edition.
 Open a folder for downloads, install steps and everything the mod does.
@@ -25,9 +25,9 @@ Each link downloads the newest version straight away.
 
 | Mod | Java | Bedrock |
 |---|---|---|
-| **Stone Age Mod** | [⬇ Java 1.20.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.23.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
-| **Living Furniture** | [⬇ Java 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.3.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon)<br>for 1.26.30 or newer |
-| **Deer Mod** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Minecraft-Mods/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon)<br>for 1.26.30 or newer |
+| **Stone Age Mod** | [⬇ Java 1.20.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-seasons/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.23.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-seasons/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Living Furniture** | [⬇ Java 1.3.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.3.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Deer Mod** | [⬇ Java 1.0.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/deer/dist/deer-mod-java-26.4.1-v1.0.0.jar)<br>for Minecraft 26.4.1 | [⬇ Bedrock 1.1.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/deer/dist/deer-mod-bedrock-v1.1.0.mcaddon)<br>for 1.26.30 or newer |
 
 **Java** mods also need [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) for the same Minecraft version. **Bedrock** files open in Minecraft
 by themselves.
