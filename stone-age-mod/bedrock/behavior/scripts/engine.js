@@ -1,4 +1,4 @@
-import { world, system } from "@minecraft/server";
+import { world, system, LocationInUnloadedChunkError } from "@minecraft/server";
 import * as Frost from "./frost.js";
 import { config, loadConfig, change, begin, START_YEAR } from "./config.js";
 import { Clock, now, noise, clamp, wrap } from "./clock.js";
@@ -398,7 +398,7 @@ function catchUp(until) {
       const boost = VISITS_PER_SEASON * missed;
       now.replay = true;
       try {
-        for (let i = 0; i < 16; i++, c.column++) visit(now.clock, c.x + ((c.column * 7) & 15), c.z + (((c.column >> 4) * 5) & 15), boost, boost / 3, true);
+        for (let i = 0; i < 16; i++, c.column++) loaded(visit, now.clock, c.x + ((c.column * 7) & 15), c.z + (((c.column >> 4) * 5) & 15), boost, boost / 3, true);
       } finally {
         now.replay = false;
       }
@@ -476,6 +476,15 @@ export function tidy(clock, x, z) {
   if (warm && l >= 1) for (const y of bare < g ? [g, bare] : [g]) Snow.setDepth(x, y, z, 0);
 }
 
+/** Land can unload between finding a column and working on it, when a player moves fast. Only that column is skipped then, not the rest of the tick. */
+function loaded(work, ...column) {
+  try {
+    work(...column);
+  } catch (e) {
+    if (!(e instanceof LocationInUnloadedChunkError)) throw e;
+  }
+}
+
 /** The ordinary course of the season, on random columns near the players. */
 function live(until) {
   if (!near.length) return;
@@ -492,7 +501,7 @@ function live(until) {
       spot = (spot + 1) & 255;
     }
     const c = round.pop();
-    tidy(clock, c.x + (spot & 15), c.z + (spot >> 4));
+    loaded(tidy, clock, c.x + (spot & 15), c.z + (spot >> 4));
   }
   carry += near.length * 256 * VISITS_PER_SEASON * perTick();
   if (clock.freezing(320) || clock.flurry) snowCarry += near.length * Math.max(256 * VISITS_PER_SEASON * perTick(), (256 * WEATHER_VISITS_PER_DAY * state.speed) / 24000) / WEATHER_LUMP;
@@ -505,7 +514,7 @@ function live(until) {
     const n = Math.max(1, Math.min(most, Math.floor(wanted))), boost = Math.max(1, wanted / n);
     for (let i = 0; i < n; i++) {
       const c = near[rnd(near.length)];
-      visit(clock, c.x + rnd(16), c.z + rnd(16), season ? boost : 0, season ? 0 : boost * WEATHER_LUMP, now.storm);
+      loaded(visit, clock, c.x + rnd(16), c.z + rnd(16), season ? boost : 0, season ? 0 : boost * WEATHER_LUMP, now.storm);
       done++;
       if (Date.now() > until + 6 * clamp(pace() * 2, 0.1, 1)) return Math.max(0, wanted - (i + 1) * boost);
     }

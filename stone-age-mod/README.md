@@ -28,7 +28,7 @@ These links always give you the newest version, with everything in it: seasons, 
 |---|---|---|
 | **Stone Age Mod, Java** (1.22.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.25.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.25.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,6 +44,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
+| | **1.25.1** | Fixes a snow warning when you move fast across the land |
 | **1.22.0** | **1.25.0** | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
 | 1.21.0 | 1.24.0 | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots |
 | 1.20.0 | 1.23.0 | A new name: Living Seasons is the Stone Age Mod now. Everything in it stays |
