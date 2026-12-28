@@ -3,12 +3,11 @@
 Start in the Stone Age and climb back up to today, in a world where the seasons change the land, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
 spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole, villagers work for pay, and at the end of the
-road are 30 guns, a laboratory and nukes. You start in the Stone Age with nothing in your hands and climb back up to the
-modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
+road are 30 guns, a laboratory and nukes. Or play it as Normal and pick what you want. For Java and Bedrock.
 
-This mod was called **Living Seasons** until now. It is the same mod, with everything in it, and your worlds go on as they were.
+This mod used to be called **Living Seasons**. It is the same mod, with everything in it, and your worlds go on as they were.
 
-**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
+**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
@@ -38,11 +37,8 @@ tornadoes? Switch them off in the settings. Every older version, with and withou
 **Only want a part of it?** The parts also come as mods of their own: [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) with only the seasons,
 [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod) and [Living Furniture](https://github.com/RashestLynx/Minecraft-Furniture-mod). Use either this mod or those, never both in the same game: they are made of the same blocks and items.
 
-**Living Furniture is part of it now, too.** On Java, take the old Living Furniture jar out of your `mods` folder. On Bedrock, take
-Living Furniture out of your world's packs when you add this. Furniture that already stands in your world stays.
-
-**So is the Deer Mod.** On Java, take the old Deer Mod jar out of your `mods` folder. On Bedrock, take the Deer Mod out of your world's
-packs when you add this. Deer and reindeer that are already in your world stay.
+**Living Furniture and the Deer Mod are built in.** If you have them on their own, take them out of your `mods` folder on Java, or out of your
+world's packs on Bedrock. Furniture, deer and reindeer that are already in your world stay.
 
 ## What is new
 
@@ -133,6 +129,45 @@ wrong, please open an issue.
 Back up any world you care about first: this mod breaks roofs, floods fields and burns forests, and tornadoes
 dig up land and fell trees for good. Spruce trees are added
 only to land nobody has explored yet, so a new world shows the mod at its best.
+
+## Controls
+
+These are the game's normal buttons. If you changed yours, use your own.
+
+### Keyboard and mouse
+
+| | Java | Bedrock |
+|---|---|---|
+| **Shoot** | Right mouse button. Hold it for guns that keep firing | The same |
+| **Aim, look through a scope** | Hold Left Shift (sneak) | The same |
+| **Reload** | R. An empty gun reloads by itself | Left mouse button in the air. An empty gun reloads by itself |
+| **Hit with a bayonet** | Left mouse button | The same |
+| **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
+| **Settings and season menu** | Esc, then **Seasons...** | Type `/seasons` |
+| **Get up from a seat** | Left Shift | The same |
+| **Flashlight on and off** | Right mouse button | The same |
+| **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
+| **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
+
+On Java you can change the reload key under Options, Controls, Key Binds.
+
+### Controller
+
+**Bedrock** has controller support built in:
+
+| | Xbox | PlayStation | Switch |
+|---|---|---|---|
+| **Shoot** (hold it for guns that keep firing) | LT | L2 | ZL |
+| **Aim, look through a scope** (sneak) | B | Circle | B |
+| **Reload early** (hit the air) | RT | R2 | ZR |
+| **Hit with a bayonet** | RT | R2 | ZR |
+| **Gunsmith Table, flashlight, nuke** | LT | L2 | ZL |
+| **Switch to another gun** | LB, RB | L1, R1 | L, R |
+
+An empty gun reloads by itself.
+
+**Java** has no controller support of its own. You need a separate mod for it, such as [Controlify](https://modrinth.com/mod/controlify). Shooting is
+its button for use, and aiming its button for sneak. Reload is a key of this mod, so add it to Controlify's radial menu.
 
 ## Stone Age or Normal
 

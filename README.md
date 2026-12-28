@@ -2,7 +2,7 @@
 
 Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, 30 guns with attachments, trees that fall whole, hired villagers, spears and a phone that shows the weather are included. For Java Edition (Fabric) and Bedrock Edition.
 
-**[Everything about it: install, guide, settings and commands](stone-age-mod/)**
+**[Everything about it](stone-age-mod/)** · [Install on Java](stone-age-mod/README.md#install-java) · [Install on Bedrock](stone-age-mod/README.md#install-bedrock) · [Keyboard and controller](stone-age-mod/README.md#controls) · [Settings](stone-age-mod/README.md#settings) · [Commands](stone-age-mod/README.md#commands)
 
 [![Watch the Stone Age Mod video](https://i.ytimg.com/vi/2lexAzcjuJM/mqdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
