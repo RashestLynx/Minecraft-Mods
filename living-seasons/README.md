@@ -4,7 +4,7 @@ A Minecraft mod where the seasons change the world, not just its colors. Fall ro
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
 spoils, winter is a fight, and storms bring tornadoes. With heaters and furniture for the house you sit it out in. For Java and Bedrock.
 
-**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
+**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) · [Coming next](#coming-next) ·
 [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
@@ -58,6 +58,24 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | 1.6.0 | 1.9.0 | Spoiled food can give you [food poisoning](#food) |
 | 1.5.0 | 1.8.0 | [Harsh winter](#harsh-winter), [frost](#frost), snow kills crops, smooth fridge and freezer doors |
 | 1.4.0 | 1.7.0 | One mod with everything: [tornadoes](#severe-storms-and-tornadoes), food that spoils, [fridges and freezers](#fridge-and-freezer), no farming in winter |
+
+## Coming next
+
+These are built and tested, but **not in the download yet**.
+
+![A camp in the Stone Age, with a campfire and meat on a drying rack](docs/stone-age.jpg)
+
+- **From the Stone Age to today.** New worlds start with nothing: bare hands cut no tree. Break grass for plant fiber, split flint on a rock, tie your
+  first axe, light a fire by hand, and dry meat for the winter. Seven ages lead back to the modern day: Stone, Bronze, Iron, Steel, Electric, Modern and Atomic.
+- **The Bronze Age.** Melt copper and tin in a clay crucible. Iron ore needs a bronze pickaxe. A sickle cuts nine crops at once, a quern
+  grinds flour for twice the bread, and a storage pot keeps food three times as long.
+- **Survival or Normal.** One switch makes a world play like Minecraft always did: crops all year, no cold, no spoiled food, no disasters, and still the leaves and the snow.
+- **Workers with pockets.** Use a [hired villager](#hired-villagers) and put in as much pay as it can hold.
+- **The exact time** on the [phone](#phone), which will need a battery.
+
+![Cutting a wheat field with a bronze sickle](docs/bronze-age.jpg)
+
+Worlds you already have stay as they are, unless you switch the ages on.
 
 ## Everything in it
 
