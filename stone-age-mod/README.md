@@ -2,14 +2,14 @@
 
 Start in the Stone Age and climb back up to today, in a world where the seasons change the land, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
-spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole, villagers work for pay, and at the end of the
+spoils, winter is a fight, and storms bring tornadoes. Wolves, sabertooths and hyenas hunt you, most of all at night. Cut trees come down whole, villagers work for pay, and at the end of the
 road are 30 guns, a laboratory and nukes. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 This mod used to be called **Living Seasons**. It is the same mod, with everything in it, and your worlds go on as they were.
 
-**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
+**[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
@@ -22,7 +22,7 @@ Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, cooking, deer, dunes, hired villagers, metals, guns and a laboratory.
+These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, cooking, deer, dangerous animals, a backpack, dunes, hired villagers, metals, guns and a laboratory.
 
 | | For | Direct download |
 |---|---|---|
@@ -82,8 +82,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
-| **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, hyenas, herds of mammoths, and night stalkers that only come out in the dark |
-| **[Backpack](#backpack)** | Wear it on your back for 27 more slots |
+| **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, hyenas, herds of mammoths, and night stalkers that only come out in the dark. Their fangs and tusks make a Fang Dagger and a Tusk Club |
+| **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
@@ -108,7 +108,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 1. Run the Fabric installer from [fabricmc.net/use](https://fabricmc.net/use/) and pick Minecraft **1.21.11**.
 2. Download Fabric API and the Stone Age Mod for Java with the links above. Fabric API is a helper mod this one needs.
-3. Put both jars in your `mods` folder, and take out any Living Seasons jar.
+3. Put both jars in your `mods` folder, and take out any older jar of this mod. Its name starts with `stone-age-mod` or `living-seasons`.
    On Windows, press Win+R and type `%appdata%\.minecraft\mods`. If the folder is not there, make it.
 4. Start Minecraft with the **Fabric 1.21.11** profile.
 
@@ -121,14 +121,25 @@ On a server, both the server and every player need the mod.
    Under **Resource Packs**, check that **Stone Age Mod Resources** is active too.
 3. Play, and type `/seasons` for the menu. No experiments or cheats are needed.
 
-**Updating from an older version:** import the new file, then open your world's settings and swap the Living Seasons
-packs for the new ones. The calendar and your settings stay.
-
 Friends who join your world get the packs from it. Consoles cannot open the file themselves, but they can join a world
 hosted on a phone or PC, or a Realm that has the add-on.
 
 The Bedrock version has been played and checked on a Windows PC, but not on a phone or console yet. If something looks
 wrong, please open an issue.
+
+## Update from an older version
+
+Make a copy of your world first. The calendar and your settings stay.
+
+**Java:** put the new jar in your `mods` folder and take the old one out. With both in there Minecraft does not start.
+
+**Bedrock:**
+
+1. Open the new `.mcaddon` file. Minecraft imports it next to the old version.
+2. Open your world's settings. Under **Behavior Packs** and **Resource Packs**, take out the old Stone Age Mod or Living Seasons and
+   activate the new one. The version is written on the pack.
+3. Do this for every world that has the mod. After that you can delete the old version in Minecraft's settings under **Storage**.
+   Do not delete it before: a world that still uses it can lose the blocks and furniture of this mod.
 
 ## Before you start
 
@@ -192,7 +203,7 @@ Every world has a switch, **How to play**. It is the first one in the [settings]
 | Switching parts of the mod on and off | No, everything is on | Yes, every one of them |
 | Time passes while you are away | You choose | You choose |
 | How long a season lasts, how far the seasons reach | You choose | You choose |
-| New items: furniture, metals, laboratory, deer, workers | Yes | Yes |
+| New items: furniture, metals, laboratory, deer, workers, the backpack | Yes | Yes |
 
 You can change it at any time, and Normal remembers what you chose. Worlds from before version 1.18.0 (Java) or 1.21.0 (Bedrock) open as Normal, with
 all of their settings as they were. It has nothing to do with Minecraft's own difficulty.
@@ -775,6 +786,7 @@ Craft it from 6 hide or leather and 2 plant fiber or string:
 | **Take it off** | Out of its slot, or press **B** | Crouch, look at your feet and hit it |
 
 - **Take it off** and everything in those 27 slots stays in the backpack. Put it on again and it is all there.
+- **Give it a name** on an anvil, and that name stands above its slots.
 - What you pick up goes into the backpack when your pockets are full.
 - When you die it drops with everything in it, unless you keep your inventory.
 

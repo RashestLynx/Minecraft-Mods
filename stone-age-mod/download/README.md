@@ -1,9 +1,9 @@
 # Old versions
 
 For the newest version, use the links on the [front page](../README.md#download). These are the older ones, kept as they were. Back up your
-world before you go back to one. The Stone Age Mod was called Living Seasons then.
+world before you go back to one. The Stone Age Mod was called Living Seasons before.
 
-## Living Seasons, Java
+## Stone Age Mod, Java (called Living Seasons up to 1.19.0)
 
 | Version | Download |
 |---|---|
@@ -31,7 +31,7 @@ world before you go back to one. The Stone Age Mod was called Living Seasons the
 | 1.5.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/3081830c9f5e9ec4cd1ad832f02f21062deadf49/download/living-seasons-java.jar) |
 | 1.4.0 | [living-seasons-java.jar](https://raw.githubusercontent.com/RashestLynx/Minecraft-Living-Season/d9fa047e0ad95b152c523f628290dd933394d817/download/living-seasons-java.jar) |
 
-## Living Seasons, Bedrock
+## Stone Age Mod, Bedrock (called Living Seasons up to 1.22.1)
 
 | Version | Download |
 |---|---|
