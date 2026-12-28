@@ -2,16 +2,18 @@
 
 A Minecraft mod where the seasons change the world, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
-spoils, winter is a fight, and storms bring tornadoes. You start in the Stone Age with nothing in your hands and climb back up to the
+spoils, winter is a fight, and storms bring tornadoes. Cut trees come down whole, villagers work for pay, and at the end of the
+road are 30 guns, a laboratory and nukes. You start in the Stone Age with nothing in your hands and climb back up to the
 modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Guns](#guns) ·
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
-**[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)
+**[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
+Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
 
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
 
@@ -19,7 +21,7 @@ modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 ## Download
 
-These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, deer, dunes, metals and a laboratory.
+These links always give you the newest version, with everything in it: seasons, food and winter, severe storms and tornadoes, heaters, furniture, cooking, deer, dunes, hired villagers, metals, guns and a laboratory.
 
 | | For | Direct download |
 |---|---|---|
@@ -41,7 +43,7 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| | **1.22.1** | The outline goes around all of the Gunsmith Table and six tall machines |
+| | **1.22.1** | When you look at a tall machine, the outline goes around all of it, not only the lower half: Gunsmith Table, Arc Furnace, Chemistry Lab, Air Separator, Centrifuge, Gas Well and Nuclear Reactor |
 | **1.19.0** | 1.22.0 | [30 guns](#guns) with 11 attachments that fire and kick like the real ones. [Trees fall](#falling-trees) when you cut through the bottom |
 | 1.18.1 | 1.21.1 | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
 | 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
@@ -88,7 +90,7 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
 | **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree comes down |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
-| **[Phone](#phone)** | The season, the temperature and the wind on a phone in your hand |
+| **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
 | **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
 | **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
@@ -728,6 +730,41 @@ three planks): first the parts, then the gun, its ammo and its attachments.
 
 ![The 30 guns](docs/guns.png)
 
+| Gun | Ammo | Damage | Shots | Shots a minute | Keeps firing |
+|---|---|---|---|---|---|
+| Colt Single Action Army | Pistol Rounds | 5 | 6 | 100 |  |
+| Colt Python | Pistol Rounds | 6 | 6 | 160 |  |
+| Colt 1911 | Pistol Rounds | 4 | 7 | 240 |  |
+| Luger P08 | Pistol Rounds | 4 | 8 | 240 |  |
+| Glock 17 | Pistol Rounds | 3 | 17 | 300 |  |
+| Beretta 92 | Pistol Rounds | 4 | 15 | 300 |  |
+| Desert Eagle | Pistol Rounds | 8 | 7 | 150 |  |
+| Thompson | Pistol Rounds | 4 | 30 | 700 | Yes |
+| MP40 | Pistol Rounds | 4 | 32 | 500 | Yes |
+| MP5 | Pistol Rounds | 4 | 30 | 800 | Yes |
+| Uzi | Pistol Rounds | 3 | 32 | 600 | Yes |
+| P90 | Pistol Rounds | 3 | 50 | 900 | Yes |
+| Winchester 1873 | Rifle Rounds | 8 | 12 | 120 |  |
+| Mauser 98k | Rifle Rounds | 10 | 5 | 40 |  |
+| Lee-Enfield | Rifle Rounds | 10 | 10 | 60 |  |
+| M1 Garand | Rifle Rounds | 9 | 8 | 150 |  |
+| Dragunov SVD | Rifle Rounds | 11 | 10 | 120 |  |
+| StG 44 | Rifle Rounds | 6 | 30 | 550 | Yes |
+| AK-47 | Rifle Rounds | 7 | 30 | 600 | Yes |
+| M16 | Rifle Rounds | 6 | 30 | 800 | Yes |
+| FAMAS | Rifle Rounds | 6 | 25 | 950 | Yes |
+| Steyr AUG | Rifle Rounds | 6 | 30 | 700 | Yes |
+| SCAR-L | Rifle Rounds | 6 | 30 | 600 | Yes |
+| MG 42 | Rifle Rounds | 6 | 100 | 1200 | Yes |
+| Minigun | Rifle Rounds | 5 | 300 | 3000 | Yes |
+| Double Barrel | Shotgun Shells | 12 | 2 | 150 |  |
+| Remington 870 | Shotgun Shells | 10 | 6 | 80 |  |
+| SPAS-12 | Shotgun Shells | 10 | 8 | 240 |  |
+| Barrett M82 | Heavy Rounds | 18 | 10 | 60 |  |
+| Brown Bess Musket | Musket Balls | 14 | 1 | 4 |  |
+
+Damage is for one shot: 2 is one heart. A shotgun splits it over eight pellets, so it only does all of it up close.
+
 - **Shoot:** hold use. An empty gun loads itself when you have its ammo. To load early, press R (Java) or punch the air (Bedrock).
 - **Ammo:** pistol rounds, rifle rounds, shotgun shells, heavy rounds or musket balls. Without the right one the gun does nothing and tells you what it needs.
 - **Like the real ones:** each fires about as fast and kicks about as hard as the real gun. The musket takes 14 seconds to load.
@@ -738,6 +775,22 @@ three planks): first the parts, then the gun, its ammo and its attachments.
 - The **Gun Handbook**, a book and gunpowder, has every recipe.
 
 ![The attachments and how they look on a gun](docs/attachments.png)
+
+| Attachment | Goes on | What it does |
+|---|---|---|
+| Red Dot Sight | Top | Aims 30% straighter |
+| Scope | Top | Zooms in 3 times when you crouch |
+| Long Range Scope | Top | Zooms in 8 times when you crouch |
+| Suppressor | Barrel | Mobs far away do not hear it |
+| Compensator | Barrel | Kicks half as much |
+| Bayonet | Barrel | Hit things with the gun: 7 damage |
+| Extended Magazine | Magazine | Half as many shots again |
+| Drum Magazine | Magazine | Two and a half times the shots |
+| Foregrip | Under the barrel | Kicks a third less |
+| Bipod | Under the barrel | Crouch: hardly any spread or kick |
+| Laser Sight | Under the barrel | Shoots straight from the hip |
+
+Not every gun takes every attachment. The Gun Handbook says which ones fit.
 
 ## Laboratory
 

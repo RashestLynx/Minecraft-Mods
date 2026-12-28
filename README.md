@@ -5,7 +5,7 @@ Open a folder for downloads, install steps and everything the mod does.
 
 | Mod | What it does | Java version |
 |---|---|---|
-| **[Living Seasons](living-seasons/)** | Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, hired villagers, spears and a phone that shows the weather are included | 1.21.11 |
+| **[Living Seasons](living-seasons/)** | Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, 30 guns with attachments, trees that fall whole, hired villagers, spears and a phone that shows the weather are included | 1.21.11 |
 | **[Living Furniture](living-furniture/)** | Couches, chairs, tables, lamps, a fridge and a freezer, on their own | 1.21.11 |
 | **[Deer Mod](deer/)** | Deer to hunt, venison to cook, and reindeer you can tame and fly | 26.4.1 |
 | **[Legacy Structures](legacy-structures/)** | Brings back structures Mojang removed or changed | 26.4.1 |
