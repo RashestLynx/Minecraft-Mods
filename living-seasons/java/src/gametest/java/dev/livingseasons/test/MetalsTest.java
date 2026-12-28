@@ -157,6 +157,8 @@ public class MetalsTest {
 		for (int z = 0; z < 6; z++) for (int y = 0; y < 3; y++) level.setBlockAndUpdate(at.offset(0, y, z), Blocks.AIR.defaultBlockState());
 		for (int y = 0; y < 3; y++) level.setBlockAndUpdate(at.offset(0, y, 6), Blocks.STONE.defaultBlockState());
 		player.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+		// The game turns every new head a few degrees at random, enough to miss the wall.
+		player.setYHeadRot(0);
 		var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
 		player.setItemInHand(hand, new ItemStack(dev.livingseasons.item.Flashlight.FLASHLIGHT));
 		BlockPos eye = BlockPos.containing(player.getEyePosition()), spot = eye.south(5);
