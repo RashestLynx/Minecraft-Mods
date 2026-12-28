@@ -218,6 +218,7 @@ public class SeasonEngine {
 	public static void configure(java.util.function.Consumer<SeasonConfig> edit) {
 		SeasonConfig.edit(edit);
 		changed();
+		dev.livingseasons.age.Ages.keep();
 	}
 
 	/** Other rules than a moment ago. */

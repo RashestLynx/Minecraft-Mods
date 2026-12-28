@@ -30,10 +30,12 @@ export const DEFAULTS = {
   footprints: true,
   /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
   nukesBreakLand: true,
-  /** No tree falls to bare hands, and fires are lit by hand. A brand new world turns it on, see engine.js. */
+  /** "stone": the Stone Age, where everything is on. "normal": everything can be chosen. A brand new world is the first, see engine.js. */
+  mode: "normal",
+  /** No tree falls to bare hands, and fires are lit by hand. */
   stoneAge: false,
-  /** The world plays like the game without the mod: the seasons are there to look at, and nothing more. */
-  normal: false,
+  /** Fields freeze in winter: nothing grows, and snow kills crops. */
+  noWinterFarming: true,
   /** Food goes bad with the time played. */
   foodSpoils: true,
   /** How hard winter is on people: 0 off, 1 easy, 2 normal, 3 hard. */
@@ -58,18 +60,31 @@ export const START_YEAR = 0.7;
 
 /** What counts right now. */
 export const config = { ...DEFAULTS };
-/** What the players chose. In a world that plays like normal Minecraft, most of it has to wait. */
+/** What was chosen, which waits while the world is played as the Stone Age. */
 export const chosen = { ...DEFAULTS };
-/** Without anything that hurts people, breaks things or changes a rule of the game. */
-const CALM = { winterSurvival: 0, droughtLightningPerSummer: 0 };
-for (const k of ["stoneAge", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke"]) CALM[k] = false;
+const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke"];
+/** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
+const CALM = { winterSurvival: 0 };
+/** The Stone Age. */
+const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true };
+for (const k of RULES) {
+  CALM[k] = false;
+  ALL[k] = true;
+}
+
+const compose = () => Object.assign(config, chosen, chosen.mode === "stone" ? ALL : {});
 
 export function change(changes) {
-  const was = chosen.normal;
-  Object.assign(chosen, changes);
-  if (was || chosen.normal) Object.assign(config, chosen, chosen.normal ? CALM : {});
-  else Object.assign(config, changes);
+  Object.assign(chosen, changes.mode ? { mode: changes.mode } : {});
+  for (const k in changes) if (chosen.mode === "normal" || !(k in ALL)) chosen[k] = changes[k];
+  compose();
   world.setDynamicProperty("config", JSON.stringify(chosen));
+}
+
+/** A brand new world. */
+export function begin() {
+  Object.assign(chosen, CALM);
+  change({ mode: "stone" });
 }
 
 export const FARTHEST = 12;
@@ -82,12 +97,15 @@ export const toughness = (n) => Math.min(3, Math.max(0, Number.isFinite(n) ? Mat
 
 export function loadConfig() {
   try {
-    Object.assign(chosen, DEFAULTS, JSON.parse(world.getDynamicProperty("config") ?? "{}"));
+    const { normal, ...saved } = JSON.parse(world.getDynamicProperty("config") ?? "{}");
+    Object.assign(chosen, DEFAULTS, saved);
+    // From the first version with ages. A world from before that keeps everything the way it was set.
+    if (!saved.mode && (normal || saved.stoneAge)) Object.assign(chosen, CALM, { mode: normal ? "normal" : "stone" });
   } catch (e) {
     console.warn("Living Seasons: could not read the settings, using defaults");
   }
   chosen.radius = reach(chosen.radius);
   chosen.view = sight(chosen.view);
   chosen.winterSurvival = toughness(chosen.winterSurvival);
-  Object.assign(config, chosen, chosen.normal ? CALM : {});
+  compose();
 }

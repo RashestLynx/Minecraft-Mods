@@ -538,7 +538,7 @@ public class Worker extends PathfinderMob {
 
 	/** Nothing is sown into frozen ground. */
 	private static boolean frozen(Level level, BlockPos p) {
-		return !dev.livingseasons.SeasonConfig.INSTANCE.normal && level.dimension() == Level.OVERWORLD && SeasonClock.current.dormant(p.getY()) && Seasonal.is(level.getBiome(p).value());
+		return dev.livingseasons.SeasonConfig.INSTANCE.noWinterFarming && level.dimension() == Level.OVERWORLD && SeasonClock.current.dormant(p.getY()) && Seasonal.is(level.getBiome(p).value());
 	}
 
 	private static boolean ripe(Level level, BlockPos p, BlockState s) {

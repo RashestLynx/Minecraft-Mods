@@ -22,7 +22,7 @@ const LEAN = { 2: [0, -1], 3: [0, 1], 4: [-1, 0], 5: [1, 0] };
 const grown = new Map(), empty = new Map();
 let turn = 0, wintry = true;
 
-const dormant = (x, y, z) => !config.normal && now.clock.dormant(y) && (W.climate(x, y, z) & 3) > 0;
+const dormant = (x, y, z) => config.noWinterFarming && now.clock.dormant(y) && (W.climate(x, y, z) & 3) > 0;
 
 /** Sowing on farmland, or bone meal on anything, while it is winter there. */
 export function tooCold(block, item) {
@@ -45,7 +45,7 @@ export function tickWinter() {
   }
   const side = AROUND * 2 + 1, n = turn++ % (side * side * here.length);
   const p = here[Math.floor(n / (side * side))], y = Math.floor(p.location.y);
-  if (config.normal || !now.clock.dormant(y + TALL)) {
+  if (!config.noWinterFarming || !now.clock.dormant(y + TALL)) {
     if (grown.size) grown.clear();
     empty.clear();
     return;

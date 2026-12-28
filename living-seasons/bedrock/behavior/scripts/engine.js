@@ -1,6 +1,6 @@
 import { world, system } from "@minecraft/server";
 import * as Frost from "./frost.js";
-import { config, loadConfig, change, START_YEAR } from "./config.js";
+import { config, loadConfig, change, begin, START_YEAR } from "./config.js";
 import { Clock, now, noise, clamp, wrap } from "./clock.js";
 import * as W from "./world.js";
 import { col, block, typeAt, perm, NONE, AIR, GRASS, DRY, FLOOD, PILE, SNOW, rnd, some } from "./world.js";
@@ -66,7 +66,7 @@ export function start() {
     state.wind = Dunes.heading();
     state.look = LOOK;
     // A world nobody has played in yet starts in the Stone Age. Said now, because next time it is not new any more.
-    if (world.getDynamicProperty("config") === undefined && world.getAbsoluteTime?.() < 1200) change({ stoneAge: true });
+    if (world.getDynamicProperty("config") === undefined && world.getAbsoluteTime?.() < 1200) begin();
   }
   if (state.look !== LOOK) {
     state.look = LOOK;

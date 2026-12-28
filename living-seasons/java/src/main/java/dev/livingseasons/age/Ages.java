@@ -65,35 +65,44 @@ public class Ages {
 
 	private static final List<String> AGES = List.of("bronze", "iron", "steel", "electric", "modern", "atomic");
 
-	/** This world plays like normal Minecraft. */
-	private static final AttachmentType<Boolean> NORMAL = AttachmentRegistry.createPersistent(LivingSeasons.id("normal_minecraft"), Codec.BOOL);
-	/** The same for each player, so that their own game knows it as well. */
-	private static final AttachmentType<Boolean> PLAYS_NORMAL = AttachmentRegistry.create(LivingSeasons.id("plays_normal"), b -> b.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
+	/** How this world is played: true is Normal. The first version with ages had no such note, only the next two. */
+	private static final AttachmentType<Boolean> MODE = AttachmentRegistry.createPersistent(LivingSeasons.id("plays_as_normal"), Codec.BOOL);
+	private static final AttachmentType<Boolean> OLD_NORMAL = AttachmentRegistry.createPersistent(LivingSeasons.id("normal_minecraft"), Codec.BOOL);
+	/** What was chosen for Normal. */
+	private static final AttachmentType<String> CHOICES = AttachmentRegistry.createPersistent(LivingSeasons.id("choices"), Codec.STRING);
+	/** Fields can be worked in winter. For each player, so that their own game knows it as well. */
+	private static final AttachmentType<Boolean> WINTER_FIELDS = AttachmentRegistry.create(LivingSeasons.id("winter_fields"), b -> b.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
 
 	private static ServerLevel overworld;
+	/** The ages in a world that is played as Normal. */
 	private static boolean on;
 
 	public static boolean on() {
-		return on && !SeasonConfig.INSTANCE.normal;
+		return on || !SeasonConfig.INSTANCE.normal;
 	}
 
-	/** What was chosen, which counts again once the world is played as survival. */
-	public static boolean chosen() {
-		return on;
-	}
-
-	/** Normal Minecraft, or survival. */
+	/** Normal, where everything can be chosen, or the Stone Age, where everything is on. */
 	public static void playNormal(boolean normal) {
-		SeasonConfig.playNormal(normal);
+		SeasonConfig.play(normal);
 		if (overworld == null) return;
-		overworld.setAttached(NORMAL, normal);
+		overworld.setAttached(MODE, normal);
 		SeasonEngine.changed();
+		keep();
+	}
+
+	/** Remembers what was chosen, and tells everybody. */
+	public static void keep() {
+		if (overworld == null) return;
+		if (SeasonConfig.INSTANCE.normal) {
+			overworld.setAttached(CHOICES, SeasonConfig.choices());
+			if (overworld.getServer().isDedicatedServer()) SeasonConfig.intoFile();
+		}
 		for (ServerPlayer p : overworld.getServer().getPlayerList().getPlayers()) tell(p);
 	}
 
 	/** Works on both sides. */
-	public static boolean normal(Player p) {
-		return p.level().isClientSide() ? p.getAttachedOrElse(PLAYS_NORMAL, false) : SeasonConfig.INSTANCE.normal;
+	public static boolean winterFields(Player p) {
+		return p.level().isClientSide() ? p.getAttachedOrElse(WINTER_FIELDS, false) : !SeasonConfig.INSTANCE.noWinterFarming;
 	}
 
 	private static Item named(String id) {
@@ -112,11 +121,21 @@ public class Ages {
 		STEPS.put("electric", List.of(Chemistry.named("battery")));
 		STEPS.put("modern", List.of(named("phone")));
 		STEPS.put("atomic", List.of(named("nuclear_reactor")));
-		if (fresh && !level.hasAttached(WORLD)) level.setAttached(WORLD, SeasonConfig.INSTANCE.newWorldsStartInStoneAge);
+		if (!level.hasAttached(MODE)) {
+			boolean ages = level.getAttachedOrElse(WORLD, false), calm = level.getAttachedOrElse(OLD_NORMAL, false);
+			boolean stone = fresh && !level.hasAttached(WORLD) ? SeasonConfig.INSTANCE.newWorldsStartInStoneAge : ages && !calm;
+			level.setAttached(MODE, !stone);
+			// A world from before keeps everything the way it was set.
+			level.setAttached(CHOICES, stone || calm ? SeasonConfig.calm() : SeasonConfig.fromFile());
+			level.setAttached(WORLD, false);
+		} else if (level.getAttachedOrElse(MODE, false) && level.getServer().isDedicatedServer()) level.setAttached(CHOICES, SeasonConfig.fromFile());
 		on = level.getAttachedOrElse(WORLD, false);
-		SeasonConfig.playNormal(level.getAttachedOrElse(NORMAL, false));
+		SeasonConfig.play(level.getAttachedOrElse(MODE, false), level.getAttachedOrElse(CHOICES, SeasonConfig.calm()));
+		// The file is read again at the next start, so it has to say the same.
+		if (SeasonConfig.INSTANCE.normal && level.getServer().isDedicatedServer()) SeasonConfig.intoFile();
 	}
 
+	/** The ages in a world that is played as Normal. */
 	public static void set(boolean stone) {
 		on = stone;
 		if (overworld == null) return;
@@ -125,8 +144,8 @@ public class Ages {
 	}
 
 	public static void tell(ServerPlayer p) {
-		boolean normal = SeasonConfig.INSTANCE.normal;
-		if (p.getAttachedOrElse(PLAYS_NORMAL, false) != normal) p.setAttached(PLAYS_NORMAL, normal);
+		boolean fields = !SeasonConfig.INSTANCE.noWinterFarming;
+		if (p.getAttachedOrElse(WINTER_FIELDS, false) != fields) p.setAttached(WINTER_FIELDS, fields);
 		if (p.getAttachedOrElse(PLAYER, false) != on()) p.setAttached(PLAYER, on());
 		if (!on() || p.isCreative() || p.isSpectator()) return;
 		reach(p, "stone");

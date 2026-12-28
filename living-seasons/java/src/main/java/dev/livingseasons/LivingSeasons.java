@@ -103,7 +103,10 @@ public class LivingSeasons implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, access, env) -> SeasonCommands.register(dispatcher));
 		ServerLifecycleEvents.SERVER_STARTED.register(SeasonEngine::start);
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> SeasonEngine.stop());
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			SeasonEngine.stop();
+			SeasonConfig.leave();
+		});
 		ServerTickEvents.START_SERVER_TICK.register(server -> CatchUp.tickStarts());
 		ServerTickEvents.END_WORLD_TICK.register(level -> {
 			for (var player : level.players()) {
@@ -138,7 +141,7 @@ public class LivingSeasons implements ModInitializer {
 			// Nor does anything take root in frozen ground.
 			boolean sowing = held.getItem() instanceof BlockItem seed && seed.getBlock().defaultBlockState().is(BlockTags.CROPS) && level.getBlockState(pos).is(Blocks.FARMLAND);
 			if (!sowing && !held.is(Items.BONE_MEAL) && !held.is(dev.livingseasons.lab.Chemistry.FERTILIZER) || level.dimension() != ServerLevel.OVERWORLD
-				|| dev.livingseasons.age.Ages.normal(player) || !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
+				|| dev.livingseasons.age.Ages.winterFields(player) || !Seasonal.is(level.getBiome(pos).value()) || !SeasonClock.current.dormant(pos.getY())) return InteractionResult.PASS;
 			player.displayClientMessage(Component.translatable("living_seasons.winter.frozen"), true);
 			return InteractionResult.FAIL;
 		});

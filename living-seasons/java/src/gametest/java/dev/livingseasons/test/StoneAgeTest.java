@@ -80,7 +80,9 @@ public class StoneAgeTest {
 		ServerLevel l = h.getLevel();
 		BlockPos log = o.offset(1, 0, 0);
 		ServerPlayer p = player(h, o);
-		boolean was = Ages.on();
+		check(h, !dev.livingseasons.SeasonConfig.INSTANCE.normal && Ages.on(), "a new world is played as the Stone Age");
+		// Normal with every rule, so that only the ages change.
+		dev.livingseasons.SeasonConfig.play(true, "{}");
 		try {
 			BlockState oak = Blocks.OAK_LOG.defaultBlockState();
 			Ages.set(false);
@@ -175,8 +177,10 @@ public class StoneAgeTest {
 			check(h, Ages.reached(p, "atomic"), "and all the way to the Atomic Age");
 			bronze(h, l, p, o);
 			normal(h, l, p, o);
+			worlds(h, l);
 		} finally {
-			Ages.set(was);
+			Ages.set(false);
+			Ages.playNormal(false);
 			p.connection.disconnect(Component.literal("done"));
 		}
 		h.succeed();
@@ -255,36 +259,99 @@ public class StoneAgeTest {
 		}
 	}
 
-	/** The other way to play: seasons to look at, and the game as it always was. */
+	/** The Stone Age has everything on and locked, Normal starts calm and lets you choose. */
 	private static void normal(GameTestHelper h, ServerLevel l, ServerPlayer p, BlockPos o) {
 		var clock = dev.livingseasons.core.SeasonClock.current;
 		BlockPos crop = o.offset(4, 0, -4);
 		l.setBlock(crop.below(), Blocks.FARMLAND.defaultBlockState().setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7), 2);
 		BlockState young = Blocks.WHEAT.defaultBlockState();
 		try {
+			Ages.set(false);
+			dev.livingseasons.SeasonConfig.play(false, dev.livingseasons.SeasonConfig.calm());
+			dev.livingseasons.world.SeasonEngine.configure(s -> { s.footprints = s.tornadoes = s.noWinterFarming = false; s.winterSurvival = 0; s.timePassesWhileAway = false; });
+			var c = dev.livingseasons.SeasonConfig.INSTANCE;
+			check(h, c.footprints && c.tornadoes && c.noWinterFarming && c.winterSurvival == 2 && Ages.on(), "Stone Age: nothing can be switched off");
+			check(h, !c.timePassesWhileAway, "Stone Age: but the time while away can");
+			dev.livingseasons.world.SeasonEngine.configure(s -> s.timePassesWhileAway = true);
+			Ages.tell(p);
+			check(h, Ages.barred(p, Blocks.OAK_LOG.defaultBlockState()), "Stone Age: trees need an axe");
+			// Every change of a setting puts the real date back, so this comes after them.
 			dev.livingseasons.core.SeasonClock.current = new dev.livingseasons.core.SeasonClock(3.4, 0, 1, 0, false);
 			l.setBlock(crop, young, 2);
 			for (int i = 0; i < 400; i++) l.getBlockState(crop).randomTick(l, crop, l.random);
-			check(h, l.getBlockState(crop).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "survival: nothing grows in winter");
+			check(h, l.getBlockState(crop).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "Stone Age: nothing grows in winter");
 			check(h, dev.livingseasons.world.SnowPhysics.canLie(l, crop.getX(), crop.getY(), crop.getZ()), "and snow falls on the field");
 			Ages.playNormal(true);
-			var c = dev.livingseasons.SeasonConfig.INSTANCE;
+			c = dev.livingseasons.SeasonConfig.INSTANCE;
 			check(h, !c.foodSpoils && c.winterSurvival == 0 && !c.breedingSeasons && !c.wildfires && !c.floods && !c.tornadoes && !c.blizzards && c.leavesFall && !Ages.on(), "normal: no survival rules and no disasters, but leaves still fall");
 			hold(p, null);
 			check(h, !Ages.barred(p, Blocks.OAK_LOG.defaultBlockState()) && p.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState()) > 0, "normal: bare hands cut trees");
 			check(h, !dev.livingseasons.world.SnowPhysics.canLie(l, crop.getX(), crop.getY(), crop.getZ()), "normal: snow spares the field");
 			for (int i = 0; i < 400; i++) l.getBlockState(crop).randomTick(l, crop, l.random);
 			check(h, l.getBlockState(crop).getValue(net.minecraft.world.level.block.CropBlock.AGE) > 0, "normal: crops grow in winter");
-			dev.livingseasons.world.SeasonEngine.configure(s -> s.footprints = false);
-			check(h, !dev.livingseasons.SeasonConfig.INSTANCE.footprints && !dev.livingseasons.SeasonConfig.INSTANCE.foodSpoils && dev.livingseasons.SeasonConfig.chosen().foodSpoils, "normal: other settings can change, and the choices are kept");
+			dev.livingseasons.world.SeasonEngine.configure(s -> { s.footprints = false; s.foodSpoils = s.tornadoes = s.noWinterFarming = true; s.winterSurvival = 3; });
+			c = dev.livingseasons.SeasonConfig.INSTANCE;
+			check(h, !c.footprints && c.foodSpoils && c.tornadoes && c.winterSurvival == 3 && !c.wildfires, "normal: everything can be chosen");
+			check(h, dev.livingseasons.world.SnowPhysics.canLie(l, crop.getX(), crop.getY(), crop.getZ()), "normal: winter can stop farming too");
 			Ages.playNormal(false);
 			c = dev.livingseasons.SeasonConfig.INSTANCE;
-			check(h, c.foodSpoils && c.winterSurvival == 2 && c.wildfires && !c.footprints && Ages.on() && Ages.barred(p, Blocks.OAK_LOG.defaultBlockState()), "back to survival, everything is as it was chosen");
+			check(h, c.footprints && c.wildfires && c.winterSurvival == 2, "back to the Stone Age: everything is on");
+			Ages.playNormal(true);
+			c = dev.livingseasons.SeasonConfig.INSTANCE;
+			check(h, !c.footprints && c.foodSpoils && c.winterSurvival == 3 && !c.wildfires, "and Normal remembers what was chosen");
 		} finally {
-			Ages.playNormal(false);
-			dev.livingseasons.world.SeasonEngine.configure(s -> s.footprints = true);
+			dev.livingseasons.SeasonConfig.play(false, dev.livingseasons.SeasonConfig.calm());
 			dev.livingseasons.core.SeasonClock.current = clock;
 		}
+	}
+
+	/** Worlds from every version before open the way they were played. */
+	private static void worlds(GameTestHelper h, ServerLevel l) {
+		try {
+			settings();
+			var c = open(l, null, null, false);
+			check(h, c.normal && !Ages.on() && c.tornadoes && c.foodSpoils && c.noWinterFarming && c.winterSurvival == 2, "an old world: Normal, everything as it was, no ages");
+			c = open(l, true, null, false);
+			check(h, !c.normal && Ages.on() && c.tornadoes, "a Stone Age world from 1.18.0 stays one");
+			c = open(l, true, true, false);
+			check(h, c.normal && !Ages.on() && !c.tornadoes && !c.foodSpoils && !c.noWinterFarming && c.winterSurvival == 0, "a Normal world from 1.18.0 stays calm");
+			dev.livingseasons.world.SeasonEngine.configure(s -> s.dunes = true);
+			Ages.set(true);
+			Ages.start(l, false);
+			c = dev.livingseasons.SeasonConfig.INSTANCE;
+			check(h, c.normal && c.dunes && !c.tornadoes && Ages.on(), "opened again: the choices are still there");
+			settings();
+			c = open(l, null, null, true);
+			check(h, !c.normal && Ages.on() && c.tornadoes && c.winterSurvival == 2, "a new world: the Stone Age");
+			Ages.start(l, false);
+			check(h, !dev.livingseasons.SeasonConfig.INSTANCE.normal, "opened again: still the Stone Age");
+			settings();
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
+	/** A settings file nobody has touched. */
+	private static void settings() throws ReflectiveOperationException {
+		var f = dev.livingseasons.SeasonConfig.class.getDeclaredField("file");
+		f.setAccessible(true);
+		var c = new dev.livingseasons.SeasonConfig();
+		f.set(null, c);
+		c.save();
+	}
+
+	@SuppressWarnings("unchecked")
+	private static dev.livingseasons.SeasonConfig open(ServerLevel l, Boolean ages, Boolean calm, boolean fresh) throws ReflectiveOperationException {
+		for (String n : new String[]{"MODE", "CHOICES", "WORLD", "OLD_NORMAL"}) {
+			var f = Ages.class.getDeclaredField(n);
+			f.setAccessible(true);
+			var type = (net.fabricmc.fabric.api.attachment.v1.AttachmentType<Object>) f.get(null);
+			Object v = n.equals("WORLD") ? ages : n.equals("OLD_NORMAL") ? calm : null;
+			if (v == null) l.removeAttached(type);
+			else l.setAttached(type, v);
+		}
+		Ages.start(l, fresh);
+		return dev.livingseasons.SeasonConfig.INSTANCE;
 	}
 
 	// ---------------------------------------------------------------- can it be done at all?

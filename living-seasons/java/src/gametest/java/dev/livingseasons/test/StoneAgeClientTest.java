@@ -100,14 +100,22 @@ public class StoneAgeClientTest implements FabricClientGameTest {
 			context.takeScreenshot("bronze_farm");
 			context.setScreen(() -> new dev.livingseasons.client.SeasonScreen(null));
 			context.waitTicks(5);
-			context.takeScreenshot("play_survival");
+			context.takeScreenshot("play_stone");
 			context.getInput().setCursorPos(220, 165);
 			context.waitTicks(2);
 			context.getInput().pressMouse(0);
-			context.waitTicks(10);
+			context.getInput().setCursorPos(5, 5);
+			context.waitTicks(120);
 			context.takeScreenshot("play_normal");
 			w.getServer().runOnServer(server -> {
-				if (!dev.livingseasons.SeasonConfig.INSTANCE.normal) throw new AssertionError("the button did not switch to normal Minecraft");
+				if (!dev.livingseasons.SeasonConfig.INSTANCE.normal) throw new AssertionError("the button did not switch to Normal");
+				String file = dev.livingseasons.SeasonConfig.fromFile();
+				dev.livingseasons.world.SeasonEngine.configure(c -> c.dunes = true);
+				Ages.start(server.overworld(), false);
+				var c = dev.livingseasons.SeasonConfig.INSTANCE;
+				if (!c.normal || !c.dunes || c.tornadoes || c.foodSpoils) throw new AssertionError("a world opened again forgot what was chosen");
+				if (!file.equals(dev.livingseasons.SeasonConfig.fromFile())) throw new AssertionError("the choices of one world changed those of the others");
+				System.out.println("[claim ok]   single player: choices are kept with the world and nowhere else");
 				Ages.playNormal(false);
 			});
 			context.setScreen(() -> null);

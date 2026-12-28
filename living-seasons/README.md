@@ -3,10 +3,10 @@
 A Minecraft mod where the seasons change the world, not just its colors. Fall rolls down the mountain, snow piles up,
 slides and breaks roofs, spring floods the valley, and summer drought catches fire. Glaciers creep down the mountains, food
 spoils, winter is a fight, and storms bring tornadoes. You start in the Stone Age with nothing in your hands and climb back up to the
-modern day. Or switch to Normal and just enjoy the view. For Java and Bedrock.
+modern day. Or play it as Normal and pick what you want. For Java and Bedrock.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Normal Minecraft](#survival-or-normal-minecraft) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) ·
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) ·
 [Deer and reindeer](#deer-and-reindeer) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the Living Seasons update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
@@ -23,9 +23,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Living Seasons, Java** (1.18.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
+| **Living Seasons, Java** (1.18.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ living-seasons-java.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Living Seasons, Bedrock** (1.21.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
+| **Living Seasons, Bedrock** (1.21.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ living-seasons-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-seasons/download/living-seasons-bedrock.mcaddon)** |
 
 Living Seasons Tornado is now part of Living Seasons. If you had it, or an older Living Seasons, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -41,7 +41,8 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.18.0** | **1.21.0** | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#survival-or-normal-minecraft) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
+| **1.18.1** | **1.21.1** | [Stone Age or Normal](#stone-age-or-normal): the Stone Age has everything on, and in Normal you choose every part yourself |
+| 1.18.0 | 1.21.0 | [The ages](#from-the-stone-age-to-today): new worlds start in the Stone Age, then comes the Bronze Age. [Normal](#stone-age-or-normal) plays like Minecraft always did. [Hired villagers](#hired-villagers) open their pockets when you use them. The [phone](#phone) shows the exact time and needs a battery |
 | 1.17.0 | 1.20.0 | [Hired villagers](#hired-villagers): pay a farmer, a breeder and a cook to do the work. [12 spears](#spears) with tips of the new metals. The phone also counts the days to winter and to spring, and the chat stays free of season messages |
 | 1.16.0 | 1.19.0 | [A phone](#phone) that shows the season, the temperature and the wind. [Hot air](#hot-air) that lifts your elytra. [Smoke](#smoke) that fills a room without a chimney |
 | 1.15.0 | 1.18.0 | [Metals](#metals): 16 new ores, an Arc Furnace, 21 alloys, a Gunsmith Table and a flashlight. [A laboratory](#laboratory) with all 118 elements, a nuclear reactor and a particle accelerator, and [nukes](#nukes) |
@@ -66,7 +67,7 @@ packs when you add this. Deer and reindeer that are already in your world stay.
 | | |
 |---|---|
 | **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron, steel, electricity |
-| **[Normal Minecraft](#survival-or-normal-minecraft)** | One switch, and it plays like Minecraft always did, with the seasons to look at |
+| **[Normal](#stone-age-or-normal)** | One switch, and it plays like Minecraft always did, with the seasons to look at. Then switch on what you like |
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
@@ -121,24 +122,24 @@ Back up any world you care about first: this mod breaks roofs, floods fields and
 dig up land and fell trees for good. Spruce trees are added
 only to land nobody has explored yet, so a new world shows the mod at its best.
 
-## Survival or Normal Minecraft
+## Stone Age or Normal
 
 Every world has a switch, **How to play**. It is the first one in the [settings](#settings).
 
-| | Survival | Normal |
+- **Stone Age** is the full challenge. You start with nothing, and everything in the mod is on and stays on. New worlds start with it.
+- **Normal** starts out like Minecraft always was: punch trees, farm all year, no cold, no spoiled food and no disasters. The leaves still turn and the snow still falls. Then switch on whatever you want.
+
+| | Stone Age | Normal |
 |---|---|---|
-| Leaves, snow, frozen lakes, fog, footprints | Yes | Yes |
-| [Ages](#from-the-stone-age-to-today) | Yes, in new worlds | No. Punch trees as always |
-| Crops | Not in winter | All year, and snow leaves them alone |
-| Cold, spoiled food, breeding seasons | Yes | No |
-| Avalanches, breaking roofs, blizzards, floods, wildfires, severe storms, tornadoes, glaciers, dunes | Yes | No |
-| Hot air, smoky rooms | Yes | No |
+| Switching parts of the mod on and off | No, everything is on | Yes, every one of them |
+| Time passes while you are away | You choose | You choose |
+| How long a season lasts, how far the seasons reach | You choose | You choose |
 | New items: furniture, metals, laboratory, deer, workers | Yes | Yes |
 
-You can change it at any time, and your other settings come back when you return to Survival. It has nothing to do with Minecraft's own
-difficulty, so Normal works on Peaceful as well as on Hard.
+You can change it at any time, and Normal remembers what you chose. Worlds from before version 1.18.0 (Java) or 1.21.0 (Bedrock) open as Normal, with
+all of their settings as they were. It has nothing to do with Minecraft's own difficulty.
 
-![The settings with How to play on Normal: everything that makes life hard is switched off](docs/how-to-play.jpg)
+![The settings of a world on Normal, where every part can be switched on or off](docs/how-to-play.jpg)
 
 ## From the Stone Age to today
 
@@ -157,7 +158,7 @@ On Java the steps are advancements (press L). On Bedrock they are in the `/seaso
 
 The Stone and Bronze Ages have their own tools and rules. The later ones are made of what was already in the mod, and will get more of their own.
 
-New worlds start in the Stone Age. Worlds you already have do not, unless you switch on **Start in the Stone Age** in the settings.
+New worlds start in the Stone Age. In a world on [Normal](#stone-age-or-normal), switch on **Ages** in the settings to play with them.
 
 ### Stone Age
 
@@ -749,8 +750,8 @@ use it and pick from the menu; use it again to stop it. Then run.
 A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
 around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
 
-**A crater is for good.** Back up your world first, or turn off **Nukes break land** in the [settings](#settings). On a server, anybody who can
-craft one can set it off, so turn it off there if you do not trust everybody.
+**A crater is for good.** Back up your world first, or play as [Normal](#stone-age-or-normal) and turn off **Nukes break land**. On a server, anybody who can
+craft one can set it off, so do that there if you do not trust everybody.
 
 ## How to keep your roof
 
@@ -777,13 +778,16 @@ months. When you come back the land around you catches up, nearest first. New wo
 
 ## Settings
 
-On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **Settings**. Changes apply at once: how long a season lasts, whether time passes while you are away,
-how harsh winter is, and a switch for each part of the mod.
+On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **Settings**. Changes apply at once.
 
-| Setting | Normally | What it does |
+**In the [Stone Age](#stone-age-or-normal)** everything is on. You can change how to play, how long a season lasts, whether time passes while you are away and how far the seasons reach.
+**In Normal** you can change all of it.
+
+| Setting | In the Stone Age | What it does |
 |---|---|---|
-| How to play | Survival | Survival or [Normal](#survival-or-normal-minecraft). Counts for this world |
-| Start in the Stone Age | On in new worlds | [Trees need an axe, iron needs bronze](#from-the-stone-age-to-today), and fires are lit by hand |
+| How to play | Stone Age | [Stone Age or Normal](#stone-age-or-normal). Counts for this world |
+| Ages | On | [Trees need an axe, iron needs bronze](#from-the-stone-age-to-today), and fires are lit by hand |
+| No winter farming | On | Fields freeze in [winter](#winter): nothing grows, and snow kills crops |
 | How long a season lasts | 30 h 25 min | From 1 hour up to the real-life calendar, where a season takes three months |
 | Time passes while you are away | On | The calendar follows the real clock when nobody plays |
 | How far the seasons reach | 32 chunks on Java, 40 on Bedrock | See below |
@@ -821,10 +825,11 @@ Distance** in the world's own settings to the same number or higher, because Min
 
 ![The settings screen](docs/settings.jpg)
 
-On Java the same settings are in `config/living_seasons.json`. On a server, use the commands below or that file. Three more are only in there:
+On Java the settings are also in `config/living_seasons.json`. A server on Normal takes them from that file when it starts. Four more are only in there:
 
 | In the file | Normally | What it does |
 |---|---|---|
+| `newWorldsStartInStoneAge` | true | Set it to false, and new worlds are Normal with the settings from this file |
 | `startYear` | 0.7 | When a new world starts: 0 is the first day of spring, 1 summer, 2 fall, 3 winter |
 | `droughtLightningPerSummer` | 1.5 | Dry lightning strikes near each player in a summer. 0 is none |
 | `meltwaterRunoff` | 0.3 | How much of the melting snow runs off as water, from 0 to 1 |
@@ -845,9 +850,9 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
 | `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
-| `/seasons play <survival\|normal>` | [Survival or Normal](#survival-or-normal-minecraft) for this world |
-| `/seasons stoneage <on\|off>` | [The ages](#from-the-stone-age-to-today) for this world |
-| `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is |
+| `/seasons play <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
+| `/seasons ages <on\|off>` | [The ages](#from-the-stone-age-to-today) in a world on Normal |
+| `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
 | `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
 | `/seasons avalanche` | Set off the slope you stand on |
 | `/seasons lightning` | Lightning ahead of you |
@@ -867,8 +872,8 @@ weather. The rest are shortcuts for operators.
 | `/skipdays <days>` | Move ahead this many Minecraft days |
 | `/yearlength <days>` | Minecraft days in a year |
 | `/seasonspeed <number>` | Speed everything up. 0 pauses the seasons |
-| `/playstyle <survival\|normal>` | [Survival or Normal](#survival-or-normal-minecraft) for this world |
-| `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is |
+| `/playstyle <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
+| `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
 | `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
