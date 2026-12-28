@@ -1,8 +1,0 @@
-{
-  "parent": "living_furniture:block/template/chandelier",
-  "textures": {
-    "particle": "minecraft:block/iron_block",
-    "metal": "minecraft:block/iron_block",
-    "candle": "living_furniture:block/candle"
-  }
-}

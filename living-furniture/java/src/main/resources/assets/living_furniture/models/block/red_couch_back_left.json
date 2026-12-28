@@ -1,7 +1,0 @@
-{
-  "parent": "living_furniture:block/template/couch_back_left",
-  "textures": {
-    "particle": "minecraft:block/red_wool",
-    "wool": "minecraft:block/red_wool"
-  }
-}

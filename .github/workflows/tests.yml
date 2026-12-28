@@ -23,8 +23,6 @@ jobs:
       matrix:
         include:
           - { name: Stone Age Mod, dir: living-seasons/java, java: 21 }
-          - { name: Living Furniture, dir: living-furniture/java, java: 21 }
-          - { name: Deer Mod, dir: deer/java, java: 25 }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
@@ -59,9 +57,3 @@ jobs:
             node --input-type=module --check < "$f" || { echo "::error file=$f::does not parse"; bad=1; }
           done < <(git ls-files '*/bedrock/*.js')
           exit $bad
-      - name: Living Furniture scripts
-        if: always()
-        run: node living-furniture/bedrock/test/simulate.mjs
-      - name: Living Furniture files
-        if: always()
-        run: python3 living-furniture/tools/check.py

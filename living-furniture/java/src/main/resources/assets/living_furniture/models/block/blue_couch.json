@@ -1,8 +1,0 @@
-{
-  "parent": "living_furniture:block/template/couch",
-  "textures": {
-    "particle": "minecraft:block/blue_wool",
-    "wool": "minecraft:block/blue_wool",
-    "foot": "minecraft:block/dark_oak_planks"
-  }
-}
