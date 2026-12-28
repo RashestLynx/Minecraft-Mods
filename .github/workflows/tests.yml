@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Stone Age Mod, dir: living-seasons/java, java: 21 }
+          - { name: Stone Age Mod, dir: stone-age-mod/java, java: 21 }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

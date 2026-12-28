@@ -2,7 +2,7 @@
 
 Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, 30 guns with attachments, trees that fall whole, hired villagers, spears and a phone that shows the weather are included. For Java Edition (Fabric) and Bedrock Edition.
 
-**[Everything about it: install, guide, settings and commands](living-seasons/)**
+**[Everything about it: install, guide, settings and commands](stone-age-mod/)**
 
 [![Watch the Stone Age Mod video](https://i.ytimg.com/vi/2lexAzcjuJM/mqdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
@@ -10,7 +10,7 @@ Start in the Stone Age and climb back up to today while the seasons change the w
 
 | | Java | Bedrock |
 |---|---|---|
-| **Stone Age Mod** | [⬇ Java 1.20.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-seasons/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.23.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/living-seasons/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Stone Age Mod** | [⬇ Java 1.20.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.23.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
 
 **Java** also needs [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 1.21.11. The **Bedrock** file opens in Minecraft by itself.
 
@@ -32,4 +32,4 @@ their pages first.
 
 ## Building
 
-The source is in [`living-seasons`](living-seasons). Run its build commands from inside `living-seasons/java`.
+The source is in [`stone-age-mod`](stone-age-mod). Run its build commands from inside `stone-age-mod/java`.
