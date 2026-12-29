@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bronze_pickaxe_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "living_seasons:bronze_pickaxe",
+		"count": 1
+	}
+}

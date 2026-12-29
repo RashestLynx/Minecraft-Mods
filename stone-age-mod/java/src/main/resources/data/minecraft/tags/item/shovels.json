@@ -1,5 +1,9 @@
 {
-  "values": [
-    "living_seasons:bronze_shovel"
-  ]
+	"values": [
+		"living_seasons:bronze_shovel",
+		"flintfall:flint_shovel",
+		"flintfall:bismuth_bronze_shovel",
+		"flintfall:black_bronze_shovel",
+		"flintfall:steel_shovel"
+	]
 }

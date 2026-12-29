@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:steel_spear_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "living_seasons:steel_spear",
+		"count": 1
+	}
+}

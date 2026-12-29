@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:wooden_shield",
+		"flintfall:iron_plate",
+		"flintfall:iron_plate",
+		"minecraft:leather"
+	],
+	"result": {
+		"id": "flintfall:banded_shield",
+		"count": 1
+	}
+}

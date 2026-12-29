@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		"I I",
+		"ILI"
+	],
+	"key": {
+		"I": "flintfall:steel_scales",
+		"L": "flintfall:linen"
+	},
+	"result": {
+		"id": "flintfall:steel_scale_leggings",
+		"count": 1
+	}
+}

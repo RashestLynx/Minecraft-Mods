@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"I I",
+		"ILI"
+	],
+	"key": {
+		"I": "flintfall:bronze_scales",
+		"L": "flintfall:linen"
+	},
+	"result": {
+		"id": "flintfall:bronze_scale_boots",
+		"count": 1
+	}
+}

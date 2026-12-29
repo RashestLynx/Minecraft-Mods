@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:fire_drill"
+		},
+		"title": "Spark",
+		"description": "Sneak + right-click the ground with plant fiber, add 4 firewood, then use a fire drill until it catches.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:fire_drill"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/axe"
+}

@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "living_seasons:thermometer",
     "living_furniture:oak_chair",
     "living_furniture:oak_table",
     "living_furniture:oak_coffee_table",
@@ -168,6 +168,26 @@
     "living_seasons:stakes",
     "living_seasons:snare",
     "living_seasons:palisade",
-    "living_seasons:bonfire"
+    "living_seasons:bonfire",
+    "flintfall:barrel",
+    "flintfall:gearbox",
+    "flintfall:wooden_axle",
+    "flintfall:windmill_rotor",
+    "flintfall:helve_hammer",
+    "flintfall:fruit_press",
+    "flintfall:water_wheel",
+    "flintfall:clutch",
+    "flintfall:bellows",
+    "flintfall:pulverizer",
+    "flintfall:chiseled_block",
+    "flintfall:shelf",
+    "flintfall:tool_rack",
+    "flintfall:crate",
+    "flintfall:trunk",
+    "flintfall:trough",
+    "flintfall:nest_box",
+    "flintfall:wattle_and_daub",
+    "flintfall:wattle_and_daub_stairs",
+    "flintfall:wattle_and_daub_slab"
   ]
 }

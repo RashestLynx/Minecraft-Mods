@@ -8,6 +8,26 @@
     "living_seasons:warm_netherite_helmet",
     "living_seasons:wolf_fur_helmet",
     "living_seasons:bear_fur_helmet",
-    "living_seasons:mammoth_wool_helmet"
+    "living_seasons:mammoth_wool_helmet",
+    "flintfall:wicker_helmet",
+    "flintfall:steel_helmet",
+    "flintfall:linen_helmet",
+    "flintfall:fur_helmet",
+    "flintfall:wool_helmet",
+    "flintfall:bronze_helmet",
+    "flintfall:bismuth_bronze_helmet",
+    "flintfall:black_bronze_helmet",
+    "flintfall:copper_chain_helmet",
+    "flintfall:copper_scale_helmet",
+    "flintfall:bronze_chain_helmet",
+    "flintfall:bronze_scale_helmet",
+    "flintfall:bismuth_bronze_chain_helmet",
+    "flintfall:bismuth_bronze_scale_helmet",
+    "flintfall:black_bronze_chain_helmet",
+    "flintfall:black_bronze_scale_helmet",
+    "flintfall:iron_chain_helmet",
+    "flintfall:iron_scale_helmet",
+    "flintfall:steel_chain_helmet",
+    "flintfall:steel_scale_helmet"
   ]
 }

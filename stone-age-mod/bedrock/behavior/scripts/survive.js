@@ -1,3 +1,4 @@
+import { thawed } from "./flint/wilds.js";
 import { now, MONTHS } from "./clock.js";
 import { config } from "./config.js";
 import { system, BlockVolume } from "@minecraft/server";
@@ -50,6 +51,7 @@ export function drain(p) {
   if (p.isInWater) by *= 5;
   if (!now.day) by *= 1.5;
   if (now.storm) by *= 1.3;
+  if (thawed()) by /= 2;
   return by;
 }
 export const hunger = () => HUNGRY[harsh()];

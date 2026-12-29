@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:trough"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PFP"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "F": {
+        "item": "flintfall:firewood"
+      }
+    },
+    "result": {
+      "item": "flintfall:trough",
+      "count": 1
+    }
+  }
+}

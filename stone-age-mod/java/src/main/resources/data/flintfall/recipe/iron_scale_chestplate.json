@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"ILI",
+		"III",
+		"III"
+	],
+	"key": {
+		"I": "flintfall:iron_scales",
+		"L": "flintfall:linen"
+	},
+	"result": {
+		"id": "flintfall:iron_scale_chestplate",
+		"count": 1
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:sling"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:leather"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:leather"
+      },
+      {
+        "item": "flintfall:rope"
+      }
+    ],
+    "result": {
+      "item": "flintfall:sling",
+      "count": 1
+    }
+  }
+}

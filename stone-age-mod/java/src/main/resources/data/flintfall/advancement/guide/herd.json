@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:trough"
+		},
+		"title": "Herder",
+		"description": "Animals eat from a trough and breed by themselves. A nest box collects eggs.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:trough",
+							"flintfall:nest_box"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/farm"
+}

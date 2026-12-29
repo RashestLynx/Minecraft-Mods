@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:weavers_thread"
+		},
+		"title": "Three Fires",
+		"description": "Set an ember seed in each brazier of the Loom Hall. Keep at least two burning during the fight.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:weavers_thread"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/ember"
+}

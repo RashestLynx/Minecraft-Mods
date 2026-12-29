@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:sky_plaster"
+	},
+	"result": {
+		"id": "flintfall:sky_plaster_slab",
+		"count": 6
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "flintfall:block/cob_slab"
+		},
+		"type=top": {
+			"model": "flintfall:block/cob_slab_top"
+		},
+		"type=double": {
+			"model": "flintfall:block/cob"
+		}
+	}
+}

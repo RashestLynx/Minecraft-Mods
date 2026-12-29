@@ -1,5 +1,9 @@
 {
-  "values": [
-    "living_seasons:leaf_pile"
-  ]
+	"values": [
+		"living_seasons:leaf_pile",
+		"flintfall:thatch",
+		"flintfall:thatch_stairs",
+		"flintfall:thatch_slab",
+		"flintfall:reed_basket"
+	]
 }

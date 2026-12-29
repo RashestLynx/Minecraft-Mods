@@ -4,6 +4,7 @@ import { cook } from "./stove.js";
 import { ARC } from "../metals/arc.js";
 import { work } from "../lab/machine.js";
 import { MACHINES } from "../lab/table.js";
+import { held, pack, unpack, setHeld, free } from "../flint/store.js";
 
 /**
  * Fridges, freezers, nightstands and everything else with room inside. A block of our own cannot hold things on Bedrock, so the blocks are only what people see: what
@@ -14,10 +15,21 @@ const FRIDGE = "lf:fridge", FREEZER = "lf:freezer";
 const WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"];
 /** The one-block kinds that are not cold, and the helper of each. */
 const HOME = { "lf:stove": "lf:stove_store", "ls:arc_furnace": "ls:arc_furnace_store", "lf:trash_can": "lf:trash_can_store" };
+/** From Flintfall. Clay keeps food cool, best of all in the dark, and a sack is taken along with what is in it. */
+const VESSEL = "flintfall:storage_vessel", SACK = "flintfall:sack", SACKED = "ff:sack", COLD = new Set([FRIDGE, FREEZER]);
+for (const n of ["trunk", "reed_basket", "storage_vessel", "sack"]) HOME[`flintfall:${n}`] = `flintfall:${n}_store`;
 for (const id of Object.keys(MACHINES)) HOME[id] = `${id}_store`;
 for (const kind of ["nightstand", "desk", "dresser", "bookcase", "kitchen_counter", "wall_cabinet"]) for (const w of WOODS) HOME[`lf:${w}_${kind}`] = `lf:${kind}_store`;
 /** Everything that holds things, and how many times slower food ages in it. */
-const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])) };
+const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])), [VESSEL]: 2 };
+const dark = ({ dimension, x, y, z }) => {
+  try {
+    return dimension.getSkyLightLevel({ x, y: y + 1, z }) < 8 && dimension.getLightLevel({ x, y: y + 1, z }) < 8;
+  } catch (e) {
+    return false;
+  }
+};
+const slowness = (block) => (block.typeId === VESSEL && dark(block) ? 4 : SLOWER[block.typeId]);
 const HELPER = { "lf:fridge_store": FRIDGE, "lf:freezer_store": FREEZER, "lf:large_freezer_store_x": FREEZER, "lf:large_freezer_store_z": FREEZER };
 const PLAIN = new Set(Object.values(HOME)), TRASH = "lf:trash_can_store";
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
@@ -83,7 +95,7 @@ const closing = new Map();
 const spot = (dim, all) => `${dim.id},${all[0].x},${all[0].y},${all[0].z}`;
 
 function pose(e, perm, open) {
-  if (!e || !(SLOWER[perm?.type.id] > 1)) return;
+  if (!e || !COLD.has(perm?.type.id)) return;
   e.setProperty("lf:facing", Math.max(0, WAYS.indexOf(perm.getState(FACING))));
   e.setProperty("lf:open", open);
 }
@@ -175,7 +187,7 @@ function move(from, start, to, first) {
 
 /** Opening: the block loses its door at once and the helper swings it. Shutting: the block gets it back when it has swung to. */
 function door(dim, all, open) {
-  const low = at(dim, all[0]), id = low?.typeId, key = spot(dim, all), was = closing.has(key), cold = SLOWER[id] > 1;
+  const low = at(dim, all[0]), id = low?.typeId, key = spot(dim, all), was = closing.has(key), cold = COLD.has(id);
   if (!SLOWER[id] || (!open && (was || low.permutation.getState(OPEN) !== true))) return;
   if (open) closing.delete(key);
   pose(find(dim, id, all), low.permutation, open);
@@ -199,6 +211,11 @@ function setOpen(dim, all, open) {
   for (const p of all) {
     const b = at(dim, p);
     if (!SLOWER[b?.typeId] || b.permutation.getState(OPEN) === open) continue;
+    // Not everything has a lid that shows.
+    if (b.permutation.getState(OPEN) === undefined) {
+      moved = true;
+      continue;
+    }
     b.setPermutation(b.permutation.withState(OPEN, open));
     moved = true;
   }
@@ -212,7 +229,7 @@ export function opened(player, entity) {
   if (!b) return;
   // The blocks were taken away from around it.
   if (!belongs(entity, b.typeId)) return empty(entity);
-  const all = cells(foot, b.permutation), slower = SLOWER[b.typeId];
+  const all = cells(foot, b.permutation), slower = slowness(b);
   Food.openedStore(player, entity, slower);
   using.set(player.id, { player, entity, slower, dim, all });
   door(dim, all, true);
@@ -298,8 +315,42 @@ function takeDown(dim, all, gone, id, drop) {
     Food.settle(one, SLOWER[id]);
     if (e) move(inside(e), same(all[0], p) ? 0 : 27, inside(one), 0);
   }
+  if (id === SACK) {
+    const o = stow(e);
+    if (drop || o.getDynamicProperty(SACKED)) dim.spawnItem(o, { x: gone.x + 0.5, y: gone.y + 0.3, z: gone.z + 0.5 });
+    return;
+  }
   if (e) empty(e);
   if (drop) dim.spawnItem(new ItemStack(id, 1), { x: gone.x + 0.5, y: gone.y + 0.5, z: gone.z + 0.5 });
+}
+
+/** A sack with everything that lies in the helper, which goes away. Sacks do not fit into sacks. */
+function stow(e) {
+  const out = new ItemStack("flintfall:linen_sack", 1), c = inside(e), all = [];
+  if (!e?.isValid) return out;
+  for (let i = 0; c && i < c.size; i++) {
+    const s = c.getItem(i);
+    if (!s) continue;
+    if (/linen_sack$|backpack$|shulker_box$|bundle$/.test(s.typeId)) e.dimension.spawnItem(s, e.location);
+    else all.push([i, pack(s)]);
+  }
+  c?.clearAll();
+  e.remove();
+  if (!all.length) return out;
+  out.setDynamicProperty(SACKED, JSON.stringify(all));
+  out.setLore([`\u00a7r\u00a77${all.length === 1 ? "1 pile" : `${all.length} piles`} inside`]);
+  return out;
+}
+/** Sets a sack down, to be opened like a chest. */
+export function setDown(player, dim, pos) {
+  const h = held(player), b = at(dim, pos);
+  if (h?.typeId !== "flintfall:linen_sack" || !b?.isAir) return;
+  const all = JSON.parse(h.getDynamicProperty(SACKED) ?? "[]");
+  if (all.length || !free(player)) setHeld(player, undefined);
+  b.setType(SACK);
+  const c = inside(summon(dim, SACK, [cell(b)]));
+  for (const [i, o] of all) c.setItem(i, unpack(o));
+  dim.playSound("dig.cloth", middle(pos));
 }
 
 export function broken(player, block, perm) {

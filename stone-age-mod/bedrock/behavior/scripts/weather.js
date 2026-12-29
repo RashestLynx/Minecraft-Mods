@@ -42,6 +42,35 @@ export function next(clock, wetNow, fresh, blizzards, time) {
   return { wet, flurry, thunder: wet && !cold && !flurry && Math.random() < thunder, blizzard: wet && cold && blizzards && Math.random() < blizzard, length };
 }
 
+/** How long hail and a sandstorm last, in ticks. */
+export const HAIL = 1600, SAND = 5000;
+
+export const hotMonths = (clock) => clock.month() === JULY || clock.month() === AUGUST;
+
+/** Three in ten dry spells in July and August are a heat wave. */
+export const heatWave = (clock, spell) => !spell.wet && hotMonths(clock) && Math.random() < 0.3;
+
+/** Three in ten thunderstorms from April to August bring hail. Ticks until it is over, or 0: it falls during the last HAIL of them. */
+export const hail = (clock, spell) => (!spell.thunder || clock.month() < 1 || clock.month() > AUGUST || Math.random() >= 0.3 ? 0 : HAIL + Math.floor(Math.random() * Math.max(1, spell.length - HAIL)));
+
+/** One in five changes of the weather stirs up the desert, some time before the next. Counted like hail. */
+export const sandstorm = (spell) => (Math.random() < 0.2 ? SAND + Math.floor(Math.random() * Math.max(1, spell.length)) : 0);
+
+/** Northern lights: on four in ten winter nights. The same answer however often it is asked. */
+export const aurora = (clock, time) => clock.freezing(66) && noise(Math.floor(time / 24000), 41, 11) < 0.4;
+
+/** How bright they are at this time of night, 0 to 1. */
+export function auroraAt(time) {
+  const t = ((time % 24000) + 24000) % 24000;
+  return clamp((t - 13500) / 1500, 0, 1) * (1 - clamp((t - 21000) / 1500, 0, 1));
+}
+
+/** Out of a hundred: how much of this month it rains or snows. */
+export function wetShare(clock) {
+  const [wetMin, wetMax, dryMin, dryMax] = climate(clock);
+  return Math.round((100 * (wetMin + wetMax)) / (wetMin + wetMax + dryMin + dryMax));
+}
+
 /** Every other thunderstorm is a severe one. */
 export const severe = () => Math.random() < 0.5;
 

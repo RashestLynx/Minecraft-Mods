@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:flint"
+		},
+		"title": "First Flint",
+		"description": "Sneak + right-click the ground with flint or a loose stone to lay it down.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:flint",
+							"flintfall:loose_stone"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/root"
+}

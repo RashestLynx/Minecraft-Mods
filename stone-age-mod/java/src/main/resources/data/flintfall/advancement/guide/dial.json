@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:season_dial"
+		},
+		"title": "Turn, Turn",
+		"description": "Sneak + right-click the season dial to bring on the next season.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:season_dial"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/weaver"
+}

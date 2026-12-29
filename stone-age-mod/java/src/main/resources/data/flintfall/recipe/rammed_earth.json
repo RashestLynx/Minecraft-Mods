@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:dirt",
+		"minecraft:dirt",
+		"minecraft:gravel",
+		"minecraft:clay_ball"
+	],
+	"result": {
+		"id": "flintfall:rammed_earth",
+		"count": 4
+	}
+}

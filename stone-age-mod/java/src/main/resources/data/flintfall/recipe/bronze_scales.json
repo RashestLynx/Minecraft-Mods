@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bronze_plate",
+		"flintfall:bronze_plate",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "flintfall:bronze_scales",
+		"count": 6
+	}
+}

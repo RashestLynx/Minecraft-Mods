@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:flint_axe_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "living_seasons:flint_axe",
+		"count": 1
+	}
+}

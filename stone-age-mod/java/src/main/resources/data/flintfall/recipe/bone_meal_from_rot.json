@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"living_seasons:spoiled_food",
+		"living_seasons:spoiled_food",
+		"living_seasons:spoiled_food",
+		"living_seasons:spoiled_food"
+	],
+	"result": {
+		"id": "minecraft:bone_meal",
+		"count": 1
+	}
+}

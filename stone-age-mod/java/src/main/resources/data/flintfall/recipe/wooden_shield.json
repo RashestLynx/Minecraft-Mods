@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PFP",
+		"PPP",
+		" P "
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wooden_shield",
+		"count": 1
+	}
+}

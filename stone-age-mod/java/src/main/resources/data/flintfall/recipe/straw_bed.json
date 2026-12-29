@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"TTT",
+		"PPP"
+	],
+	"key": {
+		"T": "flintfall:thatch",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "minecraft:yellow_bed",
+		"count": 1
+	}
+}

@@ -33,7 +33,7 @@ public class StoneAge {
 	public static final Item FIRE_DRILL = item("fire_drill", FireDrill::new, new Item.Properties().durability(24));
 	public static final Item DRIED_MEAT = item("dried_meat", Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
 	/** Of soft clay, then fired, then filled with ore, then with bronze. */
-	public static final Item RAW_CRUCIBLE = plain("raw_crucible"), CLAY_CRUCIBLE = plain("clay_crucible"), FILLED_CRUCIBLE = plain("filled_crucible"),
+	public static final Item RAW_CRUCIBLE = plain("raw_crucible"), CLAY_CRUCIBLE = item("clay_crucible", dev.flintfall.ModItems.Vessel::new, new Item.Properties()), FILLED_CRUCIBLE = plain("filled_crucible"),
 		BRONZE_CRUCIBLE = item("bronze_crucible", Item::new, new Item.Properties().craftRemainder(CLAY_CRUCIBLE));
 
 	public static final Block DRYING_RACK = Blocks.register(ResourceKey.create(Registries.BLOCK, LivingSeasons.id("drying_rack")), DryingRackBlock::new,

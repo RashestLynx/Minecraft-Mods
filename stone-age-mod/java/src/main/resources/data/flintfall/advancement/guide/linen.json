@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:linen"
+		},
+		"title": "Fine Cloth",
+		"description": "Linen makes sacks, warm clothes, bandages and windmill sails.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:linen"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/flax"
+}

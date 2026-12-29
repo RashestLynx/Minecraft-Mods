@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:black_bronze_ingot"
+		},
+		"title": "Black Bronze",
+		"description": "The toughest bronze of all.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:black_bronze_ingot"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/alloys"
+}

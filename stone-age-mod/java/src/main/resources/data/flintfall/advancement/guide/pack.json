@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:backpack"
+		},
+		"title": "Room for More",
+		"description": "A backpack holds 27 stacks.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:backpack",
+							"flintfall:linen_sack"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/leather"
+}

@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:campfire_cooking",
+	"category": "misc",
+	"ingredient": "flintfall:water_jug",
+	"result": {
+		"id": "living_seasons:salt",
+		"count": 2
+	},
+	"experience": 0,
+	"cookingtime": 400
+}

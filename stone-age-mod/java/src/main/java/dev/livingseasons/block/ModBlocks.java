@@ -56,6 +56,9 @@ public class ModBlocks {
 	public static final BlockEntityType<HeaterEntity> HEATER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("heater"),
 		FabricBlockEntityTypeBuilder.create(HeaterEntity::new, HEATER).build());
 
+	/** Hangs on a wall and shows how warm it is there. */
+	public static final Block THERMOMETER = register("thermometer", ThermometerBlock::new, Properties.of().mapColor(MapColor.WOOD).strength(0.3F).sound(SoundType.WOOD).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY));
+
 	/** Leaves that turn and drop in fall. */
 	public static final TagKey<Block> DECIDUOUS = tag("deciduous_leaves");
 	/** Plants that do not grow while it is winter. */
@@ -83,11 +86,13 @@ public class ModBlocks {
 		Items.registerBlock(FREEZER);
 		Items.registerBlock(STORAGE_POT);
 		Items.registerBlock(HEATER);
+		Items.registerBlock(THERMOMETER);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> {
 			e.accept(FRIDGE);
 			e.accept(FREEZER);
 			e.accept(STORAGE_POT);
 			e.accept(HEATER);
+			e.accept(THERMOMETER);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(e -> {
 			e.accept(LEAF_PILE);

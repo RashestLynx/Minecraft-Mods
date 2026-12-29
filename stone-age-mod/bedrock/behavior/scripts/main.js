@@ -23,7 +23,15 @@ import * as Guns from "./guns/main.js";
 import * as Timber from "./timber.js";
 import * as Reindeer from "./reindeer.js";
 import * as Workers from "./workers/main.js";
-import { tickWinter, tooCold } from "./winter.js";
+import { tickWinter, tooCold, lookAgain, fed } from "./winter.js";
+import * as Crops from "./crops.js";
+import * as Heat from "./heat.js";
+import * as Hail from "./hail.js";
+import * as Rods from "./rods.js";
+import * as Gifts from "./gifts.js";
+import * as Goals from "./goals.js";
+import * as Almanac from "./almanac.js";
+import * as SkyLights from "./skylights.js";
 import * as Survive from "./survive.js";
 import * as StoneAge from "./stoneage.js";
 import * as Phone from "./phone.js";
@@ -36,6 +44,8 @@ import * as Ferals from "./ferals.js";
 import * as Cozy from "./cozy.js";
 import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
+import * as Thermometer from "./thermometer.js";
+import * as Flint from "./flint/main.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -49,6 +59,8 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
   Ferals.register(blockComponentRegistry);
+  Thermometer.register(blockComponentRegistry);
+  Flint.register(blockComponentRegistry, itemComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -87,6 +99,13 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(LeftHand.tick);
   every(Survive.tickFires);
   every(Backpack.tick);
+  every(Flint.tick);
+  every(Heat.tick);
+  every(Hail.tick);
+  every(Gifts.tick);
+  every(Goals.tick);
+  every(Almanac.tick);
+  every(SkyLights.tick);
   every(() => Smoke.tick(daylight));
   Lab.start();
   every(Lab.tick);
@@ -97,10 +116,12 @@ system.beforeEvents.shutdown.subscribe(() => {
   Survive.saveFires();
   Heater.saveHeaters();
   StoneAge.saveRacks();
+  Flint.save();
   Engine.stop();
 });
 
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+  Flint.spawned(player, initialSpawn);
 });
 world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
   if (/overworld/.test(dimension)) Engine.weatherChanged(newWeather);
@@ -121,14 +142,20 @@ world.afterEvents.explosion.subscribe((e) => {
 });
 world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
   if (entity.isValid) Survive.spawned(entity, cause);
+  if (entity.isValid && overworld(entity.dimension)) {
+    Gifts.cast(entity);
+    Gifts.landed(entity);
+  }
   if (!entity.isValid || entity.typeId !== "minecraft:lightning_bolt" || !overworld(entity.dimension)) return;
-  const { x, z } = entity.location;
-  later(3, () => Fire.ignite(Math.floor(x), Math.floor(z), 2));
+  const at = { ...entity.location };
+  // What a lightning rod catches starts no fire.
+  later(3, () => Rods.caught(at) || Fire.ignite(Math.floor(at.x), Math.floor(at.z), 2));
 });
 
-world.afterEvents.playerInteractWithBlock.subscribe(({ player, block }) => {
+world.afterEvents.playerInteractWithBlock.subscribe(({ player, block, beforeItemStack }) => {
   opened(player, block);
   Fridge.usedBlock(block);
+  if (/bone_meal$|fertilizer$/.test(beforeItemStack?.typeId ?? "") && overworld(block.dimension)) fed(block);
   // A hoe or a shovel just changed the ground here. Going by what it was would undo that.
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
@@ -148,6 +175,7 @@ world.afterEvents.entityContainerClosed?.subscribe((e) => {
   Backpack.closed(e.closeSource?.entity, e.entity);
 });
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Flint.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Backpack.loaded(entity));
 world.beforeEvents.playerLeave.subscribe(({ player }) => Backpack.leaving(player));
@@ -169,20 +197,26 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
   Guns.held(source, itemStack);
+  Flint.started(source, itemStack);
 });
 world.afterEvents.itemStopUse.subscribe(({ source }) => {
   eating(source, false);
   Guns.letGo(source);
 });
-world.afterEvents.itemReleaseUse.subscribe(({ source }) => Guns.letGo(source));
+world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => (Guns.letGo(source), Flint.released(source, itemStack)));
 world.afterEvents.playerSwingStart?.subscribe(({ player }) => Guns.swung(player));
-world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => ate(source, itemStack));
+world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(source, itemStack), Flint.ate(source, itemStack)));
 
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (LeftHand.used(e) || Guns.atTable(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
-  if (!itemStack || !tooCold(block, itemStack.typeId)) return;
+  if (LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (!itemStack) return;
+  if (!tooCold(block, itemStack.typeId)) {
+    const word = e.isFirstEvent === false ? undefined : Crops.advice(block, itemStack.typeId);
+    if (word) later(0, () => player.isValid && player.onScreenDisplay.setActionBar(word));
+    return;
+  }
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
 });
@@ -206,20 +240,25 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Fridge.placed(block);
   Heater.placedHeater(block);
   StoneAge.placed(player, block);
-  if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) Survive.forgetFire(block);
+  if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
+    Survive.forgetFire(block);
+    lookAgain(block.x, block.z);
+  }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => (Ores.blownUp(block, explodedBlockPermutation), Flint.broken(block)));
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   Timber.cut(player, block, brokenBlockPermutation);
   broken(block);
+  Flint.broken(block, player, brokenBlockPermutation, itemStackBeforeBreak);
   Ferals.broken(block, brokenBlockPermutation);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());
   if (!overworld(block.dimension)) return;
+  Gifts.harvest(player, block, brokenBlockPermutation);
   if (brokenBlockPermutation.type.id === Survive.CAMPFIRE) Survive.forgetFire(block);
   W.forgetNear(block.x, block.z, 2);
   if (brokenBlockPermutation.type.id === W.THIN) W.put(block.x, block.y, block.z, W.perm("minecraft:water", { liquid_depth: 0 }));
@@ -241,7 +280,13 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
   });
 });
 
+world.afterEvents.itemUse.subscribe(({ source, itemStack }) => Almanac.used(source, itemStack.typeId));
+world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => Heat.swallowed(source, itemStack.typeId));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity.typeId === "minecraft:player" && Goals.died(deadEntity), { entityTypes: ["minecraft:player"] });
+world.afterEvents.playerLeave.subscribe(({ playerId }) => Goals.left(playerId));
+
 world.beforeEvents.entityHurt.subscribe((e) => {
+  Flint.hurt(e);
   if (e.damageSource.cause === "fall" && overworld(e.hurtEntity.dimension) && Leaves.cushions(e.hurtEntity)) e.cancel = true;
 });
 
@@ -269,4 +314,5 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Lab.used(source, itemStack);
   Backpack.used(source, itemStack);
   Giants.used(source, itemStack);
+  Flint.usedItem(source, itemStack);
 });

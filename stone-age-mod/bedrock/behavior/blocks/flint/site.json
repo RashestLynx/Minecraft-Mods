@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:site",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ff.loose_stone",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffv_stone",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffv_stone",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          3,
+          12
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/nothing.json"
+    }
+  }
+}

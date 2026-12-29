@@ -101,7 +101,7 @@ public class StoneAgeClientTest implements FabricClientGameTest {
 			context.setScreen(() -> new dev.livingseasons.client.SeasonScreen(null));
 			context.waitTicks(5);
 			context.takeScreenshot("play_stone");
-			context.getInput().setCursorPos(220, 165);
+			context.getInput().setCursorPos(220, 95);
 			context.waitTicks(2);
 			context.getInput().pressMouse(0);
 			context.getInput().setCursorPos(5, 5);

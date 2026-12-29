@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:nest_box"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "PTP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "T": {
+        "item": "flintfall:thatch"
+      }
+    },
+    "result": {
+      "item": "flintfall:nest_box",
+      "count": 1
+    }
+  }
+}

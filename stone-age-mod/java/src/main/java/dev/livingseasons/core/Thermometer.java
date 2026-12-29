@@ -15,9 +15,16 @@ public class Thermometer {
 		double t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i);
 		// Warmest early in the afternoon, coldest before dawn.
 		t += 4 * Math.cos((Math.floorMod(dayTime, 24000L) - 8000) / 24000.0 * 2 * Math.PI) - 3 * rain;
-		if (clock.freezing(y)) return Math.min(-1, t) - (clock.blizzard() ? 8 * rain : 0);
+		if (clock.heatWave()) t += 8;
+		if (clock.freezing(y)) return Math.min(-1, dev.flintfall.Wilds.thawed ? t + 7 : t) - (clock.blizzard() ? 8 * rain : 0);
 		if (snowy) return Math.min(-2, t - 14);
 		return clock.rime() > 0.2 ? Math.min(0, t) : Math.max(1, t);
+	}
+
+	/** Where there are no seasons: deserts burn by day and are cold at night, jungles hardly change. */
+	public static double seasonless(SeasonClock clock, float biome, boolean dry, long dayTime) {
+		double day = Math.cos((Math.floorMod(dayTime, 24000L) - 8000) / 24000.0 * 2 * Math.PI);
+		return (dry ? 14 + 7 * biome + 12 * day : 27 + 3 * day) + (clock.heatWave() ? 5 : 0);
 	}
 
 	public static int fahrenheit(double celsius) {

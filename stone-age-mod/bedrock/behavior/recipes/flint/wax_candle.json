@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:wax_candle"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:beeswax"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:beeswax"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "result": {
+      "item": "minecraft:candle",
+      "count": 2
+    }
+  }
+}

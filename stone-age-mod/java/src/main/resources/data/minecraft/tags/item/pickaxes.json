@@ -1,5 +1,14 @@
 {
-  "values": [
-    "living_seasons:bronze_pickaxe"
-  ]
+	"values": [
+		"living_seasons:bronze_pickaxe",
+		"flintfall:bismuth_bronze_pickaxe",
+		"flintfall:black_bronze_pickaxe",
+		"flintfall:steel_pickaxe",
+		"flintfall:copper_prospecting_pick",
+		"flintfall:bronze_prospecting_pick",
+		"flintfall:bismuth_bronze_prospecting_pick",
+		"flintfall:black_bronze_prospecting_pick",
+		"flintfall:iron_prospecting_pick",
+		"flintfall:steel_prospecting_pick"
+	]
 }

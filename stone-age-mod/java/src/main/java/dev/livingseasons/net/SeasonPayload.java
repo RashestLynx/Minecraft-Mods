@@ -7,27 +7,32 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-public record SeasonPayload(double year, double perTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, long food, boolean flurry, float rime) implements CustomPacketPayload {
+/** sky: everything that is either there or not, one bit each. */
+public record SeasonPayload(double year, double perTick, float windX, float windZ, float fog, long food, float rime, int sky) implements CustomPacketPayload {
+	private static final int BLIZZARD = 1, SEVERE = 2, FLURRY = 4, HAIL = 8, HEAT = 16, SAND = 32;
 	public static final Type<SeasonPayload> TYPE = new Type<>(LivingSeasons.id("clock"));
 	public static final StreamCodec<ByteBuf, SeasonPayload> CODEC = StreamCodec.composite(
 		ByteBufCodecs.DOUBLE, SeasonPayload::year,
 		ByteBufCodecs.DOUBLE, SeasonPayload::perTick,
 		ByteBufCodecs.FLOAT, SeasonPayload::windX,
 		ByteBufCodecs.FLOAT, SeasonPayload::windZ,
-		ByteBufCodecs.BOOL, SeasonPayload::blizzard,
-		ByteBufCodecs.BOOL, SeasonPayload::severe,
 		ByteBufCodecs.FLOAT, SeasonPayload::fog,
 		ByteBufCodecs.VAR_LONG, SeasonPayload::food,
-		ByteBufCodecs.BOOL, SeasonPayload::flurry,
 		ByteBufCodecs.FLOAT, SeasonPayload::rime,
+		ByteBufCodecs.VAR_INT, SeasonPayload::sky,
 		SeasonPayload::new);
 
 	public static SeasonPayload of(SeasonClock c) {
-		return new SeasonPayload(c.year(), c.yearPerTick(), c.windX(), c.windZ(), c.blizzard(), c.severe(), c.fog(), dev.livingseasons.world.Spoilage.now, c.flurry(), c.rime());
+		int sky = (c.blizzard() ? BLIZZARD : 0) | (c.severe() ? SEVERE : 0) | (c.flurry() ? FLURRY : 0) | (c.hail() ? HAIL : 0) | (c.heatWave() ? HEAT : 0) | (c.sandstorm() ? SAND : 0);
+		return new SeasonPayload(c.year(), c.yearPerTick(), c.windX(), c.windZ(), c.fog(), dev.livingseasons.world.Spoilage.now, c.rime(), sky);
+	}
+
+	private boolean has(int bit) {
+		return (sky & bit) != 0;
 	}
 
 	public SeasonClock clock() {
-		return new SeasonClock(year, perTick, windX, windZ, blizzard, severe, fog, flurry, rime);
+		return new SeasonClock(year, perTick, windX, windZ, has(BLIZZARD), has(SEVERE), fog, has(FLURRY), rime, has(HAIL), has(HEAT), has(SAND));
 	}
 
 	@Override

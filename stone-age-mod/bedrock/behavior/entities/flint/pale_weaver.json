@@ -1,0 +1,95 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "flintfall:pale_weaver",
+      "spawn_category": "monster",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 240,
+        "max": 240
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:collision_box": {
+        "width": 1.1,
+        "height": 2.9
+      },
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:follow_range": {
+        "value": 40,
+        "max": 48
+      },
+      "minecraft:boss": {
+        "name": "The Pale Weaver",
+        "hud_range": 40,
+        "should_darken_sky": false
+      },
+      "minecraft:fire_immune": true,
+      "minecraft:persistent": {},
+      "minecraft:can_fly": {},
+      "minecraft:movement.hover": {},
+      "minecraft:navigation.hover": {
+        "can_path_from_air": true
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 5,
+        "look_distance": 30,
+        "probability": 1
+      },
+      "minecraft:attack": {
+        "damage": 3
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.8
+      },
+      "minecraft:experience_reward": {
+        "on_death": "q.last_hit_by_player?200:0"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/flint/entities/pale_weaver.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          },
+          {
+            "cause": "all",
+            "damage_multiplier": 0.8
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {}
+    }
+  }
+}

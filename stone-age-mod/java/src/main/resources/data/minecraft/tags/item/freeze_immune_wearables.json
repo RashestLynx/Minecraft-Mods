@@ -35,6 +35,10 @@
     "living_seasons:mammoth_wool_helmet",
     "living_seasons:mammoth_wool_chestplate",
     "living_seasons:mammoth_wool_leggings",
-    "living_seasons:mammoth_wool_boots"
+    "living_seasons:mammoth_wool_boots",
+    "flintfall:fur_helmet",
+    "flintfall:fur_chestplate",
+    "flintfall:fur_leggings",
+    "flintfall:fur_boots"
   ]
 }

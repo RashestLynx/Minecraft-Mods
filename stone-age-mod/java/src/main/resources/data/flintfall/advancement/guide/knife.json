@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:flint_knife"
+		},
+		"title": "Good Harvest",
+		"description": "Cut grass with a knife to collect plant fiber.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:plant_fiber"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/chip"
+}

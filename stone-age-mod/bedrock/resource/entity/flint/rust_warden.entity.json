@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:rust_warden",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flint/rust_warden"
+      },
+      "geometry": {
+        "default": "geometry.ff.person"
+      },
+      "animations": {
+        "walk": "animation.ff.stoop",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "ff_rust_warden_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

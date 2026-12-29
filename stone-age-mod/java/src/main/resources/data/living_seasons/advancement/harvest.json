@@ -1,0 +1,20 @@
+{
+  "parent": "living_seasons:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "living_seasons.goal.harvest"
+    },
+    "description": {
+      "translate": "living_seasons.goal.harvest.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

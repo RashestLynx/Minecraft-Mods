@@ -1,0 +1,44 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_chain_helmet",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_bismuth_bronze_chain_helmet",
+      "minecraft:display_name": {
+        "value": "item.flintfall:bismuth_bronze_chain_helmet"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 176
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "flintfall:bismuth_bronze_ingot"
+            ],
+            "repair_amount": "query.max_durability*0.25"
+          }
+        ]
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 1
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_head",
+        "value": 9
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor"
+        ]
+      }
+    }
+  }
+}

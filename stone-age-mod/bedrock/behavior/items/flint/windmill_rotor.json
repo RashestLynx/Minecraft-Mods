@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:windmill_rotor",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_windmill_rotor",
+      "minecraft:display_name": {
+        "value": "tile.flintfall:windmill_rotor.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "flintfall:windmill_rotor",
+        "replace_block_item": true
+      }
+    }
+  }
+}

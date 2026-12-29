@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:copper_hammer_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:copper_hammer",
+		"count": 1
+	}
+}

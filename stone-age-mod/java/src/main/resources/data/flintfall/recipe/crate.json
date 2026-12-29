@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"FPF",
+		"P P",
+		"FPF"
+	],
+	"key": {
+		"F": "flintfall:firewood",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "flintfall:crate",
+		"count": 1
+	}
+}

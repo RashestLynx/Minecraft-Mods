@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PCP",
+		"P P",
+		"PCP"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"C": "#flintfall:plates"
+	},
+	"result": {
+		"id": "flintfall:trunk",
+		"count": 1
+	}
+}

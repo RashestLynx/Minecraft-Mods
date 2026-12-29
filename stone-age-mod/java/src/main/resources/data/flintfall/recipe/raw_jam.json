@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:honey_jug",
+		"#flintfall:pie_berries",
+		"#flintfall:pie_berries",
+		"#flintfall:pie_berries"
+	],
+	"result": {
+		"id": "flintfall:raw_jam",
+		"count": 1
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"T T",
+		"TET",
+		"FTF"
+	],
+	"key": {
+		"T": "flintfall:weavers_thread",
+		"E": "flintfall:ember_seed",
+		"F": "minecraft:white_wool"
+	},
+	"result": {
+		"id": "flintfall:thread_cloak",
+		"count": 1
+	}
+}

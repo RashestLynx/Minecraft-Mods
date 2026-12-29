@@ -1,0 +1,22 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "flintfall:block/loose_flint",
+				"y": 0
+			},
+			{
+				"model": "flintfall:block/loose_flint",
+				"y": 90
+			},
+			{
+				"model": "flintfall:block/loose_flint",
+				"y": 180
+			},
+			{
+				"model": "flintfall:block/loose_flint",
+				"y": 270
+			}
+		]
+	}
+}

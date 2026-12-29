@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "flintfall:bake_vegetable_pie"
+    },
+    "tags": [
+      "campfire",
+      "soul_campfire",
+      "furnace",
+      "smoker"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:raw_vegetable_pie"
+      }
+    ],
+    "input": {
+      "item": "flintfall:raw_vegetable_pie"
+    },
+    "output": "flintfall:vegetable_pie"
+  }
+}

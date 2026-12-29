@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:glider",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_glider",
+      "minecraft:display_name": {
+        "value": "item.flintfall:glider"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 1200
+      },
+      "minecraft:hand_equipped": false,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_tool"
+        ]
+      }
+    }
+  }
+}

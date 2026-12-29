@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" B ",
+		"BTB",
+		" B "
+	],
+	"key": {
+		"B": "flintfall:brass_plate",
+		"T": "minecraft:torch"
+	},
+	"result": {
+		"id": "flintfall:brass_lantern",
+		"count": 4
+	}
+}

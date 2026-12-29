@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"G G",
+		"GFG",
+		"GFG"
+	],
+	"key": {
+		"G": "living_seasons:plant_fiber",
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wicker_chestplate",
+		"count": 1
+	}
+}

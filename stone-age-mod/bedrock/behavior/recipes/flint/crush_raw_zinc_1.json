@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:crush_raw_zinc_1"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:raw_zinc"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:raw_zinc"
+      },
+      "B": {
+        "item": "flintfall:bronze_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:zinc_nugget",
+        "count": 6
+      },
+      {
+        "item": "flintfall:bronze_hammer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:meal"
+		},
+		"title": "Home Cooking",
+		"description": "Put a cooking pot on the firepit, add up to 4 foods, and serve it with a clay bowl.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:meal"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/raw"
+}

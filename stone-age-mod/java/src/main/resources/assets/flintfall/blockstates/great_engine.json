@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "flintfall:block/great_engine"
+		},
+		"lit=true": {
+			"model": "flintfall:block/great_engine_lit"
+		}
+	}
+}

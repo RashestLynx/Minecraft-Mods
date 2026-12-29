@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:copper_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_plate"
+      }
+    ],
+    "pattern": [
+      "III",
+      "I I",
+      "I I"
+    ],
+    "key": {
+      "I": {
+        "item": "flintfall:copper_plate"
+      }
+    },
+    "result": {
+      "item": "minecraft:copper_leggings",
+      "count": 1
+    }
+  }
+}

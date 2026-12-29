@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "flintfall:archive_site",
+      "places_feature": "flintfall:site"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "overworld"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": "v.gx = math.floor(v.originx/16/26) + 4096; v.gz = math.floor(v.originz/16/26) + 4096; return (math.floor(v.originx/16) - (v.gx - 4096)*26 == math.mod(v.gx*73 + v.gz*179 + 208, 17) && math.floor(v.originz/16) - (v.gz - 4096)*26 == math.mod(v.gx*131 + v.gz*57 + 1456, 17)) ? 1 : 0;",
+      "x": 8,
+      "y": "-10 + math.mod(math.floor(v.originx/16)*7 + math.floor(v.originz/16)*13 + 81920, 41)",
+      "z": 8,
+      "coordinate_eval_order": "xzy"
+    }
+  }
+}

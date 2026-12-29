@@ -1,0 +1,29 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:cob"
+		},
+		"title": "Four Walls",
+		"description": "Cob, drystone, rammed earth, plaster and more come as blocks, stairs and slabs.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:cob",
+							"flintfall:drystone",
+							"flintfall:rammed_earth",
+							"flintfall:plaster",
+							"flintfall:wattle_and_daub"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/knife"
+}

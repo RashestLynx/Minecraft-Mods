@@ -1,0 +1,28 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:cider_jug"
+		},
+		"title": "Cheers",
+		"description": "Drinks warm you up. Too many will not.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:cider_jug",
+							"flintfall:berry_wine_jug",
+							"flintfall:mead_jug",
+							"flintfall:ale_jug"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/press"
+}

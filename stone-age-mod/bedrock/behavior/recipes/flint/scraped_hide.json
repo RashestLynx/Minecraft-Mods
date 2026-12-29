@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:scraped_hide"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:soaked_hide"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:soaked_hide"
+      },
+      {
+        "item": "minecraft:flint"
+      }
+    ],
+    "result": {
+      "item": "flintfall:scraped_hide",
+      "count": 1
+    }
+  }
+}

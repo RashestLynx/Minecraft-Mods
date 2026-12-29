@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:compost",
+		"flintfall:compost",
+		"minecraft:bone_meal",
+		"minecraft:charcoal"
+	],
+	"result": {
+		"id": "flintfall:rich_soil_mix",
+		"count": 2
+	}
+}

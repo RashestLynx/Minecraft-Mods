@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "flintfall:boil_jam"
+    },
+    "tags": [
+      "campfire",
+      "soul_campfire",
+      "furnace",
+      "smoker"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:raw_jam"
+      }
+    ],
+    "input": {
+      "item": "flintfall:raw_jam"
+    },
+    "output": "flintfall:jam"
+  }
+}

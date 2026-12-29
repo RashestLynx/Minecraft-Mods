@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "flintfall:block/waygate"
+		},
+		"lit=true": {
+			"model": "flintfall:block/waygate_lit"
+		}
+	}
+}

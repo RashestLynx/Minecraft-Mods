@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:storage_vessel"
+		},
+		"title": "Cellar",
+		"description": "Food spoils. A storage vessel makes it last twice as long, or four times in a dark room underground.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:storage_vessel"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/clay"
+}

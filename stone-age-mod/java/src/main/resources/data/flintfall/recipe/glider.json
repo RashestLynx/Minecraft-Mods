@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"LFL",
+		"LFL",
+		"R R"
+	],
+	"key": {
+		"L": "flintfall:linen_sail",
+		"F": "flintfall:firewood",
+		"R": "flintfall:rope"
+	},
+	"result": {
+		"id": "flintfall:glider",
+		"count": 1
+	}
+}

@@ -41,7 +41,8 @@ public class IceWork {
 			BlockPos n = p.relative(d);
 			if (level.hasChunkAt(n) && level.getBlockState(n).getFluidState().isEmpty()) shore = true;
 		}
-		if (shore) level.setBlock(p, ModBlocks.THIN_ICE.defaultBlockState(), Block.UPDATE_ALL);
+		// Not under somebody's nose: a hole with a line in it stays open.
+		if (shore && level.getEntitiesOfClass(net.minecraft.world.entity.projectile.FishingHook.class, new net.minecraft.world.phys.AABB(p).inflate(1.5)).isEmpty()) level.setBlock(p, ModBlocks.THIN_ICE.defaultBlockState(), Block.UPDATE_ALL);
 	}
 
 	public static void thaw(ServerLevel level, LevelChunk chunk, int x, int g, int z, double chance) {

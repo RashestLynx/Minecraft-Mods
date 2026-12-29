@@ -1,0 +1,169 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "flintfall:grid",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "flintfall:f0": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:f1": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:f2": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:f3": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:m0": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:m1": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:m2": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:m3": {
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:look": {
+          "type": "int",
+          "range": [
+            0,
+            27
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "flintfall:green": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "flintfall:high": {
+          "type": "float",
+          "range": [
+            0.1,
+            16.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "flintfall:wide": {
+          "type": "float",
+          "range": [
+            0.1,
+            1.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "ff_show"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 0,
+            "height": 0,
+            "pivot": [
+              0,
+              100,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:fire_immune": true,
+      "minecraft:persistent": {},
+      "minecraft:breathable": {
+        "breathes_water": true
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

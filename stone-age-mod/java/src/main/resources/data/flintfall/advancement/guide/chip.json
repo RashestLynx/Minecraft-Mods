@@ -1,0 +1,36 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:flint_knife_blade"
+		},
+		"title": "Chip Away",
+		"description": "Keep sneaking and right-clicking to choose a shape. Then right-click the orange bits to chip them off.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:flint_axe_head",
+							"flintfall:flint_knife_blade",
+							"flintfall:flint_shovel_head",
+							"flintfall:flint_hoe_head",
+							"flintfall:flint_spear_head",
+							"flintfall:flint_arrowheads",
+							"flintfall:stone_axe_head",
+							"flintfall:stone_knife_blade",
+							"flintfall:stone_shovel_head",
+							"flintfall:stone_hoe_head",
+							"flintfall:stone_spear_head",
+							"flintfall:stone_arrowheads"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/flint"
+}

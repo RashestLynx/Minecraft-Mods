@@ -24,7 +24,10 @@
       "dev.livingdeer.test.DeerTest",
       "dev.livingseasons.test.BeastTest",
       "dev.livingseasons.test.TamingTest",
-      "dev.livingseasons.test.GiantTest", "dev.livingseasons.test.FeralTest"
+      "dev.livingseasons.test.GiantTest", "dev.livingseasons.test.ThermometerTest", "dev.livingseasons.test.FeralTest",
+      "dev.livingseasons.test.FlintDataTest",
+      "dev.flintfall.FlintTest",
+      "dev.livingseasons.test.ExtrasTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
@@ -39,7 +42,9 @@
       "dev.livingdeer.test.FlightClientTest",
       "dev.livingseasons.test.BeastClientTest",
       "dev.livingseasons.test.TamingClientTest",
-      "dev.livingseasons.test.GiantClientTest", "dev.livingseasons.test.FeralClientTest"
+      "dev.livingseasons.test.GiantClientTest", "dev.livingseasons.test.ThermometerClientTest", "dev.livingseasons.test.FeralClientTest",
+      "dev.flintfall.FlintClientTest",
+      "dev.livingseasons.test.ExtrasClientTest"
     ]
   },
   "depends": {

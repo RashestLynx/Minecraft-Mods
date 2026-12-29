@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:windmill_rotor"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:firewood"
+      }
+    ],
+    "pattern": [
+      "FFF",
+      "FAF",
+      "FFF"
+    ],
+    "key": {
+      "F": {
+        "item": "flintfall:firewood"
+      },
+      "A": {
+        "item": "flintfall:wooden_axle"
+      }
+    },
+    "result": {
+      "item": "flintfall:windmill_rotor",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"G",
+		"T",
+		"P"
+	],
+	"key": {
+		"G": "flintfall:glass_gob",
+		"T": "minecraft:candle",
+		"P": "flintfall:brass_plate"
+	},
+	"result": {
+		"id": "flintfall:glass_lamp",
+		"count": 1
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:waygate"
+		},
+		"title": "Far From Home",
+		"description": "Broken waygates stand in some ruins. Mend one with 2 iron plates and 3 chrono gears to travel far away.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:chrono_gear"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/chrono"
+}

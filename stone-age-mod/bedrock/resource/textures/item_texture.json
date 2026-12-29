@@ -1141,6 +1141,1272 @@
     },
     "ls_feral_alpha_spawn_egg": {
       "textures": "textures/items/ls_feral_alpha_spawn_egg"
+    },
+    "ff_ale_jug": {
+      "textures": "textures/items/flint/ale_jug"
+    },
+    "ff_amaranth": {
+      "textures": "textures/items/flint/amaranth"
+    },
+    "ff_amaranth_seeds": {
+      "textures": "textures/items/flint/amaranth_seeds"
+    },
+    "ff_antler": {
+      "textures": "textures/items/flint/antler"
+    },
+    "ff_apple_juice_jug": {
+      "textures": "textures/items/flint/apple_juice_jug"
+    },
+    "ff_banded_shield": {
+      "textures": "textures/items/flint/banded_shield"
+    },
+    "ff_beeswax": {
+      "textures": "textures/items/flint/beeswax"
+    },
+    "ff_berry_juice_jug": {
+      "textures": "textures/items/flint/berry_juice_jug"
+    },
+    "ff_berry_wine_jug": {
+      "textures": "textures/items/flint/berry_wine_jug"
+    },
+    "ff_bismuth_bronze_arrow": {
+      "textures": "textures/items/flint/bismuth_bronze_arrow"
+    },
+    "ff_bismuth_bronze_arrowheads": {
+      "textures": "textures/items/flint/bismuth_bronze_arrowheads"
+    },
+    "ff_bismuth_bronze_axe": {
+      "textures": "textures/items/flint/bismuth_bronze_axe"
+    },
+    "ff_bismuth_bronze_axe_head": {
+      "textures": "textures/items/flint/bismuth_bronze_axe_head"
+    },
+    "ff_bismuth_bronze_blade": {
+      "textures": "textures/items/flint/bismuth_bronze_blade"
+    },
+    "ff_bismuth_bronze_blade_head": {
+      "textures": "textures/items/flint/bismuth_bronze_blade_head"
+    },
+    "ff_bismuth_bronze_boots": {
+      "textures": "textures/items/flint/bismuth_bronze_boots"
+    },
+    "ff_bismuth_bronze_chain_boots": {
+      "textures": "textures/items/flint/bismuth_bronze_chain_boots"
+    },
+    "ff_bismuth_bronze_chain_chestplate": {
+      "textures": "textures/items/flint/bismuth_bronze_chain_chestplate"
+    },
+    "ff_bismuth_bronze_chain_helmet": {
+      "textures": "textures/items/flint/bismuth_bronze_chain_helmet"
+    },
+    "ff_bismuth_bronze_chain_leggings": {
+      "textures": "textures/items/flint/bismuth_bronze_chain_leggings"
+    },
+    "ff_bismuth_bronze_chestplate": {
+      "textures": "textures/items/flint/bismuth_bronze_chestplate"
+    },
+    "ff_bismuth_bronze_chisel": {
+      "textures": "textures/items/flint/bismuth_bronze_chisel"
+    },
+    "ff_bismuth_bronze_chisel_head": {
+      "textures": "textures/items/flint/bismuth_bronze_chisel_head"
+    },
+    "ff_bismuth_bronze_hammer": {
+      "textures": "textures/items/flint/bismuth_bronze_hammer"
+    },
+    "ff_bismuth_bronze_hammer_head": {
+      "textures": "textures/items/flint/bismuth_bronze_hammer_head"
+    },
+    "ff_bismuth_bronze_helmet": {
+      "textures": "textures/items/flint/bismuth_bronze_helmet"
+    },
+    "ff_bismuth_bronze_hoe": {
+      "textures": "textures/items/flint/bismuth_bronze_hoe"
+    },
+    "ff_bismuth_bronze_hoe_head": {
+      "textures": "textures/items/flint/bismuth_bronze_hoe_head"
+    },
+    "ff_bismuth_bronze_ingot": {
+      "textures": "textures/items/flint/bismuth_bronze_ingot"
+    },
+    "ff_bismuth_bronze_knife": {
+      "textures": "textures/items/flint/bismuth_bronze_knife"
+    },
+    "ff_bismuth_bronze_knife_blade": {
+      "textures": "textures/items/flint/bismuth_bronze_knife_blade"
+    },
+    "ff_bismuth_bronze_leggings": {
+      "textures": "textures/items/flint/bismuth_bronze_leggings"
+    },
+    "ff_bismuth_bronze_links": {
+      "textures": "textures/items/flint/bismuth_bronze_links"
+    },
+    "ff_bismuth_bronze_pickaxe": {
+      "textures": "textures/items/flint/bismuth_bronze_pickaxe"
+    },
+    "ff_bismuth_bronze_pickaxe_head": {
+      "textures": "textures/items/flint/bismuth_bronze_pickaxe_head"
+    },
+    "ff_bismuth_bronze_plate": {
+      "textures": "textures/items/flint/bismuth_bronze_plate"
+    },
+    "ff_bismuth_bronze_prospecting_head": {
+      "textures": "textures/items/flint/bismuth_bronze_prospecting_head"
+    },
+    "ff_bismuth_bronze_prospecting_pick": {
+      "textures": "textures/items/flint/bismuth_bronze_prospecting_pick"
+    },
+    "ff_bismuth_bronze_saw": {
+      "textures": "textures/items/flint/bismuth_bronze_saw"
+    },
+    "ff_bismuth_bronze_saw_blade": {
+      "textures": "textures/items/flint/bismuth_bronze_saw_blade"
+    },
+    "ff_bismuth_bronze_scale_boots": {
+      "textures": "textures/items/flint/bismuth_bronze_scale_boots"
+    },
+    "ff_bismuth_bronze_scale_chestplate": {
+      "textures": "textures/items/flint/bismuth_bronze_scale_chestplate"
+    },
+    "ff_bismuth_bronze_scale_helmet": {
+      "textures": "textures/items/flint/bismuth_bronze_scale_helmet"
+    },
+    "ff_bismuth_bronze_scale_leggings": {
+      "textures": "textures/items/flint/bismuth_bronze_scale_leggings"
+    },
+    "ff_bismuth_bronze_scales": {
+      "textures": "textures/items/flint/bismuth_bronze_scales"
+    },
+    "ff_bismuth_bronze_scythe": {
+      "textures": "textures/items/flint/bismuth_bronze_scythe"
+    },
+    "ff_bismuth_bronze_scythe_head": {
+      "textures": "textures/items/flint/bismuth_bronze_scythe_head"
+    },
+    "ff_bismuth_bronze_shear_blade": {
+      "textures": "textures/items/flint/bismuth_bronze_shear_blade"
+    },
+    "ff_bismuth_bronze_shears": {
+      "textures": "textures/items/flint/bismuth_bronze_shears"
+    },
+    "ff_bismuth_bronze_shovel": {
+      "textures": "textures/items/flint/bismuth_bronze_shovel"
+    },
+    "ff_bismuth_bronze_shovel_head": {
+      "textures": "textures/items/flint/bismuth_bronze_shovel_head"
+    },
+    "ff_bismuth_bronze_spear": {
+      "textures": "textures/items/flint/bismuth_bronze_spear"
+    },
+    "ff_bismuth_bronze_spear_head": {
+      "textures": "textures/items/flint/bismuth_bronze_spear_head"
+    },
+    "ff_bismuth_nugget": {
+      "textures": "textures/items/flint/bismuth_nugget"
+    },
+    "ff_black_bronze_arrow": {
+      "textures": "textures/items/flint/black_bronze_arrow"
+    },
+    "ff_black_bronze_arrowheads": {
+      "textures": "textures/items/flint/black_bronze_arrowheads"
+    },
+    "ff_black_bronze_axe": {
+      "textures": "textures/items/flint/black_bronze_axe"
+    },
+    "ff_black_bronze_axe_head": {
+      "textures": "textures/items/flint/black_bronze_axe_head"
+    },
+    "ff_black_bronze_blade": {
+      "textures": "textures/items/flint/black_bronze_blade"
+    },
+    "ff_black_bronze_blade_head": {
+      "textures": "textures/items/flint/black_bronze_blade_head"
+    },
+    "ff_black_bronze_boots": {
+      "textures": "textures/items/flint/black_bronze_boots"
+    },
+    "ff_black_bronze_chain_boots": {
+      "textures": "textures/items/flint/black_bronze_chain_boots"
+    },
+    "ff_black_bronze_chain_chestplate": {
+      "textures": "textures/items/flint/black_bronze_chain_chestplate"
+    },
+    "ff_black_bronze_chain_helmet": {
+      "textures": "textures/items/flint/black_bronze_chain_helmet"
+    },
+    "ff_black_bronze_chain_leggings": {
+      "textures": "textures/items/flint/black_bronze_chain_leggings"
+    },
+    "ff_black_bronze_chestplate": {
+      "textures": "textures/items/flint/black_bronze_chestplate"
+    },
+    "ff_black_bronze_chisel": {
+      "textures": "textures/items/flint/black_bronze_chisel"
+    },
+    "ff_black_bronze_chisel_head": {
+      "textures": "textures/items/flint/black_bronze_chisel_head"
+    },
+    "ff_black_bronze_hammer": {
+      "textures": "textures/items/flint/black_bronze_hammer"
+    },
+    "ff_black_bronze_hammer_head": {
+      "textures": "textures/items/flint/black_bronze_hammer_head"
+    },
+    "ff_black_bronze_helmet": {
+      "textures": "textures/items/flint/black_bronze_helmet"
+    },
+    "ff_black_bronze_hoe": {
+      "textures": "textures/items/flint/black_bronze_hoe"
+    },
+    "ff_black_bronze_hoe_head": {
+      "textures": "textures/items/flint/black_bronze_hoe_head"
+    },
+    "ff_black_bronze_ingot": {
+      "textures": "textures/items/flint/black_bronze_ingot"
+    },
+    "ff_black_bronze_knife": {
+      "textures": "textures/items/flint/black_bronze_knife"
+    },
+    "ff_black_bronze_knife_blade": {
+      "textures": "textures/items/flint/black_bronze_knife_blade"
+    },
+    "ff_black_bronze_leggings": {
+      "textures": "textures/items/flint/black_bronze_leggings"
+    },
+    "ff_black_bronze_links": {
+      "textures": "textures/items/flint/black_bronze_links"
+    },
+    "ff_black_bronze_pickaxe": {
+      "textures": "textures/items/flint/black_bronze_pickaxe"
+    },
+    "ff_black_bronze_pickaxe_head": {
+      "textures": "textures/items/flint/black_bronze_pickaxe_head"
+    },
+    "ff_black_bronze_plate": {
+      "textures": "textures/items/flint/black_bronze_plate"
+    },
+    "ff_black_bronze_prospecting_head": {
+      "textures": "textures/items/flint/black_bronze_prospecting_head"
+    },
+    "ff_black_bronze_prospecting_pick": {
+      "textures": "textures/items/flint/black_bronze_prospecting_pick"
+    },
+    "ff_black_bronze_saw": {
+      "textures": "textures/items/flint/black_bronze_saw"
+    },
+    "ff_black_bronze_saw_blade": {
+      "textures": "textures/items/flint/black_bronze_saw_blade"
+    },
+    "ff_black_bronze_scale_boots": {
+      "textures": "textures/items/flint/black_bronze_scale_boots"
+    },
+    "ff_black_bronze_scale_chestplate": {
+      "textures": "textures/items/flint/black_bronze_scale_chestplate"
+    },
+    "ff_black_bronze_scale_helmet": {
+      "textures": "textures/items/flint/black_bronze_scale_helmet"
+    },
+    "ff_black_bronze_scale_leggings": {
+      "textures": "textures/items/flint/black_bronze_scale_leggings"
+    },
+    "ff_black_bronze_scales": {
+      "textures": "textures/items/flint/black_bronze_scales"
+    },
+    "ff_black_bronze_scythe": {
+      "textures": "textures/items/flint/black_bronze_scythe"
+    },
+    "ff_black_bronze_scythe_head": {
+      "textures": "textures/items/flint/black_bronze_scythe_head"
+    },
+    "ff_black_bronze_shear_blade": {
+      "textures": "textures/items/flint/black_bronze_shear_blade"
+    },
+    "ff_black_bronze_shears": {
+      "textures": "textures/items/flint/black_bronze_shears"
+    },
+    "ff_black_bronze_shovel": {
+      "textures": "textures/items/flint/black_bronze_shovel"
+    },
+    "ff_black_bronze_shovel_head": {
+      "textures": "textures/items/flint/black_bronze_shovel_head"
+    },
+    "ff_black_bronze_spear": {
+      "textures": "textures/items/flint/black_bronze_spear"
+    },
+    "ff_black_bronze_spear_head": {
+      "textures": "textures/items/flint/black_bronze_spear_head"
+    },
+    "ff_blister_steel": {
+      "textures": "textures/items/flint/blister_steel"
+    },
+    "ff_blue_cheese": {
+      "textures": "textures/items/flint/blue_cheese"
+    },
+    "ff_blueberries": {
+      "textures": "textures/items/flint/blueberries"
+    },
+    "ff_brass_lantern": {
+      "textures": "textures/items/flint/brass_lantern"
+    },
+    "ff_brass_plate": {
+      "textures": "textures/items/flint/brass_plate"
+    },
+    "ff_bronze_arrow": {
+      "textures": "textures/items/flint/bronze_arrow"
+    },
+    "ff_bronze_arrowheads": {
+      "textures": "textures/items/flint/bronze_arrowheads"
+    },
+    "ff_bronze_axe_head": {
+      "textures": "textures/items/flint/bronze_axe_head"
+    },
+    "ff_bronze_blade_head": {
+      "textures": "textures/items/flint/bronze_blade_head"
+    },
+    "ff_bronze_boots": {
+      "textures": "textures/items/flint/bronze_boots"
+    },
+    "ff_bronze_chain_boots": {
+      "textures": "textures/items/flint/bronze_chain_boots"
+    },
+    "ff_bronze_chain_chestplate": {
+      "textures": "textures/items/flint/bronze_chain_chestplate"
+    },
+    "ff_bronze_chain_helmet": {
+      "textures": "textures/items/flint/bronze_chain_helmet"
+    },
+    "ff_bronze_chain_leggings": {
+      "textures": "textures/items/flint/bronze_chain_leggings"
+    },
+    "ff_bronze_chestplate": {
+      "textures": "textures/items/flint/bronze_chestplate"
+    },
+    "ff_bronze_chisel": {
+      "textures": "textures/items/flint/bronze_chisel"
+    },
+    "ff_bronze_chisel_head": {
+      "textures": "textures/items/flint/bronze_chisel_head"
+    },
+    "ff_bronze_hammer": {
+      "textures": "textures/items/flint/bronze_hammer"
+    },
+    "ff_bronze_hammer_head": {
+      "textures": "textures/items/flint/bronze_hammer_head"
+    },
+    "ff_bronze_helmet": {
+      "textures": "textures/items/flint/bronze_helmet"
+    },
+    "ff_bronze_hoe_head": {
+      "textures": "textures/items/flint/bronze_hoe_head"
+    },
+    "ff_bronze_knife": {
+      "textures": "textures/items/flint/bronze_knife"
+    },
+    "ff_bronze_knife_blade": {
+      "textures": "textures/items/flint/bronze_knife_blade"
+    },
+    "ff_bronze_leggings": {
+      "textures": "textures/items/flint/bronze_leggings"
+    },
+    "ff_bronze_links": {
+      "textures": "textures/items/flint/bronze_links"
+    },
+    "ff_bronze_pickaxe_head": {
+      "textures": "textures/items/flint/bronze_pickaxe_head"
+    },
+    "ff_bronze_plate": {
+      "textures": "textures/items/flint/bronze_plate"
+    },
+    "ff_bronze_prospecting_head": {
+      "textures": "textures/items/flint/bronze_prospecting_head"
+    },
+    "ff_bronze_prospecting_pick": {
+      "textures": "textures/items/flint/bronze_prospecting_pick"
+    },
+    "ff_bronze_saw": {
+      "textures": "textures/items/flint/bronze_saw"
+    },
+    "ff_bronze_saw_blade": {
+      "textures": "textures/items/flint/bronze_saw_blade"
+    },
+    "ff_bronze_scale_boots": {
+      "textures": "textures/items/flint/bronze_scale_boots"
+    },
+    "ff_bronze_scale_chestplate": {
+      "textures": "textures/items/flint/bronze_scale_chestplate"
+    },
+    "ff_bronze_scale_helmet": {
+      "textures": "textures/items/flint/bronze_scale_helmet"
+    },
+    "ff_bronze_scale_leggings": {
+      "textures": "textures/items/flint/bronze_scale_leggings"
+    },
+    "ff_bronze_scales": {
+      "textures": "textures/items/flint/bronze_scales"
+    },
+    "ff_bronze_scythe": {
+      "textures": "textures/items/flint/bronze_scythe"
+    },
+    "ff_bronze_scythe_head": {
+      "textures": "textures/items/flint/bronze_scythe_head"
+    },
+    "ff_bronze_shear_blade": {
+      "textures": "textures/items/flint/bronze_shear_blade"
+    },
+    "ff_bronze_shears": {
+      "textures": "textures/items/flint/bronze_shears"
+    },
+    "ff_bronze_shovel_head": {
+      "textures": "textures/items/flint/bronze_shovel_head"
+    },
+    "ff_bronze_spear_head": {
+      "textures": "textures/items/flint/bronze_spear_head"
+    },
+    "ff_brown_bear_spawn_egg": {
+      "textures": "textures/items/flint/brown_bear_spawn_egg"
+    },
+    "ff_cabbage": {
+      "textures": "textures/items/flint/cabbage"
+    },
+    "ff_cabbage_seeds": {
+      "textures": "textures/items/flint/cabbage_seeds"
+    },
+    "ff_cheese": {
+      "textures": "textures/items/flint/cheese"
+    },
+    "ff_cherry": {
+      "textures": "textures/items/flint/cherry"
+    },
+    "ff_cherry_sapling": {
+      "textures": "textures/items/flint/cherry_sapling"
+    },
+    "ff_chrono_gear": {
+      "textures": "textures/items/flint/chrono_gear"
+    },
+    "ff_cider_jug": {
+      "textures": "textures/items/flint/cider_jug"
+    },
+    "ff_clatterling_spawn_egg": {
+      "textures": "textures/items/flint/clatterling_spawn_egg"
+    },
+    "ff_clay_bowl": {
+      "textures": "textures/items/flint/clay_bowl"
+    },
+    "ff_compost": {
+      "textures": "textures/items/flint/compost"
+    },
+    "ff_cooking_pot": {
+      "textures": "textures/items/flint/cooking_pot"
+    },
+    "ff_copper_arrow": {
+      "textures": "textures/items/flint/copper_arrow"
+    },
+    "ff_copper_arrowheads": {
+      "textures": "textures/items/flint/copper_arrowheads"
+    },
+    "ff_copper_axe_head": {
+      "textures": "textures/items/flint/copper_axe_head"
+    },
+    "ff_copper_blade_head": {
+      "textures": "textures/items/flint/copper_blade_head"
+    },
+    "ff_copper_chain_boots": {
+      "textures": "textures/items/flint/copper_chain_boots"
+    },
+    "ff_copper_chain_chestplate": {
+      "textures": "textures/items/flint/copper_chain_chestplate"
+    },
+    "ff_copper_chain_helmet": {
+      "textures": "textures/items/flint/copper_chain_helmet"
+    },
+    "ff_copper_chain_leggings": {
+      "textures": "textures/items/flint/copper_chain_leggings"
+    },
+    "ff_copper_chisel": {
+      "textures": "textures/items/flint/copper_chisel"
+    },
+    "ff_copper_chisel_head": {
+      "textures": "textures/items/flint/copper_chisel_head"
+    },
+    "ff_copper_hammer": {
+      "textures": "textures/items/flint/copper_hammer"
+    },
+    "ff_copper_hammer_head": {
+      "textures": "textures/items/flint/copper_hammer_head"
+    },
+    "ff_copper_hoe_head": {
+      "textures": "textures/items/flint/copper_hoe_head"
+    },
+    "ff_copper_knife": {
+      "textures": "textures/items/flint/copper_knife"
+    },
+    "ff_copper_knife_blade": {
+      "textures": "textures/items/flint/copper_knife_blade"
+    },
+    "ff_copper_links": {
+      "textures": "textures/items/flint/copper_links"
+    },
+    "ff_copper_pickaxe_head": {
+      "textures": "textures/items/flint/copper_pickaxe_head"
+    },
+    "ff_copper_plate": {
+      "textures": "textures/items/flint/copper_plate"
+    },
+    "ff_copper_prospecting_head": {
+      "textures": "textures/items/flint/copper_prospecting_head"
+    },
+    "ff_copper_prospecting_pick": {
+      "textures": "textures/items/flint/copper_prospecting_pick"
+    },
+    "ff_copper_saw": {
+      "textures": "textures/items/flint/copper_saw"
+    },
+    "ff_copper_saw_blade": {
+      "textures": "textures/items/flint/copper_saw_blade"
+    },
+    "ff_copper_scale_boots": {
+      "textures": "textures/items/flint/copper_scale_boots"
+    },
+    "ff_copper_scale_chestplate": {
+      "textures": "textures/items/flint/copper_scale_chestplate"
+    },
+    "ff_copper_scale_helmet": {
+      "textures": "textures/items/flint/copper_scale_helmet"
+    },
+    "ff_copper_scale_leggings": {
+      "textures": "textures/items/flint/copper_scale_leggings"
+    },
+    "ff_copper_scales": {
+      "textures": "textures/items/flint/copper_scales"
+    },
+    "ff_copper_scythe": {
+      "textures": "textures/items/flint/copper_scythe"
+    },
+    "ff_copper_scythe_head": {
+      "textures": "textures/items/flint/copper_scythe_head"
+    },
+    "ff_copper_shear_blade": {
+      "textures": "textures/items/flint/copper_shear_blade"
+    },
+    "ff_copper_shears": {
+      "textures": "textures/items/flint/copper_shears"
+    },
+    "ff_copper_shovel_head": {
+      "textures": "textures/items/flint/copper_shovel_head"
+    },
+    "ff_copper_spear_head": {
+      "textures": "textures/items/flint/copper_spear_head"
+    },
+    "ff_cranberries": {
+      "textures": "textures/items/flint/cranberries"
+    },
+    "ff_crock": {
+      "textures": "textures/items/flint/crock"
+    },
+    "ff_curd_bundle": {
+      "textures": "textures/items/flint/curd_bundle"
+    },
+    "ff_curds": {
+      "textures": "textures/items/flint/curds"
+    },
+    "ff_cured_meat": {
+      "textures": "textures/items/flint/cured_meat"
+    },
+    "ff_dough": {
+      "textures": "textures/items/flint/dough"
+    },
+    "ff_dried_fruit": {
+      "textures": "textures/items/flint/dried_fruit"
+    },
+    "ff_electrum_plate": {
+      "textures": "textures/items/flint/electrum_plate"
+    },
+    "ff_ember_seed": {
+      "textures": "textures/items/flint/ember_seed"
+    },
+    "ff_engine_heart": {
+      "textures": "textures/items/flint/engine_heart"
+    },
+    "ff_fat": {
+      "textures": "textures/items/flint/fat"
+    },
+    "ff_fennel": {
+      "textures": "textures/items/flint/fennel"
+    },
+    "ff_fennel_seeds": {
+      "textures": "textures/items/flint/fennel_seeds"
+    },
+    "ff_fig": {
+      "textures": "textures/items/flint/fig"
+    },
+    "ff_fig_sapling": {
+      "textures": "textures/items/flint/fig_sapling"
+    },
+    "ff_firewood": {
+      "textures": "textures/items/flint/firewood"
+    },
+    "ff_flax_fibers": {
+      "textures": "textures/items/flint/flax_fibers"
+    },
+    "ff_flax_seeds": {
+      "textures": "textures/items/flint/flax_seeds"
+    },
+    "ff_flint_arrowheads": {
+      "textures": "textures/items/flint/flint_arrowheads"
+    },
+    "ff_flint_axe_head": {
+      "textures": "textures/items/flint/flint_axe_head"
+    },
+    "ff_flint_hoe": {
+      "textures": "textures/items/flint/flint_hoe"
+    },
+    "ff_flint_hoe_head": {
+      "textures": "textures/items/flint/flint_hoe_head"
+    },
+    "ff_flint_knife_blade": {
+      "textures": "textures/items/flint/flint_knife_blade"
+    },
+    "ff_flint_shovel": {
+      "textures": "textures/items/flint/flint_shovel"
+    },
+    "ff_flint_shovel_head": {
+      "textures": "textures/items/flint/flint_shovel_head"
+    },
+    "ff_flint_spear": {
+      "textures": "textures/items/flint/flint_spear"
+    },
+    "ff_flint_spear_head": {
+      "textures": "textures/items/flint/flint_spear_head"
+    },
+    "ff_fur_boots": {
+      "textures": "textures/items/flint/fur_boots"
+    },
+    "ff_fur_chestplate": {
+      "textures": "textures/items/flint/fur_chestplate"
+    },
+    "ff_fur_helmet": {
+      "textures": "textures/items/flint/fur_helmet"
+    },
+    "ff_fur_leggings": {
+      "textures": "textures/items/flint/fur_leggings"
+    },
+    "ff_glass_gob": {
+      "textures": "textures/items/flint/glass_gob"
+    },
+    "ff_glider": {
+      "textures": "textures/items/flint/glider"
+    },
+    "ff_gold_plate": {
+      "textures": "textures/items/flint/gold_plate"
+    },
+    "ff_herb_poultice": {
+      "textures": "textures/items/flint/herb_poultice"
+    },
+    "ff_honey_jug": {
+      "textures": "textures/items/flint/honey_jug"
+    },
+    "ff_iron_arrow": {
+      "textures": "textures/items/flint/iron_arrow"
+    },
+    "ff_iron_arrowheads": {
+      "textures": "textures/items/flint/iron_arrowheads"
+    },
+    "ff_iron_axe_head": {
+      "textures": "textures/items/flint/iron_axe_head"
+    },
+    "ff_iron_blade_head": {
+      "textures": "textures/items/flint/iron_blade_head"
+    },
+    "ff_iron_bloom": {
+      "textures": "textures/items/flint/iron_bloom"
+    },
+    "ff_iron_chain_boots": {
+      "textures": "textures/items/flint/iron_chain_boots"
+    },
+    "ff_iron_chain_chestplate": {
+      "textures": "textures/items/flint/iron_chain_chestplate"
+    },
+    "ff_iron_chain_helmet": {
+      "textures": "textures/items/flint/iron_chain_helmet"
+    },
+    "ff_iron_chain_leggings": {
+      "textures": "textures/items/flint/iron_chain_leggings"
+    },
+    "ff_iron_chisel": {
+      "textures": "textures/items/flint/iron_chisel"
+    },
+    "ff_iron_chisel_head": {
+      "textures": "textures/items/flint/iron_chisel_head"
+    },
+    "ff_iron_hammer": {
+      "textures": "textures/items/flint/iron_hammer"
+    },
+    "ff_iron_hammer_head": {
+      "textures": "textures/items/flint/iron_hammer_head"
+    },
+    "ff_iron_hoe_head": {
+      "textures": "textures/items/flint/iron_hoe_head"
+    },
+    "ff_iron_knife": {
+      "textures": "textures/items/flint/iron_knife"
+    },
+    "ff_iron_knife_blade": {
+      "textures": "textures/items/flint/iron_knife_blade"
+    },
+    "ff_iron_links": {
+      "textures": "textures/items/flint/iron_links"
+    },
+    "ff_iron_pickaxe_head": {
+      "textures": "textures/items/flint/iron_pickaxe_head"
+    },
+    "ff_iron_plate": {
+      "textures": "textures/items/flint/iron_plate"
+    },
+    "ff_iron_prospecting_head": {
+      "textures": "textures/items/flint/iron_prospecting_head"
+    },
+    "ff_iron_prospecting_pick": {
+      "textures": "textures/items/flint/iron_prospecting_pick"
+    },
+    "ff_iron_saw": {
+      "textures": "textures/items/flint/iron_saw"
+    },
+    "ff_iron_saw_blade": {
+      "textures": "textures/items/flint/iron_saw_blade"
+    },
+    "ff_iron_scale_boots": {
+      "textures": "textures/items/flint/iron_scale_boots"
+    },
+    "ff_iron_scale_chestplate": {
+      "textures": "textures/items/flint/iron_scale_chestplate"
+    },
+    "ff_iron_scale_helmet": {
+      "textures": "textures/items/flint/iron_scale_helmet"
+    },
+    "ff_iron_scale_leggings": {
+      "textures": "textures/items/flint/iron_scale_leggings"
+    },
+    "ff_iron_scales": {
+      "textures": "textures/items/flint/iron_scales"
+    },
+    "ff_iron_scythe": {
+      "textures": "textures/items/flint/iron_scythe"
+    },
+    "ff_iron_scythe_head": {
+      "textures": "textures/items/flint/iron_scythe_head"
+    },
+    "ff_iron_shear_blade": {
+      "textures": "textures/items/flint/iron_shear_blade"
+    },
+    "ff_iron_shears": {
+      "textures": "textures/items/flint/iron_shears"
+    },
+    "ff_iron_shovel_head": {
+      "textures": "textures/items/flint/iron_shovel_head"
+    },
+    "ff_iron_spear_head": {
+      "textures": "textures/items/flint/iron_spear_head"
+    },
+    "ff_jam": {
+      "textures": "textures/items/flint/jam"
+    },
+    "ff_jug": {
+      "textures": "textures/items/flint/jug"
+    },
+    "ff_linen": {
+      "textures": "textures/items/flint/linen"
+    },
+    "ff_linen_bandage": {
+      "textures": "textures/items/flint/linen_bandage"
+    },
+    "ff_linen_boots": {
+      "textures": "textures/items/flint/linen_boots"
+    },
+    "ff_linen_chestplate": {
+      "textures": "textures/items/flint/linen_chestplate"
+    },
+    "ff_linen_helmet": {
+      "textures": "textures/items/flint/linen_helmet"
+    },
+    "ff_linen_leggings": {
+      "textures": "textures/items/flint/linen_leggings"
+    },
+    "ff_linen_sack": {
+      "textures": "textures/items/flint/linen_sack"
+    },
+    "ff_linen_sail": {
+      "textures": "textures/items/flint/linen_sail"
+    },
+    "ff_longbow": {
+      "textures": "textures/items/flint/longbow"
+    },
+    "ff_loose_stone": {
+      "textures": "textures/items/flint/loose_stone"
+    },
+    "ff_mead_jug": {
+      "textures": "textures/items/flint/mead_jug"
+    },
+    "ff_meal": {
+      "textures": "textures/items/flint/meal"
+    },
+    "ff_milk_jug": {
+      "textures": "textures/items/flint/milk_jug"
+    },
+    "ff_onion": {
+      "textures": "textures/items/flint/onion"
+    },
+    "ff_onion_seeds": {
+      "textures": "textures/items/flint/onion_seeds"
+    },
+    "ff_pale_weaver_spawn_egg": {
+      "textures": "textures/items/flint/pale_weaver_spawn_egg"
+    },
+    "ff_parsnip": {
+      "textures": "textures/items/flint/parsnip"
+    },
+    "ff_parsnip_seeds": {
+      "textures": "textures/items/flint/parsnip_seeds"
+    },
+    "ff_peach": {
+      "textures": "textures/items/flint/peach"
+    },
+    "ff_peach_sapling": {
+      "textures": "textures/items/flint/peach_sapling"
+    },
+    "ff_peanut": {
+      "textures": "textures/items/flint/peanut"
+    },
+    "ff_peanut_seeds": {
+      "textures": "textures/items/flint/peanut_seeds"
+    },
+    "ff_pear": {
+      "textures": "textures/items/flint/pear"
+    },
+    "ff_pear_sapling": {
+      "textures": "textures/items/flint/pear_sapling"
+    },
+    "ff_pickled_vegetables": {
+      "textures": "textures/items/flint/pickled_vegetables"
+    },
+    "ff_plum": {
+      "textures": "textures/items/flint/plum"
+    },
+    "ff_plum_sapling": {
+      "textures": "textures/items/flint/plum_sapling"
+    },
+    "ff_potash": {
+      "textures": "textures/items/flint/potash"
+    },
+    "ff_raw_axe_head_mold": {
+      "textures": "textures/items/flint/raw_axe_head_mold"
+    },
+    "ff_raw_berry_pie": {
+      "textures": "textures/items/flint/raw_berry_pie"
+    },
+    "ff_raw_blade_mold": {
+      "textures": "textures/items/flint/raw_blade_mold"
+    },
+    "ff_raw_bowl": {
+      "textures": "textures/items/flint/raw_bowl"
+    },
+    "ff_raw_brick": {
+      "textures": "textures/items/flint/raw_brick"
+    },
+    "ff_raw_cooking_pot": {
+      "textures": "textures/items/flint/raw_cooking_pot"
+    },
+    "ff_raw_crock": {
+      "textures": "textures/items/flint/raw_crock"
+    },
+    "ff_raw_flower_pot": {
+      "textures": "textures/items/flint/raw_flower_pot"
+    },
+    "ff_raw_glass_gob": {
+      "textures": "textures/items/flint/raw_glass_gob"
+    },
+    "ff_raw_hammer_head_mold": {
+      "textures": "textures/items/flint/raw_hammer_head_mold"
+    },
+    "ff_raw_hoe_head_mold": {
+      "textures": "textures/items/flint/raw_hoe_head_mold"
+    },
+    "ff_raw_ingot_mold": {
+      "textures": "textures/items/flint/raw_ingot_mold"
+    },
+    "ff_raw_jam": {
+      "textures": "textures/items/flint/raw_jam"
+    },
+    "ff_raw_jug": {
+      "textures": "textures/items/flint/raw_jug"
+    },
+    "ff_raw_meat_pie": {
+      "textures": "textures/items/flint/raw_meat_pie"
+    },
+    "ff_raw_oil_lamp": {
+      "textures": "textures/items/flint/raw_oil_lamp"
+    },
+    "ff_raw_pickaxe_head_mold": {
+      "textures": "textures/items/flint/raw_pickaxe_head_mold"
+    },
+    "ff_raw_shingle": {
+      "textures": "textures/items/flint/raw_shingle"
+    },
+    "ff_raw_shovel_head_mold": {
+      "textures": "textures/items/flint/raw_shovel_head_mold"
+    },
+    "ff_raw_storage_vessel": {
+      "textures": "textures/items/flint/raw_storage_vessel"
+    },
+    "ff_raw_vegetable_pie": {
+      "textures": "textures/items/flint/raw_vegetable_pie"
+    },
+    "ff_raw_watering_can": {
+      "textures": "textures/items/flint/raw_watering_can"
+    },
+    "ff_recurve_bow": {
+      "textures": "textures/items/flint/recurve_bow"
+    },
+    "ff_rich_soil_mix": {
+      "textures": "textures/items/flint/rich_soil_mix"
+    },
+    "ff_ringtail_spawn_egg": {
+      "textures": "textures/items/flint/ringtail_spawn_egg"
+    },
+    "ff_roasted_peanuts": {
+      "textures": "textures/items/flint/roasted_peanuts"
+    },
+    "ff_rope": {
+      "textures": "textures/items/flint/rope"
+    },
+    "ff_rust_mite_spawn_egg": {
+      "textures": "textures/items/flint/rust_mite_spawn_egg"
+    },
+    "ff_rust_slinger_spawn_egg": {
+      "textures": "textures/items/flint/rust_slinger_spawn_egg"
+    },
+    "ff_rust_warden_spawn_egg": {
+      "textures": "textures/items/flint/rust_warden_spawn_egg"
+    },
+    "ff_rustwalker_spawn_egg": {
+      "textures": "textures/items/flint/rustwalker_spawn_egg"
+    },
+    "ff_rusty_gear": {
+      "textures": "textures/items/flint/rusty_gear"
+    },
+    "ff_rye": {
+      "textures": "textures/items/flint/rye"
+    },
+    "ff_rye_seeds": {
+      "textures": "textures/items/flint/rye_seeds"
+    },
+    "ff_scraped_hide": {
+      "textures": "textures/items/flint/scraped_hide"
+    },
+    "ff_shingle": {
+      "textures": "textures/items/flint/shingle"
+    },
+    "ff_silver_nugget": {
+      "textures": "textures/items/flint/silver_nugget"
+    },
+    "ff_silver_plate": {
+      "textures": "textures/items/flint/silver_plate"
+    },
+    "ff_sling": {
+      "textures": "textures/items/flint/sling"
+    },
+    "ff_soaked_hide": {
+      "textures": "textures/items/flint/soaked_hide"
+    },
+    "ff_soybean": {
+      "textures": "textures/items/flint/soybean"
+    },
+    "ff_soybean_seeds": {
+      "textures": "textures/items/flint/soybean_seeds"
+    },
+    "ff_spelt": {
+      "textures": "textures/items/flint/spelt"
+    },
+    "ff_spelt_seeds": {
+      "textures": "textures/items/flint/spelt_seeds"
+    },
+    "ff_spirits_jug": {
+      "textures": "textures/items/flint/spirits_jug"
+    },
+    "ff_steel_arrow": {
+      "textures": "textures/items/flint/steel_arrow"
+    },
+    "ff_steel_arrowheads": {
+      "textures": "textures/items/flint/steel_arrowheads"
+    },
+    "ff_steel_axe": {
+      "textures": "textures/items/flint/steel_axe"
+    },
+    "ff_steel_axe_head": {
+      "textures": "textures/items/flint/steel_axe_head"
+    },
+    "ff_steel_blade": {
+      "textures": "textures/items/flint/steel_blade"
+    },
+    "ff_steel_blade_head": {
+      "textures": "textures/items/flint/steel_blade_head"
+    },
+    "ff_steel_boots": {
+      "textures": "textures/items/flint/steel_boots"
+    },
+    "ff_steel_chain_boots": {
+      "textures": "textures/items/flint/steel_chain_boots"
+    },
+    "ff_steel_chain_chestplate": {
+      "textures": "textures/items/flint/steel_chain_chestplate"
+    },
+    "ff_steel_chain_helmet": {
+      "textures": "textures/items/flint/steel_chain_helmet"
+    },
+    "ff_steel_chain_leggings": {
+      "textures": "textures/items/flint/steel_chain_leggings"
+    },
+    "ff_steel_chestplate": {
+      "textures": "textures/items/flint/steel_chestplate"
+    },
+    "ff_steel_chisel": {
+      "textures": "textures/items/flint/steel_chisel"
+    },
+    "ff_steel_chisel_head": {
+      "textures": "textures/items/flint/steel_chisel_head"
+    },
+    "ff_steel_hammer": {
+      "textures": "textures/items/flint/steel_hammer"
+    },
+    "ff_steel_hammer_head": {
+      "textures": "textures/items/flint/steel_hammer_head"
+    },
+    "ff_steel_helmet": {
+      "textures": "textures/items/flint/steel_helmet"
+    },
+    "ff_steel_hoe": {
+      "textures": "textures/items/flint/steel_hoe"
+    },
+    "ff_steel_hoe_head": {
+      "textures": "textures/items/flint/steel_hoe_head"
+    },
+    "ff_steel_knife": {
+      "textures": "textures/items/flint/steel_knife"
+    },
+    "ff_steel_knife_blade": {
+      "textures": "textures/items/flint/steel_knife_blade"
+    },
+    "ff_steel_leggings": {
+      "textures": "textures/items/flint/steel_leggings"
+    },
+    "ff_steel_links": {
+      "textures": "textures/items/flint/steel_links"
+    },
+    "ff_steel_pickaxe": {
+      "textures": "textures/items/flint/steel_pickaxe"
+    },
+    "ff_steel_pickaxe_head": {
+      "textures": "textures/items/flint/steel_pickaxe_head"
+    },
+    "ff_steel_plate": {
+      "textures": "textures/items/flint/steel_plate"
+    },
+    "ff_steel_prospecting_head": {
+      "textures": "textures/items/flint/steel_prospecting_head"
+    },
+    "ff_steel_prospecting_pick": {
+      "textures": "textures/items/flint/steel_prospecting_pick"
+    },
+    "ff_steel_saw": {
+      "textures": "textures/items/flint/steel_saw"
+    },
+    "ff_steel_saw_blade": {
+      "textures": "textures/items/flint/steel_saw_blade"
+    },
+    "ff_steel_scale_boots": {
+      "textures": "textures/items/flint/steel_scale_boots"
+    },
+    "ff_steel_scale_chestplate": {
+      "textures": "textures/items/flint/steel_scale_chestplate"
+    },
+    "ff_steel_scale_helmet": {
+      "textures": "textures/items/flint/steel_scale_helmet"
+    },
+    "ff_steel_scale_leggings": {
+      "textures": "textures/items/flint/steel_scale_leggings"
+    },
+    "ff_steel_scales": {
+      "textures": "textures/items/flint/steel_scales"
+    },
+    "ff_steel_scythe": {
+      "textures": "textures/items/flint/steel_scythe"
+    },
+    "ff_steel_scythe_head": {
+      "textures": "textures/items/flint/steel_scythe_head"
+    },
+    "ff_steel_shear_blade": {
+      "textures": "textures/items/flint/steel_shear_blade"
+    },
+    "ff_steel_shears": {
+      "textures": "textures/items/flint/steel_shears"
+    },
+    "ff_steel_shovel": {
+      "textures": "textures/items/flint/steel_shovel"
+    },
+    "ff_steel_shovel_head": {
+      "textures": "textures/items/flint/steel_shovel_head"
+    },
+    "ff_steel_spear_head": {
+      "textures": "textures/items/flint/steel_spear_head"
+    },
+    "ff_stone_arrowheads": {
+      "textures": "textures/items/flint/stone_arrowheads"
+    },
+    "ff_stone_axe_head": {
+      "textures": "textures/items/flint/stone_axe_head"
+    },
+    "ff_stone_hoe_head": {
+      "textures": "textures/items/flint/stone_hoe_head"
+    },
+    "ff_stone_knife": {
+      "textures": "textures/items/flint/stone_knife"
+    },
+    "ff_stone_knife_blade": {
+      "textures": "textures/items/flint/stone_knife_blade"
+    },
+    "ff_stone_shovel_head": {
+      "textures": "textures/items/flint/stone_shovel_head"
+    },
+    "ff_stone_spear_head": {
+      "textures": "textures/items/flint/stone_spear_head"
+    },
+    "ff_strong_bandage": {
+      "textures": "textures/items/flint/strong_bandage"
+    },
+    "ff_thread_cloak": {
+      "textures": "textures/items/flint/thread_cloak"
+    },
+    "ff_tin_nugget": {
+      "textures": "textures/items/flint/tin_nugget"
+    },
+    "ff_trader_spawn_egg": {
+      "textures": "textures/items/flint/trader_spawn_egg"
+    },
+    "ff_turnip": {
+      "textures": "textures/items/flint/turnip"
+    },
+    "ff_turnip_seeds": {
+      "textures": "textures/items/flint/turnip_seeds"
+    },
+    "ff_unfinished_work": {
+      "textures": "textures/items/flint/unfinished_work"
+    },
+    "ff_vegetable_pie": {
+      "textures": "textures/items/flint/vegetable_pie"
+    },
+    "ff_watchlight_spawn_egg": {
+      "textures": "textures/items/flint/watchlight_spawn_egg"
+    },
+    "ff_water_jug": {
+      "textures": "textures/items/flint/water_jug"
+    },
+    "ff_water_wheel": {
+      "textures": "textures/items/flint/water_wheel"
+    },
+    "ff_watering_can": {
+      "textures": "textures/items/flint/watering_can"
+    },
+    "ff_weavers_thread": {
+      "textures": "textures/items/flint/weavers_thread"
+    },
+    "ff_wicker_boots": {
+      "textures": "textures/items/flint/wicker_boots"
+    },
+    "ff_wicker_chestplate": {
+      "textures": "textures/items/flint/wicker_chestplate"
+    },
+    "ff_wicker_helmet": {
+      "textures": "textures/items/flint/wicker_helmet"
+    },
+    "ff_wicker_leggings": {
+      "textures": "textures/items/flint/wicker_leggings"
+    },
+    "ff_windmill_rotor": {
+      "textures": "textures/items/flint/windmill_rotor"
+    },
+    "ff_wooden_club": {
+      "textures": "textures/items/flint/wooden_club"
+    },
+    "ff_wooden_pan": {
+      "textures": "textures/items/flint/wooden_pan"
+    },
+    "ff_wooden_shield": {
+      "textures": "textures/items/flint/wooden_shield"
+    },
+    "ff_wool_boots": {
+      "textures": "textures/items/flint/wool_boots"
+    },
+    "ff_wool_chestplate": {
+      "textures": "textures/items/flint/wool_chestplate"
+    },
+    "ff_wool_helmet": {
+      "textures": "textures/items/flint/wool_helmet"
+    },
+    "ff_wool_leggings": {
+      "textures": "textures/items/flint/wool_leggings"
+    },
+    "ff_zinc_nugget": {
+      "textures": "textures/items/flint/zinc_nugget"
+    },
+    "ff_hot_copper_ingot": {
+      "textures": "textures/items/flint/hot_copper_ingot"
+    },
+    "ff_hot_bronze_ingot": {
+      "textures": "textures/items/flint/hot_bronze_ingot"
+    },
+    "ff_hot_bismuth_bronze_ingot": {
+      "textures": "textures/items/flint/hot_bismuth_bronze_ingot"
+    },
+    "ff_hot_black_bronze_ingot": {
+      "textures": "textures/items/flint/hot_black_bronze_ingot"
+    },
+    "ff_hot_iron_ingot": {
+      "textures": "textures/items/flint/hot_iron_ingot"
+    },
+    "ff_hot_steel_ingot": {
+      "textures": "textures/items/flint/hot_steel_ingot"
+    },
+    "ff_hot_silver_ingot": {
+      "textures": "textures/items/flint/hot_silver_ingot"
+    },
+    "ff_hot_gold_ingot": {
+      "textures": "textures/items/flint/hot_gold_ingot"
+    },
+    "ff_hot_brass_ingot": {
+      "textures": "textures/items/flint/hot_brass_ingot"
+    },
+    "ff_hot_electrum_ingot": {
+      "textures": "textures/items/flint/hot_electrum_ingot"
+    },
+    "ff_hot_iron_bloom": {
+      "textures": "textures/items/flint/hot_iron_bloom"
+    },
+    "ff_hot_blister_steel": {
+      "textures": "textures/items/flint/hot_blister_steel"
+    },
+    "ff_full_crucible": {
+      "textures": "textures/items/flint/full_crucible"
+    },
+    "ff_chisel_block": {
+      "textures": "textures/items/flint/chisel_block"
+    },
+    "ff_vault_map": {
+      "textures": "textures/items/flint/vault_map"
+    },
+    "ff_loom_map": {
+      "textures": "textures/items/flint/loom_map"
+    },
+    "ls_almanac": {
+      "textures": "textures/items/ls_almanac"
     }
   }
 }

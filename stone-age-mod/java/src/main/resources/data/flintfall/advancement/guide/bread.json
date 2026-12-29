@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:quern"
+		},
+		"title": "Daily Bread",
+		"description": "Put wheat in a quern and crank it with an empty hand. 3 flour makes dough, which bakes on the firepit.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:flour"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/meal"
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"W W",
+		"HHH",
+		"HHH"
+	],
+	"key": {
+		"H": "minecraft:leather",
+		"W": "#minecraft:wool"
+	},
+	"result": {
+		"id": "flintfall:fur_chestplate",
+		"count": 1
+	}
+}

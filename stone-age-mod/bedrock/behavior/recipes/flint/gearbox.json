@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:gearbox"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "PAP",
+      "AGA",
+      "PAP"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "A": {
+        "item": "flintfall:wooden_axle"
+      },
+      "G": {
+        "tag": "flintfall:gears"
+      }
+    },
+    "result": {
+      "item": "flintfall:gearbox",
+      "count": 1
+    }
+  }
+}

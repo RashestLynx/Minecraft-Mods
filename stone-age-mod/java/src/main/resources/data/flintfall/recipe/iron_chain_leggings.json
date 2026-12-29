@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		"I I",
+		"I I"
+	],
+	"key": {
+		"I": "flintfall:iron_links"
+	},
+	"result": {
+		"id": "flintfall:iron_chain_leggings",
+		"count": 1
+	}
+}

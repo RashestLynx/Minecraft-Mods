@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:season_dial"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:weavers_thread"
+      }
+    ],
+    "pattern": [
+      " T ",
+      "BEB",
+      "BBB"
+    ],
+    "key": {
+      "T": {
+        "item": "flintfall:weavers_thread"
+      },
+      "B": {
+        "item": "flintfall:brass_plate"
+      },
+      "E": {
+        "item": "flintfall:ember_seed"
+      }
+    },
+    "result": {
+      "item": "flintfall:season_dial",
+      "count": 1
+    }
+  }
+}

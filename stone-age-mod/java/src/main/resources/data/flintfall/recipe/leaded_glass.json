@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" P ",
+		"PGP",
+		" P "
+	],
+	"key": {
+		"P": "flintfall:glass_gob",
+		"G": "#flintfall:plates"
+	},
+	"result": {
+		"id": "flintfall:leaded_glass",
+		"count": 4
+	}
+}

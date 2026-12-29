@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		" I ",
+		"III"
+	],
+	"key": {
+		"I": "living_seasons:bronze_ingot"
+	},
+	"result": {
+		"id": "flintfall:bronze_anvil",
+		"count": 1
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"living_seasons:raw_silver",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "flintfall:silver_nugget",
+		"count": 6
+	}
+}

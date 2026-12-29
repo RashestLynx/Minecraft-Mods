@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" PP",
+		"PJP",
+		"PPP"
+	],
+	"key": {
+		"P": "flintfall:copper_plate",
+		"J": "flintfall:jug"
+	},
+	"result": {
+		"id": "flintfall:copper_still",
+		"count": 1
+	}
+}

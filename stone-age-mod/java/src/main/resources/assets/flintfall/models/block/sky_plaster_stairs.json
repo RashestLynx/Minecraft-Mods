@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/stairs",
+	"textures": {
+		"bottom": "flintfall:block/sky_plaster",
+		"top": "flintfall:block/sky_plaster",
+		"side": "flintfall:block/sky_plaster"
+	}
+}

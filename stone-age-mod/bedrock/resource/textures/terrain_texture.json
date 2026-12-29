@@ -876,6 +876,417 @@
     },
     "ls_rough_cord": {
       "textures": "textures/blocks/ls_rough_cord"
+    },
+    "ls_thermometer": {
+      "textures": "textures/blocks/ls_thermometer"
+    },
+    "ffb_amaranth_0": {
+      "textures": "textures/blocks/flint/amaranth_0"
+    },
+    "ffb_amaranth_1": {
+      "textures": "textures/blocks/flint/amaranth_1"
+    },
+    "ffb_amaranth_2": {
+      "textures": "textures/blocks/flint/amaranth_2"
+    },
+    "ffb_amaranth_3": {
+      "textures": "textures/blocks/flint/amaranth_3"
+    },
+    "ffb_amber_leaded_glass": {
+      "textures": "textures/blocks/flint/amber_leaded_glass"
+    },
+    "ffb_antler": {
+      "textures": "textures/blocks/flint/antler"
+    },
+    "ffb_ash": {
+      "textures": "textures/blocks/flint/ash"
+    },
+    "ffb_axe_head_mold": {
+      "textures": "textures/blocks/flint/axe_head_mold"
+    },
+    "ffb_basket": {
+      "textures": "textures/blocks/flint/basket"
+    },
+    "ffb_bismuth_ore": {
+      "textures": "textures/blocks/flint/bismuth_ore"
+    },
+    "ffb_black_metal": {
+      "textures": "textures/blocks/flint/black_metal"
+    },
+    "ffb_blade_mold": {
+      "textures": "textures/blocks/flint/blade_mold"
+    },
+    "ffb_blueberries_bush_0": {
+      "textures": "textures/blocks/flint/blueberries_bush_0"
+    },
+    "ffb_blueberries_bush_1": {
+      "textures": "textures/blocks/flint/blueberries_bush_1"
+    },
+    "ffb_blueberries_bush_2": {
+      "textures": "textures/blocks/flint/blueberries_bush_2"
+    },
+    "ffb_blueberries_bush_3": {
+      "textures": "textures/blocks/flint/blueberries_bush_3"
+    },
+    "ffb_brass_lantern": {
+      "textures": "textures/blocks/flint/brass_lantern"
+    },
+    "ffb_brass_metal": {
+      "textures": "textures/blocks/flint/brass_metal"
+    },
+    "ffb_bronze_metal": {
+      "textures": "textures/blocks/flint/bronze_metal"
+    },
+    "ffb_cabbage_0": {
+      "textures": "textures/blocks/flint/cabbage_0"
+    },
+    "ffb_cabbage_1": {
+      "textures": "textures/blocks/flint/cabbage_1"
+    },
+    "ffb_cabbage_2": {
+      "textures": "textures/blocks/flint/cabbage_2"
+    },
+    "ffb_cabbage_3": {
+      "textures": "textures/blocks/flint/cabbage_3"
+    },
+    "ffb_cheese_blue": {
+      "textures": "textures/blocks/flint/cheese_blue"
+    },
+    "ffb_cheese_ripe": {
+      "textures": "textures/blocks/flint/cheese_ripe"
+    },
+    "ffb_cheese_young": {
+      "textures": "textures/blocks/flint/cheese_young"
+    },
+    "ffb_cherry_leaves_0": {
+      "textures": "textures/blocks/flint/cherry_leaves_0"
+    },
+    "ffb_cherry_leaves_1": {
+      "textures": "textures/blocks/flint/cherry_leaves_1"
+    },
+    "ffb_cherry_leaves_2": {
+      "textures": "textures/blocks/flint/cherry_leaves_2"
+    },
+    "ffb_cherry_sapling": {
+      "textures": "textures/blocks/flint/cherry_sapling"
+    },
+    "ffb_cob": {
+      "textures": "textures/blocks/flint/cob"
+    },
+    "ffb_copper_chunk": {
+      "textures": "textures/blocks/flint/copper_chunk"
+    },
+    "ffb_copper_metal": {
+      "textures": "textures/blocks/flint/copper_metal"
+    },
+    "ffb_cranberries_bush_0": {
+      "textures": "textures/blocks/flint/cranberries_bush_0"
+    },
+    "ffb_cranberries_bush_1": {
+      "textures": "textures/blocks/flint/cranberries_bush_1"
+    },
+    "ffb_cranberries_bush_2": {
+      "textures": "textures/blocks/flint/cranberries_bush_2"
+    },
+    "ffb_cranberries_bush_3": {
+      "textures": "textures/blocks/flint/cranberries_bush_3"
+    },
+    "ffb_crate": {
+      "textures": "textures/blocks/flint/crate"
+    },
+    "ffb_drystone": {
+      "textures": "textures/blocks/flint/drystone"
+    },
+    "ffb_ember": {
+      "textures": "textures/blocks/flint/ember"
+    },
+    "ffb_engine_dark": {
+      "textures": "textures/blocks/flint/engine_dark"
+    },
+    "ffb_engine_glow": {
+      "textures": "textures/blocks/flint/engine_glow"
+    },
+    "ffb_fennel_0": {
+      "textures": "textures/blocks/flint/fennel_0"
+    },
+    "ffb_fennel_1": {
+      "textures": "textures/blocks/flint/fennel_1"
+    },
+    "ffb_fennel_2": {
+      "textures": "textures/blocks/flint/fennel_2"
+    },
+    "ffb_fennel_3": {
+      "textures": "textures/blocks/flint/fennel_3"
+    },
+    "ffb_fig_leaves_0": {
+      "textures": "textures/blocks/flint/fig_leaves_0"
+    },
+    "ffb_fig_leaves_1": {
+      "textures": "textures/blocks/flint/fig_leaves_1"
+    },
+    "ffb_fig_leaves_2": {
+      "textures": "textures/blocks/flint/fig_leaves_2"
+    },
+    "ffb_fig_sapling": {
+      "textures": "textures/blocks/flint/fig_sapling"
+    },
+    "ffb_fired_clay": {
+      "textures": "textures/blocks/flint/fired_clay"
+    },
+    "ffb_flax_0": {
+      "textures": "textures/blocks/flint/flax_0"
+    },
+    "ffb_flax_1": {
+      "textures": "textures/blocks/flint/flax_1"
+    },
+    "ffb_flax_2": {
+      "textures": "textures/blocks/flint/flax_2"
+    },
+    "ffb_flax_3": {
+      "textures": "textures/blocks/flint/flax_3"
+    },
+    "ffb_flint_face": {
+      "textures": "textures/blocks/flint/flint_face"
+    },
+    "ffb_gate_glow": {
+      "textures": "textures/blocks/flint/gate_glow"
+    },
+    "ffb_gearbox": {
+      "textures": "textures/blocks/flint/gearbox"
+    },
+    "ffb_hammer_head_mold": {
+      "textures": "textures/blocks/flint/hammer_head_mold"
+    },
+    "ffb_hoe_head_mold": {
+      "textures": "textures/blocks/flint/hoe_head_mold"
+    },
+    "ffb_ingot_mold": {
+      "textures": "textures/blocks/flint/ingot_mold"
+    },
+    "ffb_iron_metal": {
+      "textures": "textures/blocks/flint/iron_metal"
+    },
+    "ffb_leaded_glass": {
+      "textures": "textures/blocks/flint/leaded_glass"
+    },
+    "ffb_linen": {
+      "textures": "textures/blocks/flint/linen"
+    },
+    "ffb_moss_leaded_glass": {
+      "textures": "textures/blocks/flint/moss_leaded_glass"
+    },
+    "ffb_ochre_plaster": {
+      "textures": "textures/blocks/flint/ochre_plaster"
+    },
+    "ffb_onion_0": {
+      "textures": "textures/blocks/flint/onion_0"
+    },
+    "ffb_onion_1": {
+      "textures": "textures/blocks/flint/onion_1"
+    },
+    "ffb_onion_2": {
+      "textures": "textures/blocks/flint/onion_2"
+    },
+    "ffb_onion_3": {
+      "textures": "textures/blocks/flint/onion_3"
+    },
+    "ffb_pale_ice": {
+      "textures": "textures/blocks/flint/pale_ice"
+    },
+    "ffb_parsnip_0": {
+      "textures": "textures/blocks/flint/parsnip_0"
+    },
+    "ffb_parsnip_1": {
+      "textures": "textures/blocks/flint/parsnip_1"
+    },
+    "ffb_parsnip_2": {
+      "textures": "textures/blocks/flint/parsnip_2"
+    },
+    "ffb_parsnip_3": {
+      "textures": "textures/blocks/flint/parsnip_3"
+    },
+    "ffb_peach_leaves_0": {
+      "textures": "textures/blocks/flint/peach_leaves_0"
+    },
+    "ffb_peach_leaves_1": {
+      "textures": "textures/blocks/flint/peach_leaves_1"
+    },
+    "ffb_peach_leaves_2": {
+      "textures": "textures/blocks/flint/peach_leaves_2"
+    },
+    "ffb_peach_sapling": {
+      "textures": "textures/blocks/flint/peach_sapling"
+    },
+    "ffb_peanut_0": {
+      "textures": "textures/blocks/flint/peanut_0"
+    },
+    "ffb_peanut_1": {
+      "textures": "textures/blocks/flint/peanut_1"
+    },
+    "ffb_peanut_2": {
+      "textures": "textures/blocks/flint/peanut_2"
+    },
+    "ffb_peanut_3": {
+      "textures": "textures/blocks/flint/peanut_3"
+    },
+    "ffb_pear_leaves_0": {
+      "textures": "textures/blocks/flint/pear_leaves_0"
+    },
+    "ffb_pear_leaves_1": {
+      "textures": "textures/blocks/flint/pear_leaves_1"
+    },
+    "ffb_pear_leaves_2": {
+      "textures": "textures/blocks/flint/pear_leaves_2"
+    },
+    "ffb_pear_sapling": {
+      "textures": "textures/blocks/flint/pear_sapling"
+    },
+    "ffb_pickaxe_head_mold": {
+      "textures": "textures/blocks/flint/pickaxe_head_mold"
+    },
+    "ffb_plaster": {
+      "textures": "textures/blocks/flint/plaster"
+    },
+    "ffb_plum_leaves_0": {
+      "textures": "textures/blocks/flint/plum_leaves_0"
+    },
+    "ffb_plum_leaves_1": {
+      "textures": "textures/blocks/flint/plum_leaves_1"
+    },
+    "ffb_plum_leaves_2": {
+      "textures": "textures/blocks/flint/plum_leaves_2"
+    },
+    "ffb_plum_sapling": {
+      "textures": "textures/blocks/flint/plum_sapling"
+    },
+    "ffb_rammed_earth": {
+      "textures": "textures/blocks/flint/rammed_earth"
+    },
+    "ffb_rose_leaded_glass": {
+      "textures": "textures/blocks/flint/rose_leaded_glass"
+    },
+    "ffb_rye_0": {
+      "textures": "textures/blocks/flint/rye_0"
+    },
+    "ffb_rye_1": {
+      "textures": "textures/blocks/flint/rye_1"
+    },
+    "ffb_rye_2": {
+      "textures": "textures/blocks/flint/rye_2"
+    },
+    "ffb_rye_3": {
+      "textures": "textures/blocks/flint/rye_3"
+    },
+    "ffb_sack": {
+      "textures": "textures/blocks/flint/sack"
+    },
+    "ffb_sage_plaster": {
+      "textures": "textures/blocks/flint/sage_plaster"
+    },
+    "ffb_sea_leaded_glass": {
+      "textures": "textures/blocks/flint/sea_leaded_glass"
+    },
+    "ffb_shingles": {
+      "textures": "textures/blocks/flint/shingles"
+    },
+    "ffb_shovel_head_mold": {
+      "textures": "textures/blocks/flint/shovel_head_mold"
+    },
+    "ffb_sky_plaster": {
+      "textures": "textures/blocks/flint/sky_plaster"
+    },
+    "ffb_slate_tiles": {
+      "textures": "textures/blocks/flint/slate_tiles"
+    },
+    "ffb_soybean_0": {
+      "textures": "textures/blocks/flint/soybean_0"
+    },
+    "ffb_soybean_1": {
+      "textures": "textures/blocks/flint/soybean_1"
+    },
+    "ffb_soybean_2": {
+      "textures": "textures/blocks/flint/soybean_2"
+    },
+    "ffb_soybean_3": {
+      "textures": "textures/blocks/flint/soybean_3"
+    },
+    "ffb_spelt_0": {
+      "textures": "textures/blocks/flint/spelt_0"
+    },
+    "ffb_spelt_1": {
+      "textures": "textures/blocks/flint/spelt_1"
+    },
+    "ffb_spelt_2": {
+      "textures": "textures/blocks/flint/spelt_2"
+    },
+    "ffb_spelt_3": {
+      "textures": "textures/blocks/flint/spelt_3"
+    },
+    "ffb_thatch": {
+      "textures": "textures/blocks/flint/thatch"
+    },
+    "ffb_tin_chunk": {
+      "textures": "textures/blocks/flint/tin_chunk"
+    },
+    "ffb_turnip_0": {
+      "textures": "textures/blocks/flint/turnip_0"
+    },
+    "ffb_turnip_1": {
+      "textures": "textures/blocks/flint/turnip_1"
+    },
+    "ffb_turnip_2": {
+      "textures": "textures/blocks/flint/turnip_2"
+    },
+    "ffb_turnip_3": {
+      "textures": "textures/blocks/flint/turnip_3"
+    },
+    "ffb_wattle_and_daub": {
+      "textures": "textures/blocks/flint/wattle_and_daub"
+    },
+    "ffv_barrel_bottom": {
+      "textures": "textures/blocks/barrel_bottom"
+    },
+    "ffv_barrel_side": {
+      "textures": "textures/blocks/barrel_side"
+    },
+    "ffv_bricks": {
+      "textures": "textures/blocks/brick"
+    },
+    "ffv_coal_block": {
+      "textures": "textures/blocks/coal_block"
+    },
+    "ffv_cobblestone": {
+      "textures": "textures/blocks/cobblestone"
+    },
+    "ffv_dark_oak_planks": {
+      "textures": "textures/blocks/planks_big_oak"
+    },
+    "ffv_glass": {
+      "textures": "textures/blocks/glass"
+    },
+    "ffv_hay_block_top": {
+      "textures": "textures/blocks/hay_block_top"
+    },
+    "ffv_moss_block": {
+      "textures": "textures/blocks/moss_block"
+    },
+    "ffv_oak_log": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "ffv_orange_wool": {
+      "textures": "textures/blocks/wool_colored_orange"
+    },
+    "ffv_spruce_planks": {
+      "textures": "textures/blocks/planks_spruce"
+    },
+    "ffv_stone": {
+      "textures": "textures/blocks/stone"
+    },
+    "ffv_stripped_oak_log": {
+      "textures": "textures/blocks/stripped_oak_log"
+    },
+    "ffv_white_wool": {
+      "textures": "textures/blocks/wool_colored_white"
     }
   }
 }

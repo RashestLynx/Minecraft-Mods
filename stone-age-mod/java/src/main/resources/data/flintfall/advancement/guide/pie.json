@@ -1,0 +1,27 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_furniture:berry_pie"
+		},
+		"title": "Warm Crust",
+		"description": "1 dough and 3 fillings make a pie. Bake it on the firepit.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_furniture:berry_pie",
+							"living_furniture:meat_pie",
+							"flintfall:vegetable_pie"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/farm"
+}

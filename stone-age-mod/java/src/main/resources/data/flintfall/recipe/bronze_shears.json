@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bronze_shear_blade",
+		"flintfall:bronze_shear_blade"
+	],
+	"result": {
+		"id": "flintfall:bronze_shears",
+		"count": 1
+	}
+}

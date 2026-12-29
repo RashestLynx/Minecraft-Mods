@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"GFG",
+		"G G",
+		"G G"
+	],
+	"key": {
+		"G": "living_seasons:plant_fiber",
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wicker_leggings",
+		"count": 1
+	}
+}

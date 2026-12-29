@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "flintfall:block/sky_plaster_slab"
+		},
+		"type=top": {
+			"model": "flintfall:block/sky_plaster_slab_top"
+		},
+		"type=double": {
+			"model": "flintfall:block/sky_plaster"
+		}
+	}
+}

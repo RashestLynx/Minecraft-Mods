@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:copper_plate",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_copper_plate",
+      "minecraft:display_name": {
+        "value": "item.flintfall:copper_plate"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "flintfall:gears",
+          "flintfall:plates"
+        ]
+      }
+    }
+  }
+}

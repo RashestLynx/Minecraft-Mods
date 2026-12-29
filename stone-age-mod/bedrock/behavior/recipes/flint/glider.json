@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:glider"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen_sail"
+      }
+    ],
+    "pattern": [
+      "LFL",
+      "LFL",
+      "R R"
+    ],
+    "key": {
+      "L": {
+        "item": "flintfall:linen_sail"
+      },
+      "F": {
+        "item": "flintfall:firewood"
+      },
+      "R": {
+        "item": "flintfall:rope"
+      }
+    },
+    "result": {
+      "item": "flintfall:glider",
+      "count": 1
+    }
+  }
+}

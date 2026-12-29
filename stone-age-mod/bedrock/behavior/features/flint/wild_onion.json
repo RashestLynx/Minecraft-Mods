@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "flintfall:wild_onion"
+    },
+    "places_feature": "flintfall:wild_onion_one",
+    "iterations": 8,
+    "x": {
+      "distribution": "triangle",
+      "extent": [
+        -4,
+        4
+      ]
+    },
+    "y": "q.heightmap(v.worldx, v.worldz) - v.worldy",
+    "z": {
+      "distribution": "triangle",
+      "extent": [
+        -4,
+        4
+      ]
+    },
+    "coordinate_eval_order": "xzy"
+  }
+}

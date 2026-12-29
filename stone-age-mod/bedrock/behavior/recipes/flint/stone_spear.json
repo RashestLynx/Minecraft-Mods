@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:stone_spear"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:stone_spear_head"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:stone_spear_head"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "minecraft:stone_spear",
+      "count": 1
+    }
+  }
+}

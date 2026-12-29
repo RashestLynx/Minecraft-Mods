@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:campfire_cooking",
+	"category": "food",
+	"ingredient": "flintfall:raw_vegetable_pie",
+	"result": {
+		"id": "flintfall:vegetable_pie"
+	},
+	"experience": 0.3,
+	"cookingtime": 500
+}

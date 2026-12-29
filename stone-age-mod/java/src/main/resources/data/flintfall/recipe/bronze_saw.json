@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bronze_saw_blade",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:bronze_saw",
+		"count": 1
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:windmill_rotor"
+		},
+		"title": "Put the Wind to Work",
+		"description": "Place a rotor outdoors with 4 linen sails, and run axles and gearboxes to a quern or helve hammer.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:windmill_rotor"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/linen"
+}

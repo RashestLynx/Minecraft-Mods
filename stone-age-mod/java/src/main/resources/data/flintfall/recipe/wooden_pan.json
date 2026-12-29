@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:logs",
+		"#flintfall:cutters"
+	],
+	"result": {
+		"id": "flintfall:wooden_pan",
+		"count": 1
+	}
+}

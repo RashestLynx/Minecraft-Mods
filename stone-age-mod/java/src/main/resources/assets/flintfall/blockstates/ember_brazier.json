@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"lit=true,seed=true": {
+			"model": "flintfall:block/ember_brazier_2"
+		},
+		"lit=true,seed=false": {
+			"model": "flintfall:block/ember_brazier_2"
+		},
+		"lit=false,seed=true": {
+			"model": "flintfall:block/ember_brazier_1"
+		},
+		"lit=false,seed=false": {
+			"model": "flintfall:block/ember_brazier_0"
+		}
+	}
+}

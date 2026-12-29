@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:iron_knife_blade",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:iron_knife",
+		"count": 1
+	}
+}

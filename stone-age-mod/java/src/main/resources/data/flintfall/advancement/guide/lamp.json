@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:brass_chandelier"
+		},
+		"title": "Let There Be Light",
+		"description": "Hang a chandelier.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:brass_chandelier",
+							"flintfall:antler_chandelier"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/glass"
+}

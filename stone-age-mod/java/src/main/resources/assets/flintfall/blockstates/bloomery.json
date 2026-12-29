@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "flintfall:block/bloomery"
+		},
+		"lit=true": {
+			"model": "flintfall:block/bloomery_lit"
+		}
+	}
+}

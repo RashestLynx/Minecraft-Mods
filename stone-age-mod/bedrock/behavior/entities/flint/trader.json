@@ -1,0 +1,199 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "flintfall:trader",
+      "spawn_category": "creature",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "flintfall:farmer": {
+        "minecraft:variant": {
+          "value": 0
+        },
+        "minecraft:trade_table": {
+          "display_name": "entity.flintfall:trader.farmer",
+          "table": "trading/flint_farmer.json",
+          "convert_trades_economy": true,
+          "persist_trades": true
+        }
+      },
+      "flintfall:smith": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:trade_table": {
+          "display_name": "entity.flintfall:trader.smith",
+          "table": "trading/flint_smith.json",
+          "convert_trades_economy": true,
+          "persist_trades": true
+        }
+      },
+      "flintfall:tailor": {
+        "minecraft:variant": {
+          "value": 2
+        },
+        "minecraft:trade_table": {
+          "display_name": "entity.flintfall:trader.tailor",
+          "table": "trading/flint_tailor.json",
+          "convert_trades_economy": true,
+          "persist_trades": true
+        }
+      },
+      "flintfall:treasure": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:trade_table": {
+          "display_name": "entity.flintfall:trader.treasure",
+          "table": "trading/flint_treasure.json",
+          "convert_trades_economy": true,
+          "persist_trades": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ff_trader",
+          "mob",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:movement": {
+        "value": 0.45
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:follow_range": {
+        "value": 40,
+        "max": 48
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true,
+        "avoid_water": true
+      },
+      "minecraft:can_climb": {},
+      "minecraft:persistent": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.trade_with_player": {
+        "priority": 1
+      },
+      "minecraft:behavior.look_at_trading_player": {
+        "priority": 2
+      },
+      "minecraft:behavior.panic": {
+        "priority": 3,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 8,
+        "speed_multiplier": 0.4
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 9,
+        "look_distance": 6
+      },
+      "minecraft:home": {
+        "restriction_radius": 6,
+        "restriction_type": "random_movement"
+      },
+      "minecraft:behavior.move_towards_home_restriction": {
+        "priority": 4,
+        "speed_multiplier": 0.5
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "flintfall:farmer"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "flintfall:smith"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "flintfall:tailor"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "flintfall:treasure"
+              ]
+            }
+          }
+        ]
+      },
+      "flintfall:farmer": {
+        "add": {
+          "component_groups": [
+            "flintfall:farmer"
+          ]
+        }
+      },
+      "flintfall:smith": {
+        "add": {
+          "component_groups": [
+            "flintfall:smith"
+          ]
+        }
+      },
+      "flintfall:tailor": {
+        "add": {
+          "component_groups": [
+            "flintfall:tailor"
+          ]
+        }
+      },
+      "flintfall:treasure": {
+        "add": {
+          "component_groups": [
+            "flintfall:treasure"
+          ]
+        }
+      }
+    }
+  }
+}

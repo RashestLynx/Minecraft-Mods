@@ -7,10 +7,12 @@ import * as W from "./world.js";
 import { BlockVolume } from "@minecraft/server";
 import { players, awake } from "./engine.js";
 import * as Survive from "./survive.js";
+import * as Crops from "./crops.js";
 
 /**
- * Nothing grows in winter. Bedrock cannot be told to stop growing things, so the fields around each player are looked
- * over every few seconds, and whatever grew is set back to where it was.
+ * Nothing grows in winter, and out of its own months a crop grows slowly. Bedrock cannot be told to stop growing things, so
+ * the fields around each player are looked over every few seconds, and whatever grew is set back to where it was: always in
+ * winter, three times out of four out of season.
  */
 const FIELDS = ["wheat", "carrots", "potatoes", "beetroot", "torchflower_crop", "melon_stem", "pumpkin_stem", "sweet_berry_bush"].map((n) => "minecraft:" + n);
 const SEEDS = new Set(["wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod", "carrot", "potato"].map((n) => "minecraft:" + n));
@@ -41,11 +43,13 @@ export function tickWinter() {
   }
   const side = AROUND * 2 + 1, n = turn++ % (side * side * here.length);
   const p = here[Math.floor(n / (side * side))], y = Math.floor(p.location.y);
-  if (!config.noWinterFarming || !now.clock.dormant(y + TALL)) {
+  const winter = config.noWinterFarming && now.clock.dormant(y + TALL);
+  if (!winter && !config.cropSeasons) {
     if (grown.size) grown.clear();
     empty.clear();
     return;
   }
+  if (winter) wintry = true;
   const i = n % (side * side), cx = (Math.floor(p.location.x) >> 4) + (i % side) - AROUND, cz = (Math.floor(p.location.z) >> 4) + Math.floor(i / side) - AROUND;
   const id = `${cx},${cz},${y >> 4}`;
   if (!awake.has(`${cx},${cz}`) || empty.get(id) > system.currentTick) return;
@@ -53,6 +57,17 @@ export function tickWinter() {
     if (empty.size > 5000) empty.clear();
     empty.set(id, system.currentTick + REST);
   }
+}
+
+/** Something was put down there: do not wait to look at it. */
+export function lookAgain(x, z) {
+  const near = `${x >> 4},${z >> 4},`;
+  for (const id of empty.keys()) if (id.startsWith(near)) empty.delete(id);
+}
+
+/** Bone meal works all the same, for whoever is ready to spend it. */
+export function fed({ x, y, z }) {
+  grown.delete(`${x},${y},${z}`);
 }
 
 /** Holds back the crops in one chunk. How many there are. */
@@ -68,11 +83,12 @@ export function hold(x0, y, z0) {
     const { x, z } = at, b = W.dim.getBlock(at);
     if (!b) continue;
     const key = `${x},${at.y},${z}`, is = b.permutation, was = grown.get(key);
-    if (!dormant(x, at.y, z)) {
+    const frozen = dormant(x, at.y, z);
+    if (!frozen && !Crops.slow(is.type.id, x, at.y, z)) {
       grown.delete(key);
       continue;
     }
-    if (Survive.harsh() && is.type.id === BUSH && is.getState("growth") > 1) {
+    if (frozen && Survive.harsh() && is.type.id === BUSH && is.getState("growth") > 1) {
       const bare = is.withState("growth", 1);
       W.put(x, at.y, z, bare);
       grown.set(key, bare);
@@ -85,6 +101,10 @@ export function hold(x0, y, z0) {
     }
     const lean = LEAN[is.getState("facing_direction")], fruited = lean && !LEAN[was.getState("facing_direction")];
     if (is.getState("growth") === was.getState("growth") && !fruited) continue;
+    if (!frozen && Math.random() < 1 / Crops.SLOW) {
+      grown.set(key, is);
+      continue;
+    }
     if (fruited && /^minecraft:(melon_block|pumpkin)$/.test(W.typeAt(x + lean[0], at.y, z + lean[1]))) W.clear(x + lean[0], at.y, z + lean[1]);
     W.put(x, at.y, z, was);
   }

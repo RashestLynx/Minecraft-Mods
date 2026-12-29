@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:wicker_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "pattern": [
+      "G G",
+      "GFG",
+      "GFG"
+    ],
+    "key": {
+      "G": {
+        "item": "ls:plant_fiber"
+      },
+      "F": {
+        "item": "flintfall:firewood"
+      }
+    },
+    "result": {
+      "item": "flintfall:wicker_chestplate",
+      "count": 1
+    }
+  }
+}

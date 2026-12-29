@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:warped_stems",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:warped_planks",
+		"count": 6
+	}
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:copper_still"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_plate"
+      }
+    ],
+    "pattern": [
+      " PP",
+      "PJP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "flintfall:copper_plate"
+      },
+      "J": {
+        "item": "flintfall:jug"
+      }
+    },
+    "result": {
+      "item": "flintfall:copper_still",
+      "count": 1
+    }
+  }
+}

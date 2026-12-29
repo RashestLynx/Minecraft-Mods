@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/bow",
+	"textures": {
+		"layer0": "flintfall:item/recurve_bow_pulling_1"
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:drying_rack"
+		},
+		"title": "Hung Out to Dry",
+		"description": "Meat and fruit dry on a rack and never spoil.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:dried_meat",
+							"flintfall:dried_fruit"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/farm"
+}

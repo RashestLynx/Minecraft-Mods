@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:wooden_shield"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "PFP",
+      "PPP",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "F": {
+        "item": "flintfall:firewood"
+      }
+    },
+    "result": {
+      "item": "flintfall:wooden_shield",
+      "count": 1
+    }
+  }
+}

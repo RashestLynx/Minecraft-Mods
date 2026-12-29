@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:bronze_links_1"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bronze_plate"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "flintfall:bronze_plate"
+      },
+      "B": {
+        "item": "flintfall:bronze_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:bronze_links",
+        "count": 4
+      },
+      {
+        "item": "flintfall:bronze_hammer"
+      }
+    ]
+  }
+}

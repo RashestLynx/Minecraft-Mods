@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:bucket_from_copper"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_plate"
+      }
+    ],
+    "pattern": [
+      "P P",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "item": "flintfall:copper_plate"
+      }
+    },
+    "result": {
+      "item": "minecraft:bucket",
+      "count": 1
+    }
+  }
+}

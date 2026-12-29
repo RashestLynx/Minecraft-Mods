@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:clay_oven"
+		},
+		"title": "Fresh From the Oven",
+		"description": "A clay oven bakes four things at once.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:clay_oven"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/pie"
+}

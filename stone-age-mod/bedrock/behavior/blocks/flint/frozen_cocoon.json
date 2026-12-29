@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:frozen_cocoon",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:frozen_cocoon.name",
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.frozen_cocoon",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_pale_ice",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_pale_ice",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 5,
+      "minecraft:loot": "loot_tables/flint/nothing.json"
+    }
+  }
+}

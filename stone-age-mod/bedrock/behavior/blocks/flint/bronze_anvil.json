@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:bronze_anvil",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:bronze_anvil.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 4.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.9
+          }
+        ]
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.bronze_anvil",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_bronze_metal",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_bronze_metal",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          10,
+          16
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          10,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

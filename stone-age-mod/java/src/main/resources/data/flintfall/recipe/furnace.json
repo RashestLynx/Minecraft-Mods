@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CCC",
+		"CIC",
+		"CCC"
+	],
+	"key": {
+		"C": "#minecraft:stone_crafting_materials",
+		"I": "#flintfall:cast_ingots"
+	},
+	"result": {
+		"id": "minecraft:furnace",
+		"count": 1
+	}
+}

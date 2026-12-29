@@ -1,0 +1,79 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:storm_ward",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:storm_ward.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2.0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.6
+          }
+        ]
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.storm_ward",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_copper_metal",
+          "render_method": "opaque"
+        },
+        "c": {
+          "texture": "ffb_copper_metal",
+          "render_method": "opaque"
+        },
+        "g": {
+          "texture": "ffb_engine_glow",
+          "render_method": "opaque"
+        },
+        "k": {
+          "texture": "ffb_black_metal",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_brass_metal",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          14,
+          10
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          14,
+          10
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 9
+    }
+  }
+}

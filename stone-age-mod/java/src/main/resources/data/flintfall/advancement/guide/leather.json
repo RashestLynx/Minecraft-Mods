@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:leather"
+		},
+		"title": "Tanner",
+		"description": "Soak a hide in lime water, scrape it with flint, then tan it in tannin.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:leather"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/barrel"
+}

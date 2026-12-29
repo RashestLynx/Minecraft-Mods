@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:reed_basket"
+		},
+		"title": "Somewhere to Put It",
+		"description": "Weave a basket from 5 plant fiber.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:reed_basket"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/knife"
+}

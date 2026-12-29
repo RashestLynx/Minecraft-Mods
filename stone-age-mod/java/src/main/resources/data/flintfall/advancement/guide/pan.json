@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:wooden_pan"
+		},
+		"title": "Gold Fever",
+		"description": "Craft a log with flint to make a pan. Fill it from sand or gravel, then stand in water and hold right-click.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:wooden_pan"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/root"
+}

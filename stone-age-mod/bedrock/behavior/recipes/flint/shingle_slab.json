@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:shingle_slab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:shingles"
+      }
+    ],
+    "pattern": [
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:shingles"
+      }
+    },
+    "result": {
+      "item": "flintfall:shingle_slab",
+      "count": 6
+    }
+  }
+}

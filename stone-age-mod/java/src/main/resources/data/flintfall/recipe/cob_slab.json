@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:cob"
+	},
+	"result": {
+		"id": "flintfall:cob_slab",
+		"count": 6
+	}
+}

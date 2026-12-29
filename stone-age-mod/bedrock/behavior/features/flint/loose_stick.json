@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "flintfall:loose_stick"
+    },
+    "places_feature": "flintfall:loose_stick_one",
+    "iterations": 6,
+    "x": {
+      "distribution": "triangle",
+      "extent": [
+        -6,
+        6
+      ]
+    },
+    "y": "q.heightmap(v.worldx, v.worldz) - v.worldy",
+    "z": {
+      "distribution": "triangle",
+      "extent": [
+        -6,
+        6
+      ]
+    },
+    "coordinate_eval_order": "xzy"
+  }
+}

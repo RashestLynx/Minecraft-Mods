@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:copper_plate",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "flintfall:copper_links",
+		"count": 4
+	}
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:firewood_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:logs"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "tag": "minecraft:logs"
+      },
+      "B": {
+        "item": "ls:bronze_axe"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:firewood",
+        "count": 4
+      },
+      {
+        "item": "ls:bronze_axe"
+      }
+    ]
+  }
+}

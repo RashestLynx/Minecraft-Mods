@@ -9,11 +9,16 @@ package dev.livingseasons.core;
  *
  * flurry: it is snowing although it does not freeze, a snow shower in early spring or late fall.
  * rime: how white the grass is after a frosty night, 0 to 1.
+ * hail: it is hailing where it rains. heatWave: a few days hotter than the rest. sandstorm: the deserts are full of flying sand.
  */
-public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime) {
+public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm) {
 	/** Is the ground frozen at this height? The edge is a clean line that comes down from the peaks in winter and goes back up in spring, all gone by a tenth of it. */
 	public boolean frosty(double y) {
 		return year < 1 ? year < 0.02 + 0.06 * Math.clamp((y - 66) / 110.0, 0, 1) : localYear(y) >= 2.9;
+	}
+
+	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime) {
+		this(year, yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, false, false, false);
 	}
 
 	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard) {
@@ -173,6 +178,11 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 		return yr > 1 && yr < 2.2 ? Math.max(0.4 * ramp(yr, 1.34, 1.42), ramp(yr, 1.6, 1.75)) * (1 - ramp(yr, 2, 2.2)) : 0;
 	}
 
+	/** How hot the sun is on people: 0 for most of the year, 1 in August, 2 in a heat wave. */
+	public int heat() {
+		return heatWave ? 2 : month() == 5 ? 1 : 0;
+	}
+
 	public boolean evaporating() {
 		double yr = wrap(year);
 		return yr >= 1.0 && yr < 2.3;
@@ -184,7 +194,7 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	}
 
 	public SeasonClock advance(double ticks) {
-		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime);
+		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm);
 	}
 
 	/** Cheap deterministic noise, used so colours and drops look patchy rather than uniform. */

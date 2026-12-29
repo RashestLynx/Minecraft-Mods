@@ -26,6 +26,12 @@ keeps(20, "apple carrot potato beetroot");
 keeps(40, "cookie");
 // Longer than any winter.
 keeps(120, "ls:dried_meat");
+// What came with Flintfall. Pickled, cured and fermented things keep for good.
+const ours = (days, names) => keeps(days, names.split(" ").map((n) => `flintfall:${n}`).join(" "));
+ours(5, "meal blueberries cranberries");
+ours(8, "milk_jug apple_juice_jug berry_juice_jug vegetable_pie pear cherry plum peach fig");
+ours(20, "onion cabbage turnip parsnip fennel");
+ours(120, "dried_fruit");
 
 /** The chance that a bite of spoiled food makes you ill. */
 const POISONED = 0.5;

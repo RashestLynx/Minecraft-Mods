@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:gearbox",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:gearbox.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.2
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.8,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_axe')"
+            },
+            "destroy_speed": 0.36
+          }
+        ]
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "flintfall:thing": {},
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_gearbox",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

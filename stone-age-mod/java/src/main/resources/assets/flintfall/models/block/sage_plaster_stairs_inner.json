@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "flintfall:block/sage_plaster",
+		"top": "flintfall:block/sage_plaster",
+		"side": "flintfall:block/sage_plaster"
+	}
+}

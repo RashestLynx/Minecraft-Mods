@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"fruiting=0": {
+			"model": "flintfall:block/plum_leaves_0"
+		},
+		"fruiting=1": {
+			"model": "flintfall:block/plum_leaves_1"
+		},
+		"fruiting=2": {
+			"model": "flintfall:block/plum_leaves_2"
+		}
+	}
+}

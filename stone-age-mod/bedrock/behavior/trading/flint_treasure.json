@@ -1,0 +1,134 @@
+{
+  "tiers": [
+    {
+      "trades": [
+        {
+          "wants": [
+            {
+              "item": "ls:electrum_ingot",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 7
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:spirits_jug",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 4
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:blue_cheese",
+              "quantity": 3
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 3
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 8
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:bronze_chisel",
+              "quantity": 1
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 4
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:brass_lantern",
+              "quantity": 2
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 14
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:chrono_gear",
+              "quantity": 1
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 12
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:vault_map"
+            }
+          ],
+          "max_uses": 3,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 18
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:loom_map"
+            }
+          ],
+          "max_uses": 3,
+          "reward_exp": false
+        }
+      ]
+    }
+  ]
+}

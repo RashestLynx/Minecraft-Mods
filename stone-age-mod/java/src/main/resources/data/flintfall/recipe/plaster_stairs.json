@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"S  ",
+		"SS ",
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:plaster"
+	},
+	"result": {
+		"id": "flintfall:plaster_stairs",
+		"count": 4
+	}
+}

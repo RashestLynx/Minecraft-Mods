@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:ink_sac",
+    "minecraft:wheat_seeds"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:almanac"
+  }
+}

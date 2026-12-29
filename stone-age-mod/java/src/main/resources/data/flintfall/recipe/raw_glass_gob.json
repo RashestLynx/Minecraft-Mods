@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:sand",
+		"minecraft:sand",
+		"flintfall:potash"
+	],
+	"result": {
+		"id": "flintfall:raw_glass_gob",
+		"count": 2
+	}
+}

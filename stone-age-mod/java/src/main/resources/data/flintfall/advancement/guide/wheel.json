@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:water_wheel"
+		},
+		"title": "Down by the River",
+		"description": "A water wheel turns when flowing water touches its rim.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:water_wheel"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/mill"
+}

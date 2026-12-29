@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:wattle_and_daub"
+	},
+	"result": {
+		"id": "flintfall:wattle_and_daub_slab",
+		"count": 6
+	}
+}

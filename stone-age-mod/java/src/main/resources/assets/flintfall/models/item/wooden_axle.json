@@ -1,0 +1,73 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"t": "minecraft:block/stripped_oak_log",
+		"d": "minecraft:block/spruce_planks"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				5,
+				7,
+				5
+			],
+			"to": [
+				11,
+				9,
+				11
+			],
+			"faces": {
+				"up": {
+					"texture": "#d"
+				},
+				"down": {
+					"texture": "#d"
+				},
+				"north": {
+					"texture": "#d"
+				},
+				"south": {
+					"texture": "#d"
+				},
+				"east": {
+					"texture": "#d"
+				},
+				"west": {
+					"texture": "#d"
+				}
+			}
+		}
+	]
+}

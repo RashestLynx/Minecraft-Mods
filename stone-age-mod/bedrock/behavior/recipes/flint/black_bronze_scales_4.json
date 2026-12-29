@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:black_bronze_scales_4"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:black_bronze_plate"
+      }
+    ],
+    "pattern": [
+      "BB",
+      "C "
+    ],
+    "key": {
+      "B": {
+        "item": "flintfall:black_bronze_plate"
+      },
+      "C": {
+        "item": "flintfall:iron_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:black_bronze_scales",
+        "count": 6
+      },
+      {
+        "item": "flintfall:iron_hammer"
+      }
+    ]
+  }
+}

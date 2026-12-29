@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" T ",
+		"BEB",
+		"BBB"
+	],
+	"key": {
+		"T": "flintfall:weavers_thread",
+		"B": "flintfall:brass_plate",
+		"E": "flintfall:ember_seed"
+	},
+	"result": {
+		"id": "flintfall:season_dial",
+		"count": 1
+	}
+}

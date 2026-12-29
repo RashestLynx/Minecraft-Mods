@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:skep"
+		},
+		"title": "Beekeeper",
+		"description": "Put a skep near a bee nest and flowers. Cut the comb with a knife once it is full.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:honeycomb"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/flax"
+}

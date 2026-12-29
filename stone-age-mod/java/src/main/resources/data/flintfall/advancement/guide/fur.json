@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:fur_chestplate"
+		},
+		"title": "Winter Coat",
+		"description": "Furs are the warmest clothes there are.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:fur_chestplate"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/leather"
+}

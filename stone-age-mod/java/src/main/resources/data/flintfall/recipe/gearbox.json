@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PAP",
+		"AGA",
+		"PAP"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"A": "flintfall:wooden_axle",
+		"G": "#flintfall:gears"
+	},
+	"result": {
+		"id": "flintfall:gearbox",
+		"count": 1
+	}
+}

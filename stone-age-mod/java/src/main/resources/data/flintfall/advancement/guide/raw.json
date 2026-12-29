@@ -1,0 +1,42 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:raw_crucible"
+		},
+		"title": "Into the Pit",
+		"description": "Dig a hole 1 block deep and place unfired clay in it. Add 4 plant fiber, 4 sticks, 2 logs, and light it.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:raw_bowl",
+							"flintfall:raw_cooking_pot",
+							"living_seasons:raw_crucible",
+							"flintfall:raw_storage_vessel",
+							"flintfall:raw_flower_pot",
+							"flintfall:raw_brick",
+							"flintfall:raw_jug",
+							"flintfall:raw_crock",
+							"flintfall:raw_watering_can",
+							"flintfall:raw_shingle",
+							"flintfall:raw_oil_lamp",
+							"flintfall:raw_axe_head_mold",
+							"flintfall:raw_pickaxe_head_mold",
+							"flintfall:raw_shovel_head_mold",
+							"flintfall:raw_hoe_head_mold",
+							"flintfall:raw_hammer_head_mold",
+							"flintfall:raw_blade_mold",
+							"flintfall:raw_ingot_mold"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/clay"
+}

@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "flintfall:block/sage_plaster_slab"
+		},
+		"type=top": {
+			"model": "flintfall:block/sage_plaster_slab_top"
+		},
+		"type=double": {
+			"model": "flintfall:block/sage_plaster"
+		}
+	}
+}

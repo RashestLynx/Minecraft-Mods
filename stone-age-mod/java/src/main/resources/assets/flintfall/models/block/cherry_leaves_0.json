@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/leaves",
+	"textures": {
+		"all": "flintfall:block/cherry_leaves_0"
+	}
+}

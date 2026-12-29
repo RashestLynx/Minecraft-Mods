@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "living_seasons:almanac"
+    },
+    "title": {
+      "translate": "living_seasons.goal.root"
+    },
+    "description": {
+      "translate": "living_seasons.goal.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:gui/advancements/backgrounds/husbandry",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

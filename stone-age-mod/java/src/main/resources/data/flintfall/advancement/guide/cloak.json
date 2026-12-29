@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:thread_cloak"
+		},
+		"title": "Never Cold Again",
+		"description": "Wear the thread.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:thread_cloak"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/weaver"
+}

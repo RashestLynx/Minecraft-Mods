@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/outer_stairs",
+	"textures": {
+		"bottom": "flintfall:block/wattle_and_daub",
+		"top": "flintfall:block/wattle_and_daub",
+		"side": "flintfall:block/wattle_and_daub"
+	}
+}

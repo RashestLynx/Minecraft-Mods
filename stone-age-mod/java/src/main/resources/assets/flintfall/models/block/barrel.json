@@ -1,0 +1,170 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"t": "minecraft:block/barrel_side",
+		"b": "minecraft:block/barrel_bottom",
+		"particle": "minecraft:block/barrel_side"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				0,
+				2
+			],
+			"to": [
+				14,
+				1,
+				14
+			],
+			"faces": {
+				"up": {
+					"texture": "#b"
+				},
+				"down": {
+					"texture": "#b"
+				},
+				"north": {
+					"texture": "#b"
+				},
+				"south": {
+					"texture": "#b"
+				},
+				"east": {
+					"texture": "#b"
+				},
+				"west": {
+					"texture": "#b"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				16,
+				3
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				0,
+				13
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				3,
+				16,
+				13
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				13,
+				0,
+				3
+			],
+			"to": [
+				15,
+				16,
+				13
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		}
+	]
+}

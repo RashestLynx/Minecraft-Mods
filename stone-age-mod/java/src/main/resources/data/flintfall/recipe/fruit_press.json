@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"FPF",
+		"F F",
+		"PPP"
+	],
+	"key": {
+		"F": "flintfall:firewood",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "flintfall:fruit_press",
+		"count": 1
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SLS",
+		"L L",
+		"LLL"
+	],
+	"key": {
+		"L": "flintfall:linen",
+		"S": "minecraft:string"
+	},
+	"result": {
+		"id": "flintfall:linen_sack",
+		"count": 1
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PPP",
+		"LAL",
+		"PPP"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"L": "minecraft:leather",
+		"A": "flintfall:wooden_axle"
+	},
+	"result": {
+		"id": "flintfall:bellows",
+		"count": 1
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:copper_chisel"
+		},
+		"title": "Sculptor",
+		"description": "Right-click a block with a chisel to carve it. Sneak to add back. Right-click the air to change the bit size.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_chisel",
+							"flintfall:bronze_chisel",
+							"flintfall:bismuth_bronze_chisel",
+							"flintfall:black_bronze_chisel",
+							"flintfall:iron_chisel",
+							"flintfall:steel_chisel"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/anvil"
+}

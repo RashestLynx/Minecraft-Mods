@@ -1,0 +1,126 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:thermometer",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      },
+      "states": {
+        "ls:heat": {
+          "values": {
+            "min": 0,
+            "max": 12
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ls.thermometer",
+        "bone_visibility": {
+          "red0": "q.block_state('ls:heat')==0",
+          "red1": "q.block_state('ls:heat')==1",
+          "red2": "q.block_state('ls:heat')==2",
+          "red3": "q.block_state('ls:heat')==3",
+          "red4": "q.block_state('ls:heat')==4",
+          "red5": "q.block_state('ls:heat')==5",
+          "red6": "q.block_state('ls:heat')==6",
+          "red7": "q.block_state('ls:heat')==7",
+          "red8": "q.block_state('ls:heat')==8",
+          "red9": "q.block_state('ls:heat')==9",
+          "red10": "q.block_state('ls:heat')==10",
+          "red11": "q.block_state('ls:heat')==11",
+          "red12": "q.block_state('ls:heat')==12"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_thermometer",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:display_name": "tile.ls:thermometer.name",
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          1,
+          6
+        ],
+        "size": [
+          6,
+          14,
+          2
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "side"
+            ]
+          }
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:map_color": "#a67f4b",
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          40
+        ],
+        "looping": true
+      },
+      "ls:thermometer": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:block_face')=='west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face')=='south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face')=='east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

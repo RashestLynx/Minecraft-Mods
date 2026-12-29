@@ -1,0 +1,17 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:season_dial"
+		},
+		"title": "The Thread Is Cut",
+		"description": "Defeat the Pale Weaver. Winters will never be as cold again.",
+		"announce_to_chat": true,
+		"frame": "challenge"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"parent": "flintfall:guide/weaver"
+}

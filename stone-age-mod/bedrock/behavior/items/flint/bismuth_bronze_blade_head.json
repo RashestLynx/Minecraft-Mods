@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_blade_head",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_bismuth_bronze_blade_head",
+      "minecraft:display_name": {
+        "value": "item.flintfall:bismuth_bronze_blade_head"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

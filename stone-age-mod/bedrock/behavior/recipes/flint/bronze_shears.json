@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:bronze_shears"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bronze_shear_blade"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:bronze_shear_blade"
+      },
+      {
+        "item": "flintfall:bronze_shear_blade"
+      }
+    ],
+    "result": {
+      "item": "flintfall:bronze_shears",
+      "count": 1
+    }
+  }
+}

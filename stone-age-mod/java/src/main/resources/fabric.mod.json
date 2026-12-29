@@ -14,12 +14,14 @@
     "main": [
       "dev.livingseasons.LivingSeasons",
       "dev.livingfurniture.LivingFurniture",
-      "dev.livingdeer.LivingDeer"
+      "dev.livingdeer.LivingDeer",
+      "dev.flintfall.Flintfall"
     ],
     "client": [
       "dev.livingseasons.client.LivingSeasonsClient",
       "dev.livingfurniture.client.LivingFurnitureClient",
-      "dev.livingdeer.client.LivingDeerClient"
+      "dev.livingdeer.client.LivingDeerClient",
+      "dev.flintfall.FlintfallClient"
     ]
   },
   "mixins": [
@@ -33,6 +35,7 @@
   },
   "breaks": {
     "living_furniture": "*",
-    "deermod": "*"
+    "deermod": "*",
+    "flintfall": "*"
   }
 }

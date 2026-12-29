@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bismuth_bronze_plate"
+      }
+    ],
+    "pattern": [
+      "III",
+      "I I",
+      "I I"
+    ],
+    "key": {
+      "I": {
+        "item": "flintfall:bismuth_bronze_plate"
+      }
+    },
+    "result": {
+      "item": "flintfall:bismuth_bronze_leggings",
+      "count": 1
+    }
+  }
+}

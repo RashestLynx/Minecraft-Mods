@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:campfire_cooking",
+	"category": "food",
+	"ingredient": "flintfall:dough",
+	"result": {
+		"id": "minecraft:bread"
+	},
+	"experience": 0.2,
+	"cookingtime": 300
+}

@@ -1,0 +1,36 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:cabbage"
+		},
+		"title": "Wild Harvest",
+		"description": "Wild vegetables and berry bushes grow in the open. Take the seeds home.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:onion",
+							"flintfall:cabbage",
+							"flintfall:turnip",
+							"flintfall:parsnip",
+							"flintfall:rye",
+							"flintfall:soybean",
+							"flintfall:spelt",
+							"flintfall:peanut",
+							"flintfall:amaranth",
+							"flintfall:fennel",
+							"flintfall:blueberries",
+							"flintfall:cranberries"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/flax"
+}

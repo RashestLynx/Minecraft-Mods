@@ -19,7 +19,7 @@ const TALL = new Set(["tall_grass", "large_fern", "lilac", "peony", "rose_bush",
 /** Leaves that turn and drop. The position in this list is the ls:kind state of our own leaf block. */
 export const KINDS = ["oak_leaves", "dark_oak_leaves", "birch_leaves", "cherry_leaves", "azalea_leaves", "azalea_leaves_flowered",
   "orange_poplar_leaves", "red_poplar_leaves", "yellow_poplar_leaves"].map((n) => "minecraft:" + n);
-let leafTypes = [], logTypes = [], lightTypes = [], homeTypes = [], leafAll = new Set(), woodAll = new Set();
+let leafTypes = [], logTypes = [], lightTypes = [], homeTypes = [], rodTypes = [], leafAll = new Set(), woodAll = new Set();
 const leafSet = new Set(), logSet = new Set();
 const deciduous = new Set(KINDS);
 const PLANTS = new Set(("allium azure_bluet beetroot blue_orchid brown_mushroom bush carrots closed_eyeblossom cornflower dandelion deadbush fern firefly_bush " +
@@ -49,6 +49,7 @@ export function initWorld() {
   for (const { id } of BlockTypes.getAll()) {
     if (/leaves(_flowered)?$/.test(id) && id !== LEAF) leafSet.add(id);
     if (/(_log|_wood)$/.test(id)) logSet.add(id);
+    if (/lightning_rod$/.test(id)) rodTypes.push(id);
     if (/door$|chest$|planks$|torch$|lantern$|bed$|furnace$|crafting_table|glass|campfire|rail$|fence|ladder|bricks$|_sign$|farmland|grass_path|^ls:(fridge|freezer|heater|gunsmith_table|chemistry_lab|air_separator|electrolyzer|gas_well|centrifuge|nuclear_reactor|particle_accelerator|periodic_table)|^lf:/.test(id)) homeTypes.push(id);
     if (/^minecraft:(torch|lantern|copper_torch|.*copper_lantern|campfire|glowstone|sea_lantern|shroomlight|lit_pumpkin|lit_redstone_lamp|lava|flowing_lava|fire|beacon|.*froglight|lit_.*furnace|end_rod|soul_.*nothing)$/.test(id) || /^ls:(heater|glow_stick)$/.test(id) || /^lf:(lamp$|floor_lamp$|.*_chandelier$)/.test(id)) lightTypes.push(id);
   }
@@ -290,6 +291,24 @@ export function logsIn(x0, y0, z0, x1, y1, z1) {
   }
 }
 
+/** Where the lightning rods are in a box. */
+export function rodsIn(x0, y0, z0, x1, y1, z1) {
+  try {
+    return [...dim.getBlocks(new BlockVolume({ x: x0, y: Math.max(-64, y0), z: z0 }, { x: x1, y: Math.min(319, y1), z: z1 }), { includeTypes: rodTypes }, true).getBlockLocationIterator()];
+  } catch (e) {
+    return [];
+  }
+}
+
+/** Is any of these in a box? True as well when nobody can tell. */
+export function anyIn(x0, y0, z0, x1, y1, z1, types) {
+  try {
+    return dim.containsBlock(new BlockVolume({ x: x0, y: y0, z: z0 }, { x: x1, y: y1, z: z1 }), { includeTypes: types }, true);
+  } catch (e) {
+    return true;
+  }
+}
+
 export function leafNear(x, y, z, r) {
   try {
     return dim.containsBlock(new BlockVolume({ x: x - r, y: y - 1, z: z - r }, { x: x + r, y: y + 3, z: z + r }), { includeTypes: leafTypes }, true);
@@ -321,7 +340,8 @@ export const flatTop = (c) => c.g !== NONE && !c.water && (c.stair >= 0 || !BAD_
 // ---------------------------------------------------------------- biomes
 
 const biomes = new Map();
-/** 0 = no seasons here (deserts, savannas, jungles, badlands), 1 = seasons, 2 = always cold. Plus 4 for oceans and 8 for deserts. */
+/** 0 = no seasons here (deserts, savannas, jungles, badlands), 1 = seasons, 2 = always cold. Plus 4 for oceans, 8 for deserts and 16 for badlands. */
+export const SANDY = 8 | 16;
 export function climate(x, y, z) {
   const k = key(x >> 2, z >> 2);
   let c = biomes.get(k);
@@ -335,6 +355,7 @@ export function climate(x, y, z) {
     c = /desert|savanna|jungle|mesa|badlands|bamboo|hell|nether|end|cave|deep_dark/.test(id) && !/taiga/.test(id) ? 0 : /frozen|cold_|ice_|snowy|:grove|^grove|_peaks|_slopes/.test(id) ? 2 : 1;
     if (/ocean/.test(id)) c |= 4;
     if (/:desert|^desert/.test(id)) c |= 8;
+    if (/mesa|badlands/.test(id)) c |= 16;
     if (biomes.size > 20000) biomes.clear();
     biomes.set(k, c);
   }
@@ -566,6 +587,7 @@ export function hearth(x0, y0, z0, x1, y1, z1) {
     if (dim.containsBlock(area, { includeTypes: HOT }, true)) return true;
     for (const p of dim.getBlocks(area, { includeTypes: CAMPFIRES }, true).getBlockLocationIterator()) if (!dim.getBlock(p).permutation.getState("extinguished")) return true;
     for (const p of dim.getBlocks(area, { includeTypes: ["ls:bonfire"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("ls:fire") > 0) return true;
+    for (const p of dim.getBlocks(area, { includeTypes: ["flintfall:firepit", "flintfall:clay_oven", "flintfall:ember_brazier"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("flintfall:lit")) return true;
   } catch (e) {
     /* the edge of the loaded world */
   }

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"GFG",
+		"G G"
+	],
+	"key": {
+		"G": "living_seasons:plant_fiber",
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wicker_helmet",
+		"count": 1
+	}
+}

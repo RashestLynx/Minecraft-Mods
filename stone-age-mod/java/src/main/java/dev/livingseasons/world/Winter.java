@@ -105,7 +105,7 @@ public class Winter {
 		if (p.isInWater()) by *= 5;
 		if (level.isDarkOutside()) by *= 1.5F;
 		if (level.isRaining()) by *= 1.3F;
-		return by;
+		return dev.flintfall.Wilds.thawed ? by / 2 : by;
 	}
 
 	public static float hunger() {

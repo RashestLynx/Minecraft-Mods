@@ -1,0 +1,14 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "flintfall:copper_chain"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "flintfall:copper_chain"
+			}
+		]
+	}
+}

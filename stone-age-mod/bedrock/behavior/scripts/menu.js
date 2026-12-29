@@ -6,6 +6,11 @@ import * as Engine from "./engine.js";
 import * as Avalanche from "./avalanche.js";
 import { LEVELS } from "./survive.js";
 import { progress } from "./stoneage.js";
+import { open as handbook } from "./flint/handbook.js";
+import * as Self from "./flint/self.js";
+import * as Wilds from "./flint/wilds.js";
+import { openRift } from "./flint/deep.js";
+import * as Goals from "./goals.js";
 
 /** Settings and controls, all inside the game: type /seasons. Works without cheats for whoever runs the world. */
 const YEARS = [12, 28, 60, 120, 180, 270, 365, 540, 864, 2016, 4032, 8760, 26280];
@@ -40,7 +45,17 @@ const SWITCHES = [
   ["darkNights", "Dangerous nights: more of them after dark, and night stalkers"],
   ["seasonBosses", "Giants of the seasons: one great beast every season, with a trophy that gives a power"],
   ["feralPeople", "Ferals in the woods: camps to conquer, and raids on your home at night"],
+  ["rustStorms", "Rust storms: now and then one blows in, with machines from another time"],
+  ["soil", "Tired soil: change crops or feed the field, or harvests get slow"],
+  ["diet", "Eating a mix of foods gives you more hearts"],
+  ["steadiness", "Steadiness: it slips deep underground and in rust storms"],
+  ["rifts", "Rifts open at night and let things through"],
   ["nukesBreakLand", "Nukes break land (off: they still hurt and leave radiation)"],
+  ["cropSeasons", "Crop seasons: every crop has its own months, and grows four times slower in the others"],
+  ["summerHeat", "Summer heat: the sun wears you out in August and in heat waves"],
+  ["seasonGifts", "Seasonal gifts: flowers, rainbows, fireflies, northern lights, more fish, a richer fall harvest"],
+  ["sandstorms", "Sandstorms in deserts and badlands"],
+  ["hail", "Hail (beats down crops, and hurts without a helmet)"],
 ];
 
 function real(minutes) {
@@ -58,9 +73,9 @@ const inCharge = (p) => p.playerPermissionLevel === PlayerPermissionLevel.Operat
 export async function open(player) {
   if (!inCharge(player)) return player.sendMessage(Engine.status(player));
   const form = new ActionFormData().title("Stone Age Mod").body(Engine.status(player))
-    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("The way back to today").button("Close");
+    .button("Settings").button("Change the season").button("Change the weather").button("Change the speed").button("Set off an avalanche here").button("The way back to today").button("Handbook").button("Goals of the year").button("Close");
   const { canceled, selection } = await form.show(player);
-  if (!canceled) await [settings, season, weather, speed, avalanche, ages][selection]?.(player);
+  if (!canceled) await [settings, season, weather, speed, avalanche, ages, handbook, Goals.open][selection]?.(player);
 }
 
 /** Which choice is the closest to what is set now. */
@@ -113,7 +128,7 @@ async function season(player) {
   Engine.setYear(stageStart(formValues[0], formValues[1] / 100));
 }
 
-const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"]];
+const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"]];
 function fog() {
   Engine.setFog();
   return "Fog gathers in the low land";
@@ -121,6 +136,18 @@ function fog() {
 function snow() {
   return Engine.setSnow() ? "Snow starts to fall" : "It is too warm for snow";
 }
+function hail() {
+  return Engine.setHail() ? "Thunder, and hail with it" : "It is too cold for hail in winter";
+}
+function heatwave() {
+  return Engine.setHeatWave() ? "A heat wave settles over the land" : "Heat waves come only in July and August";
+}
+function sandstorm() {
+  Engine.setSandstorm();
+  return "A sandstorm rises in the deserts";
+}
+/** Those that have a word to say about it. */
+const TOLD = { fog, snow, hail, heatwave, sandstorm };
 function severe(sky, category) {
   if (!Engine.setSevere(sky === "tornado", category >= 1 ? Math.min(5, Math.floor(category)) : undefined)) return "It is too cold for a thunderstorm in winter";
   return sky === "tornado" ? "A severe thunderstorm rolls in, and a tornado will form far away in a few seconds" : "A severe thunderstorm rolls in. Four in ten bring a tornado";
@@ -131,8 +158,7 @@ async function weather(player) {
   if (canceled) return;
   if (formValues[1] > 0) Engine.setWind((formValues[1] - 1) * 90);
   const [, wet, blizzard] = SKIES[formValues[0]];
-  if (wet === "fog") player.sendMessage(fog());
-  else if (wet === "snow") player.sendMessage(snow());
+  if (TOLD[wet]) player.sendMessage(TOLD[wet]());
   else if (typeof wet === "string") player.sendMessage(severe(wet));
   else Engine.setStorm(wet, blizzard);
 }
@@ -153,10 +179,11 @@ const word = (s) => s.toLowerCase().replace(/\W/g, "_");
 export function registerCommands(registry) {
   const { Any, GameDirectors } = CommandPermissionLevel, { Enum, Float } = CustomCommandParamType;
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
-  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow"]);
+  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm"]);
   registry.registerEnum("ls:direction", COMPASS);
   registry.registerEnum("ls:play", ["stoneage", "normal"]);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
+  registry.registerEnum("ls:class", Self.CLASSES);
   const add = (name, description, permissionLevel, mandatoryParameters, optionalParameters, run) =>
     registry.registerCommand({ name: "ls:" + name, description, permissionLevel, cheatsRequired: false, mandatoryParameters, optionalParameters }, (origin, ...args) => {
       const who = origin.sourceEntity ?? origin.initiator;
@@ -171,6 +198,10 @@ export function registerCommands(registry) {
   add("seasons", "The date and weather. For operators, all settings too.", Any, [], [], (p) => {
     if (!p) return Engine.today();
     open(p).catch((e) => console.warn(`Stone Age Mod: ${e}`));
+  });
+  add("goals", "What there is to do in a year, and what you have done", Any, [], [], (p) => {
+    if (!p) return "Only for players";
+    Goals.open(p).catch((e) => console.warn(`Stone Age Mod: ${e}`));
   });
   add("setseason", "Jump ahead to a season or a part of one", GameDirectors, [{ name: "ls:season", type: Enum }], [{ name: "percent", type: Float }], (p, name, percent = 0) => {
     const share = clamp(percent, 0, 99.9) / 100, i = SEASONS.findIndex((s) => word(s) === name);
@@ -206,8 +237,7 @@ export function registerCommands(registry) {
   });
   add("seasonweather", "Change the weather", GameDirectors, [{ name: "ls:sky", type: Enum }], [{ name: "category", type: Float }], (p, sky, category) => {
     if (sky === "severe" || sky === "tornado") return severe(sky, category);
-    if (sky === "fog") return fog();
-    if (sky === "snow") return snow();
+    if (TOLD[sky]) return TOLD[sky]();
     Engine.setStorm(sky !== "clear", sky === "blizzard");
     return sky === "clear" ? "Skies clear" : sky === "storm" ? "A storm rolls in" : "A blizzard hits (it only bites where it is cold enough to snow)";
   });
@@ -215,6 +245,18 @@ export function registerCommands(registry) {
     Engine.setWind(COMPASS.indexOf(way) * 90);
     return `The wind now blows toward the ${way}`;
   });
+  add("handbook", "How to make everything", Any, [], [], (p) => {
+    if (!p) return "Only for players";
+    handbook(p).catch((e) => console.warn(`Stone Age Mod: ${e} ${e.stack}`));
+  });
+  add("class", "Who you were before", Any, [], [], (p) => {
+    if (!p) return "Only for players";
+    Self.pickClass(p).catch((e) => console.warn(`Stone Age Mod: ${e}`));
+  });
+  add("setclass", "Change who you were", GameDirectors, [{ name: "ls:class", type: Enum }], [], (p, c) => (p ? void Self.choose(p, c, true) : "Only for players"));
+  add("diet", "What you have eaten lately, and how steady you are", Any, [], [], (p) => (p ? Self.report(p) : "Only for players"));
+  add("ruststorm", "Start a rust storm", GameDirectors, [], [], () => (config.rustStorms && !Wilds.state().calm ? void Wilds.begin() : "There are no rust storms in this world"));
+  add("rift", "Open a rift near you", GameDirectors, [], [], (p) => (!p ? "Only for players" : openRift(p) ? "A rift opens" : "There is no dark place for it"));
   add("avalanche", "Set off the slope you stand on", GameDirectors, [], [], (p) => (p ? avalanche(p) : "Only for players"));
   add("drylightning", "Lightning ahead of you", GameDirectors, [], [], (p) => {
     if (!p) return "Only for players";

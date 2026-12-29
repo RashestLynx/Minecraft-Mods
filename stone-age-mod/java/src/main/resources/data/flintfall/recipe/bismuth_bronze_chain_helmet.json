@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		"I I"
+	],
+	"key": {
+		"I": "flintfall:bismuth_bronze_links"
+	},
+	"result": {
+		"id": "flintfall:bismuth_bronze_chain_helmet",
+		"count": 1
+	}
+}

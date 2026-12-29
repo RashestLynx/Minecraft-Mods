@@ -8,6 +8,26 @@
     "living_seasons:warm_netherite_boots",
     "living_seasons:wolf_fur_boots",
     "living_seasons:bear_fur_boots",
-    "living_seasons:mammoth_wool_boots"
+    "living_seasons:mammoth_wool_boots",
+    "flintfall:wicker_boots",
+    "flintfall:steel_boots",
+    "flintfall:linen_boots",
+    "flintfall:fur_boots",
+    "flintfall:wool_boots",
+    "flintfall:bronze_boots",
+    "flintfall:bismuth_bronze_boots",
+    "flintfall:black_bronze_boots",
+    "flintfall:copper_chain_boots",
+    "flintfall:copper_scale_boots",
+    "flintfall:bronze_chain_boots",
+    "flintfall:bronze_scale_boots",
+    "flintfall:bismuth_bronze_chain_boots",
+    "flintfall:bismuth_bronze_scale_boots",
+    "flintfall:black_bronze_chain_boots",
+    "flintfall:black_bronze_scale_boots",
+    "flintfall:iron_chain_boots",
+    "flintfall:iron_scale_boots",
+    "flintfall:steel_chain_boots",
+    "flintfall:steel_scale_boots"
   ]
 }

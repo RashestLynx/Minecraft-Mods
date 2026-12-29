@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:copper_chisel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_chisel_head"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:copper_chisel_head"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "flintfall:copper_chisel",
+      "count": 1
+    }
+  }
+}

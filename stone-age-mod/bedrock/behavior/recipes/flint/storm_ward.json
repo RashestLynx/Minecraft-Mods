@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:storm_ward"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:electrum_plate"
+      }
+    ],
+    "pattern": [
+      " E ",
+      "GBG",
+      "EEE"
+    ],
+    "key": {
+      "E": {
+        "item": "flintfall:electrum_plate"
+      },
+      "G": {
+        "item": "flintfall:rusty_gear"
+      },
+      "B": {
+        "item": "flintfall:brass_lantern"
+      }
+    },
+    "result": {
+      "item": "flintfall:storm_ward",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:plaster_slab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:plaster"
+      }
+    ],
+    "pattern": [
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:plaster"
+      }
+    },
+    "result": {
+      "item": "flintfall:plaster_slab",
+      "count": 6
+    }
+  }
+}

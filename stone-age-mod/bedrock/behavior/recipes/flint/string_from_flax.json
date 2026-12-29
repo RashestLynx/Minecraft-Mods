@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:string_from_flax"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:flax_fibers"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:flax_fibers"
+      },
+      {
+        "item": "flintfall:flax_fibers"
+      }
+    ],
+    "result": {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  }
+}

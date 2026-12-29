@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:moss_leaded_glass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:leaded_glass"
+      }
+    ],
+    "pattern": [
+      "GGG",
+      "GDG",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "flintfall:leaded_glass"
+      },
+      "D": {
+        "item": "minecraft:green_dye"
+      }
+    },
+    "result": {
+      "item": "flintfall:moss_leaded_glass",
+      "count": 8
+    }
+  }
+}

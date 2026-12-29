@@ -1,0 +1,30 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:copper_plate"
+		},
+		"title": "Hammered Flat",
+		"description": "Forge plates to make metal armor.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_plate",
+							"flintfall:bronze_plate",
+							"flintfall:bismuth_bronze_plate",
+							"flintfall:black_bronze_plate",
+							"flintfall:iron_plate",
+							"flintfall:steel_plate"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/anvil"
+}

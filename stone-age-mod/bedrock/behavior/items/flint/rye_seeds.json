@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:rye_seeds",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_rye_seeds",
+      "minecraft:display_name": {
+        "value": "item.flintfall:rye_seeds"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "flintfall:rye_crop",
+        "use_on": [
+          "minecraft:farmland"
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "flintfall:feed"
+        ]
+      }
+    }
+  }
+}

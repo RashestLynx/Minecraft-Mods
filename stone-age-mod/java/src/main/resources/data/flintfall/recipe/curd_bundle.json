@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:curds",
+		"flintfall:curds",
+		"flintfall:linen"
+	],
+	"result": {
+		"id": "flintfall:curd_bundle",
+		"count": 1
+	}
+}

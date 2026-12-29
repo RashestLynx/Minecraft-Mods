@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:bronze_anvil"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:bronze_ingot"
+      }
+    ],
+    "pattern": [
+      "III",
+      " I ",
+      "III"
+    ],
+    "key": {
+      "I": {
+        "item": "ls:bronze_ingot"
+      }
+    },
+    "result": {
+      "item": "flintfall:bronze_anvil",
+      "count": 1
+    }
+  }
+}

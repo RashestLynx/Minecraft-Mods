@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:works",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flint/works"
+      },
+      "geometry": {
+        "axle": "geometry.ff.works_axle",
+        "wheel": "geometry.ff.works_wheel",
+        "rotor": "geometry.ff.works_rotor",
+        "helve": "geometry.ff.works_helve",
+        "plate": "geometry.ff.works_plate"
+      },
+      "animations": {
+        "go": "animation.ff.works"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.turn = math.mod((math.mod(q.time_stamp, 72000) + q.frame_alpha) * q.property('flintfall:speed') * 5, 360);"
+        ],
+        "animate": [
+          "go"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ff_works"
+      ]
+    }
+  }
+}

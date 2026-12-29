@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PTP",
+		"PPP"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"T": "flintfall:thatch"
+	},
+	"result": {
+		"id": "flintfall:nest_box",
+		"count": 1
+	}
+}

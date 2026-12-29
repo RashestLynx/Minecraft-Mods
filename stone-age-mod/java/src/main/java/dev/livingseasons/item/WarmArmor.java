@@ -61,6 +61,16 @@ public class WarmArmor {
 		}
 	}
 
+	/** Clothes from elsewhere in the mod. */
+	public static void warm(Item i, float warm) {
+		FURS.put(i, warm);
+	}
+
+	/** How much of the cold a piece of clothing keeps out if it is one of the furs or Flintfall's, or 0. */
+	public static float fur(ItemStack s) {
+		return FURS.getOrDefault(s.getItem(), 0F);
+	}
+
 	public static boolean holdsTorch(LivingEntity e) {
 		return e.getMainHandItem().is(HAND_WARMERS) || e.getOffhandItem().is(HAND_WARMERS);
 	}

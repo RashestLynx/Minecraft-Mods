@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "flintfall:block/slate_tiles",
+		"top": "flintfall:block/slate_tiles",
+		"side": "flintfall:block/slate_tiles"
+	}
+}

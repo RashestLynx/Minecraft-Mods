@@ -67,6 +67,45 @@ public class Weather {
 		return new Spell(wet, wet && !cold && !flurry && random.nextDouble() < c.thunder, wet && cold && blizzards && random.nextDouble() < c.blizzard, flurry, length);
 	}
 
+	/** How long hail and a sandstorm last, in ticks. */
+	public static final int HAIL = 1600, SAND = 5000;
+
+	/** Three in ten dry spells in July and August are a heat wave. */
+	public static boolean heatWave(SeasonClock clock, Spell spell, RandomSource random) {
+		return !spell.wet && hotMonths(clock) && random.nextInt(10) < 3;
+	}
+
+	public static boolean hotMonths(SeasonClock clock) {
+		return clock.month() == JULY || clock.month() == AUGUST;
+	}
+
+	/** Three in ten thunderstorms from April to August bring hail. Ticks until it is over, or 0: it falls during the last {@link #HAIL} of them. */
+	public static int hail(SeasonClock clock, Spell spell, RandomSource random) {
+		if (!spell.thunder || clock.month() < 1 || clock.month() > AUGUST || random.nextInt(10) >= 3) return 0;
+		return HAIL + random.nextInt(Math.max(1, spell.length - HAIL));
+	}
+
+	/** One in five changes of the weather stirs up the desert, some time before the next. Counted like {@link #hail}. */
+	public static int sandstorm(Spell spell, RandomSource random) {
+		return random.nextInt(5) == 0 ? SAND + random.nextInt(Math.max(1, spell.length)) : 0;
+	}
+
+	/** Northern lights: on four in ten winter nights. The same answer however often it is asked, on both sides. */
+	public static boolean aurora(SeasonClock clock, long dayTime) {
+		return clock.freezing(66) && hash(Math.floorDiv(dayTime, 24000L) * 15485863 + 11) < 0.4;
+	}
+
+	/** How bright they are at this time of night, 0 to 1. */
+	public static float auroraAt(long dayTime) {
+		double t = Math.floorMod(dayTime, 24000L);
+		return (float) (Math.clamp((t - 13500) / 1500, 0, 1) * (1 - Math.clamp((t - 21000) / 1500, 0, 1)));
+	}
+
+	/** Out of a hundred: how much of this month it rains or snows. */
+	public static int wetShare(SeasonClock clock) {
+		return (int) Math.round(climate(clock).share() * 100);
+	}
+
 	/** Every other thunderstorm is a severe one. */
 	public static boolean severe(RandomSource random) {
 		return random.nextBoolean();

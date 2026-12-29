@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:milk_jug",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_milk_jug",
+      "minecraft:display_name": {
+        "value": "item.flintfall:milk_jug"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:food": {
+        "nutrition": 4,
+        "saturation_modifier": 0.4,
+        "can_always_eat": true,
+        "using_converts_to": "flintfall:jug"
+      },
+      "minecraft:use_animation": "drink",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "flintfall:diet/dairy"
+        ]
+      }
+    }
+  }
+}

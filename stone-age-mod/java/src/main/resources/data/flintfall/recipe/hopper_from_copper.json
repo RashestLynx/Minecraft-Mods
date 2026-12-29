@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"P P",
+		"PRP",
+		" P "
+	],
+	"key": {
+		"P": "flintfall:copper_plate",
+		"R": "flintfall:reed_basket"
+	},
+	"result": {
+		"id": "minecraft:hopper",
+		"count": 1
+	}
+}

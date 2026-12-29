@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:rusty_gear"
+		},
+		"title": "Old Money",
+		"description": "Rusty gears come from ruins and rustwalkers. Traders at striped tents take them as coins.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:rusty_gear"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/chip"
+}

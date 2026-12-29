@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:cheese"
+		},
+		"title": "Say Cheese",
+		"description": "Milk a cow into a jug, curdle it in a barrel with salt, wrap 2 curds in linen, press it, then let the wheel age. A dark cellar makes blue cheese.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:cheese",
+							"flintfall:blue_cheese"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/barrel"
+}

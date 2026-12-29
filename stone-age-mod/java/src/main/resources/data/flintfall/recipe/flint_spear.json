@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:flint_spear_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:flint_spear",
+		"count": 1
+	}
+}

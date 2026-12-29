@@ -1,0 +1,114 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:skep",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "flintfall:stage": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:skep.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.9
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "flintfall:skep": {},
+      "minecraft:geometry": "geometry.ff.skep_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        },
+        "d": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_basket",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          12,
+          10
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          12,
+          10
+        ]
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ff.skep_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "d": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_basket",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ff.skep_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_cheese_ripe",
+              "render_method": "opaque"
+            },
+            "d": {
+              "texture": "ffb_cheese_ripe",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_basket",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

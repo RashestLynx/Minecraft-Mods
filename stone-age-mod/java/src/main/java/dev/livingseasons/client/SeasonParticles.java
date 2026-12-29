@@ -80,6 +80,57 @@ public class SeasonParticles {
 		}
 	}
 
+	/** Sand driven along by a sandstorm. */
+	public static class SandStreak extends Streak {
+		SandStreak(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, xd, yd, zd, sprites);
+			float w = 0.8F + random.nextFloat() * 0.2F;
+			setColor(0.87F * w, 0.75F * w, 0.52F * w);
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new SandStreak(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
+	/** A lump of ice that bounces once and lies there for a moment. */
+	public static class Hailstone extends SingleQuadParticle {
+		private boolean landed;
+
+		Hailstone(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, sprites.get(level.random));
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
+			quadSize = 0.04F + random.nextFloat() * 0.05F;
+			lifetime = 60;
+			gravity = 0.04F;
+			friction = 0.99F;
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			if (!onGround || landed) return;
+			landed = true;
+			onGround = false;
+			lifetime = age + 8 + random.nextInt(14);
+			xd = (random.nextDouble() - 0.5) * 0.16;
+			yd = 0.12 + random.nextDouble() * 0.12;
+			zd = (random.nextDouble() - 0.5) * 0.16;
+			gravity = 0.9F;
+		}
+
+		@Override
+		protected Layer getLayer() {
+			return Layer.OPAQUE;
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new Hailstone(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
 	/** A pale wisp of moving air, so wind can be seen on a clear day. */
 	public static class WindLine extends Streak {
 		private final float peak = 0.18F + random.nextFloat() * 0.2F, sway = random.nextFloat() * 6.28F;

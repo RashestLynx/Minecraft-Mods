@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:glass_from_gobs"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:glass_gob"
+      }
+    ],
+    "pattern": [
+      "GG",
+      "GG"
+    ],
+    "key": {
+      "G": {
+        "item": "flintfall:glass_gob"
+      }
+    },
+    "result": {
+      "item": "minecraft:glass",
+      "count": 2
+    }
+  }
+}

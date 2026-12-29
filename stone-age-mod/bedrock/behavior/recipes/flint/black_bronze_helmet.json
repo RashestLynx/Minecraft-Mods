@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:black_bronze_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:black_bronze_plate"
+      }
+    ],
+    "pattern": [
+      "III",
+      "I I"
+    ],
+    "key": {
+      "I": {
+        "item": "flintfall:black_bronze_plate"
+      }
+    },
+    "result": {
+      "item": "flintfall:black_bronze_helmet",
+      "count": 1
+    }
+  }
+}

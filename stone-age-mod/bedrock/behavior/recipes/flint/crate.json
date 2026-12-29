@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:crate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:firewood"
+      }
+    ],
+    "pattern": [
+      "FPF",
+      "P P",
+      "FPF"
+    ],
+    "key": {
+      "F": {
+        "item": "flintfall:firewood"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "flintfall:crate",
+      "count": 1
+    }
+  }
+}

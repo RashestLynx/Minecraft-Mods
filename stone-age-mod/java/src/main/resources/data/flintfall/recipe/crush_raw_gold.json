@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:raw_gold",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "minecraft:gold_nugget",
+		"count": 8
+	}
+}

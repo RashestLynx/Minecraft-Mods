@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:iron_arrow"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:iron_arrowheads"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:iron_arrowheads"
+      },
+      {
+        "item": "minecraft:stick"
+      },
+      {
+        "item": "minecraft:feather"
+      }
+    ],
+    "result": {
+      "item": "flintfall:iron_arrow",
+      "count": 2
+    }
+  }
+}

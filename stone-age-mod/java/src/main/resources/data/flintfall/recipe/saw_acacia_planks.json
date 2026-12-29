@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:acacia_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:acacia_planks",
+		"count": 6
+	}
+}

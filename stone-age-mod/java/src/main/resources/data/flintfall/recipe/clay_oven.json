@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CCC",
+		"C C",
+		"SSS"
+	],
+	"key": {
+		"C": "flintfall:cob",
+		"S": "minecraft:cobblestone"
+	},
+	"result": {
+		"id": "flintfall:clay_oven",
+		"count": 1
+	}
+}

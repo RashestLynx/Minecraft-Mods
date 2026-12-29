@@ -1,0 +1,325 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:firepit",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "flintfall:lit": [
+          false,
+          true
+        ],
+        "flintfall:stage": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:firepit.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.9
+      },
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.firepit_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_thatch",
+          "render_method": "opaque"
+        },
+        "g": {
+          "texture": "ffb_thatch",
+          "render_method": "opaque"
+        },
+        "s": {
+          "texture": "ffv_cobblestone",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          5,
+          16
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          5,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/nothing.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_0_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_1_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_2_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_3",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_3_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_4",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.ff.firepit_4_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            },
+            "s": {
+              "texture": "ffv_cobblestone",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit')",
+        "components": {
+          "minecraft:light_emission": 14
+        }
+      }
+    ]
+  }
+}

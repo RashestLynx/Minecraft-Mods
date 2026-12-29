@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PAP",
+		"FHF",
+		"CCC"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"A": "flintfall:wooden_axle",
+		"F": "flintfall:firewood",
+		"H": "#flintfall:plates",
+		"C": "minecraft:cobblestone"
+	},
+	"result": {
+		"id": "flintfall:pulverizer",
+		"count": 1
+	}
+}

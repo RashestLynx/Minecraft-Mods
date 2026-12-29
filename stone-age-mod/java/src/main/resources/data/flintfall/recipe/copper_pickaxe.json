@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:copper_pickaxe_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "minecraft:copper_pickaxe",
+		"count": 1
+	}
+}

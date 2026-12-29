@@ -1,0 +1,14 @@
+{
+	"structures": [
+		{
+			"structure": "flintfall:loom_hall",
+			"weight": 1
+		}
+	],
+	"placement": {
+		"type": "minecraft:random_spread",
+		"spacing": 54,
+		"separation": 22,
+		"salt": 771209
+	}
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "flintfall:bread"
+    },
+    "tags": [
+      "campfire",
+      "soul_campfire",
+      "furnace",
+      "smoker"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:dough"
+      }
+    ],
+    "input": {
+      "item": "flintfall:dough"
+    },
+    "output": "minecraft:bread"
+  }
+}

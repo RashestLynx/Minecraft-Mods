@@ -1,0 +1,161 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "flintfall:ringtail",
+      "spawn_category": "creature",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "flintfall:baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.55
+        },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 4,
+          "speed_multiplier": 1.1
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ringtail",
+          "animal",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 8,
+        "max": 8
+      },
+      "minecraft:movement": {
+        "value": 0.26
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 0.6
+      },
+      "minecraft:scale": {
+        "value": 1
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:follow_range": {
+        "value": 40,
+        "max": 48
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true,
+        "avoid_water": true
+      },
+      "minecraft:can_climb": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.6
+      },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 2,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "is_sneaking",
+                  "subject": "other",
+                  "value": false
+                }
+              ]
+            },
+            "max_dist": 6,
+            "walk_speed_multiplier": 1.1,
+            "sprint_speed_multiplier": 1.4
+          }
+        ]
+      },
+      "minecraft:behavior.breed": {
+        "priority": 3
+      },
+      "minecraft:breedable": {
+        "require_tame": false,
+        "breeds_with": {
+          "mate_type": "flintfall:ringtail",
+          "baby_type": "flintfall:ringtail",
+          "breed_event": {
+            "event": "minecraft:entity_born",
+            "target": "baby"
+          }
+        },
+        "breed_items": [
+          "minecraft:egg",
+          "flintfall:pear",
+          "flintfall:cherry",
+          "flintfall:plum",
+          "flintfall:peach",
+          "flintfall:fig",
+          "flintfall:blueberries",
+          "flintfall:cranberries",
+          "minecraft:apple"
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:experience_reward": {
+        "on_death": "q.last_hit_by_player?Math.Random(1,3):0"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/flint/entities/ringtail.json"
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {},
+      "minecraft:entity_born": {
+        "add": {
+          "component_groups": [
+            "flintfall:baby"
+          ]
+        }
+      },
+      "minecraft:ageable_grow_up": {
+        "remove": {
+          "component_groups": [
+            "flintfall:baby"
+          ]
+        }
+      }
+    }
+  }
+}

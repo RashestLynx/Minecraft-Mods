@@ -63,6 +63,19 @@ public class Wildfire {
 		return null;
 	}
 
+	/** Beside a path, where nothing that comes flying through the air catches. */
+	private static boolean guarded(ServerLevel level, BlockPos air) {
+		for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) for (int dy = -2; dy <= 0; dy++)
+			if (level.getBlockState(air.offset(dx, dy, dz)).is(Blocks.DIRT_PATH)) return true;
+		return false;
+	}
+
+	/** Embers and burning branches. */
+	private static void ember(ServerLevel level, int x, int near, int z) {
+		BlockPos p = near == SnowPhysics.NONE ? null : surface(level, x, near, z);
+		if (p != null && !guarded(level, p)) catchFire(level, x, near, z, true);
+	}
+
 	private static boolean fuel(BlockState soil) {
 		return soil.is(Blocks.GRASS_BLOCK) || soil.is(Blocks.PODZOL);
 	}
@@ -98,6 +111,8 @@ public class Wildfire {
 			double downwind = (dx * clock.windX() + dz * clock.windZ()) / len;
 			if (level.random.nextDouble() < Math.max(0.24 + 0.36 * drought + 0.42 * downwind, 0.22 * drought) / len) catchFire(level, pos.getX() + dx, pos.getY(), pos.getZ() + dz, false);
 		}
+		// The wind carries embers over a gap one block wide.
+		if (age == 0 && level.random.nextDouble() < 0.12 * drought) ember(level, pos.getX() + Math.round(clock.windX() * 2), pos.getY(), pos.getZ() + Math.round(clock.windZ() * 2));
 		// Low branches over a fire catch before the trunk does.
 		if (age == 0) for (int y = 1; y <= 12; y++) {
 			BlockPos up = pos.above(y);
@@ -197,7 +212,7 @@ public class Wildfire {
 			});
 		}
 		// Burning branches come down all around and light whatever the fire on the ground missed.
-		for (BlockPos p : tree) if (level.random.nextInt(4) == 0) catchFire(level, p.getX(), log.getY(), p.getZ(), true);
+		for (BlockPos p : tree) if (level.random.nextInt(4) == 0) ember(level, p.getX(), log.getY(), p.getZ());
 		level.playSound(null, log, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 2, 0.6F);
 		return true;
 	}

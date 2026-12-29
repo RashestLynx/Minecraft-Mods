@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"FFF",
+		"FAF",
+		"FFF"
+	],
+	"key": {
+		"F": "flintfall:firewood",
+		"A": "flintfall:wooden_axle"
+	},
+	"result": {
+		"id": "flintfall:windmill_rotor",
+		"count": 1
+	}
+}

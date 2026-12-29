@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:iron_bloom"
+		},
+		"title": "Iron Age",
+		"description": "Put raw iron and charcoal in a bloomery. Reheat the bloom and hammer it on a bronze anvil.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:iron_bloom"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/bronze"
+}

@@ -106,6 +106,17 @@ public class Spoilage {
 			Items.ROTTEN_FLESH, Items.SPIDER_EYE, Items.POISONOUS_POTATO, SPOILED);
 	}
 
+	/** Says how many days this food keeps. */
+	public static void keep(int days, Item food) {
+		DAYS.put(food, days);
+	}
+
+	/** A place that keeps food longer. */
+	public interface Pantry {
+		/** Food ages this many times slower in here. */
+		int slower();
+	}
+
 	public static void init() {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(e -> e.accept(SPOILED));
 		// A chest on ice that is taken down: its food was cold until now.
@@ -213,6 +224,7 @@ public class Spoilage {
 		int slower = 1;
 		for (BlockEntity b : parts) {
 			if (b instanceof ColdBoxEntity box) slower = Math.max(slower, box.slower());
+			else if (b instanceof Pantry p && p.slower() > 1) slower = Math.max(slower, p.slower());
 			else if (b.getLevel() != null && onIce(b.getLevel(), b.getBlockPos())) slower = Math.max(slower, ICE);
 		}
 		boolean cold = slower > 1;

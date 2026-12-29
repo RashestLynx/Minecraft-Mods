@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:sky_plaster_slab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:sky_plaster"
+      }
+    ],
+    "pattern": [
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:sky_plaster"
+      }
+    },
+    "result": {
+      "item": "flintfall:sky_plaster_slab",
+      "count": 6
+    }
+  }
+}

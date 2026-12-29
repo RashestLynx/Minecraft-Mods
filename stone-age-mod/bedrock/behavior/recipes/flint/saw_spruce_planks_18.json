@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:saw_spruce_planks_18"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:stripped_spruce_wood"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:stripped_spruce_wood"
+      },
+      "B": {
+        "item": "flintfall:copper_saw"
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:spruce_planks",
+        "count": 6
+      },
+      {
+        "item": "flintfall:copper_saw"
+      }
+    ]
+  }
+}

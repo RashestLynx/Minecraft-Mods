@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:thatch_stairs"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:thatch"
+      }
+    ],
+    "pattern": [
+      "S  ",
+      "SS ",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:thatch"
+      }
+    },
+    "result": {
+      "item": "flintfall:thatch_stairs",
+      "count": 4
+    }
+  }
+}

@@ -13,12 +13,19 @@
     "PlayerMixin",
     "PlayerDigMixin",
     "CampfireBlockMixin",
+    "ConsumableMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
     "GolemMixin",
     "CompoundContainerAccessor",
     "InventoryMixin",
-    "InventoryMenuMixin"
+    "InventoryMenuMixin",
+    "CropSoilMixin",
+    "StemSoilMixin",
+    "BoneMealMixin",
+    "LivingClassMixin",
+    "FoodDietMixin",
+    "AxeRemainsMixin"
   ],
   "client": [
     "client.AtmosphericFogMixin",
@@ -34,7 +41,8 @@
     "client.CreativeModeInventoryScreenMixin",
     "client.BackpackStateMixin",
     "client.RecipeBookComponentMixin",
-    "client.SlotAccessor"
+    "client.SlotAccessor",
+    "client.HoveredSlot"
   ],
   "injectors": { "defaultRequire": 1 }
 }

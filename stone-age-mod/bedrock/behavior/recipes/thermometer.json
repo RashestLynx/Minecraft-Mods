@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:thermometer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:glass_pane"
+      }
+    ],
+    "pattern": [
+      "P",
+      "G",
+      "R"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "ls:thermometer"
+    }
+  }
+}

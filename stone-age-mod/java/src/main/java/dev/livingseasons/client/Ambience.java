@@ -1,6 +1,7 @@
 package dev.livingseasons.client;
 
 import dev.livingseasons.LivingSeasons;
+import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.block.ModBlocks;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.world.Indoors;
@@ -19,6 +20,8 @@ import net.minecraft.world.phys.Vec3;
 public class Ambience {
 	/** 0..1, eased so blizzards roll in and out. */
 	public static float blizzard;
+	/** 0..1, the same for a sandstorm in the desert. */
+	public static float sand;
 	/** How far the clear air of a room reaches before the fog begins, eased as you walk in and out. */
 	public static float room;
 	private static int roomAhead;
@@ -35,12 +38,13 @@ public class Ambience {
 
 	/** How much of the sky is hidden, by either. */
 	public static float veil() {
-		return Math.max(blizzard, fog * 0.8F);
+		return Math.max(Math.max(blizzard, sand), fog * 0.8F);
 	}
 
-	/** The colour of the sky or fog, turned grey by the blizzard, and paler by fog. Night stays dark: the grey is as bright as the colour was. */
+	/** The colour of the sky or fog, turned grey by the blizzard, brown by a sandstorm, and paler by fog. Night stays dark: the grey is as bright as the colour was. */
 	public static int grey(int c) {
 		float bright = Math.clamp(Math.max(ARGB.redFloat(c), Math.max(ARGB.greenFloat(c), ARGB.blueFloat(c))) * 1.35F, 0.06F, 1);
+		if (sand > blizzard) return ARGB.srgbLerp(veil(), c, ARGB.colorFromFloat(1, 0.80F * bright, 0.66F * bright, 0.44F * bright));
 		float pale = blizzard > fog ? 0 : 0.1F;
 		return ARGB.srgbLerp(veil(), c, ARGB.colorFromFloat(1, (0.70F + pale) * bright, (0.72F + pale) * bright, (0.74F + pale) * bright));
 	}
@@ -63,6 +67,20 @@ public class Ambience {
 		waterAhead = Math.min(1, wet * 2F / n);
 	}
 
+	/** On warm nights from June to August, over the grass. */
+	private static void fireflies(ClientLevel level, SeasonClock clock, Vec3 eye) {
+		long time = Math.floorMod(level.getDayTime(), 24000L);
+		if (!SeasonConfig.INSTANCE.seasonGifts || clock.month() < 3 || clock.month() > 5 || time < 12800 || time > 22800 || level.getRainLevel(1) > 0.2F) return;
+		var random = level.random;
+		for (int i = 0; i < 2; i++) {
+			int x = Mth.floor(eye.x) + random.nextInt(41) - 20, z = Mth.floor(eye.z) + random.nextInt(41) - 20, g = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+			BlockPos p = new BlockPos(x, g - 1, z);
+			// They gather in some places and leave out others.
+			if (SeasonClock.noise(x >> 3, 29, z >> 3) < 0.45 || !level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || !Seasonal.is(level.getBiome(p).value()) || clock.freezing(g)) continue;
+			level.addParticle(net.minecraft.core.particles.ParticleTypes.FIREFLY, x + random.nextDouble(), g + 0.4 + random.nextDouble() * 2, z + random.nextDouble(), 0, 0, 0);
+		}
+	}
+
 	public static void tick(Minecraft mc, ClientLevel level) {
 		SeasonClock clock = SeasonClock.current;
 		Vec3 eye = mc.gameRenderer.getMainCamera().position();
@@ -72,13 +90,15 @@ public class Ambience {
 		Footprints.tick(level, eye);
 		boolean open = level.canSeeSky(at);
 		boolean misty = level.dimension() == Level.OVERWORLD && clock.fog() > 0 && Seasonal.is(level.getBiome(at).value());
+		boolean sandy = level.dimension() == Level.OVERWORLD && clock.sandstorm() && Seasonal.sandy(level.getBiome(at));
 		if (level.getGameTime() % 5 == 0) {
-			roomAhead = here || misty ? Indoors.room(level, at) : 0;
+			roomAhead = here || misty || sandy ? Indoors.room(level, at) : 0;
 			if (misty) survey(level, at);
 		}
 		boolean deep = roomAhead == Indoors.DEEP;
 		if (!deep) room = Mth.approach(room, roomAhead, 0.5F);
 		blizzard = Mth.approach(blizzard, !here || deep ? 0 : open || roomAhead > 0 ? 1 : 0.45F, 0.02F);
+		sand = Mth.approach(sand, !sandy || deep ? 0 : open || roomAhead > 0 ? 1 : 0.45F, 0.01F);
 		water = Mth.approach(water, waterAhead, 0.01F);
 		fog = Mth.approach(fog, !misty || deep ? 0 : clock.fog() * Math.clamp((low + FOG_DEPTH + FOG_EDGE - (float) eye.y) / FOG_EDGE, 0, 1), 0.01F);
 		var random = level.random;
@@ -93,6 +113,23 @@ public class Ambience {
 			}
 		}
 
+		if (sand > 0.1F) {
+			for (int i = 0; i < 40 * sand; i++) {
+				double x = eye.x + (random.nextDouble() - 0.5) * 26 - wx * 5, y = eye.y + (random.nextDouble() - 0.4) * 10, z = eye.z + (random.nextDouble() - 0.5) * 26 - wz * 5;
+				if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) > y) continue;
+				double v = 0.6 + random.nextDouble() * 0.5;
+				level.addParticle(LivingSeasons.SAND_STREAK, x, y, z, wx * v, (random.nextDouble() - 0.6) * 0.08, wz * v);
+			}
+		}
+
+		if (clock.hail() && level.dimension() == Level.OVERWORLD && level.getRainLevel(1) > 0.3F && level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.RAIN) {
+			for (int i = 0; i < 22; i++) {
+				double x = eye.x + (random.nextDouble() - 0.5) * 30, z = eye.z + (random.nextDouble() - 0.5) * 30, y = Math.max(eye.y + 6 + random.nextDouble() * 6, level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) + 5);
+				level.addParticle(LivingSeasons.HAILSTONE, x, y, z, wx * 0.08, -1, wz * 0.08);
+				if (i == 0) level.playLocalSound(x, y - 5, z, net.minecraft.sounds.SoundEvents.CALCITE_HIT, net.minecraft.sounds.SoundSource.WEATHER, open ? 0.35F : 0.15F, 1.5F + random.nextFloat() * 0.5F, false);
+			}
+		}
+
 		if (misty && random.nextFloat() < clock.fog()) {
 			double a = random.nextDouble() * Math.PI * 2, r = 10 + random.nextDouble() * 50, x = eye.x + Math.cos(a) * r, z = eye.z + Math.sin(a) * r;
 			int g = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
@@ -100,8 +137,9 @@ public class Ambience {
 		}
 
 		if (level.dimension() != Level.OVERWORLD) return;
+		fireflies(level, clock, eye);
 		double wind = dev.livingseasons.core.Weather.wind(clock, level.getGameTime(), level.getRainLevel(1));
-		for (int i = 0; i < 2 && blizzard < 0.1F; i++) {
+		for (int i = 0; i < 2 && blizzard < 0.1F && sand < 0.1F; i++) {
 			if (random.nextDouble() >= (wind - 0.3) * 1.6) continue;
 			double x = eye.x + (random.nextDouble() - 0.5) * 36 - wx * 8, y = eye.y + (random.nextDouble() - 0.3) * 10, z = eye.z + (random.nextDouble() - 0.5) * 36 - wz * 8;
 			if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) < y) level.addParticle(LivingSeasons.WIND_LINE, x, y, z, wx * (0.2 + wind * 0.5), 0, wz * (0.2 + wind * 0.5));

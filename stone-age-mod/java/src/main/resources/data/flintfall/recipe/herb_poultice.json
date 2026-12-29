@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"living_seasons:plant_fiber",
+		"living_seasons:plant_fiber",
+		"#minecraft:small_flowers"
+	],
+	"result": {
+		"id": "flintfall:herb_poultice",
+		"count": 2
+	}
+}

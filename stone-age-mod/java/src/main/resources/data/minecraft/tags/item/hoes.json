@@ -1,5 +1,9 @@
 {
-  "values": [
-    "living_seasons:bronze_hoe"
-  ]
+	"values": [
+		"living_seasons:bronze_hoe",
+		"flintfall:flint_hoe",
+		"flintfall:bismuth_bronze_hoe",
+		"flintfall:black_bronze_hoe",
+		"flintfall:steel_hoe"
+	]
 }

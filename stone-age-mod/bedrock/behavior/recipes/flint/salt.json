@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "flintfall:salt"
+    },
+    "tags": [
+      "campfire",
+      "soul_campfire",
+      "furnace",
+      "smoker"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:water_jug"
+      }
+    ],
+    "input": {
+      "item": "flintfall:water_jug"
+    },
+    "output": "ls:salt"
+  }
+}

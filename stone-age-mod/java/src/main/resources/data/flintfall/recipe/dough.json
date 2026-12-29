@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"living_seasons:flour",
+		"living_seasons:flour"
+	],
+	"result": {
+		"id": "flintfall:dough",
+		"count": 1
+	}
+}

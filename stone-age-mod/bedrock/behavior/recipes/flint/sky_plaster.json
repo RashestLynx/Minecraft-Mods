@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:sky_plaster"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:plaster"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:plaster"
+      },
+      {
+        "item": "flintfall:plaster"
+      },
+      {
+        "item": "flintfall:plaster"
+      },
+      {
+        "item": "flintfall:plaster"
+      },
+      {
+        "item": "minecraft:light_blue_dye"
+      }
+    ],
+    "result": {
+      "item": "flintfall:sky_plaster",
+      "count": 4
+    }
+  }
+}

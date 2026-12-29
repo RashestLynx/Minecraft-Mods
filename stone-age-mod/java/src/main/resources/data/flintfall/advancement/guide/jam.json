@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:jam"
+		},
+		"title": "Sweet Winter",
+		"description": "Three fruits and a jug of honey, boiled on the firepit. Jam never spoils.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:jam"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/orchard"
+}

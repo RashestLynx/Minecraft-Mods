@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:fruit_press"
+		},
+		"title": "Pressing Matters",
+		"description": "Press fruit into jugs, then let the juice sit in a barrel until it ferments.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:apple_juice_jug",
+							"flintfall:berry_juice_jug"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/barrel"
+}

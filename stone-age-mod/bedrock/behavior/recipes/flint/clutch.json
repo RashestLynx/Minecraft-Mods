@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:clutch"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:wooden_axle"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:wooden_axle"
+      },
+      {
+        "item": "minecraft:lever"
+      },
+      {
+        "tag": "flintfall:plates"
+      }
+    ],
+    "result": {
+      "item": "flintfall:clutch",
+      "count": 1
+    }
+  }
+}

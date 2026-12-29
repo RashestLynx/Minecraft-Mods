@@ -1,7 +1,10 @@
 {
-  "values": [
-    "living_seasons:burned_ground",
-    "living_seasons:dune_sand",
-    "living_seasons:snowy_grass"
-  ]
+	"values": [
+		"living_seasons:burned_ground",
+		"living_seasons:dune_sand",
+		"living_seasons:snowy_grass",
+		"flintfall:cob",
+		"flintfall:cob_stairs",
+		"flintfall:cob_slab"
+	]
 }

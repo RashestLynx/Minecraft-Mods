@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:black_bronze_hoe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:black_bronze_hoe_head"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:black_bronze_hoe_head"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "flintfall:black_bronze_hoe",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"living_seasons:raw_tin",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "flintfall:tin_nugget",
+		"count": 6
+	}
+}

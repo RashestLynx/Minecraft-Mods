@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:campfire_cooking",
+	"category": "food",
+	"ingredient": "flintfall:raw_meat_pie",
+	"result": {
+		"id": "living_furniture:meat_pie"
+	},
+	"experience": 0.3,
+	"cookingtime": 500
+}

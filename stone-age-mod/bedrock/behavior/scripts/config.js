@@ -36,6 +36,16 @@ export const DEFAULTS = {
   seasonBosses: true,
   /** People who went mad in the woods make camp and raid homes at night. */
   feralPeople: true,
+  /** Storms of rust that bring machines from another time. */
+  rustStorms: true,
+  /** The same crop on the same field again and again wears it out. */
+  soil: true,
+  /** A mix of foods makes people stronger. */
+  diet: true,
+  /** Deep places and rust storms wear on the mind. */
+  steadiness: true,
+  /** Tears in the world that open at night. */
+  rifts: true,
   /** Everybody who walks through snow leaves a trail. */
   footprints: true,
   /** A nuke digs a crater and scorches the land around it. Without this it only hurts, and leaves radiation. */
@@ -52,6 +62,16 @@ export const DEFAULTS = {
   winterSurvival: 2,
   /** Every animal has its own months for young. */
   breedingSeasons: true,
+  /** Every crop has its own months, and grows four times slower in the others. */
+  cropSeasons: true,
+  /** The sun wears people out in August and in heat waves. */
+  summerHeat: true,
+  /** Spring flowers, rainbows, fireflies, more fish, a richer harvest, mushrooms, northern lights. */
+  seasonGifts: true,
+  /** The wind fills deserts and badlands with sand now and then. */
+  sandstorms: true,
+  /** Three in ten thunderstorms from April to August. */
+  hail: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */
@@ -72,11 +92,11 @@ export const START_YEAR = 0.7;
 export const config = { ...DEFAULTS };
 /** What was chosen, which waits while the world is played as the Stone Age. */
 export const chosen = { ...DEFAULTS };
-const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "predators", "seasonBosses", "feralPeople", "darkNights"];
+const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "predators", "seasonBosses", "feralPeople", "darkNights", "rustStorms", "soil", "diet", "steadiness", "rifts", "cropSeasons", "summerHeat", "sandstorms", "hail"];
 /** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 /** The Stone Age. */
-const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, treesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true };
+const ALL = { winterSurvival: DEFAULTS.winterSurvival, leavesFall: true, treesFall: true, foggyMornings: true, footprints: true, nukesBreakLand: true, seasonGifts: true };
 for (const k of RULES) {
   CALM[k] = false;
   ALL[k] = true;
@@ -113,6 +133,8 @@ export function loadConfig() {
     if (saved.mode && !("predators" in saved)) chosen.predators = chosen.darkNights = false;
     if (saved.mode && !("seasonBosses" in saved)) chosen.seasonBosses = false;
     if (saved.mode && !("feralPeople" in saved)) chosen.feralPeople = false;
+    if (saved.mode && !("rustStorms" in saved)) chosen.rustStorms = chosen.soil = chosen.diet = chosen.steadiness = chosen.rifts = false;
+    if (saved.mode && !("cropSeasons" in saved)) chosen.cropSeasons = chosen.summerHeat = chosen.sandstorms = chosen.hail = false;
     // From the first version with ages. A world from before that keeps everything the way it was set.
     if (!saved.mode && (normal || saved.stoneAge)) Object.assign(chosen, CALM, { mode: normal ? "normal" : "stone" });
   } catch (e) {

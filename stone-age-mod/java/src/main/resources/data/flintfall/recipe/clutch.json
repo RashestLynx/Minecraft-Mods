@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:wooden_axle",
+		"minecraft:lever",
+		"#flintfall:plates"
+	],
+	"result": {
+		"id": "flintfall:clutch",
+		"count": 1
+	}
+}

@@ -894,5 +894,389 @@
   },
   "ls:bonfire": {
     "sound": "wood"
+  },
+  "ls:thermometer": {
+    "sound": "wood"
+  },
+  "flintfall:workpiece": {
+    "sound": "stone"
+  },
+  "flintfall:pit_kiln": {
+    "sound": "grass"
+  },
+  "flintfall:firepit": {
+    "sound": "wood"
+  },
+  "flintfall:reed_basket": {
+    "sound": "grass"
+  },
+  "flintfall:storage_vessel": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:loose_stone": {
+    "sound": "stone"
+  },
+  "flintfall:loose_flint": {
+    "sound": "stone"
+  },
+  "flintfall:loose_copper": {
+    "sound": "stone"
+  },
+  "flintfall:loose_tin": {
+    "sound": "stone"
+  },
+  "flintfall:loose_stick": {
+    "sound": "wood"
+  },
+  "flintfall:axe_head_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:pickaxe_head_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:shovel_head_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:hoe_head_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:hammer_head_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:blade_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:ingot_mold": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:thatch": {
+    "sound": "grass"
+  },
+  "flintfall:cob": {
+    "sound": "packed_mud"
+  },
+  "flintfall:bismuth_ore": {
+    "sound": "stone"
+  },
+  "flintfall:brass_lantern": {
+    "sound": "lantern"
+  },
+  "flintfall:oil_lamp": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:shingles": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:shingle_stairs": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:shingle_slab": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:trunk": {
+    "sound": "wood"
+  },
+  "flintfall:copper_anvil": {
+    "sound": "anvil"
+  },
+  "flintfall:bronze_anvil": {
+    "sound": "anvil"
+  },
+  "flintfall:iron_anvil": {
+    "sound": "anvil"
+  },
+  "flintfall:bloomery": {
+    "sound": "stone"
+  },
+  "flintfall:windmill_rotor": {
+    "sound": "wood"
+  },
+  "flintfall:wooden_axle": {
+    "sound": "wood"
+  },
+  "flintfall:gearbox": {
+    "sound": "wood"
+  },
+  "flintfall:helve_hammer": {
+    "sound": "wood"
+  },
+  "flintfall:water_wheel": {
+    "sound": "wood"
+  },
+  "flintfall:clutch": {
+    "sound": "wood"
+  },
+  "flintfall:bellows": {
+    "sound": "wood"
+  },
+  "flintfall:pulverizer": {
+    "sound": "wood"
+  },
+  "flintfall:barrel": {
+    "sound": "wood"
+  },
+  "flintfall:flax": {
+    "sound": "grass"
+  },
+  "flintfall:fruit_press": {
+    "sound": "wood"
+  },
+  "flintfall:copper_still": {
+    "sound": "copper"
+  },
+  "flintfall:raw_cheese": {
+    "sound": "cloth"
+  },
+  "flintfall:skep": {
+    "sound": "grass"
+  },
+  "flintfall:chiseled_block": {
+    "sound": "stone"
+  },
+  "flintfall:great_engine": {
+    "sound": "copper"
+  },
+  "flintfall:storm_ward": {
+    "sound": "copper"
+  },
+  "flintfall:cracked_vessel": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:thatch_stairs": {
+    "sound": "grass"
+  },
+  "flintfall:thatch_slab": {
+    "sound": "grass"
+  },
+  "flintfall:cob_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:cob_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:drystone": {
+    "sound": "stone"
+  },
+  "flintfall:drystone_stairs": {
+    "sound": "stone"
+  },
+  "flintfall:drystone_slab": {
+    "sound": "stone"
+  },
+  "flintfall:rammed_earth": {
+    "sound": "packed_mud"
+  },
+  "flintfall:rammed_earth_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:rammed_earth_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:wattle_and_daub": {
+    "sound": "packed_mud"
+  },
+  "flintfall:wattle_and_daub_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:wattle_and_daub_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:plaster": {
+    "sound": "packed_mud"
+  },
+  "flintfall:plaster_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:plaster_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:ochre_plaster": {
+    "sound": "packed_mud"
+  },
+  "flintfall:ochre_plaster_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:ochre_plaster_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sage_plaster": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sage_plaster_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sage_plaster_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sky_plaster": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sky_plaster_stairs": {
+    "sound": "packed_mud"
+  },
+  "flintfall:sky_plaster_slab": {
+    "sound": "packed_mud"
+  },
+  "flintfall:slate_tiles": {
+    "sound": "stone"
+  },
+  "flintfall:slate_tiles_stairs": {
+    "sound": "stone"
+  },
+  "flintfall:slate_tiles_slab": {
+    "sound": "stone"
+  },
+  "flintfall:onion_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_onion": {
+    "sound": "grass"
+  },
+  "flintfall:cabbage_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_cabbage": {
+    "sound": "grass"
+  },
+  "flintfall:turnip_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_turnip": {
+    "sound": "grass"
+  },
+  "flintfall:parsnip_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_parsnip": {
+    "sound": "grass"
+  },
+  "flintfall:rye_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_rye": {
+    "sound": "grass"
+  },
+  "flintfall:soybean_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_soybean": {
+    "sound": "grass"
+  },
+  "flintfall:spelt_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_spelt": {
+    "sound": "grass"
+  },
+  "flintfall:peanut_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_peanut": {
+    "sound": "grass"
+  },
+  "flintfall:amaranth_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_amaranth": {
+    "sound": "grass"
+  },
+  "flintfall:fennel_crop": {
+    "sound": "grass"
+  },
+  "flintfall:wild_fennel": {
+    "sound": "grass"
+  },
+  "flintfall:blueberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:cranberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:shelf": {
+    "sound": "wood"
+  },
+  "flintfall:tool_rack": {
+    "sound": "wood"
+  },
+  "flintfall:crate": {
+    "sound": "wood"
+  },
+  "flintfall:trough": {
+    "sound": "wood"
+  },
+  "flintfall:nest_box": {
+    "sound": "wood"
+  },
+  "flintfall:waygate": {
+    "sound": "copper"
+  },
+  "flintfall:clay_oven": {
+    "sound": "packed_mud"
+  },
+  "flintfall:pear_leaves": {
+    "sound": "grass"
+  },
+  "flintfall:pear_sapling": {
+    "sound": "grass"
+  },
+  "flintfall:cherry_leaves": {
+    "sound": "grass"
+  },
+  "flintfall:cherry_sapling": {
+    "sound": "grass"
+  },
+  "flintfall:plum_leaves": {
+    "sound": "grass"
+  },
+  "flintfall:plum_sapling": {
+    "sound": "grass"
+  },
+  "flintfall:peach_leaves": {
+    "sound": "grass"
+  },
+  "flintfall:peach_sapling": {
+    "sound": "grass"
+  },
+  "flintfall:fig_leaves": {
+    "sound": "grass"
+  },
+  "flintfall:fig_sapling": {
+    "sound": "grass"
+  },
+  "flintfall:leaded_glass": {
+    "sound": "glass"
+  },
+  "flintfall:amber_leaded_glass": {
+    "sound": "glass"
+  },
+  "flintfall:rose_leaded_glass": {
+    "sound": "glass"
+  },
+  "flintfall:moss_leaded_glass": {
+    "sound": "glass"
+  },
+  "flintfall:sea_leaded_glass": {
+    "sound": "glass"
+  },
+  "flintfall:brass_chandelier": {
+    "sound": "lantern"
+  },
+  "flintfall:antler_chandelier": {
+    "sound": "lantern"
+  },
+  "flintfall:candle_sconce": {
+    "sound": "lantern"
+  },
+  "flintfall:glass_lamp": {
+    "sound": "lantern"
+  },
+  "flintfall:ember_brazier": {
+    "sound": "copper"
+  },
+  "flintfall:frozen_cocoon": {
+    "sound": "glass"
+  },
+  "flintfall:season_dial": {
+    "sound": "copper"
   }
 }

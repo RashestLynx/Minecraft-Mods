@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:copper_prospecting_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:copper_prospecting_pick",
+		"count": 1
+	}
+}

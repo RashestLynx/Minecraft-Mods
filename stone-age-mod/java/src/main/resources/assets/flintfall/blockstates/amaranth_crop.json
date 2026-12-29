@@ -1,0 +1,28 @@
+{
+	"variants": {
+		"age=0": {
+			"model": "flintfall:block/amaranth_0"
+		},
+		"age=1": {
+			"model": "flintfall:block/amaranth_0"
+		},
+		"age=2": {
+			"model": "flintfall:block/amaranth_1"
+		},
+		"age=3": {
+			"model": "flintfall:block/amaranth_1"
+		},
+		"age=4": {
+			"model": "flintfall:block/amaranth_2"
+		},
+		"age=5": {
+			"model": "flintfall:block/amaranth_2"
+		},
+		"age=6": {
+			"model": "flintfall:block/amaranth_2"
+		},
+		"age=7": {
+			"model": "flintfall:block/amaranth_3"
+		}
+	}
+}

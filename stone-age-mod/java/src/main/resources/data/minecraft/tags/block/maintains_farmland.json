@@ -1,8 +1,19 @@
 {
-  "values": [
-    "minecraft:snow",
-    "living_seasons:snowy_grass",
-    "living_seasons:floodwater",
-    "living_seasons:leaf_pile"
-  ]
+	"values": [
+		"minecraft:snow",
+		"living_seasons:snowy_grass",
+		"living_seasons:floodwater",
+		"living_seasons:leaf_pile",
+		"flintfall:flax",
+		"flintfall:onion_crop",
+		"flintfall:cabbage_crop",
+		"flintfall:turnip_crop",
+		"flintfall:parsnip_crop",
+		"flintfall:rye_crop",
+		"flintfall:soybean_crop",
+		"flintfall:spelt_crop",
+		"flintfall:peanut_crop",
+		"flintfall:amaranth_crop",
+		"flintfall:fennel_crop"
+	]
 }

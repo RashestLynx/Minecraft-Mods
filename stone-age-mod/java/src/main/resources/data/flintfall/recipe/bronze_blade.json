@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bronze_blade_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "living_seasons:bronze_sword",
+		"count": 1
+	}
+}

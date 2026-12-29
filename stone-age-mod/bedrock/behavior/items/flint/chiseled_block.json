@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:chiseled_block",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_chisel_block",
+      "minecraft:display_name": {
+        "value": "tile.flintfall:chiseled_block.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:block_placer": {
+        "block": "flintfall:chiseled_block",
+        "replace_block_item": true
+      }
+    }
+  }
+}

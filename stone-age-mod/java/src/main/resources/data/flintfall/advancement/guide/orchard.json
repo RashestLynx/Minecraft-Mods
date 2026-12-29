@@ -1,0 +1,29 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:pear"
+		},
+		"title": "Orchard Keeper",
+		"description": "Fruit trees blossom in spring and bear from summer to autumn. Right-click ripe leaves. Shake a sapling loose to plant your own.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:pear",
+							"flintfall:cherry",
+							"flintfall:plum",
+							"flintfall:peach",
+							"flintfall:fig"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/farm"
+}

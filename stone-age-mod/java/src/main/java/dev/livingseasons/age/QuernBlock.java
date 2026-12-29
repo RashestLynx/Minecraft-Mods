@@ -16,6 +16,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -24,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Two stones. Every quarter turn of the upper one makes flour of one wheat. */
-public class QuernBlock extends Block {
+public class QuernBlock extends Block implements EntityBlock, dev.flintfall.Machines.Driven {
 	public static final IntegerProperty TURN = IntegerProperty.create("turn", 0, 3);
 	private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 9, 15);
 
@@ -33,9 +35,30 @@ public class QuernBlock extends Block {
 		registerDefaultState(defaultBlockState().setValue(TURN, 0));
 	}
 
+	public static boolean grinds(ItemStack s) {
+		return s.is(Items.WHEAT) || s.is(dev.flintfall.Orchard.GRAIN);
+	}
+
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
+		return new dev.flintfall.ModBlocks.QuernBE(pos, s);
+	}
+
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState s, BlockEntityType<T> type) {
+		return level.isClientSide() ? null : (a, b, c, d) -> {
+			if (d instanceof dev.flintfall.ModBlocks.QuernBE mill) mill.tick();
+		};
+	}
+
 	@Override
 	protected InteractionResult useItemOn(ItemStack held, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!held.is(Items.WHEAT)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+		if (!grinds(held)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+		// A windmill or a water wheel that turns it does the work: it only wants to be filled.
+		if (dev.flintfall.Machines.speed(level, pos) > 0) {
+			if (!level.isClientSide() && level.getBlockEntity(pos) instanceof dev.flintfall.ModBlocks.QuernBE mill) mill.fill(player, held);
+			return InteractionResult.SUCCESS;
+		}
 		if (level instanceof ServerLevel server) {
 			held.consume(1, player);
 			level.setBlockAndUpdate(pos, s.cycle(TURN));

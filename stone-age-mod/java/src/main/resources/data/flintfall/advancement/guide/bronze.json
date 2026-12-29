@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:bronze_pickaxe"
+		},
+		"title": "Bronze Age",
+		"description": "Mix 1 tin with 9 copper in the crucible for bronze.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:bronze_pickaxe"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/pick"
+}

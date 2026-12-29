@@ -1,0 +1,22 @@
+{
+	"variants": {
+		"age=0,blue=false": {
+			"model": "flintfall:block/cheese_young"
+		},
+		"age=0,blue=true": {
+			"model": "flintfall:block/cheese_young"
+		},
+		"age=1,blue=false": {
+			"model": "flintfall:block/cheese_young"
+		},
+		"age=1,blue=true": {
+			"model": "flintfall:block/cheese_young"
+		},
+		"age=2,blue=false": {
+			"model": "flintfall:block/cheese_ripe"
+		},
+		"age=2,blue=true": {
+			"model": "flintfall:block/cheese_blue"
+		}
+	}
+}

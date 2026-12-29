@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:flax_fibers",
+		"flintfall:flax_fibers"
+	],
+	"result": {
+		"id": "minecraft:string",
+		"count": 2
+	}
+}

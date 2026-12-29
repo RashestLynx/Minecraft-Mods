@@ -1,0 +1,431 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:pit_kiln",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "flintfall:lit": [
+          false,
+          true
+        ],
+        "flintfall:stage": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:pit_kiln.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.4
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "flintfall:thing": {},
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:geometry": "geometry.ff.pit_kiln_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        },
+        "a": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          4,
+          16
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          4,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/nothing.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_0_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_1_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_2_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "alpha_test"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_3",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "opaque"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ff.pit_kiln_3_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "a": {
+              "texture": "ffb_ash",
+              "render_method": "alpha_test"
+            },
+            "f": {
+              "texture": "campfire_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            },
+            "g": {
+              "texture": "ffb_thatch",
+              "render_method": "alpha_test"
+            },
+            "l": {
+              "texture": "ffv_oak_log",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 1",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 2",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:stage') == 3",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit')",
+        "components": {
+          "minecraft:light_emission": 14
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:candle"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:fat"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:fat"
+      },
+      {
+        "item": "flintfall:fat"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "result": {
+      "item": "minecraft:candle",
+      "count": 2
+    }
+  }
+}

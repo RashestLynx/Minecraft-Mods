@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:stone_hoe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:stone_hoe_head"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:stone_hoe_head"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "minecraft:stone_hoe",
+      "count": 1
+    }
+  }
+}

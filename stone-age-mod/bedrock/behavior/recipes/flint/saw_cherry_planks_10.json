@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:saw_cherry_planks_10"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cherry_wood"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:cherry_wood"
+      },
+      "B": {
+        "item": "flintfall:iron_saw"
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:cherry_planks",
+        "count": 6
+      },
+      {
+        "item": "flintfall:iron_saw"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:chrono_gear"
+		},
+		"title": "Out of Time",
+		"description": "Hold it to set your respawn point. Hold it while sneaking to steady yourself.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:chrono_gear"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/gears"
+}

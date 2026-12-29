@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:spirits_jug"
+		},
+		"title": "Strong Stuff",
+		"description": "A copper still on a lit firepit turns drinks into spirits, used for strong bandages.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:spirits_jug"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/drink"
+}

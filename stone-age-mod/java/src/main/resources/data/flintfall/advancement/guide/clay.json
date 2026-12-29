@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:clay_ball"
+		},
+		"title": "Mud Pies",
+		"description": "Shape clay like flint: sneak + right-click to lay it down and choose, right-click to fill the green spots.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:clay_ball"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/fire"
+}

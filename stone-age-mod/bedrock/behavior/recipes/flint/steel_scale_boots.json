@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:steel_scale_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:steel_scales"
+      }
+    ],
+    "pattern": [
+      "I I",
+      "ILI"
+    ],
+    "key": {
+      "I": {
+        "item": "flintfall:steel_scales"
+      },
+      "L": {
+        "item": "flintfall:linen"
+      }
+    },
+    "result": {
+      "item": "flintfall:steel_scale_boots",
+      "count": 1
+    }
+  }
+}

@@ -123,7 +123,7 @@ public class TamingTest {
 		check(h, wolf.getTarget() == null, "never its owner");
 		wolf.hurtServer(l, l.damageSources().playerAttack(p), 1);
 		check(h, wolf.getTarget() == null && wolf.tame(), "not even when its owner hits it");
-		check(h, wolf.pack().isEmpty() && wild.pack().isEmpty(), "wild ones are not its pack");
+		check(h, wolf.pack().isEmpty() && !wild.pack().contains(wolf), "wild ones are not its pack");
 		h.runAfterDelay(30, () -> {
 			check(h, wolf.getTarget() != guest, "it does not hunt people");
 			wolf.order(true);

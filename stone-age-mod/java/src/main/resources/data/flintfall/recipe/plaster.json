@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:bone_meal",
+		"minecraft:sand",
+		"minecraft:sand",
+		"minecraft:clay_ball"
+	],
+	"result": {
+		"id": "flintfall:plaster",
+		"count": 4
+	}
+}

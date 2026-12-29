@@ -1,0 +1,739 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.ff_spear": {
+      "arrays": {
+        "textures": {
+          "Array.looks": [
+            "Texture.default",
+            "Texture.black_bronze_spear",
+            "Texture.flint_spear"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.looks[q.property('flintfall:kind')]"
+      ]
+    },
+    "controller.render.ff_grid": {
+      "arrays": {
+        "textures": {
+          "Array.looks": [
+            "Texture.default",
+            "Texture.flint",
+            "Texture.clay",
+            "Texture.hot",
+            "Texture.copper",
+            "Texture.bronze",
+            "Texture.bismuth_bronze",
+            "Texture.black_bronze",
+            "Texture.brass",
+            "Texture.silver",
+            "Texture.gold",
+            "Texture.electrum",
+            "Texture.iron",
+            "Texture.steel",
+            "Texture.tin",
+            "Texture.zinc",
+            "Texture.bismuth",
+            "Texture.wood",
+            "Texture.ice",
+            "Texture.water",
+            "Texture.brine",
+            "Texture.lime",
+            "Texture.amber",
+            "Texture.berry",
+            "Texture.honey",
+            "Texture.mash",
+            "Texture.tannin",
+            "Texture.feed"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.looks[q.property('flintfall:look')]"
+      ],
+      "part_visibility": [
+        {
+          "all": true
+        },
+        {
+          "c0": "math.mod(math.floor(q.property('flintfall:f0')/1),2)>0.5"
+        },
+        {
+          "m0": "math.mod(math.floor(q.property('flintfall:m0')/1),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g0": "math.mod(math.floor(q.property('flintfall:m0')/1),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c1": "math.mod(math.floor(q.property('flintfall:f0')/2),2)>0.5"
+        },
+        {
+          "m1": "math.mod(math.floor(q.property('flintfall:m0')/2),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g1": "math.mod(math.floor(q.property('flintfall:m0')/2),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c2": "math.mod(math.floor(q.property('flintfall:f0')/4),2)>0.5"
+        },
+        {
+          "m2": "math.mod(math.floor(q.property('flintfall:m0')/4),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g2": "math.mod(math.floor(q.property('flintfall:m0')/4),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c3": "math.mod(math.floor(q.property('flintfall:f0')/8),2)>0.5"
+        },
+        {
+          "m3": "math.mod(math.floor(q.property('flintfall:m0')/8),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g3": "math.mod(math.floor(q.property('flintfall:m0')/8),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c4": "math.mod(math.floor(q.property('flintfall:f0')/16),2)>0.5"
+        },
+        {
+          "m4": "math.mod(math.floor(q.property('flintfall:m0')/16),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g4": "math.mod(math.floor(q.property('flintfall:m0')/16),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c5": "math.mod(math.floor(q.property('flintfall:f0')/32),2)>0.5"
+        },
+        {
+          "m5": "math.mod(math.floor(q.property('flintfall:m0')/32),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g5": "math.mod(math.floor(q.property('flintfall:m0')/32),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c6": "math.mod(math.floor(q.property('flintfall:f0')/64),2)>0.5"
+        },
+        {
+          "m6": "math.mod(math.floor(q.property('flintfall:m0')/64),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g6": "math.mod(math.floor(q.property('flintfall:m0')/64),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c7": "math.mod(math.floor(q.property('flintfall:f0')/128),2)>0.5"
+        },
+        {
+          "m7": "math.mod(math.floor(q.property('flintfall:m0')/128),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g7": "math.mod(math.floor(q.property('flintfall:m0')/128),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c8": "math.mod(math.floor(q.property('flintfall:f0')/256),2)>0.5"
+        },
+        {
+          "m8": "math.mod(math.floor(q.property('flintfall:m0')/256),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g8": "math.mod(math.floor(q.property('flintfall:m0')/256),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c9": "math.mod(math.floor(q.property('flintfall:f0')/512),2)>0.5"
+        },
+        {
+          "m9": "math.mod(math.floor(q.property('flintfall:m0')/512),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g9": "math.mod(math.floor(q.property('flintfall:m0')/512),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c10": "math.mod(math.floor(q.property('flintfall:f0')/1024),2)>0.5"
+        },
+        {
+          "m10": "math.mod(math.floor(q.property('flintfall:m0')/1024),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g10": "math.mod(math.floor(q.property('flintfall:m0')/1024),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c11": "math.mod(math.floor(q.property('flintfall:f0')/2048),2)>0.5"
+        },
+        {
+          "m11": "math.mod(math.floor(q.property('flintfall:m0')/2048),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g11": "math.mod(math.floor(q.property('flintfall:m0')/2048),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c12": "math.mod(math.floor(q.property('flintfall:f0')/4096),2)>0.5"
+        },
+        {
+          "m12": "math.mod(math.floor(q.property('flintfall:m0')/4096),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g12": "math.mod(math.floor(q.property('flintfall:m0')/4096),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c13": "math.mod(math.floor(q.property('flintfall:f0')/8192),2)>0.5"
+        },
+        {
+          "m13": "math.mod(math.floor(q.property('flintfall:m0')/8192),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g13": "math.mod(math.floor(q.property('flintfall:m0')/8192),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c14": "math.mod(math.floor(q.property('flintfall:f0')/16384),2)>0.5"
+        },
+        {
+          "m14": "math.mod(math.floor(q.property('flintfall:m0')/16384),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g14": "math.mod(math.floor(q.property('flintfall:m0')/16384),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c15": "math.mod(math.floor(q.property('flintfall:f0')/32768),2)>0.5"
+        },
+        {
+          "m15": "math.mod(math.floor(q.property('flintfall:m0')/32768),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g15": "math.mod(math.floor(q.property('flintfall:m0')/32768),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c16": "math.mod(math.floor(q.property('flintfall:f1')/1),2)>0.5"
+        },
+        {
+          "m16": "math.mod(math.floor(q.property('flintfall:m1')/1),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g16": "math.mod(math.floor(q.property('flintfall:m1')/1),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c17": "math.mod(math.floor(q.property('flintfall:f1')/2),2)>0.5"
+        },
+        {
+          "m17": "math.mod(math.floor(q.property('flintfall:m1')/2),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g17": "math.mod(math.floor(q.property('flintfall:m1')/2),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c18": "math.mod(math.floor(q.property('flintfall:f1')/4),2)>0.5"
+        },
+        {
+          "m18": "math.mod(math.floor(q.property('flintfall:m1')/4),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g18": "math.mod(math.floor(q.property('flintfall:m1')/4),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c19": "math.mod(math.floor(q.property('flintfall:f1')/8),2)>0.5"
+        },
+        {
+          "m19": "math.mod(math.floor(q.property('flintfall:m1')/8),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g19": "math.mod(math.floor(q.property('flintfall:m1')/8),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c20": "math.mod(math.floor(q.property('flintfall:f1')/16),2)>0.5"
+        },
+        {
+          "m20": "math.mod(math.floor(q.property('flintfall:m1')/16),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g20": "math.mod(math.floor(q.property('flintfall:m1')/16),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c21": "math.mod(math.floor(q.property('flintfall:f1')/32),2)>0.5"
+        },
+        {
+          "m21": "math.mod(math.floor(q.property('flintfall:m1')/32),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g21": "math.mod(math.floor(q.property('flintfall:m1')/32),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c22": "math.mod(math.floor(q.property('flintfall:f1')/64),2)>0.5"
+        },
+        {
+          "m22": "math.mod(math.floor(q.property('flintfall:m1')/64),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g22": "math.mod(math.floor(q.property('flintfall:m1')/64),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c23": "math.mod(math.floor(q.property('flintfall:f1')/128),2)>0.5"
+        },
+        {
+          "m23": "math.mod(math.floor(q.property('flintfall:m1')/128),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g23": "math.mod(math.floor(q.property('flintfall:m1')/128),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c24": "math.mod(math.floor(q.property('flintfall:f1')/256),2)>0.5"
+        },
+        {
+          "m24": "math.mod(math.floor(q.property('flintfall:m1')/256),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g24": "math.mod(math.floor(q.property('flintfall:m1')/256),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c25": "math.mod(math.floor(q.property('flintfall:f1')/512),2)>0.5"
+        },
+        {
+          "m25": "math.mod(math.floor(q.property('flintfall:m1')/512),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g25": "math.mod(math.floor(q.property('flintfall:m1')/512),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c26": "math.mod(math.floor(q.property('flintfall:f1')/1024),2)>0.5"
+        },
+        {
+          "m26": "math.mod(math.floor(q.property('flintfall:m1')/1024),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g26": "math.mod(math.floor(q.property('flintfall:m1')/1024),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c27": "math.mod(math.floor(q.property('flintfall:f1')/2048),2)>0.5"
+        },
+        {
+          "m27": "math.mod(math.floor(q.property('flintfall:m1')/2048),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g27": "math.mod(math.floor(q.property('flintfall:m1')/2048),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c28": "math.mod(math.floor(q.property('flintfall:f1')/4096),2)>0.5"
+        },
+        {
+          "m28": "math.mod(math.floor(q.property('flintfall:m1')/4096),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g28": "math.mod(math.floor(q.property('flintfall:m1')/4096),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c29": "math.mod(math.floor(q.property('flintfall:f1')/8192),2)>0.5"
+        },
+        {
+          "m29": "math.mod(math.floor(q.property('flintfall:m1')/8192),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g29": "math.mod(math.floor(q.property('flintfall:m1')/8192),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c30": "math.mod(math.floor(q.property('flintfall:f1')/16384),2)>0.5"
+        },
+        {
+          "m30": "math.mod(math.floor(q.property('flintfall:m1')/16384),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g30": "math.mod(math.floor(q.property('flintfall:m1')/16384),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c31": "math.mod(math.floor(q.property('flintfall:f1')/32768),2)>0.5"
+        },
+        {
+          "m31": "math.mod(math.floor(q.property('flintfall:m1')/32768),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g31": "math.mod(math.floor(q.property('flintfall:m1')/32768),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c32": "math.mod(math.floor(q.property('flintfall:f2')/1),2)>0.5"
+        },
+        {
+          "m32": "math.mod(math.floor(q.property('flintfall:m2')/1),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g32": "math.mod(math.floor(q.property('flintfall:m2')/1),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c33": "math.mod(math.floor(q.property('flintfall:f2')/2),2)>0.5"
+        },
+        {
+          "m33": "math.mod(math.floor(q.property('flintfall:m2')/2),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g33": "math.mod(math.floor(q.property('flintfall:m2')/2),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c34": "math.mod(math.floor(q.property('flintfall:f2')/4),2)>0.5"
+        },
+        {
+          "m34": "math.mod(math.floor(q.property('flintfall:m2')/4),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g34": "math.mod(math.floor(q.property('flintfall:m2')/4),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c35": "math.mod(math.floor(q.property('flintfall:f2')/8),2)>0.5"
+        },
+        {
+          "m35": "math.mod(math.floor(q.property('flintfall:m2')/8),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g35": "math.mod(math.floor(q.property('flintfall:m2')/8),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c36": "math.mod(math.floor(q.property('flintfall:f2')/16),2)>0.5"
+        },
+        {
+          "m36": "math.mod(math.floor(q.property('flintfall:m2')/16),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g36": "math.mod(math.floor(q.property('flintfall:m2')/16),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c37": "math.mod(math.floor(q.property('flintfall:f2')/32),2)>0.5"
+        },
+        {
+          "m37": "math.mod(math.floor(q.property('flintfall:m2')/32),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g37": "math.mod(math.floor(q.property('flintfall:m2')/32),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c38": "math.mod(math.floor(q.property('flintfall:f2')/64),2)>0.5"
+        },
+        {
+          "m38": "math.mod(math.floor(q.property('flintfall:m2')/64),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g38": "math.mod(math.floor(q.property('flintfall:m2')/64),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c39": "math.mod(math.floor(q.property('flintfall:f2')/128),2)>0.5"
+        },
+        {
+          "m39": "math.mod(math.floor(q.property('flintfall:m2')/128),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g39": "math.mod(math.floor(q.property('flintfall:m2')/128),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c40": "math.mod(math.floor(q.property('flintfall:f2')/256),2)>0.5"
+        },
+        {
+          "m40": "math.mod(math.floor(q.property('flintfall:m2')/256),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g40": "math.mod(math.floor(q.property('flintfall:m2')/256),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c41": "math.mod(math.floor(q.property('flintfall:f2')/512),2)>0.5"
+        },
+        {
+          "m41": "math.mod(math.floor(q.property('flintfall:m2')/512),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g41": "math.mod(math.floor(q.property('flintfall:m2')/512),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c42": "math.mod(math.floor(q.property('flintfall:f2')/1024),2)>0.5"
+        },
+        {
+          "m42": "math.mod(math.floor(q.property('flintfall:m2')/1024),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g42": "math.mod(math.floor(q.property('flintfall:m2')/1024),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c43": "math.mod(math.floor(q.property('flintfall:f2')/2048),2)>0.5"
+        },
+        {
+          "m43": "math.mod(math.floor(q.property('flintfall:m2')/2048),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g43": "math.mod(math.floor(q.property('flintfall:m2')/2048),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c44": "math.mod(math.floor(q.property('flintfall:f2')/4096),2)>0.5"
+        },
+        {
+          "m44": "math.mod(math.floor(q.property('flintfall:m2')/4096),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g44": "math.mod(math.floor(q.property('flintfall:m2')/4096),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c45": "math.mod(math.floor(q.property('flintfall:f2')/8192),2)>0.5"
+        },
+        {
+          "m45": "math.mod(math.floor(q.property('flintfall:m2')/8192),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g45": "math.mod(math.floor(q.property('flintfall:m2')/8192),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c46": "math.mod(math.floor(q.property('flintfall:f2')/16384),2)>0.5"
+        },
+        {
+          "m46": "math.mod(math.floor(q.property('flintfall:m2')/16384),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g46": "math.mod(math.floor(q.property('flintfall:m2')/16384),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c47": "math.mod(math.floor(q.property('flintfall:f2')/32768),2)>0.5"
+        },
+        {
+          "m47": "math.mod(math.floor(q.property('flintfall:m2')/32768),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g47": "math.mod(math.floor(q.property('flintfall:m2')/32768),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c48": "math.mod(math.floor(q.property('flintfall:f3')/1),2)>0.5"
+        },
+        {
+          "m48": "math.mod(math.floor(q.property('flintfall:m3')/1),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g48": "math.mod(math.floor(q.property('flintfall:m3')/1),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c49": "math.mod(math.floor(q.property('flintfall:f3')/2),2)>0.5"
+        },
+        {
+          "m49": "math.mod(math.floor(q.property('flintfall:m3')/2),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g49": "math.mod(math.floor(q.property('flintfall:m3')/2),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c50": "math.mod(math.floor(q.property('flintfall:f3')/4),2)>0.5"
+        },
+        {
+          "m50": "math.mod(math.floor(q.property('flintfall:m3')/4),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g50": "math.mod(math.floor(q.property('flintfall:m3')/4),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c51": "math.mod(math.floor(q.property('flintfall:f3')/8),2)>0.5"
+        },
+        {
+          "m51": "math.mod(math.floor(q.property('flintfall:m3')/8),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g51": "math.mod(math.floor(q.property('flintfall:m3')/8),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c52": "math.mod(math.floor(q.property('flintfall:f3')/16),2)>0.5"
+        },
+        {
+          "m52": "math.mod(math.floor(q.property('flintfall:m3')/16),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g52": "math.mod(math.floor(q.property('flintfall:m3')/16),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c53": "math.mod(math.floor(q.property('flintfall:f3')/32),2)>0.5"
+        },
+        {
+          "m53": "math.mod(math.floor(q.property('flintfall:m3')/32),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g53": "math.mod(math.floor(q.property('flintfall:m3')/32),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c54": "math.mod(math.floor(q.property('flintfall:f3')/64),2)>0.5"
+        },
+        {
+          "m54": "math.mod(math.floor(q.property('flintfall:m3')/64),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g54": "math.mod(math.floor(q.property('flintfall:m3')/64),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c55": "math.mod(math.floor(q.property('flintfall:f3')/128),2)>0.5"
+        },
+        {
+          "m55": "math.mod(math.floor(q.property('flintfall:m3')/128),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g55": "math.mod(math.floor(q.property('flintfall:m3')/128),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c56": "math.mod(math.floor(q.property('flintfall:f3')/256),2)>0.5"
+        },
+        {
+          "m56": "math.mod(math.floor(q.property('flintfall:m3')/256),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g56": "math.mod(math.floor(q.property('flintfall:m3')/256),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c57": "math.mod(math.floor(q.property('flintfall:f3')/512),2)>0.5"
+        },
+        {
+          "m57": "math.mod(math.floor(q.property('flintfall:m3')/512),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g57": "math.mod(math.floor(q.property('flintfall:m3')/512),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c58": "math.mod(math.floor(q.property('flintfall:f3')/1024),2)>0.5"
+        },
+        {
+          "m58": "math.mod(math.floor(q.property('flintfall:m3')/1024),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g58": "math.mod(math.floor(q.property('flintfall:m3')/1024),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c59": "math.mod(math.floor(q.property('flintfall:f3')/2048),2)>0.5"
+        },
+        {
+          "m59": "math.mod(math.floor(q.property('flintfall:m3')/2048),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g59": "math.mod(math.floor(q.property('flintfall:m3')/2048),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c60": "math.mod(math.floor(q.property('flintfall:f3')/4096),2)>0.5"
+        },
+        {
+          "m60": "math.mod(math.floor(q.property('flintfall:m3')/4096),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g60": "math.mod(math.floor(q.property('flintfall:m3')/4096),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c61": "math.mod(math.floor(q.property('flintfall:f3')/8192),2)>0.5"
+        },
+        {
+          "m61": "math.mod(math.floor(q.property('flintfall:m3')/8192),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g61": "math.mod(math.floor(q.property('flintfall:m3')/8192),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c62": "math.mod(math.floor(q.property('flintfall:f3')/16384),2)>0.5"
+        },
+        {
+          "m62": "math.mod(math.floor(q.property('flintfall:m3')/16384),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g62": "math.mod(math.floor(q.property('flintfall:m3')/16384),2)>0.5 && q.property('flintfall:green')"
+        },
+        {
+          "c63": "math.mod(math.floor(q.property('flintfall:f3')/32768),2)>0.5"
+        },
+        {
+          "m63": "math.mod(math.floor(q.property('flintfall:m3')/32768),2)>0.5 && !q.property('flintfall:green')"
+        },
+        {
+          "g63": "math.mod(math.floor(q.property('flintfall:m3')/32768),2)>0.5 && q.property('flintfall:green')"
+        }
+      ]
+    },
+    "controller.render.ff_works": {
+      "arrays": {
+        "geometries": {
+          "Array.kinds": [
+            "Geometry.axle",
+            "Geometry.wheel",
+            "Geometry.rotor",
+            "Geometry.helve",
+            "Geometry.plate"
+          ]
+        }
+      },
+      "geometry": "Array.kinds[q.property('flintfall:kind')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "sail0": "q.property('flintfall:amount') > 0"
+        },
+        {
+          "sail1": "q.property('flintfall:amount') > 1"
+        },
+        {
+          "sail2": "q.property('flintfall:amount') > 2"
+        },
+        {
+          "sail3": "q.property('flintfall:amount') > 3"
+        }
+      ]
+    },
+    "controller.render.ff_unseen": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        }
+      ]
+    },
+    "controller.render.ff_bright": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.ff_skins": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.s1",
+            "Texture.s2",
+            "Texture.s3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[q.variant]"
+      ]
+    }
+  }
+}

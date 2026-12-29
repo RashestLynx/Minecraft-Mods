@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:slate_tiles"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:drystone"
+      }
+    ],
+    "pattern": [
+      "TT",
+      "TT"
+    ],
+    "key": {
+      "T": {
+        "item": "flintfall:drystone"
+      }
+    },
+    "result": {
+      "item": "flintfall:slate_tiles",
+      "count": 4
+    }
+  }
+}

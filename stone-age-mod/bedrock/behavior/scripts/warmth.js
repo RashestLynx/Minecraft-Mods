@@ -6,6 +6,7 @@ import { players } from "./engine.js";
 import * as Survive from "./survive.js";
 import * as Heater from "./heater.js";
 import { inHand } from "./phone.js";
+import { danger, thermometer } from "./almanac.js";
 
 /**
  * Works like breath under water: a blizzard uses it up, and once it is gone the cold starts to hurt.
@@ -37,7 +38,7 @@ export function chill(p, much) {
 export const isOut = (p) => person(p).out;
 
 /** How much cold one piece of fur keeps out. The harder the animal is to bring down, the warmer. */
-const FURS = [["ls:wolf_fur_", 0.235], ["ls:bear_fur_", 0.245], ["ls:mammoth_wool_", 0.25]];
+const FURS = [["ls:wolf_fur_", 0.235], ["ls:bear_fur_", 0.245], ["ls:mammoth_wool_", 0.25], ["flintfall:wool_", 0.2], ["flintfall:fur_", 0.235], ["flintfall:linen_", 0.08], ["flintfall:wicker_", 0.03], ["flintfall:thread_cloak", 0.25]];
 
 /** How much of the cold is kept out. A full warm set makes warmth last ten times as long; with a torch as well it never runs out. */
 export function protection(p) {
@@ -150,12 +151,13 @@ function cold(p, me, tick) {
 function show(p, me) {
   const on = me.left < 1;
   if (on) {
+    const up = rowTaken(p, me);
     // A phone in the hand shows them itself.
-    if (!inHand(p)) p.onScreenDisplay.setActionBar(rowTaken(p, me) ? bar(me) + " " : bar(me));
+    if (!inHand(p)) p.onScreenDisplay.setActionBar(bar(me) + (up ? " " : "") + thermometer(p, up ? 2 : 1, danger(me.left, me.out)));
   } else if (me.shown) {
     if (!inHand(p)) p.onScreenDisplay.setActionBar(" ");
-    p.setDynamicProperty("ls:warmth", undefined);
   }
+  if (!on && p.getDynamicProperty("ls:warmth") !== undefined) p.setDynamicProperty("ls:warmth", undefined);
   me.shown = on;
 }
 
@@ -175,7 +177,7 @@ export function flames(p) {
 }
 
 /** The game counts air left and air in all in different units, so full is the most we have seen. */
-function rowTaken(p, me) {
+export function rowTaken(p, me = person(p)) {
   if (p.getComponent("minecraft:riding")) return true;
   const { x, y, z } = eyeOf(p), air = p.getComponent("minecraft:breathable")?.airSupply ?? 0;
   me.air = Math.max(me.air ?? 0, air);

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"S  ",
+		"SS ",
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:drystone"
+	},
+	"result": {
+		"id": "flintfall:drystone_stairs",
+		"count": 4
+	}
+}

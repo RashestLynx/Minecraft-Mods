@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:bismuth_bronze_plate",
+		"#flintfall:hammers"
+	],
+	"result": {
+		"id": "flintfall:bismuth_bronze_links",
+		"count": 4
+	}
+}

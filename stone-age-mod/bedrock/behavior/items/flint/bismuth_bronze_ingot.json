@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_ingot",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_bismuth_bronze_ingot",
+      "minecraft:display_name": {
+        "value": "item.flintfall:bismuth_bronze_ingot"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "flintfall:cast_ingots",
+          "flintfall:repairs/bismuth_bronze"
+        ]
+      }
+    }
+  }
+}

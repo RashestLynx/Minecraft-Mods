@@ -8,8 +8,8 @@ road are 30 guns, a laboratory and nukes. Or play it as Normal and pick what you
 This mod used to be called **Living Seasons**. It is the same mod, with everything in it, and your worlds go on as they were.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.26.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.27.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.28.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.29.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.26.0** | **1.28.0** | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
+| **1.27.0** | **1.29.0** | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
+| 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
 | 1.25.0 | 1.27.0 | [Giants of the seasons](#giants-of-the-seasons): four bosses, a hunting horn that calls them, and trophies that give you a power. A [cozy home](#cozy-home) heals you and keeps the cold off. On Bedrock, sabertooths no longer stop biting after they creep up or leap, packs howl and mammoths rear up as they should |
 | 1.24.1 | 1.26.1 | The [phone](#phone) starts on °F, and tells you on the item that using it switches to °C and back |
 | 1.24.0 | 1.26.0 | [Tame a dire wolf or a mammoth](#taming), and throw a **bola**. [Clothes of wolf, bear and mammoth](#fur-clothes) that are warmer than warm armor. On Bedrock a normal torch goes in your left hand too. [Campfires](#harsh-winter) take wood and burn down all year, not only in winter. The wild animals leave [footprints](#footprints) in the snow |
@@ -89,9 +90,15 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, hyenas, herds of mammoths, and night stalkers that only come out in the dark. Their fangs and tusks make a Fang Dagger and a Tusk Club |
 | **[Giants of the seasons](#giants-of-the-seasons)** | One boss every season. Its trophy on your wall gives you a power |
 | **[The Ferals](#the-ferals)** | Mad people in the woods who raid your home at night. Take their camp, or build traps and walls |
+| **[Flintfall](#flintfall)** | About 560 more items: chip stone, cast bronze, build windmills, make cheese and wine, explore ruins and beat two bosses |
 | **[Cozy home](#cozy-home)** | Rest by a fire in a furnished room: wounds heal and the cold takes longer |
 | **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
+| **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
+| **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
+| **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, northern lights, ice fishing |
+| **[Almanac and thermometer](#almanac-and-thermometer)** | The date, the days to winter, the temperature and a forecast |
+| **[Goals](#goals)** | Eleven things to do in a year |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, and a bola to catch them |
@@ -168,6 +175,7 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Reload** | R. An empty gun reloads by itself | Left mouse button in the air. An empty gun reloads by itself |
 | **Hit with a bayonet** | Left mouse button | The same |
 | **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
+| **Handbook: how to make everything** | H | Type `/handbook` |
 | **Settings and season menu** | Esc, then **Seasons...** | Type `/seasons` |
 | **Get up from a seat** | Left Shift | The same |
 | **Flashlight on and off** | Right mouse button | The same |
@@ -176,7 +184,7 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
-On Java you can change the reload and backpack keys under Options, Controls, Key Binds.
+On Java you can change the reload, backpack and handbook keys under Options, Controls, Key Binds.
 
 ### Controller
 
@@ -363,6 +371,12 @@ a single campfire, 64 above a pool of lava. While you wear an elytra you can see
 Dry lightning can start one from early July to the middle of September. The chance is small in July, when storms keep the grass
 damp in between, highest in August, and fades out in September.
 
+#### Stopping a fire
+
+- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no fire. The rod has to stand under the open sky.
+- **Firebreaks:** fire needs grass to run through. A dirt path, dug with a shovel, stops it even when it is one block wide. Over any other gap the wind
+  can carry embers if it is only one block wide, so make it two.
+
 ### Light frost
 
 On some dry nights in spring and fall the grass turns white before sunrise. The sun melts it by the middle of the morning. The
@@ -421,6 +435,72 @@ wider its track and the harder it throws. The damage to the land stays.
 | 5 | 32 | A trench up to 4 deep | Nearly all come down | 5 deep |
 
 Seas and lakes fill up again after it has passed. Land with anything built on it or within three blocks is left alone.
+
+### Hail, heat waves and sandstorms
+
+![A rainbow, northern lights, hail and a sandstorm](docs/sky.jpg)
+
+- **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
+  never takes the last two hearts. Any roof keeps it off, glass too.
+- **Heat waves** are three in ten of the dry spells in July and August. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
+- **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
+
+## Summer heat
+
+In August, and in any heat wave, the sun wears you out by day. A row of sweat drops above the hunger bar shows how much more you can take, like the flames do in the cold. It lasts about eight minutes
+in August and four in a heat wave.
+
+- Metal armor, warm armor and furs make it go faster, leather hardly does. So does sprinting.
+- Shade brings you back in a minute, and water in a few seconds. Any drink helps at once, and a slice of melon half as much.
+- When the sweat drops are gone you are weak and hungry, and you lose half a heart every four seconds, or every two in a heat wave. It never takes the last three hearts.
+- Cold land stays cool. Deserts and jungles get hot too.
+
+## Crop seasons
+
+Every crop has its own months. In the others it still grows, only four times slower. Winter is for [nothing at all](#winter).
+
+| Crop | Months |
+|---|---|
+| Potatoes | March to June |
+| Carrots | March to May, September and October |
+| Wheat, torchflowers, pitcher plants (Java) | May to August |
+| Melons | June to August |
+| Sweet berries | July to October |
+| Beetroots | August to November |
+| Pumpkins | September to November |
+
+Bone meal works at any time but winter. Deserts, savannas, jungles and badlands have no seasons, so everything grows there all year.
+
+## Something good in every season
+
+- **Spring:** flowers come up in April and May. A rainbow stands opposite the sun when the rain is over.
+- **Summer:** fireflies at night, and every other catch is two fish.
+- **Fall:** every other ripe crop you pick gives one more, and mushrooms come up under the trees.
+- **Winter:** northern lights on four nights in ten. Fish through a hole in the ice, and every other catch is two fish there as well.
+
+## Almanac and thermometer
+
+- **Almanac:** a book, an ink sac and wheat seeds. Open it for the date, the temperature, the days until the frost comes or ends, a guess at the weather, and what to sow and breed.
+- **Thermometer:** planks, a glass pane and redstone, from top to bottom. Hang it on a wall: the red climbs and sinks with the seasons, the hour and the fires nearby, and touching it tells you the degrees. Hold it, and a little one above the hunger bar shows how warm it is.
+- That little one also appears by itself when the cold or the sun starts to wear you down. It blinks when little is left, and flashes and shakes while you are losing hearts.
+
+## Goals
+
+On Java these are advancements. On Bedrock, type `/goals`, or open them from the almanac or the `/seasons` menu.
+
+| Goal | What to do |
+|---|---|
+| First Snow | Stand out in the falling snow |
+| Harvest Time | Get more than you sowed, in fall |
+| Struck Down | Watch a lightning rod catch a bolt within 64 blocks |
+| Hot Air | Ride the air above a fire on an elytra |
+| Sand in Your Boots | Stand in a sandstorm |
+| Category 5 | See the strongest kind of tornado and live |
+| Ice Fishing | Catch a fish through a hole in the ice |
+| Northern Lights | See the winter sky light up |
+| Outrun an Avalanche | Have one pass right by without it getting you |
+| Wintered | Spend three days in the cold of a normal or hard winter without dying |
+| Dead of Winter | Spend ten days in the cold of a hard winter without dying |
 
 ## Food
 
@@ -845,6 +925,28 @@ People who lost their minds in the woods. They make camp not far from you once a
 
 Sneak to cross stakes and snares unhurt. Turn the Ferals on or off with **Ferals in the woods** in the settings, in a world on [Normal](#stone-age-or-normal).
 
+## Flintfall
+
+All of Flintfall is part of this mod: about 560 items, with their machines, creatures and ruins. Where both had the same thing there is only one of it now, and it works in the recipes of both. Minecraft's own recipes and those of the [ages](#from-the-stone-age-to-today) stay as they were.
+
+**The handbook shows how to make or find every single thing.** Press **H** on Java, or type `/handbook` on Bedrock.
+
+| | |
+|---|---|
+| **Stone and clay** | Chip a stone into a tool, shape clay layer by layer, and fire it in a pit kiln |
+| **Metal** | Melt nuggets in a crucible, pour them into molds, and hammer hot metal on an anvil. A bloomery makes iron |
+| **Machines** | Windmills and water wheels turn axles that drive a quern, a press, a pulverizer and a helve hammer |
+| **Kitchen and cellar** | Meals from up to four foods, cheese, jam, cider, wine and mead, a clay oven, and jugs |
+| **Farm** | New crops, berry bushes and fruit trees. The same crop again and again tires the soil: change crops or feed it |
+| **You** | Pick once who you were: hunter, scavenger, tinkerer, guardian, tailor or commoner. A mix of foods gives you more hearts |
+| **Clothes and gear** | Linen, wool and furs, chain and scale armor, shields, bows, a glider and bags |
+| **Building** | Blocks you can carve bit by bit with a chisel, new building sets, glass, lights and furniture |
+| **Danger** | Rust storms, rifts in the night, and rust creatures. Deep places and storms wear on your steadiness |
+| **Story** | 14 kinds of ruins, traders, waygates, a vault with the **Rust Warden**, and the Loom Hall of the **Pale Weaver** |
+
+New ores, plants and ruins only appear in land nobody has been to yet, so travel, or start a new world. Rust storms, tired soil, food mix, steadiness and rifts each have a switch in the [settings](#settings).
+On Java there are advancements for it. Add-ons on Bedrock cannot have those.
+
 ## Taming
 
 ![A tame dire wolf, one that lies at its post, a pup, and a mammoth with a saddle and chests](docs/taming.jpg)
@@ -1113,6 +1215,16 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Foggy mornings | On | [Fog](#foggy-mornings) before sunrise |
 | Hot air | On | [Lava and fire](#hot-air) lift an elytra. On a Java server each player's own setting counts |
 | Smoky rooms | On | Campfires fill rooms without a chimney with [smoke](#smoke). On a Java server each player's own setting counts |
+| Crop seasons | On | Every crop has [its own months](#crop-seasons) |
+| Summer heat | On | The [sun](#summer-heat) wears you out in August and in heat waves. Off, there are no heat waves either |
+| Seasonal gifts | On | [Something good in every season](#something-good-in-every-season) |
+| Sandstorms | On | [Sand in the air](#hail-heat-waves-and-sandstorms) in deserts and badlands |
+| Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
+| Rust storms | On | They bring [rust creatures](#flintfall) |
+| Tired soil | On | The same crop again and again grows slower |
+| Eating a mix of foods | On | Gives you more hearts |
+| Steadiness | On | Deep places and rust storms wear on it |
+| Rifts | On | They open at night and let things through |
 | Nukes break land | On | Off, [nukes](#nukes) still hurt and leave radiation, but break nothing |
 | Footprints | On | [Tracks](#footprints) in the snow |
 
@@ -1155,12 +1267,15 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons skip <days>` | Move ahead this many Minecraft days |
 | `/seasons yearlength <days>` | Minecraft days in a year |
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
-| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
+| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons play <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
 | `/seasons ages <on\|off>` | [The ages](#from-the-stone-age-to-today) in a world on Normal |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
 | `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
+| `/flintfall diet` | What you have eaten lately |
+| `/flintfall storm` | Start a rust storm |
+| `/flintfall rift` | Open a rift near you |
 | `/seasons avalanche` | Set off the slope you stand on |
 | `/seasons lightning` | Lightning ahead of you |
 
@@ -1183,9 +1298,16 @@ weather. The rest are shortcuts for operators.
 | `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
-| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow>` | Change the weather. Snow falls in winter, March and November |
+| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
 | `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
+| `/goals` | What there is to do in a year, and what you have done |
+| `/handbook` | How to make everything |
+| `/class` | Who you were before |
+| `/setclass <class>` | Change who you were |
+| `/diet` | What you have eaten lately, and how steady you are |
+| `/ruststorm` | Start a rust storm |
+| `/rift` | Open a rift near you |
 | `/avalanche` | Set off the slope you stand on |
 | `/drylightning` | Lightning ahead of you |
 

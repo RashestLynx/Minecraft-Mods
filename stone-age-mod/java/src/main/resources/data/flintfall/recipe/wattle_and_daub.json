@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS",
+		"CCC",
+		"SSS"
+	],
+	"key": {
+		"S": "minecraft:stick",
+		"C": "flintfall:cob"
+	},
+	"result": {
+		"id": "flintfall:wattle_and_daub",
+		"count": 4
+	}
+}

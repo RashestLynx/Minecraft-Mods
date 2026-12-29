@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:steel_knife"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:steel_knife_blade"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:steel_knife_blade"
+      },
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "flintfall:steel_knife",
+      "count": 1
+    }
+  }
+}

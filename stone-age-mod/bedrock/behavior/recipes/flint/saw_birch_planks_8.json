@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:saw_birch_planks_8"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:birch_wood"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:birch_wood"
+      },
+      "B": {
+        "item": "flintfall:bismuth_bronze_saw"
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:birch_planks",
+        "count": 6
+      },
+      {
+        "item": "flintfall:bismuth_bronze_saw"
+      }
+    ]
+  }
+}

@@ -63,6 +63,9 @@ export function form(players, category = roll()) {
 /** 0 to 1: how far it has come down from the clouds. Near 1 it touches the ground. */
 const strength = (t) => clamp(Math.min(t.age, t.life - t.age) / FADE, 0, 1);
 
+/** Is one of at least this category in full view from here? */
+export const seen = ({ x, z }, category) => !!now && now.category >= category && strength(now) > 0.85 && Math.hypot(xOf(now) - x, zOf(now) - z) < 220;
+
 /** storm: the thunderstorm it hangs from is still there. */
 export function tick(players, storm, light) {
   if (!now) return;

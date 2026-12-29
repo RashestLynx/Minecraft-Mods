@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -229,7 +230,8 @@ public class Ages {
 			BlockPos pos = hit.getBlockPos();
 			BlockState s = level.getBlockState(pos);
 			ItemStack held = player.getItemInHand(hand);
-			if (player.isSpectator() || !held.is(Items.FLINT) || !rock(s)) return InteractionResult.PASS;
+			// Sneaking, it is laid down to be chipped into something.
+			if (player.isSpectator() || !held.is(Items.FLINT) || !rock(s) || player.isSecondaryUseActive() && hit.getDirection() == Direction.UP) return InteractionResult.PASS;
 			if (level instanceof ServerLevel server) {
 				held.consume(1, player);
 				Block.popResourceFromFace(server, pos, hit.getDirection(), new ItemStack(StoneAge.FLINT_SHARD, 2));

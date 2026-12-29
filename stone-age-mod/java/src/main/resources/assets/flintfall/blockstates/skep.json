@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"stage=0": {
+			"model": "flintfall:block/skep_0"
+		},
+		"stage=1": {
+			"model": "flintfall:block/skep_1"
+		},
+		"stage=2": {
+			"model": "flintfall:block/skep_2"
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:great_engine"
+		},
+		"title": "Let It Be Spring",
+		"description": "Return the heart to the Great Engine and end the rust storms for good.",
+		"announce_to_chat": true,
+		"frame": "challenge"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"parent": "flintfall:guide/heart"
+}

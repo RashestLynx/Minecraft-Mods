@@ -1,0 +1,130 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:ember_brazier",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "flintfall:lit": [
+          false,
+          true
+        ],
+        "flintfall:seed": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:ember_brazier.name",
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.ember_brazier_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        },
+        "c": {
+          "texture": "ffb_ash",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_black_metal",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/nothing.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:seed')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.ember_brazier_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "c": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "e": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_black_metal",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && !q.block_state('flintfall:seed')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.ember_brazier_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "c": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "e": {
+              "texture": "ffb_ember",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_black_metal",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('flintfall:lit') && q.block_state('flintfall:seed')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.ember_brazier_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "c": {
+              "texture": "ffb_ash",
+              "render_method": "opaque"
+            },
+            "e": {
+              "texture": "ffb_engine_dark",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_black_metal",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && !q.block_state('flintfall:seed')",
+        "components": {
+          "minecraft:light_emission": 15
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:lit') && q.block_state('flintfall:seed')",
+        "components": {
+          "minecraft:light_emission": 15
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:trader",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flint/trader_0",
+        "s1": "textures/entity/flint/trader_1",
+        "s2": "textures/entity/flint/trader_2",
+        "s3": "textures/entity/flint/trader_3"
+      },
+      "geometry": {
+        "default": "geometry.ff.person"
+      },
+      "animations": {
+        "walk": "animation.ff.person",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ff_skins"
+      ],
+      "spawn_egg": {
+        "texture": "ff_trader_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

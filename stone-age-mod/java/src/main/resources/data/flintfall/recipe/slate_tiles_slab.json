@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:slate_tiles"
+	},
+	"result": {
+		"id": "flintfall:slate_tiles_slab",
+		"count": 6
+	}
+}

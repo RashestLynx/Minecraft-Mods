@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:rammed_earth_slab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:rammed_earth"
+      }
+    ],
+    "pattern": [
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:rammed_earth"
+      }
+    },
+    "result": {
+      "item": "flintfall:rammed_earth_slab",
+      "count": 6
+    }
+  }
+}

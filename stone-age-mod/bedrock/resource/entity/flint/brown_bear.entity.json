@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:brown_bear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flint/brown_bear"
+      },
+      "geometry": {
+        "default": "geometry.ff.brown_bear"
+      },
+      "animations": {
+        "walk": "animation.ff.brown_bear",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "scale": "1.2",
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "ff_brown_bear_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

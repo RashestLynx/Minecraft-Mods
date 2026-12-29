@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:plaster_stairs"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:plaster"
+      }
+    ],
+    "pattern": [
+      "S  ",
+      "SS ",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:plaster"
+      }
+    },
+    "result": {
+      "item": "flintfall:plaster_stairs",
+      "count": 4
+    }
+  }
+}

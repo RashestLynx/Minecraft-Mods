@@ -3,6 +3,8 @@ import { clamp } from "./clock.js";
 import * as W from "./world.js";
 import { NONE, rnd } from "./world.js";
 import { depth, setDepth } from "./snow.js";
+import * as Goals from "./goals.js";
+import { players } from "./engine.js";
 
 /**
  * A loaded slope letting go. The release races outward across every connected column that is deep and steep enough,
@@ -11,6 +13,8 @@ import { depth, setDepth } from "./snow.js";
  */
 export const LOADED = 8;
 const BED = 2, MAX_COLUMNS = 3000;
+/** Blocks from the moving snow that count as a narrow escape. */
+const CLOSE = 12;
 /** Straight neighbours first, then diagonals. */
 const DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1];
 const active = [];
@@ -241,9 +245,17 @@ class Avalanche {
     } catch (e) {
       return;
     }
+    for (const p of players()) {
+      const at = p.location;
+      for (const c of this.flows.keys()) if (Math.hypot(at.x - c.x, at.z - c.z) < CLOSE && Math.abs(at.y - c.ground) < CLOSE) {
+        Goals.avalanche(p, false);
+        break;
+      }
+    }
     for (const e of found) {
       const at = e.location, c = this.col(Math.floor(at.x), Math.floor(at.z)), f = this.flows.get(c);
       if (!f || Math.abs(at.y - c.top / 8) > 3) continue;
+      if (e.typeId === "minecraft:player") Goals.avalanche(e, true);
       try {
         e.applyKnockback({ x: f.dx * 1.6, z: f.dz * 1.6 }, 0.3);
         e.applyDamage(2, { cause: "flyIntoWall" });

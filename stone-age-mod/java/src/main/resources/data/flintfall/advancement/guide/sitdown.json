@@ -1,0 +1,36 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_furniture:oak_chair"
+		},
+		"title": "Take a Seat",
+		"description": "Right-click a chair, stool or bench to rest.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_furniture:oak_chair",
+							"living_furniture:oak_stool",
+							"living_furniture:oak_bench",
+							"living_furniture:spruce_chair",
+							"living_furniture:spruce_stool",
+							"living_furniture:spruce_bench",
+							"living_furniture:birch_chair",
+							"living_furniture:birch_stool",
+							"living_furniture:birch_bench",
+							"living_furniture:dark_oak_chair",
+							"living_furniture:dark_oak_stool",
+							"living_furniture:dark_oak_bench"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/build"
+}

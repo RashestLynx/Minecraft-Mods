@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"WWW",
+		"H H",
+		"H H"
+	],
+	"key": {
+		"H": "minecraft:leather",
+		"W": "#minecraft:wool"
+	},
+	"result": {
+		"id": "flintfall:fur_leggings",
+		"count": 1
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"F",
+		"F"
+	],
+	"key": {
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wooden_club",
+		"count": 1
+	}
+}

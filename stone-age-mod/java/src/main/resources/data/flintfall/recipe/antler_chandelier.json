@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CRC",
+		"AAA",
+		"C C"
+	],
+	"key": {
+		"C": "minecraft:candle",
+		"R": "flintfall:rope",
+		"A": "flintfall:antler"
+	},
+	"result": {
+		"id": "flintfall:antler_chandelier",
+		"count": 1
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:wooden_pan"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:logs"
+      }
+    ],
+    "ingredients": [
+      {
+        "tag": "minecraft:logs"
+      },
+      {
+        "item": "minecraft:flint"
+      }
+    ],
+    "result": {
+      "item": "flintfall:wooden_pan",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:cracked_vessel",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:cracked_vessel.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.3
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.45
+      },
+      "minecraft:geometry": "geometry.ff.cracked_vessel",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/cracked_vessel.json"
+    }
+  }
+}

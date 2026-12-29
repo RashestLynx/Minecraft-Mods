@@ -1,0 +1,16 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:flint_axe_head"
+		},
+		"title": "Flintfall",
+		"description": "Pick up loose flint, stones and sticks from the ground.",
+		"announce_to_chat": false,
+		"background": "minecraft:block/coarse_dirt"
+	},
+	"criteria": {
+		"join": {
+			"trigger": "minecraft:tick"
+		}
+	}
+}

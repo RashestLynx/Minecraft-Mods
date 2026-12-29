@@ -1,0 +1,30 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:copper_prospecting_pick"
+		},
+		"title": "Reading the Stone",
+		"description": "Right-click stone with a prospecting pick to learn which ores are within 10 blocks.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_prospecting_pick",
+							"flintfall:bronze_prospecting_pick",
+							"flintfall:bismuth_bronze_prospecting_pick",
+							"flintfall:black_bronze_prospecting_pick",
+							"flintfall:iron_prospecting_pick",
+							"flintfall:steel_prospecting_pick"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/anvil"
+}

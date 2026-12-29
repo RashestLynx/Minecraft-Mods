@@ -7,6 +7,7 @@ import { wind } from "./weather.js";
 import { underRoof, inBlizzard } from "./warmth.js";
 import { walk } from "./prints.js";
 import * as Smoke from "./smoke.js";
+import { falls } from "./hail.js";
 
 /** Falling snow, whiteouts, leaves in the air and the wind. Everyone gets their own, just around them. */
 const views = new Map();
@@ -45,9 +46,9 @@ const DOME = [[-26, 11], [4, 12], [32, 10], [60, 6], [88, 1]].flatMap(([up, coun
   const a = ((i + up / 40) / count) * 2 * Math.PI, u = (up / 180) * Math.PI;
   return [44 * Math.cos(u) * Math.cos(a), 44 * Math.sin(u), 44 * Math.cos(u) * Math.sin(a)];
 }));
-function overcast(p, x, y, z) {
+function overcast(p, x, y, z, cloud = "ls:overcast") {
   const light = vars({ light: daylight() });
-  for (const [dx, dy, dz] of DOME) spawn(p, "ls:overcast", x + dx, y + dy, z + dz, light);
+  for (const [dx, dy, dz] of DOME) spawn(p, cloud, x + dx, y + dy, z + dz, light);
 }
 
 export function tickAmbience() {
@@ -59,28 +60,33 @@ export function tickAmbience() {
     if (tick % 10 === 0) {
       v.roof = underRoof(p);
       v.snow = snowing(ex, ey, ez);
+      const sandy = clock.sandstorm && (W.climate(ex, ey, ez) & W.SANDY) > 0;
       const misty = !v.snow && now.fog > 0 && (W.climate(ex, ey, ez) & 3) > 0;
       if (misty && tick % 20 === 0) survey(v, ex, ez);
-      const room = (v.snow && clock.blizzard) || misty ? W.room(ex, ey, ez) : 0;
+      const room = (v.snow && clock.blizzard) || misty || sandy ? W.room(ex, ey, ez) : 0;
+      v.sand = sandy && room !== W.DEEP;
       v.misty = misty && v.low !== undefined;
       const smoke = Smoke.levelFor(p);
-      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.misty ? mist(v, y + 1.6, room) : "");
+      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? whiteout(room, "sandstorm") : v.misty ? mist(v, y + 1.6, room) : "");
+      if (v.sand) overcast(p, x, y + 1.6, z, "ls:dust_sky");
       // Bedrock's own weather stays clear in winter, so a blizzard brings its own grey clouds to hide the blue.
       if (v.snow && clock.blizzard && room !== W.DEEP) overcast(p, x, y + 1.6, z);
     }
     if (v.misty && tick % 2 === 0 && Math.random() < now.fog * share(p) * 1.4) bank(p, v, x, z, clock);
     if (v.snow) snow(p, x, y, z, clock);
+    else if (v.sand) sand(p, x, y, z, clock);
     else if (tick % 2 === 0) {
       if (Math.random() < (blow - 0.3) * 1.6) {
         const wx = x + rand(16) - clock.windX * 8, wy = y + 1.6 + rand(4) + 1, wz = z + rand(16) - clock.windZ * 8;
         if (col(Math.floor(wx), Math.floor(wz)).g < wy) spawn(p, "ls:wind_line", wx, wy, wz, vars({ wx: clock.windX, wz: clock.windZ, speed: 4 + blow * 10 }));
       }
     }
+    if (clock.hail) hail(p, v, ex, ey, ez, clock);
     if (clock.rime > 0) rime(p, v, x, z, clock);
     if (clock.year > 1.9 || clock.year < 0.1) leaves(p, x, z, clock, blow);
     if (tick >= v.sound) {
       v.sound = tick + 100;
-      const loud = clamp((blow - 0.25) / 0.75, 0, 1) * (v.roof ? 0.25 : 1);
+      const loud = clamp(((v.sand ? 1 : blow) - 0.25) / 0.75, 0, 1) * (v.roof ? 0.25 : 1);
       if (loud > 0.03) p.playSound("ls.wind", { volume: loud, pitch: 0.6 + blow * 0.4 });
     }
   }
@@ -97,6 +103,24 @@ function snow(p, x, y, z, clock) {
     if (g === NONE || g > py) continue;
     spawn(p, heavy ? "ls:blizzard" : "ls:snowfall", px, py, pz, vars({ wx: clock.windX * v, wy: -down, wz: clock.windZ * v }));
   }
+}
+
+/** Streaks of sand, low and fast. */
+function sand(p, x, y, z, clock) {
+  const v = 13;
+  for (let i = W.some(6 * share(p)); i > 0; i--) {
+    const px = x + rand(13) - clock.windX * v * 0.5, pz = z + rand(13) - clock.windZ * v * 0.5, py = y - 0.5 + Math.random() * 7, g = col(Math.floor(px), Math.floor(pz)).g;
+    if (g !== NONE && g <= py) spawn(p, "ls:sandstorm", px, py, pz, vars({ wx: clock.windX * v, wy: -0.8, wz: clock.windZ * v }));
+  }
+}
+
+function hail(p, v, x, y, z, clock) {
+  if (!falls(x, y, z)) return;
+  for (let i = W.some(4 * share(p)); i > 0; i--) {
+    const px = x + rand(15), pz = z + rand(15), g = col(Math.floor(px), Math.floor(pz)).g;
+    if (g !== NONE) spawn(p, "ls:hail", px, Math.max(y + 7 + Math.random() * 5, g + 5), pz, vars({ wx: clock.windX * 0.1, wz: clock.windZ * 0.1 }));
+  }
+  if (W.rnd(3) === 0) p.playSound("hit.calcite", { volume: v.roof ? 0.12 : 0.3, pitch: 1.5 + Math.random() * 0.5 });
 }
 
 /**
@@ -172,7 +196,7 @@ function bank(p, v, x, z, clock) {
 
 /** Indoors the fog of a blizzard begins beyond the walls. There is one ready for each of these sizes of room. */
 const ROOMS = [5, 10, 16, 24];
-const whiteout = (room) => (room ? `blizzard_room_${ROOMS.find((r) => r >= room)}` : "blizzard");
+const whiteout = (room, of = "blizzard") => (room ? `${of}_room_${ROOMS.find((r) => r >= room)}` : of);
 
 /** The game keeps a player's fog when the world closes, so somebody who just arrived may still have some from last time. */
 function fog(p, v, want) {

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:steel_ingot"
+		},
+		"title": "True Steel",
+		"description": "Bake iron ingots with 2 charcoal each in the bloomery, then hammer the result on an iron anvil.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:steel_ingot"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/bloom"
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:glass_gob"
+		},
+		"title": "Clear View",
+		"description": "Mix sand with potash and fire it in a pit kiln.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:glass_gob"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/charcoal"
+}

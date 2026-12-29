@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:linen",
+		"flintfall:herb_poultice"
+	],
+	"result": {
+		"id": "flintfall:linen_bandage",
+		"count": 2
+	}
+}

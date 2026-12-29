@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:dough",
+		"#flintfall:pie_berries",
+		"#flintfall:pie_berries",
+		"#flintfall:pie_berries"
+	],
+	"result": {
+		"id": "flintfall:raw_berry_pie",
+		"count": 1
+	}
+}

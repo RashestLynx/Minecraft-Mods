@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"TT",
+		"TT"
+	],
+	"key": {
+		"T": "flintfall:drystone"
+	},
+	"result": {
+		"id": "flintfall:slate_tiles",
+		"count": 4
+	}
+}

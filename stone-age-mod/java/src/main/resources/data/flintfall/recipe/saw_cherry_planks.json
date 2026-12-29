@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:cherry_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:cherry_planks",
+		"count": 6
+	}
+}

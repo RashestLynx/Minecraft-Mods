@@ -1,0 +1,27 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:bismuth_nugget"
+		},
+		"title": "Stranger Metals",
+		"description": "Per 10 nuggets: bismuth bronze is 6 copper, 3 zinc, 1 bismuth. Black bronze is 8 copper, 1 silver, 1 gold. Brass is 7 copper, 3 zinc. Electrum is 5 silver, 5 gold.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:bismuth_nugget",
+							"flintfall:zinc_nugget",
+							"flintfall:silver_nugget"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/cast"
+}

@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:steel_arrowheads",
+		"minecraft:stick",
+		"minecraft:feather"
+	],
+	"result": {
+		"id": "flintfall:steel_arrow",
+		"count": 2
+	}
+}

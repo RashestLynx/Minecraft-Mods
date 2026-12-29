@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:oak_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:oak_planks",
+		"count": 6
+	}
+}

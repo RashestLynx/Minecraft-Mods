@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "living_seasons:flint_axe"
+		},
+		"title": "Timber",
+		"description": "Head + stick makes a tool. Only an axe can cut logs.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"living_seasons:flint_axe",
+							"minecraft:stone_axe"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/chip"
+}

@@ -55,6 +55,11 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		particles.register(LivingSeasons.HOT_AIR, SeasonParticles.HotAir::provider);
 		particles.register(LivingSeasons.ROOM_SMOKE, SeasonParticles.RoomSmoke::provider);
 
+		particles.register(LivingSeasons.SAND_STREAK, SeasonParticles.SandStreak::provider);
+		particles.register(LivingSeasons.HAILSTONE, SeasonParticles.Hailstone::provider);
+		particles.register(LivingSeasons.RAINBOW, SkyLights.Rainbow::provider);
+		particles.register(LivingSeasons.AURORA, SkyLights.Aurora::provider);
+
 		particles.register(LivingSeasons.FUNNEL, Funnel.Ring::provider);
 		particles.register(LivingSeasons.DEBRIS, Funnel.Debris::provider);
 
@@ -90,6 +95,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			if (t != null && !mc.hasSingleplayerServer()) Tornado.current = t.over() ? null : t.older();
 			SeasonColors.refresh(mc, level);
 			Ambience.tick(mc, level);
+			SkyLights.tick(mc, level);
 			Hearths.tick(mc, level);
 			PhoneScreen.tick(mc, level);
 			HotAir.tick(mc, level);

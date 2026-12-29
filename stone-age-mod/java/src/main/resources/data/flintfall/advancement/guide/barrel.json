@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:barrel"
+		},
+		"title": "Barrel of Uses",
+		"description": "Fill it with a water jug. Salt makes brine to preserve food. Bone meal makes lime to soak hides. Logs make tannin.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:barrel"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/raw"
+}

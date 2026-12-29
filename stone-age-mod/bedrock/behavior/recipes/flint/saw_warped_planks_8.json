@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:saw_warped_planks_8"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:warped_hyphae"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:warped_hyphae"
+      },
+      "B": {
+        "item": "flintfall:bismuth_bronze_saw"
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:warped_planks",
+        "count": 6
+      },
+      {
+        "item": "flintfall:bismuth_bronze_saw"
+      }
+    ]
+  }
+}

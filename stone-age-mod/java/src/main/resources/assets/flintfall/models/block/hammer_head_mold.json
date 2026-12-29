@@ -1,0 +1,48 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"t": "flintfall:block/fired_clay",
+		"top": "flintfall:block/hammer_head_mold",
+		"particle": "flintfall:block/fired_clay"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				3,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#top",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:hoe_head_mold",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:hoe_head_mold.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.75
+      },
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.hoe_head_mold",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        },
+        "top": {
+          "texture": "ffb_hoe_head_mold",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          3,
+          14
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          3,
+          14
+        ]
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

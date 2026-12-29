@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:copper_anvil"
+		},
+		"title": "The Anvil",
+		"description": "Heat ingots in the firepit until they glow, set one on a smithing anvil and hammer it. Sneak + right-click to choose a shape.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_anvil",
+							"flintfall:bronze_anvil"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/cast"
+}

@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"FF",
+		"FF"
+	],
+	"key": {
+		"F": "flintfall:flax_fibers"
+	},
+	"result": {
+		"id": "flintfall:linen",
+		"count": 1
+	}
+}

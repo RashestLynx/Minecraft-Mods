@@ -1,0 +1,152 @@
+{
+  "tiers": [
+    {
+      "trades": [
+        {
+          "wants": [
+            {
+              "item": "minecraft:wheat",
+              "quantity": 16
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 2
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:cheese",
+              "quantity": 3
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 2
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:cider_jug",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 2
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:pickled_vegetables",
+              "quantity": 6
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 2
+            }
+          ],
+          "max_uses": 8,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:flax_seeds",
+              "quantity": 4
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:pumpkin_seeds",
+              "quantity": 3
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:apple",
+              "quantity": 6
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 1
+            }
+          ],
+          "gives": [
+            {
+              "item": "ls:salt",
+              "quantity": 6
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        },
+        {
+          "wants": [
+            {
+              "item": "flintfall:rusty_gear",
+              "quantity": 4
+            }
+          ],
+          "gives": [
+            {
+              "item": "flintfall:skep",
+              "quantity": 1
+            }
+          ],
+          "max_uses": 5,
+          "reward_exp": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:thatch"
+	},
+	"result": {
+		"id": "flintfall:thatch_slab",
+		"count": 6
+	}
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:reed_basket"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "pattern": [
+      "G G",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "result": {
+      "item": "flintfall:reed_basket",
+      "count": 1
+    }
+  }
+}

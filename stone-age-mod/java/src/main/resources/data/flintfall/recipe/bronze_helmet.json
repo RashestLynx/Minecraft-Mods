@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		"I I"
+	],
+	"key": {
+		"I": "flintfall:bronze_plate"
+	},
+	"result": {
+		"id": "flintfall:bronze_helmet",
+		"count": 1
+	}
+}

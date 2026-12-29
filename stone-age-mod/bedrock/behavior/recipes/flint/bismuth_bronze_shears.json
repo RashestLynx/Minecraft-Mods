@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_shears"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bismuth_bronze_shear_blade"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:bismuth_bronze_shear_blade"
+      },
+      {
+        "item": "flintfall:bismuth_bronze_shear_blade"
+      }
+    ],
+    "result": {
+      "item": "flintfall:bismuth_bronze_shears",
+      "count": 1
+    }
+  }
+}

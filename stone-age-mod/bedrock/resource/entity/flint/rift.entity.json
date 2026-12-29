@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:rift",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/flint/rift"
+      },
+      "geometry": {
+        "default": "geometry.ff.rift"
+      },
+      "animations": {
+        "turn": "animation.ff.rift",
+        "face": "animation.ff.face"
+      },
+      "scripts": {
+        "animate": [
+          "turn",
+          "face"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ff_bright"
+      ]
+    }
+  }
+}

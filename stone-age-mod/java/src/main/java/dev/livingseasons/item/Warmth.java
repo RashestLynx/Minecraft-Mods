@@ -41,13 +41,18 @@ public class Warmth {
 		return p.getAttachedOrElse(LEFT, 1F);
 	}
 
+	/** The cold gets at somebody here. */
+	public static boolean outInCold(ServerLevel level, ServerPlayer p) {
+		return SeasonEngine.inBlizzard(p) || Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()) && Winter.outside(level, p);
+	}
+
 	public static void tick(ServerLevel level, ServerPlayer p) {
 		if (p.isCreative() || p.isSpectator()) {
 			if (left(p) < 1) p.setAttached(LEFT, 1F);
 			return;
 		}
 		float was = left(p), now = was;
-		boolean storm = SeasonEngine.inBlizzard(p), winter = Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()), out = storm || winter && Winter.outside(level, p);
+		boolean storm = SeasonEngine.inBlizzard(p), winter = Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()), out = outInCold(level, p);
 		float cold = 1 - WarmArmor.protection(p);
 		if (p.hasEffect(dev.livingseasons.beast.Giants.WARMTH)) cold /= 3;
 		if (p.hasEffect(Cozy.COZY)) cold /= 2;
@@ -81,11 +86,14 @@ public class Warmth {
 		if (HeaterEntity.warms(level, p.getX(), p.getY(), p.getZ(), !level.canSeeSky(BlockPos.containing(p.getEyePosition())))) return true;
 		BlockPos at = p.blockPosition();
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {
-			BlockState s = level.getBlockState(q);
-			if (s.isAir()) continue;
-			if (s.is(BlockTags.FIRE) || s.getFluidState().is(FluidTags.LAVA) || CampfireBlock.isLitCampfire(s) || dev.livingseasons.feral.BonfireBlock.burns(s)
-				|| s.getBlock() instanceof net.minecraft.world.level.block.AbstractFurnaceBlock && s.getValue(BlockStateProperties.LIT)) return true;
+			if (hot(level.getBlockState(q))) return true;
 		}
 		return false;
+	}
+
+	/** Something that burns, and warms whoever stands next to it. */
+	public static boolean hot(BlockState s) {
+		return !s.isAir() && (s.is(BlockTags.FIRE) || s.getFluidState().is(FluidTags.LAVA) || CampfireBlock.isLitCampfire(s) || dev.livingseasons.feral.BonfireBlock.burns(s) || dev.flintfall.Flintfall.burns(s)
+				|| s.getBlock() instanceof net.minecraft.world.level.block.AbstractFurnaceBlock && s.getValue(BlockStateProperties.LIT));
 	}
 }

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:bronze_scale_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bronze_scales"
+      }
+    ],
+    "pattern": [
+      "III",
+      "ILI"
+    ],
+    "key": {
+      "I": {
+        "item": "flintfall:bronze_scales"
+      },
+      "L": {
+        "item": "flintfall:linen"
+      }
+    },
+    "result": {
+      "item": "flintfall:bronze_scale_helmet",
+      "count": 1
+    }
+  }
+}

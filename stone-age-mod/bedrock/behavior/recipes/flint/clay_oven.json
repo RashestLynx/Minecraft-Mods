@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:clay_oven"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:cob"
+      }
+    ],
+    "pattern": [
+      "CCC",
+      "C C",
+      "SSS"
+    ],
+    "key": {
+      "C": {
+        "item": "flintfall:cob"
+      },
+      "S": {
+        "item": "minecraft:cobblestone"
+      }
+    },
+    "result": {
+      "item": "flintfall:clay_oven",
+      "count": 1
+    }
+  }
+}

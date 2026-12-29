@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:rammed_earth"
+	},
+	"result": {
+		"id": "flintfall:rammed_earth_slab",
+		"count": 6
+	}
+}

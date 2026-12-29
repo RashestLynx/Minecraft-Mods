@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"F",
+		"F",
+		"F"
+	],
+	"key": {
+		"F": "flintfall:firewood"
+	},
+	"result": {
+		"id": "flintfall:wooden_axle",
+		"count": 2
+	}
+}

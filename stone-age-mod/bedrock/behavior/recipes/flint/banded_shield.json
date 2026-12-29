@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:banded_shield"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:wooden_shield"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:wooden_shield"
+      },
+      {
+        "item": "flintfall:iron_plate"
+      },
+      {
+        "item": "flintfall:iron_plate"
+      },
+      {
+        "item": "minecraft:leather"
+      }
+    ],
+    "result": {
+      "item": "flintfall:banded_shield",
+      "count": 1
+    }
+  }
+}

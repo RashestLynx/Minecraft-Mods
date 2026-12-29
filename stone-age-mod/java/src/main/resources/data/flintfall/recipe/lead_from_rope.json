@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:rope",
+		"flintfall:rope",
+		"minecraft:string"
+	],
+	"result": {
+		"id": "minecraft:lead",
+		"count": 2
+	}
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:lead_from_rope"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:rope"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:rope"
+      },
+      {
+        "item": "flintfall:rope"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "result": {
+      "item": "minecraft:lead",
+      "count": 2
+    }
+  }
+}

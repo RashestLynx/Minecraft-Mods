@@ -48,6 +48,18 @@ function damp(x, y, z) {
   return false;
 }
 
+/** Beside a path, where nothing that comes flying through the air catches. */
+function guarded(x, y, z) {
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = -2; dy <= 0; dy++) if (typeAt(x + dx, y + dy, z + dz) === "minecraft:grass_path") return true;
+  return false;
+}
+
+/** Embers and burning branches. */
+function ember(x, near, z) {
+  const y = surface(x, near, z);
+  return y !== undefined && !guarded(x, y, z) && catchFire(x, near, z, true);
+}
+
 function catchFire(x, near, z, first) {
   if (now.storm || now.clock.drought() <= 0.25 || (alight > 700 && !first)) return false;
   const y = surface(x, near, z);
@@ -78,6 +90,8 @@ export function burn(b) {
       const len = Math.hypot(dx, dz), downwind = (dx * clock.windX + dz * clock.windZ) / len;
       if (Math.random() < Math.max(0.24 + 0.36 * drought + 0.42 * downwind, 0.22 * drought) / len) catchFire(x + dx, y, z + dz, false);
     }
+    // The wind carries embers over a gap one block wide.
+    if (age === 0 && Math.random() < 0.12 * drought) ember(x + Math.round(clock.windX * 2), y, z + Math.round(clock.windZ * 2));
     if (rnd(3) === 0) W.puff("ls:wildfire_smoke", x + 0.5, y + 0.8, z + 0.5);
     if (rnd(25) === 0) W.sound("fire.fire", x, y, z, 1, 0.8);
   }
@@ -174,7 +188,7 @@ function burnTree(lx, ly, lz) {
     })
   );
   // Burning branches come down all around and light whatever the fire on the ground missed.
-  if (alight < 900) for (const [x, , z] of tree) if (rnd(4) === 0) catchFire(x, ly, z, true);
+  if (alight < 900) for (const [x, , z] of tree) if (rnd(4) === 0) ember(x, ly, z);
   W.sound("fire.fire", lx, ly, lz, 2, 0.6);
   return true;
 }

@@ -308,10 +308,12 @@ public class Avalanche {
 			y0 = Math.min(y0, c.ground);
 			y1 = Math.max(y1, c.ground);
 		}
+		for (var p : level.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class, new AABB(x0, y0 - 2, z0, x1 + 1, y1 + 8, z1 + 1).inflate(12))) Goals.avalanche(p, false);
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(x0, y0 - 2, z0, x1 + 1, y1 + 8, z1 + 1))) {
 			Col c = col(e.getBlockX(), e.getBlockZ());
 			Flow f = flows.get(c);
 			if (f == null || Math.abs(e.getY() - c.top() / 8.0) > 3) continue;
+			if (e instanceof net.minecraft.server.level.ServerPlayer p) Goals.avalanche(p, true);
 			e.push(f.dx * 0.9, 0.25, f.dz * 0.9);
 			e.hurtMarked = true;
 			e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze(), e.getTicksFrozen() + 40));

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:straw_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:thatch"
+      }
+    ],
+    "pattern": [
+      "TTT",
+      "PPP"
+    ],
+    "key": {
+      "T": {
+        "item": "flintfall:thatch"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "minecraft:bed",
+      "data": 4,
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"t": "flintfall:block/basket",
+		"d": "flintfall:block/cheese_ripe",
+		"particle": "flintfall:block/basket"
+	},
+	"elements": [
+		{
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				6,
+				13
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				6,
+				4
+			],
+			"to": [
+				12,
+				10,
+				12
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				10,
+				6
+			],
+			"to": [
+				10,
+				12,
+				10
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				1,
+				2.9
+			],
+			"to": [
+				10,
+				4,
+				3
+			],
+			"faces": {
+				"up": {
+					"texture": "#d"
+				},
+				"down": {
+					"texture": "#d"
+				},
+				"north": {
+					"texture": "#d"
+				},
+				"south": {
+					"texture": "#d"
+				},
+				"east": {
+					"texture": "#d"
+				},
+				"west": {
+					"texture": "#d"
+				}
+			}
+		}
+	]
+}

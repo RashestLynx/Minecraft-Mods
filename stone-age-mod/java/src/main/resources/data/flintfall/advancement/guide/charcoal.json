@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:charcoal"
+		},
+		"title": "Hotter Fire",
+		"description": "Metal needs charcoal. Fire firewood in a pit kiln to make it.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:charcoal"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/raw"
+}

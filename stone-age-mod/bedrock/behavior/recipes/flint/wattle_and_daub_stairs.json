@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:wattle_and_daub_stairs"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:wattle_and_daub"
+      }
+    ],
+    "pattern": [
+      "S  ",
+      "SS ",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "flintfall:wattle_and_daub"
+      }
+    },
+    "result": {
+      "item": "flintfall:wattle_and_daub_stairs",
+      "count": 4
+    }
+  }
+}

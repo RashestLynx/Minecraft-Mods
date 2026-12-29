@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:leaded_glass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:glass_gob"
+      }
+    ],
+    "pattern": [
+      " P ",
+      "PGP",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "item": "flintfall:glass_gob"
+      },
+      "G": {
+        "tag": "flintfall:plates"
+      }
+    },
+    "result": {
+      "item": "flintfall:leaded_glass",
+      "count": 4
+    }
+  }
+}

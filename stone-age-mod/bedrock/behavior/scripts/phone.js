@@ -1,8 +1,10 @@
+import { thawed } from "./flint/wilds.js";
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { now, clamp } from "./clock.js";
 import * as W from "./world.js";
 import * as Heater from "./heater.js";
 import { flames, underRoof } from "./warmth.js";
+import { sweat } from "./heat.js";
 
 /**
  * The phone: while somebody holds it, it shows on their screen, with the season, how warm it is and where the wind blows
@@ -20,11 +22,17 @@ const YEAR = [2, 11, 18, 24, 17, 8, -2, -10, -1];
 /** Only for reading: what freezes and what melts is up to the clock, and this always agrees with it. */
 export function outside(clock, y, snowy, time, rain) {
   const at = clock.local(y) * 2, i = Math.min(7, Math.floor(at));
-  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * Math.cos(((time - 8000) / 24000) * 2 * Math.PI) - 3 * rain;
-  if (clock.freezing(y)) return Math.min(-1, t) - (clock.blizzard ? 8 * rain : 0);
+  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * Math.cos(((time - 8000) / 24000) * 2 * Math.PI) - 3 * rain + (clock.heatWave ? 8 : 0);
+  if (clock.freezing(y)) return Math.min(-1, thawed() ? t + 7 : t) - (clock.blizzard ? 8 * rain : 0);
   if (snowy) return Math.min(-2, t - 14);
   return clock.rime > 0.2 ? Math.min(0, t) : Math.max(1, t);
 }
+
+/** Where there are no seasons: deserts burn by day and are cold at night, jungles hardly change. */
+export const seasonless = (clock, dry, time) => {
+  const day = Math.cos(((time - 8000) / 24000) * 2 * Math.PI);
+  return (dry ? 28 + 12 * day : 27 + 3 * day) + (clock.heatWave ? 5 : 0);
+};
 
 export function holds(p) {
   const worn = p.getComponent("minecraft:equippable");
@@ -33,12 +41,15 @@ export function holds(p) {
 /** The flames of the warmth bar are on the phone meanwhile. */
 export const inHand = (p) => people.has(p.id);
 
-function measure(p) {
-  const { x, y, z } = p.location, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z), roof = underRoof(p);
-  let t = outside(now.clock, y, (W.climate(a, b, c) & 3) === 2, world.getTimeOfDay(), now.storm ? 1 : 0);
+const measure = (p) => warmthAt(p.location, underRoof(p));
+/** How warm it is at a spot, in °C; the thermometer on the wall asks this too. */
+export function warmthAt(at, roof) {
+  const { x, y, z } = at, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z);
+  const climate = W.climate(a, b, c), time = world.getTimeOfDay();
+  let t = climate & 3 ? outside(now.clock, y, (climate & 3) === 2, time, now.storm ? 1 : 0) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
   // Walls keep out some of the cold and some of the heat.
   if (roof) t += (12 - t) * 0.25;
-  if (Heater.warms(p.location, () => roof)) t += 20;
+  if (Heater.warms(at, () => roof)) t += 20;
   else if (W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3)) t += 14;
   return roof ? Math.min(t, 28) : t;
 }
@@ -84,7 +95,7 @@ export function text(p, me) {
   // The game does not tint these signs, so each season has one of its own color.
   const bar = FULL[season].repeat(done) + EMPTY.repeat(9 - done);
   const minutes = Math.floor((((world.getTimeOfDay() + 6000) % 24000) * 60) / 1000), time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
-  return `${COLORS[season]}${["Spring", "Summer", "Fall", "Winter"][season]} §7day ${days}\n${line} §f${String.fromCharCode(ARROWS + windFor(p))}\n${bar}\n${coming(clock)}\n§f${time}  §7${clock.date()}${flames(p)}§r${String.fromCharCode(MONTH + month)}${MARK}`;
+  return `${COLORS[season]}${["Spring", "Summer", "Fall", "Winter"][season]} §7day ${days}\n${line} §f${String.fromCharCode(ARROWS + windFor(p))}\n${bar}\n${coming(clock)}\n§f${time}  §7${clock.date()}${flames(p) || sweat(p)}§r${String.fromCharCode(MONTH + month)}${MARK}`;
 }
 
 export function tick() {

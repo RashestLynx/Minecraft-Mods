@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" G ",
+		"GGG",
+		"G G"
+	],
+	"key": {
+		"G": "living_seasons:plant_fiber"
+	},
+	"result": {
+		"id": "flintfall:skep",
+		"count": 1
+	}
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:bone_meal_from_antler"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:antler"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:antler"
+      }
+    ],
+    "result": {
+      "item": "minecraft:bone_meal",
+      "count": 4
+    }
+  }
+}

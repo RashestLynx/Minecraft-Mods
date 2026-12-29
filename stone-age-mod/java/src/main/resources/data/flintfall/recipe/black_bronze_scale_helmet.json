@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"III",
+		"ILI"
+	],
+	"key": {
+		"I": "flintfall:black_bronze_scales",
+		"L": "flintfall:linen"
+	},
+	"result": {
+		"id": "flintfall:black_bronze_scale_helmet",
+		"count": 1
+	}
+}

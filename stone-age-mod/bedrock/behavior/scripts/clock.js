@@ -16,7 +16,7 @@ export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const ramp = (x, from, to) => clamp((x - from) / (to - from), 0, 1);
 
 export class Clock {
-  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0) {
+  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false } = {}) {
     this.year = wrap(year);
     this.windX = windX;
     this.windZ = windZ;
@@ -26,6 +26,16 @@ export class Clock {
     this.flurry = flurry;
     /** How white the grass is after a frosty night, 0 to 1. */
     this.rime = rime;
+    this.hail = hail;
+    /** A few days hotter than the rest. */
+    this.heatWave = heatWave;
+    /** The deserts have weather of their own. */
+    this.sandstorm = sandstorm;
+  }
+
+  /** How hot the days are: 0 = not too hot for anybody, 1 = August, 2 = a heat wave. */
+  heat() {
+    return this.heatWave ? 2 : this.month() === 5 ? 1 : 0;
   }
 
   /** Month, 0 is March, and the day of it, 0 is the first. */

@@ -46,9 +46,9 @@ public class SeasonScreen extends Screen {
 		boolean normal = config.normal;
 		rules.clear();
 		layout = new HeaderAndFooterLayout(this, 20, 28);
-		wide = Math.min(150, width / 3 - 6);
+		wide = Math.min(150, (width - 20) / 3 - 4);
 		layout.addTitleHeader(title.copy().append("  -  ").append(Component.translatable("living_seasons.today", SeasonEngine.today())), font);
-		GridLayout grid = layout.addToContents(new GridLayout());
+		GridLayout grid = new GridLayout();
 		grid.defaultCellSetting().padding(2, 1, 2, 0).alignHorizontallyCenter();
 		var rows = grid.createRowHelper(3);
 		rows.addChild(CycleButton.<Boolean>builder(v -> Component.translatable("living_seasons.settings.play." + (v ? "normal" : "stone")), normal).withValues(false, true)
@@ -91,10 +91,23 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("nights", config.darkNights, wide, (c, on) -> c.darkNights = on)));
 		rows.addChild(rule(toggle("giants", config.seasonBosses, wide, (c, on) -> c.seasonBosses = on)));
 		rows.addChild(rule(toggle("ferals", config.feralPeople, wide, (c, on) -> c.feralPeople = on)));
+		rows.addChild(rule(toggle("rustStorms", config.rustStorms, wide, (c, on) -> c.rustStorms = on)));
+		rows.addChild(rule(toggle("soil", config.soil, wide, (c, on) -> c.soil = on)));
+		rows.addChild(rule(toggle("diet", config.diet, wide, (c, on) -> c.diet = on)));
+		rows.addChild(rule(toggle("steadiness", config.steadiness, wide, (c, on) -> c.steadiness = on)));
+		rows.addChild(rule(toggle("rifts", config.rifts, wide, (c, on) -> c.rifts = on)));
+		rows.addChild(rule(toggle("crops", config.cropSeasons, wide, (c, on) -> c.cropSeasons = on)));
+		rows.addChild(rule(toggle("heat", config.summerHeat, wide, (c, on) -> c.summerHeat = on)));
+		rows.addChild(rule(toggle("gifts", config.seasonGifts, wide, (c, on) -> c.seasonGifts = on)));
+		rows.addChild(rule(toggle("sandstorms", config.sandstorms, wide, (c, on) -> c.sandstorms = on)));
+		rows.addChild(rule(toggle("hail", config.hail, wide, (c, on) -> c.hail = on)));
 		rows.addChild(rule(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value))));
 		for (AbstractWidget w : rules) w.active = normal;
+		// There are more of them than fit on a small window.
+		var list = layout.addToContents(new net.minecraft.client.gui.components.ScrollableLayout(minecraft, grid, layout.getContentHeight()));
+		list.setMaxHeight(layout.getContentHeight());
 		layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(200).build());
 		layout.visitWidgets(this::addRenderableWidget);
 		layout.arrangeElements();

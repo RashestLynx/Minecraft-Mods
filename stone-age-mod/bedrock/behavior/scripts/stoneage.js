@@ -1,3 +1,4 @@
+import * as Machines from "./flint/machines.js";
 import { world, system, ItemStack } from "@minecraft/server";
 import * as W from "./world.js";
 import { config } from "./config.js";
@@ -172,7 +173,8 @@ function strip(player, b, slot, id) {
 
 /** Every quarter turn of the upper stone makes flour of one wheat. */
 function grind(player, b, slot, id) {
-  if (id !== "minecraft:wheat") return say(player, "Hold wheat to grind it into flour");
+  if (!Machines.grinds(id)) return say(player, "Hold wheat to grind it into flour");
+  if (Machines.fill(b, player)) return;
   if (!pay(player, slot, id)) return;
   b.setPermutation(b.permutation.withState("ls:turn", (b.permutation.getState("ls:turn") + 1) % 4));
   const left = player.getComponent("minecraft:inventory")?.container?.addItem(new ItemStack("ls:flour", 1));

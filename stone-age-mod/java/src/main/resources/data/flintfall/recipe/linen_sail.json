@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"LL",
+		"LL",
+		"SS"
+	],
+	"key": {
+		"L": "flintfall:linen",
+		"S": "minecraft:stick"
+	},
+	"result": {
+		"id": "flintfall:linen_sail",
+		"count": 1
+	}
+}

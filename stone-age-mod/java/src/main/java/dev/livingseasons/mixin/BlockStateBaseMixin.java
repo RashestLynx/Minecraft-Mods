@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Nothing grows in winter. */
+/** Nothing grows in winter, and crops grow slowly outside their own months. */
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public class BlockStateBaseMixin {
 	@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
@@ -27,6 +27,6 @@ public class BlockStateBaseMixin {
 			BlockState s = (BlockState) (Object) this;
 			if (s.is(Blocks.SWEET_BERRY_BUSH) && s.getValue(SweetBerryBushBlock.AGE) > 1 && Winter.harsh() > 0 && SeasonClock.current.freezing(pos.getY())) level.setBlock(pos, s.setValue(SweetBerryBushBlock.AGE, 1), 2);
 			ci.cancel();
-		}
+		} else if (dev.livingseasons.world.CropSeasons.waits(level, pos, (BlockState) (Object) this, random)) ci.cancel();
 	}
 }

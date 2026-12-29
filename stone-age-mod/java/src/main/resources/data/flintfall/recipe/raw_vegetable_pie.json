@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:dough",
+		"#flintfall:vegetables",
+		"#flintfall:vegetables",
+		"#flintfall:vegetables"
+	],
+	"result": {
+		"id": "flintfall:raw_vegetable_pie",
+		"count": 1
+	}
+}

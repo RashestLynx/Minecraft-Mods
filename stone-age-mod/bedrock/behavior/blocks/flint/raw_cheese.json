@@ -1,0 +1,115 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:raw_cheese",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "flintfall:age": [
+          0,
+          1,
+          2
+        ],
+        "flintfall:blue": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:raw_cheese.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.75
+      },
+      "flintfall:cheese": {},
+      "minecraft:geometry": "geometry.ff.cheese_young",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_cheese_young",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_cheese_young",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          6,
+          10
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          6,
+          10
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:loot": "loot_tables/flint/raw_cheese.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:age') == 2 && !q.block_state('flintfall:blue')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.cheese_ripe",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_cheese_ripe",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_cheese_ripe",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:age') == 2 && q.block_state('flintfall:blue')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.cheese_blue",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_cheese_blue",
+              "render_method": "opaque"
+            },
+            "t": {
+              "texture": "ffb_cheese_blue",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:age') == 2 && q.block_state('flintfall:blue')",
+        "components": {
+          "minecraft:loot": "loot_tables/flint/raw_cheese_2_true.json"
+        }
+      },
+      {
+        "condition": "q.block_state('flintfall:age') == 2 && !q.block_state('flintfall:blue')",
+        "components": {
+          "minecraft:loot": "loot_tables/flint/raw_cheese_2_false.json"
+        }
+      }
+    ]
+  }
+}

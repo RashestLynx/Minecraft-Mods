@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:dark_oak_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:dark_oak_planks",
+		"count": 6
+	}
+}

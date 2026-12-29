@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"C",
+		"P"
+	],
+	"key": {
+		"C": "minecraft:candle",
+		"P": "#flintfall:plates"
+	},
+	"result": {
+		"id": "flintfall:candle_sconce",
+		"count": 2
+	}
+}

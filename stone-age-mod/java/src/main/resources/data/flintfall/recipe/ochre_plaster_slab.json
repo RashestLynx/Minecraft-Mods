@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"SSS"
+	],
+	"key": {
+		"S": "flintfall:ochre_plaster"
+	},
+	"result": {
+		"id": "flintfall:ochre_plaster_slab",
+		"count": 6
+	}
+}

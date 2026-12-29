@@ -1,0 +1,59 @@
+{
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_house",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_hall",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_tower",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_shrine",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_forge",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:legacy_single_pool_element",
+				"location": "flintfall:ruin_gate",
+				"processors": "flintfall:weathered",
+				"projection": "rigid"
+			}
+		}
+	]
+}

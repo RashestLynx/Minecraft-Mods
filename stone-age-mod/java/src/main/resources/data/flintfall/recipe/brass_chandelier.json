@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CPC",
+		"PPP",
+		"CPC"
+	],
+	"key": {
+		"C": "minecraft:candle",
+		"P": "flintfall:brass_plate"
+	},
+	"result": {
+		"id": "flintfall:brass_chandelier",
+		"count": 1
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:engine_heart"
+		},
+		"title": "The Warden Falls",
+		"description": "Bring brass, black bronze, electrum and steel plates to the Great Engine. Something will object.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:engine_heart"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/map"
+}

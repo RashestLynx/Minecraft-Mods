@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:campfire_cooking",
+	"category": "food",
+	"ingredient": "flintfall:peanut",
+	"result": {
+		"id": "flintfall:roasted_peanuts"
+	},
+	"experience": 0.2,
+	"cookingtime": 200
+}

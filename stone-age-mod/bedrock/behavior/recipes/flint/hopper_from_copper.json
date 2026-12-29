@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:hopper_from_copper"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_plate"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PRP",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "item": "flintfall:copper_plate"
+      },
+      "R": {
+        "item": "flintfall:reed_basket"
+      }
+    },
+    "result": {
+      "item": "minecraft:hopper",
+      "count": 1
+    }
+  }
+}

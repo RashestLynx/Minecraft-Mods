@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" LS",
+		"BHS",
+		" LS"
+	],
+	"key": {
+		"L": "minecraft:leather",
+		"S": "minecraft:string",
+		"B": "flintfall:longbow",
+		"H": "minecraft:bone"
+	},
+	"result": {
+		"id": "flintfall:recurve_bow",
+		"count": 1
+	}
+}

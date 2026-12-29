@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:dry_grass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:thatch"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:thatch"
+      }
+    ],
+    "result": {
+      "item": "ls:plant_fiber",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:fennel",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_fennel",
+      "minecraft:display_name": {
+        "value": "item.flintfall:fennel"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:food": {
+        "nutrition": 3,
+        "saturation_modifier": 0.5,
+        "can_always_eat": false
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "flintfall:diet/vegetable",
+          "flintfall:pickles",
+          "flintfall:vegetables"
+        ]
+      }
+    }
+  }
+}

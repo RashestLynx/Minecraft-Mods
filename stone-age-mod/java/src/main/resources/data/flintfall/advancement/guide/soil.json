@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:compost"
+		},
+		"title": "Good Earth",
+		"description": "Sneak + right-click soil with an empty hand to check it. Rotate crops, or feed it: bone meal, potash from kilns, compost from rot in a dry barrel.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:compost",
+							"flintfall:potash"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/farm"
+}

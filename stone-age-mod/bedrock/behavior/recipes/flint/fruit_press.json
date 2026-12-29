@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:fruit_press"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:firewood"
+      }
+    ],
+    "pattern": [
+      "FPF",
+      "F F",
+      "PPP"
+    ],
+    "key": {
+      "F": {
+        "item": "flintfall:firewood"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "flintfall:fruit_press",
+      "count": 1
+    }
+  }
+}

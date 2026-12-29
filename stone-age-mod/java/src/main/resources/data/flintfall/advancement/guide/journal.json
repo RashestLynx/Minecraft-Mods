@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:written_book"
+		},
+		"title": "Someone Was Here",
+		"description": "Cracked vessels in ruins hold pages of an old journal. There are 8.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:written_book"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/gears"
+}

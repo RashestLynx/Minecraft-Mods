@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"W W",
+		"H H"
+	],
+	"key": {
+		"H": "minecraft:leather",
+		"W": "#minecraft:wool"
+	},
+	"result": {
+		"id": "flintfall:fur_boots",
+		"count": 1
+	}
+}

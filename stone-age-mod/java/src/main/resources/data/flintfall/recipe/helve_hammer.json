@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"HAF",
+		"P P",
+		"PPP"
+	],
+	"key": {
+		"H": "#flintfall:plates",
+		"A": "flintfall:wooden_axle",
+		"F": "flintfall:firewood",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "flintfall:helve_hammer",
+		"count": 1
+	}
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:copper_links_5"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:copper_plate"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "flintfall:copper_plate"
+      },
+      "B": {
+        "item": "flintfall:steel_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:copper_links",
+        "count": 4
+      },
+      {
+        "item": "flintfall:steel_hammer"
+      }
+    ]
+  }
+}

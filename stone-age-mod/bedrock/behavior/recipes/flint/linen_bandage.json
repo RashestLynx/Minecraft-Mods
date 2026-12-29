@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:linen_bandage"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:linen"
+      },
+      {
+        "item": "flintfall:herb_poultice"
+      }
+    ],
+    "result": {
+      "item": "flintfall:linen_bandage",
+      "count": 2
+    }
+  }
+}

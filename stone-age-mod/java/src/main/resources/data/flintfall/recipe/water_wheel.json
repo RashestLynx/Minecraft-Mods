@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"PFP",
+		"FAF",
+		"PFP"
+	],
+	"key": {
+		"P": "#minecraft:planks",
+		"F": "flintfall:firewood",
+		"A": "flintfall:wooden_axle"
+	},
+	"result": {
+		"id": "flintfall:water_wheel",
+		"count": 1
+	}
+}

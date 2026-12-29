@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:loose_stone",
+		"flintfall:loose_stone",
+		"flintfall:loose_stone",
+		"minecraft:gravel"
+	],
+	"result": {
+		"id": "flintfall:drystone",
+		"count": 2
+	}
+}

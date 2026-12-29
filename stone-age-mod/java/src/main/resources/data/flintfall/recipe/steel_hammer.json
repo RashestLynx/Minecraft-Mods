@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"flintfall:steel_hammer_head",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "flintfall:steel_hammer",
+		"count": 1
+	}
+}

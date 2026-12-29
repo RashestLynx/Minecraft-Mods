@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"I I",
+		"I I"
+	],
+	"key": {
+		"I": "flintfall:copper_links"
+	},
+	"result": {
+		"id": "flintfall:copper_chain_boots",
+		"count": 1
+	}
+}

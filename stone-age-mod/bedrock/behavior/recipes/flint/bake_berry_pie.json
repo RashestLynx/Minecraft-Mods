@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "flintfall:bake_berry_pie"
+    },
+    "tags": [
+      "campfire",
+      "soul_campfire",
+      "furnace",
+      "smoker"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:raw_berry_pie"
+      }
+    ],
+    "input": {
+      "item": "flintfall:raw_berry_pie"
+    },
+    "output": "lf:berry_pie"
+  }
+}

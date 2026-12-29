@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:linen"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:flax_fibers"
+      }
+    ],
+    "pattern": [
+      "FF",
+      "FF"
+    ],
+    "key": {
+      "F": {
+        "item": "flintfall:flax_fibers"
+      }
+    },
+    "result": {
+      "item": "flintfall:linen",
+      "count": 1
+    }
+  }
+}

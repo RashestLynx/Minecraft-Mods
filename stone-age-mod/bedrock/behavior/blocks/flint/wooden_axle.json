@@ -1,0 +1,133 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:wooden_axle",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:wooden_axle.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.2
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.8,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_axe')"
+            },
+            "destroy_speed": 0.36
+          }
+        ]
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.unseen",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_clear",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          16,
+          6
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          16,
+          6
+        ]
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "(q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west')",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              5,
+              -3
+            ],
+            "size": [
+              16,
+              6,
+              6
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              5,
+              -3
+            ],
+            "size": [
+              16,
+              6,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "(q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south')",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              5,
+              -8
+            ],
+            "size": [
+              6,
+              6,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -3,
+              5,
+              -8
+            ],
+            "size": [
+              6,
+              6,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

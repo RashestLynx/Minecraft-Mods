@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:herb_poultice_10"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:plant_fiber"
+      },
+      {
+        "item": "ls:plant_fiber"
+      },
+      {
+        "item": "minecraft:cornflower"
+      }
+    ],
+    "result": {
+      "item": "flintfall:herb_poultice",
+      "count": 2
+    }
+  }
+}

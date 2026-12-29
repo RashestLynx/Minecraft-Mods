@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" FS",
+		"F S",
+		" FS"
+	],
+	"key": {
+		"F": "flintfall:firewood",
+		"S": "minecraft:string"
+	},
+	"result": {
+		"id": "flintfall:longbow",
+		"count": 1
+	}
+}

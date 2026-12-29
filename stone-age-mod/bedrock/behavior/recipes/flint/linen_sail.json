@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:linen_sail"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "pattern": [
+      "LL",
+      "LL",
+      "SS"
+    ],
+    "key": {
+      "L": {
+        "item": "flintfall:linen"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "flintfall:linen_sail",
+      "count": 1
+    }
+  }
+}

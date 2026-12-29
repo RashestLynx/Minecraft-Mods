@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"I I",
+		"III",
+		"III"
+	],
+	"key": {
+		"I": "flintfall:linen"
+	},
+	"result": {
+		"id": "flintfall:linen_chestplate",
+		"count": 1
+	}
+}

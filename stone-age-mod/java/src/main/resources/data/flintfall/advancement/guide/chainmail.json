@@ -1,0 +1,36 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:iron_links"
+		},
+		"title": "Link by Link",
+		"description": "Hammer a plate into links for chain armor, or two plates into scales.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_links",
+							"flintfall:copper_scales",
+							"flintfall:bronze_links",
+							"flintfall:bronze_scales",
+							"flintfall:bismuth_bronze_links",
+							"flintfall:bismuth_bronze_scales",
+							"flintfall:black_bronze_links",
+							"flintfall:black_bronze_scales",
+							"flintfall:iron_links",
+							"flintfall:iron_scales",
+							"flintfall:steel_links",
+							"flintfall:steel_scales"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/plate"
+}

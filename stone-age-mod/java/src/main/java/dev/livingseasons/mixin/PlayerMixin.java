@@ -14,4 +14,10 @@ public class PlayerMixin {
 	private float livingSeasons$twice(float amount) {
 		return (Object) this instanceof ServerPlayer p && p.connection != null ? amount * (1 + SeasonEngine.exposure(p)) : amount;
 	}
+
+	/** With a glider in hand a fall becomes a flight. */
+	@org.spongepowered.asm.mixin.injection.Inject(method = "tick", at = @At("TAIL"))
+	private void stoneAge$glide(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		dev.flintfall.Homeware.glide((Player) (Object) this);
+	}
 }

@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:filled_map"
+		},
+		"title": "X Marks the Vault",
+		"description": "Treasure hunters sell maps to the vault.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:filled_map"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/journal"
+}

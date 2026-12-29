@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:birch_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:birch_planks",
+		"count": 6
+	}
+}

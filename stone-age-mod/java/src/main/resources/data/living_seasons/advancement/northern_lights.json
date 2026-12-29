@@ -1,0 +1,20 @@
+{
+  "parent": "living_seasons:first_snow",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "living_seasons.goal.northern_lights"
+    },
+    "description": {
+      "translate": "living_seasons.goal.northern_lights.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

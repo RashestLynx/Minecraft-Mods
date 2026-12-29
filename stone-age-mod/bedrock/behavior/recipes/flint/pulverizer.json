@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:pulverizer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "PAP",
+      "FHF",
+      "CCC"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "A": {
+        "item": "flintfall:wooden_axle"
+      },
+      "F": {
+        "item": "flintfall:firewood"
+      },
+      "H": {
+        "tag": "flintfall:plates"
+      },
+      "C": {
+        "item": "minecraft:cobblestone"
+      }
+    },
+    "result": {
+      "item": "flintfall:pulverizer",
+      "count": 1
+    }
+  }
+}

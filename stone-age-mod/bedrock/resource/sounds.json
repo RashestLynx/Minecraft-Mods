@@ -238,6 +238,163 @@
           "hurt": "mob.zombie_villager.hurt",
           "death": "mob.zombie_villager.death"
         }
+      },
+      "flintfall:ringtail": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.fox.sniff",
+          "hurt": "mob.fox.hurt",
+          "death": "mob.fox.death",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:clatterling": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "step.chain",
+          "hurt": "hit.copper",
+          "death": "dig.copper",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:watchlight": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "chime.amethyst_block",
+          "hurt": "hit.lantern",
+          "death": "random.glass",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:rustwalker": {
+        "volume": 1,
+        "pitch": [
+          0.55,
+          0.65
+        ],
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.zombie_villager.death",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:rust_slinger": {
+        "volume": 1,
+        "pitch": [
+          0.55,
+          0.65
+        ],
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.zombie_villager.death",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:rust_warden": {
+        "volume": 1,
+        "pitch": 0.4,
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.zombie_villager.death",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:rust_mite": {
+        "volume": 1,
+        "pitch": [
+          0.65,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.silverfish.say",
+          "hurt": "mob.silverfish.hit",
+          "death": "mob.silverfish.kill",
+          "step": {
+            "sound": "step.stone",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:brown_bear": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:pale_weaver": {
+        "volume": 1,
+        "pitch": [
+          0.45,
+          0.55
+        ],
+        "events": {
+          "ambient": "chime.amethyst_block",
+          "hurt": "mob.player.hurt_freeze",
+          "death": "random.glass",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
+      },
+      "flintfall:trader": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.wanderingtrader.idle",
+          "hurt": "mob.wanderingtrader.hurt",
+          "death": "mob.wanderingtrader.death",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
       }
     }
   }

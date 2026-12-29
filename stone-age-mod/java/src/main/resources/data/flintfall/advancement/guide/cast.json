@@ -1,0 +1,29 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:copper_pickaxe_head"
+		},
+		"title": "Poured and Set",
+		"description": "Right-click a placed mold with molten metal. Let it cool, then take the casting.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:copper_axe_head",
+							"flintfall:copper_pickaxe_head",
+							"flintfall:copper_shovel_head",
+							"flintfall:copper_hoe_head",
+							"flintfall:copper_hammer_head"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/copper"
+}

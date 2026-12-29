@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:curd_bundle"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:curds"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:curds"
+      },
+      {
+        "item": "flintfall:curds"
+      },
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "result": {
+      "item": "flintfall:curd_bundle",
+      "count": 1
+    }
+  }
+}

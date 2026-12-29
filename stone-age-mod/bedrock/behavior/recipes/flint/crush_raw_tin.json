@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:crush_raw_tin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:raw_tin"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:raw_tin"
+      },
+      "B": {
+        "item": "flintfall:copper_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "flintfall:tin_nugget",
+        "count": 6
+      },
+      {
+        "item": "flintfall:copper_hammer"
+      }
+    ]
+  }
+}

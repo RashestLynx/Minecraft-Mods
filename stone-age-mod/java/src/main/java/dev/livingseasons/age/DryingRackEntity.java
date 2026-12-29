@@ -29,7 +29,13 @@ public class DryingRackEntity extends BlockEntity {
 	}
 
 	public static boolean dries(ItemStack s) {
-		return RAW_MEAT.contains(s.getItem());
+		return !dried(s).isEmpty();
+	}
+
+	/** Meat turns to dried meat, fruit to dried fruit. */
+	private static ItemStack dried(ItemStack s) {
+		if (RAW_MEAT.contains(s.getItem())) return new ItemStack(StoneAge.DRIED_MEAT);
+		return dev.flintfall.Homeware.driedFruit(s);
 	}
 
 	private void show(boolean done) {
@@ -60,7 +66,7 @@ public class DryingRackEntity extends BlockEntity {
 		if (level.isRainingAt(pos.above())) return;
 		if (++rack.dry % 100 == 0) rack.setChanged();
 		if (rack.dry < TAKES) return;
-		rack.meat.replaceAll(i -> new ItemStack(StoneAge.DRIED_MEAT));
+		rack.meat.replaceAll(DryingRackEntity::dried);
 		rack.show(true);
 	}
 

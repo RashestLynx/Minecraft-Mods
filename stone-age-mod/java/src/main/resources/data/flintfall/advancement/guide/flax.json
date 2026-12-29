@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:flax_seeds"
+		},
+		"title": "Blue Flowers",
+		"description": "Cutting grass sometimes gives flax seeds. Grow them for linen and string.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:flax_seeds"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/knife"
+}

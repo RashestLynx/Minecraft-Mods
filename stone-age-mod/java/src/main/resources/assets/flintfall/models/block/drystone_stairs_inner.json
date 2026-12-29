@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "flintfall:block/drystone",
+		"top": "flintfall:block/drystone",
+		"side": "flintfall:block/drystone"
+	}
+}

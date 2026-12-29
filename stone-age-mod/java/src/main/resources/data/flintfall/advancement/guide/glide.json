@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:glider"
+		},
+		"title": "Leap of Faith",
+		"description": "Hold the glider while you fall. Look down to go faster.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:glider"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/mill"
+}

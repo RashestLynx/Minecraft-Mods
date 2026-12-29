@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:bismuth_bronze_arrow"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:bismuth_bronze_arrowheads"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "flintfall:bismuth_bronze_arrowheads"
+      },
+      {
+        "item": "minecraft:stick"
+      },
+      {
+        "item": "minecraft:feather"
+      }
+    ],
+    "result": {
+      "item": "flintfall:bismuth_bronze_arrow",
+      "count": 2
+    }
+  }
+}

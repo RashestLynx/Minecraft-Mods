@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:crush_raw_copper_4"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:raw_copper"
+      }
+    ],
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:raw_copper"
+      },
+      "B": {
+        "item": "flintfall:iron_hammer"
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:copper_nugget",
+        "count": 6
+      },
+      {
+        "item": "flintfall:iron_hammer"
+      }
+    ]
+  }
+}

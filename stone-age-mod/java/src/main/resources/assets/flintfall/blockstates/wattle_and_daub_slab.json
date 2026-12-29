@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "flintfall:block/wattle_and_daub_slab"
+		},
+		"type=top": {
+			"model": "flintfall:block/wattle_and_daub_slab_top"
+		},
+		"type=double": {
+			"model": "flintfall:block/wattle_and_daub"
+		}
+	}
+}

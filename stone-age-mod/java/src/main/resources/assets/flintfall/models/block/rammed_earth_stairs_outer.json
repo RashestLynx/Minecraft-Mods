@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/outer_stairs",
+	"textures": {
+		"bottom": "flintfall:block/rammed_earth",
+		"top": "flintfall:block/rammed_earth",
+		"side": "flintfall:block/rammed_earth"
+	}
+}

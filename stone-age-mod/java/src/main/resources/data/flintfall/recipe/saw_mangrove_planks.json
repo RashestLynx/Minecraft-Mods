@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#minecraft:mangrove_logs",
+		"#flintfall:saws"
+	],
+	"result": {
+		"id": "minecraft:mangrove_planks",
+		"count": 6
+	}
+}

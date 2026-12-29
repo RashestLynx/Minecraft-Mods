@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "flintfall:ember_seed"
+		},
+		"title": "A Warm Stone",
+		"description": "Observatory towers and buried archives each keep an ember seed. You will need three.",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"got": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"flintfall:ember_seed"
+						]
+					}
+				]
+			}
+		}
+	},
+	"parent": "flintfall:guide/journal"
+}

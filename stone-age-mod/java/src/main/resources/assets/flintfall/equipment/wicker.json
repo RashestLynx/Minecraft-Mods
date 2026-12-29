@@ -1,0 +1,14 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "flintfall:wicker"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "flintfall:wicker"
+			}
+		]
+	}
+}

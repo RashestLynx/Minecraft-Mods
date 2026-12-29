@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "flintfall:raw_glass_gob"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:sand"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:sand"
+      },
+      {
+        "item": "minecraft:sand"
+      },
+      {
+        "item": "flintfall:potash"
+      }
+    ],
+    "result": {
+      "item": "flintfall:raw_glass_gob",
+      "count": 2
+    }
+  }
+}

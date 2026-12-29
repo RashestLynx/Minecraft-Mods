@@ -1,0 +1,59 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:alternatives",
+					"children": [
+						{
+							"type": "minecraft:item",
+							"name": "flintfall:blue_cheese",
+							"conditions": [
+								{
+									"condition": "minecraft:block_state_property",
+									"block": "flintfall:raw_cheese",
+									"properties": {
+										"age": "2",
+										"blue": "true"
+									}
+								}
+							],
+							"functions": [
+								{
+									"function": "minecraft:set_count",
+									"count": 4
+								}
+							]
+						},
+						{
+							"type": "minecraft:item",
+							"name": "flintfall:cheese",
+							"conditions": [
+								{
+									"condition": "minecraft:block_state_property",
+									"block": "flintfall:raw_cheese",
+									"properties": {
+										"age": "2",
+										"blue": "false"
+									}
+								}
+							],
+							"functions": [
+								{
+									"function": "minecraft:set_count",
+									"count": 4
+								}
+							]
+						},
+						{
+							"type": "minecraft:item",
+							"name": "flintfall:raw_cheese"
+						}
+					]
+				}
+			]
+		}
+	]
+}

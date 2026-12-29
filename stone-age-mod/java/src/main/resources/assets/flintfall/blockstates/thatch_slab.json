@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "flintfall:block/thatch_slab"
+		},
+		"type=top": {
+			"model": "flintfall:block/thatch_slab_top"
+		},
+		"type=double": {
+			"model": "flintfall:block/thatch"
+		}
+	}
+}

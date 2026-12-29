@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:grid",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/flint/look_stone",
+        "flint": "textures/entity/flint/look_flint",
+        "clay": "textures/entity/flint/look_clay",
+        "hot": "textures/entity/flint/look_hot",
+        "copper": "textures/entity/flint/look_copper",
+        "bronze": "textures/entity/flint/look_bronze",
+        "bismuth_bronze": "textures/entity/flint/look_bismuth_bronze",
+        "black_bronze": "textures/entity/flint/look_black_bronze",
+        "brass": "textures/entity/flint/look_brass",
+        "silver": "textures/entity/flint/look_silver",
+        "gold": "textures/entity/flint/look_gold",
+        "electrum": "textures/entity/flint/look_electrum",
+        "iron": "textures/entity/flint/look_iron",
+        "steel": "textures/entity/flint/look_steel",
+        "tin": "textures/entity/flint/look_tin",
+        "zinc": "textures/entity/flint/look_zinc",
+        "bismuth": "textures/entity/flint/look_bismuth",
+        "wood": "textures/entity/flint/look_wood",
+        "ice": "textures/entity/flint/look_ice",
+        "water": "textures/entity/flint/look_water",
+        "brine": "textures/entity/flint/look_brine",
+        "lime": "textures/entity/flint/look_lime",
+        "amber": "textures/entity/flint/look_amber",
+        "berry": "textures/entity/flint/look_berry",
+        "honey": "textures/entity/flint/look_honey",
+        "mash": "textures/entity/flint/look_mash",
+        "tannin": "textures/entity/flint/look_tannin",
+        "feed": "textures/entity/flint/look_feed"
+      },
+      "geometry": {
+        "default": "geometry.ff.grid"
+      },
+      "animations": {
+        "size": "animation.ff.grid"
+      },
+      "scripts": {
+        "animate": [
+          "size"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ff_grid"
+      ]
+    }
+  }
+}
