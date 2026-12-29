@@ -1,0 +1,73 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ls.backpack": {
+      "geometry": "Geometry.default",
+      "arrays": {
+        "textures": {
+          "Array.colors": [
+            "Texture.default",
+            "Texture.pack_white",
+            "Texture.pack_orange",
+            "Texture.pack_magenta",
+            "Texture.pack_light_blue",
+            "Texture.pack_yellow",
+            "Texture.pack_lime",
+            "Texture.pack_pink",
+            "Texture.pack_gray",
+            "Texture.pack_light_gray",
+            "Texture.pack_cyan",
+            "Texture.pack_purple",
+            "Texture.pack_blue",
+            "Texture.pack_brown",
+            "Texture.pack_green",
+            "Texture.pack_red",
+            "Texture.pack_black"
+          ]
+        }
+      },
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.colors[q.property('ls:color')]"
+      ]
+    },
+    "controller.render.ls.parachute": {
+      "geometry": "Geometry.canopy",
+      "arrays": {
+        "textures": {
+          "Array.colors": [
+            "Texture.white",
+            "Texture.white",
+            "Texture.orange",
+            "Texture.magenta",
+            "Texture.light_blue",
+            "Texture.yellow",
+            "Texture.lime",
+            "Texture.pink",
+            "Texture.gray",
+            "Texture.light_gray",
+            "Texture.cyan",
+            "Texture.purple",
+            "Texture.blue",
+            "Texture.brown",
+            "Texture.green",
+            "Texture.red",
+            "Texture.black"
+          ]
+        }
+      },
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.colors[q.property('ls:color')]"
+      ]
+    }
+  }
+}

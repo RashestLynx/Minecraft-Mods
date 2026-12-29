@@ -1,6 +1,10 @@
 {
 	"values": [
 		"flintfall:blueberries",
+		"flintfall:strawberries",
+		"flintfall:raspberries",
+		"flintfall:blackberries",
+		"flintfall:gooseberries",
 		"flintfall:cranberries",
 		"minecraft:sweet_berries",
 		"minecraft:glow_berries",
@@ -9,6 +13,10 @@
 		"flintfall:cherry",
 		"flintfall:plum",
 		"flintfall:peach",
+		"flintfall:orange",
+		"flintfall:mango",
+		"flintfall:lime",
+		"flintfall:banana",
 		"flintfall:fig"
 	]
 }

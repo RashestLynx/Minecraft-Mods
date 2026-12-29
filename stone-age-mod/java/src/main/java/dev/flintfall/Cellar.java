@@ -89,7 +89,7 @@ public final class Cellar {
         public PressBE(BlockPos p, BlockState s) { super(PRESS_BE.get(), p, s); }
         static String kind(ItemStack s) {
             if (s.is(Items.APPLE) || s.is(Items.MELON_SLICE) || s.is(Flintfall.item("pear"))) return "apple_juice";
-            if (s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || s.is(Flintfall.item("blueberries")) || s.is(Flintfall.item("cranberries")) || s.is(Orchard.FRUIT)) return "berry_juice";
+            if (s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || Homeware.isBerry(s) || s.is(Orchard.FRUIT)) return "berry_juice";
             if (s.is(Items.HONEYCOMB)) return "honey";
             return s.is(Flintfall.item("curd_bundle")) ? "cheese" : null;
         }

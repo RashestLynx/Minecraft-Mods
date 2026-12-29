@@ -73,7 +73,7 @@ export function save() {
   if (plots.size > 200) plots.clear();
 }
 /** Which of the three a crop eats. */
-export const eats = (id) => (/onion|parsnip|peanut|pumpkin|melon|potato|beetroot/.test(id) ? 1 : /carrot|flax|soybean|fennel/.test(id) ? 2 : 0);
+export const eats = (id) => (/onion|parsnip|peanut|pumpkin|melon|potato|beetroot|tomato|pepper|eggplant/.test(id) ? 1 : /carrot|flax|soybean|fennel/.test(id) ? 2 : 0);
 const takes = (b, id, much) => feed(b, ...[0, 1, 2].map((i) => (i === eats(id) ? -much : 0)));
 export const report = (b, p) => say(p, "soil", ...soil(b).slice(0, 3).map((n) => Math.floor(n / 10)));
 
@@ -165,8 +165,8 @@ export function sprout(b, sure = false) {
 }
 export const does = {
   crop: { onRandomTick: ({ block }) => grow(block) },
-  berry: { onRandomTick: ({ block }) => bush(block) },
-  leaves: { onRandomTick: ({ block }) => leaf(block) },
+  berry: { onRandomTick: ({ block }) => bush(block), onPlayerInteract: ({ block, player }) => player && block.permutation.getState(AGE) === 3 && berries(player, block) },
+  leaves: { onRandomTick: ({ block }) => leaf(block), onPlayerInteract: ({ block, player }) => player && block.permutation.getState(FRUIT) === 2 && fruit(player, block) },
   sapling: { onRandomTick: ({ block }) => sprout(block) },
 };
 

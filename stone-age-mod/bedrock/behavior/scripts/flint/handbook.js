@@ -66,7 +66,7 @@ function ready() {
   for (const [f, wants, , out] of BREWS) if (out) add("barrel", out, 1, [...(f && f !== "milk" ? [need(1, "water_jug")] : []), ...(bath[f] ? [need(1, bath[f])] : []), need(1, like(wants))]);
   for (const [out, n, ...from] of [["cider_jug", 1, "apple_juice_jug"], ["berry_wine_jug", 1, "berry_juice_jug"], ["mead_jug", 4, "water_jug", "honey_jug"], ["ale_jug", 4, "water_jug", "flour"]]) add("ferment", out, n, from.map((i) => need(1, i)));
   add("press", "apple_juice_jug", 1, [need(4, "minecraft:apple"), need(1, "jug")]);
-  add("press", "berry_juice_jug", 1, [need(4, ["blueberries", "cranberries", "minecraft:sweet_berries"]), need(1, "jug")]);
+  add("press", "berry_juice_jug", 1, [need(4, ["blueberries", "cranberries", "strawberries", "raspberries", "blackberries", "gooseberries", "minecraft:sweet_berries"]), need(1, "jug")]);
   add("press", "honey_jug", 1, [need(2, "minecraft:honeycomb"), need(1, "jug")]);
   add("press", "beeswax", 1, [need(2, "minecraft:honeycomb")]);
   add("press", "raw_cheese", 1, [need(1, "curd_bundle")]);

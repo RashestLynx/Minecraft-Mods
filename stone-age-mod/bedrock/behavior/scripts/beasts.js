@@ -172,7 +172,7 @@ function charge(e, who) {
 export function bit({ damagingEntity, hitEntity }) {
   // With the leap behind it, a bite does 10 instead of 6. The game takes off what the bite itself has done.
   if (damagingEntity?.typeId === CAT && hitEntity?.isValid && system.currentTick - (minds.get(damagingEntity.id)?.leapt ?? -99) <= 20) hitEntity.applyDamage(10, { cause: "entityAttack", damagingEntity });
-  if (damagingEntity?.typeId === MAMMOTH && hitEntity?.isValid) {
+  if (damagingEntity?.typeId === MAMMOTH && damagingEntity.isValid && hitEntity?.isValid) {
     const a = damagingEntity.location, b = hitEntity.location, d = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     hitEntity.applyKnockback({ x: ((b.x - a.x) / d) * 1.6, z: ((b.z - a.z) / d) * 1.6 }, 0.45);
   }

@@ -199,7 +199,7 @@ define("season_dial", {
 
 // ---------------------------------------------------------------- beasts
 
-const alarm = new Map(), FOOD = /beef|porkchop|chicken|mutton|rabbit$|cod$|salmon$|bread|apple|carrot|potato|berries|melon_slice|cookie|pie$|venison|meat|cheese|pear$|cherry$|plum$|peach$|fig$|jam$|turnip$|onion$|cabbage$|parsnip$|peanut/;
+const alarm = new Map(), FOOD = /beef|porkchop|chicken|mutton|rabbit$|cod$|salmon$|bread|apple|carrot|potato|berries|melon_slice|cookie|pie$|venison|meat|cheese|pear$|cherry$|plum$|peach$|fig$|jam$|turnip$|onion$|cabbage$|parsnip$|peanut|berries$|tomato$|corn$|cucumber$|pepper$|eggplant$|lettuce$|banana$|mango$|orange$|lime$|pine_nuts$/;
 /** A drifting lamp that never fights. When it sees somebody it calls for help. */
 function watch(e) {
   const who = prey(e, 18);

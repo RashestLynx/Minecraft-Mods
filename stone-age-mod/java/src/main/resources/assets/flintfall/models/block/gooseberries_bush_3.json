@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "flintfall:block/gooseberries_bush_3"
+	}
+}

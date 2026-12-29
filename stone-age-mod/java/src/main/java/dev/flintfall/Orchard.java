@@ -41,6 +41,9 @@ public final class Orchard {
             Flintfall.ITEMS.registerSimpleBlockItem(Flintfall.BLOCKS.register(f + "_sapling", () -> new SaplingBlock(new TreeGrower("flintfall_" + f, Optional.empty(), Optional.of(key), Optional.empty()), Reg.props().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)) {}));
             Flintfall.ITEMS.registerItem(f, p -> new Item(p.food(food(4, .4f))));
         }
+        // Those of the trees that grow by themselves, see WildFruit.
+        for (String n : List.of("orange", "mango", "lime", "banana")) Flintfall.ITEMS.registerItem(n, p -> new Item(p.food(food(4, .4f))));
+        Flintfall.ITEMS.registerItem("pine_nuts", p -> new Item(p.food(food(3, .7f), net.minecraft.world.item.component.Consumables.defaultFood().consumeSeconds(.8f).build())));
         for (String n : List.of("raw_jam", "venison")) Flintfall.ITEMS.registerItem(n, p -> new Item(n.equals("venison") ? p.food(food(3, .3f)) : p));
         Flintfall.ITEMS.registerItem("cooked_venison", p -> new Item(p.food(food(8, .8f))));
         Flintfall.ITEMS.registerItem("jam", p -> new Item(p.stacksTo(16).usingConvertsTo(Flintfall.item("jug")).food(new FoodProperties.Builder().nutrition(6).saturationModifier(.7f).build())));

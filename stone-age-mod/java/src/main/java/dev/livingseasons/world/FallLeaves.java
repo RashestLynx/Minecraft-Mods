@@ -42,6 +42,7 @@ public class FallLeaves {
 			if (y == top) SnowPhysics.setDepth(level, x, top + 1, z, 0);
 			memory.put(p, s);
 			level.setBlock(p, Blocks.AIR.defaultBlockState(), QUIET);
+			dev.flintfall.WildFruit.falls(level, p.below());
 			if (!CatchUp.running()) level.sendParticles(LivingSeasons.DRIFTING_LEAF, x + 0.5, y + 0.3, z + 0.5, 2, 0.4, 0.3, 0.4, 0);
 			blow(level, clock, x, z);
 		}
@@ -63,6 +64,7 @@ public class FallLeaves {
 			if (y == top) SnowPhysics.setDepth(level, x, top + 1, z, 0);
 			ChunkMemory.of(chunk).put(p, s);
 			level.setBlock(p, Blocks.AIR.defaultBlockState(), QUIET);
+			dev.flintfall.WildFruit.falls(level, p.below());
 			level.sendParticles(LivingSeasons.DRIFTING_LEAF, x + 0.5, y + 0.3, z + 0.5, 3, 0.5, 0.5, 0.5, 0.3);
 		}
 	}

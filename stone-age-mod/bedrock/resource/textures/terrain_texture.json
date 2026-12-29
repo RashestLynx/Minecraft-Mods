@@ -919,14 +919,62 @@
     "ffb_blueberries_bush_0": {
       "textures": "textures/blocks/flint/blueberries_bush_0"
     },
+    "ffb_strawberries_bush_0": {
+      "textures": "textures/blocks/flint/strawberries_bush_0"
+    },
+    "ffb_raspberries_bush_0": {
+      "textures": "textures/blocks/flint/raspberries_bush_0"
+    },
+    "ffb_blackberries_bush_0": {
+      "textures": "textures/blocks/flint/blackberries_bush_0"
+    },
+    "ffb_gooseberries_bush_0": {
+      "textures": "textures/blocks/flint/gooseberries_bush_0"
+    },
     "ffb_blueberries_bush_1": {
       "textures": "textures/blocks/flint/blueberries_bush_1"
+    },
+    "ffb_strawberries_bush_1": {
+      "textures": "textures/blocks/flint/strawberries_bush_1"
+    },
+    "ffb_raspberries_bush_1": {
+      "textures": "textures/blocks/flint/raspberries_bush_1"
+    },
+    "ffb_blackberries_bush_1": {
+      "textures": "textures/blocks/flint/blackberries_bush_1"
+    },
+    "ffb_gooseberries_bush_1": {
+      "textures": "textures/blocks/flint/gooseberries_bush_1"
     },
     "ffb_blueberries_bush_2": {
       "textures": "textures/blocks/flint/blueberries_bush_2"
     },
+    "ffb_strawberries_bush_2": {
+      "textures": "textures/blocks/flint/strawberries_bush_2"
+    },
+    "ffb_raspberries_bush_2": {
+      "textures": "textures/blocks/flint/raspberries_bush_2"
+    },
+    "ffb_blackberries_bush_2": {
+      "textures": "textures/blocks/flint/blackberries_bush_2"
+    },
+    "ffb_gooseberries_bush_2": {
+      "textures": "textures/blocks/flint/gooseberries_bush_2"
+    },
     "ffb_blueberries_bush_3": {
       "textures": "textures/blocks/flint/blueberries_bush_3"
+    },
+    "ffb_strawberries_bush_3": {
+      "textures": "textures/blocks/flint/strawberries_bush_3"
+    },
+    "ffb_raspberries_bush_3": {
+      "textures": "textures/blocks/flint/raspberries_bush_3"
+    },
+    "ffb_blackberries_bush_3": {
+      "textures": "textures/blocks/flint/blackberries_bush_3"
+    },
+    "ffb_gooseberries_bush_3": {
+      "textures": "textures/blocks/flint/gooseberries_bush_3"
     },
     "ffb_brass_lantern": {
       "textures": "textures/blocks/flint/brass_lantern"
@@ -1231,14 +1279,86 @@
     "ffb_turnip_0": {
       "textures": "textures/blocks/flint/turnip_0"
     },
+    "ffb_tomato_0": {
+      "textures": "textures/blocks/flint/tomato_0"
+    },
+    "ffb_corn_0": {
+      "textures": "textures/blocks/flint/corn_0"
+    },
+    "ffb_cucumber_0": {
+      "textures": "textures/blocks/flint/cucumber_0"
+    },
+    "ffb_bell_pepper_0": {
+      "textures": "textures/blocks/flint/bell_pepper_0"
+    },
+    "ffb_eggplant_0": {
+      "textures": "textures/blocks/flint/eggplant_0"
+    },
+    "ffb_lettuce_0": {
+      "textures": "textures/blocks/flint/lettuce_0"
+    },
     "ffb_turnip_1": {
       "textures": "textures/blocks/flint/turnip_1"
+    },
+    "ffb_tomato_1": {
+      "textures": "textures/blocks/flint/tomato_1"
+    },
+    "ffb_corn_1": {
+      "textures": "textures/blocks/flint/corn_1"
+    },
+    "ffb_cucumber_1": {
+      "textures": "textures/blocks/flint/cucumber_1"
+    },
+    "ffb_bell_pepper_1": {
+      "textures": "textures/blocks/flint/bell_pepper_1"
+    },
+    "ffb_eggplant_1": {
+      "textures": "textures/blocks/flint/eggplant_1"
+    },
+    "ffb_lettuce_1": {
+      "textures": "textures/blocks/flint/lettuce_1"
     },
     "ffb_turnip_2": {
       "textures": "textures/blocks/flint/turnip_2"
     },
+    "ffb_tomato_2": {
+      "textures": "textures/blocks/flint/tomato_2"
+    },
+    "ffb_corn_2": {
+      "textures": "textures/blocks/flint/corn_2"
+    },
+    "ffb_cucumber_2": {
+      "textures": "textures/blocks/flint/cucumber_2"
+    },
+    "ffb_bell_pepper_2": {
+      "textures": "textures/blocks/flint/bell_pepper_2"
+    },
+    "ffb_eggplant_2": {
+      "textures": "textures/blocks/flint/eggplant_2"
+    },
+    "ffb_lettuce_2": {
+      "textures": "textures/blocks/flint/lettuce_2"
+    },
     "ffb_turnip_3": {
       "textures": "textures/blocks/flint/turnip_3"
+    },
+    "ffb_tomato_3": {
+      "textures": "textures/blocks/flint/tomato_3"
+    },
+    "ffb_corn_3": {
+      "textures": "textures/blocks/flint/corn_3"
+    },
+    "ffb_cucumber_3": {
+      "textures": "textures/blocks/flint/cucumber_3"
+    },
+    "ffb_bell_pepper_3": {
+      "textures": "textures/blocks/flint/bell_pepper_3"
+    },
+    "ffb_eggplant_3": {
+      "textures": "textures/blocks/flint/eggplant_3"
+    },
+    "ffb_lettuce_3": {
+      "textures": "textures/blocks/flint/lettuce_3"
     },
     "ffb_wattle_and_daub": {
       "textures": "textures/blocks/flint/wattle_and_daub"
@@ -1347,6 +1467,69 @@
     },
     "ls_air_steel": {
       "textures": "textures/blocks/ls_air_steel"
+    },
+    "ls_fruit_green": {
+      "textures": "textures/blocks/ls_fruit_green"
+    },
+    "ls_fruit_petal": {
+      "textures": "textures/blocks/ls_fruit_petal"
+    },
+    "ls_fruit_pollen": {
+      "textures": "textures/blocks/ls_fruit_pollen"
+    },
+    "ls_banana_flower": {
+      "textures": "textures/blocks/ls_banana_flower"
+    },
+    "ls_banana_stem": {
+      "textures": "textures/blocks/ls_banana_stem"
+    },
+    "ls_banana_leaf": {
+      "textures": "textures/blocks/ls_banana_leaf"
+    },
+    "ls_banana_rib": {
+      "textures": "textures/blocks/ls_banana_rib"
+    },
+    "ls_fruit_apple": {
+      "textures": "textures/blocks/ls_fruit_apple"
+    },
+    "ls_fruit_pear": {
+      "textures": "textures/blocks/ls_fruit_pear"
+    },
+    "ls_fruit_plum": {
+      "textures": "textures/blocks/ls_fruit_plum"
+    },
+    "ls_fruit_cherry": {
+      "textures": "textures/blocks/ls_fruit_cherry"
+    },
+    "ls_fruit_peach": {
+      "textures": "textures/blocks/ls_fruit_peach"
+    },
+    "ls_fruit_mango": {
+      "textures": "textures/blocks/ls_fruit_mango"
+    },
+    "ls_fruit_orange": {
+      "textures": "textures/blocks/ls_fruit_orange"
+    },
+    "ls_fruit_lime": {
+      "textures": "textures/blocks/ls_fruit_lime"
+    },
+    "ls_fruit_fig": {
+      "textures": "textures/blocks/ls_fruit_fig"
+    },
+    "ls_fruit_pine_nuts": {
+      "textures": "textures/blocks/ls_fruit_pine_nuts"
+    },
+    "ls_fruit_banana": {
+      "textures": "textures/blocks/ls_fruit_banana"
+    },
+    "ffb_banana_shoot_0": {
+      "textures": "textures/blocks/flint/banana_shoot_0"
+    },
+    "ls_oil_fire": {
+      "textures": "textures/blocks/ls_oil_fire"
+    },
+    "ls_oil_black": {
+      "textures": "textures/blocks/ls_oil_black"
     }
   }
 }

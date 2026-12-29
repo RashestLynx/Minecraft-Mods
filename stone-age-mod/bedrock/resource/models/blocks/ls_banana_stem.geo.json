@@ -1,0 +1,191 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ls.banana_stem",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "stem",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                0,
+                -3.5
+              ],
+              "size": [
+                7,
+                16,
+                7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    4.5,
+                    0
+                  ],
+                  "uv_size": [
+                    7,
+                    16
+                  ],
+                  "material_instance": "banana_stem"
+                },
+                "south": {
+                  "uv": [
+                    4.5,
+                    0
+                  ],
+                  "uv_size": [
+                    7,
+                    16
+                  ],
+                  "material_instance": "banana_stem"
+                },
+                "east": {
+                  "uv": [
+                    4.5,
+                    0
+                  ],
+                  "uv_size": [
+                    7,
+                    16
+                  ],
+                  "material_instance": "banana_stem"
+                },
+                "west": {
+                  "uv": [
+                    4.5,
+                    0
+                  ],
+                  "uv_size": [
+                    7,
+                    16
+                  ],
+                  "material_instance": "banana_stem"
+                },
+                "up": {
+                  "uv": [
+                    4.5,
+                    4.5
+                  ],
+                  "uv_size": [
+                    7,
+                    7
+                  ],
+                  "material_instance": "banana_stem"
+                },
+                "down": {
+                  "uv": [
+                    4.5,
+                    4.5
+                  ],
+                  "uv_size": [
+                    7,
+                    7
+                  ],
+                  "material_instance": "banana_stem"
+                }
+              }
+            },
+            {
+              "origin": [
+                -3.8,
+                0,
+                -3.8
+              ],
+              "size": [
+                7.6,
+                1.5,
+                7.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    4.2,
+                    14.5
+                  ],
+                  "uv_size": [
+                    7.6,
+                    1.5
+                  ],
+                  "material_instance": "banana_rib"
+                },
+                "south": {
+                  "uv": [
+                    4.2,
+                    14.5
+                  ],
+                  "uv_size": [
+                    7.6,
+                    1.5
+                  ],
+                  "material_instance": "banana_rib"
+                },
+                "east": {
+                  "uv": [
+                    4.2,
+                    14.5
+                  ],
+                  "uv_size": [
+                    7.6,
+                    1.5
+                  ],
+                  "material_instance": "banana_rib"
+                },
+                "west": {
+                  "uv": [
+                    4.2,
+                    14.5
+                  ],
+                  "uv_size": [
+                    7.6,
+                    1.5
+                  ],
+                  "material_instance": "banana_rib"
+                },
+                "up": {
+                  "uv": [
+                    4.2,
+                    4.2
+                  ],
+                  "uv_size": [
+                    7.6,
+                    7.6
+                  ],
+                  "material_instance": "banana_rib"
+                },
+                "down": {
+                  "uv": [
+                    4.2,
+                    4.2
+                  ],
+                  "uv_size": [
+                    7.6,
+                    7.6
+                  ],
+                  "material_instance": "banana_rib"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

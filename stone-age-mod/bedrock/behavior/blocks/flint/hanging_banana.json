@@ -1,0 +1,97 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:hanging_banana",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "flintfall:age": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:hanging_banana.name",
+      "minecraft:geometry": {
+        "identifier": "geometry.ls.hanging_banana",
+        "bone_visibility": {
+          "bloom": "q.block_state('flintfall:age') == 0",
+          "green": "q.block_state('flintfall:age') == 1",
+          "ripe": "q.block_state('flintfall:age') == 2"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_banana_stem",
+          "render_method": "alpha_test"
+        },
+        "banana_stem": {
+          "texture": "ls_banana_stem",
+          "render_method": "alpha_test"
+        },
+        "banana_flower": {
+          "texture": "ls_banana_flower",
+          "render_method": "alpha_test"
+        },
+        "fruit_green": {
+          "texture": "ls_fruit_green",
+          "render_method": "alpha_test"
+        },
+        "fruit_banana": {
+          "texture": "ls_fruit_banana",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          4,
+          -4
+        ],
+        "size": [
+          8,
+          12,
+          8
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.1
+      },
+      "minecraft:loot": "loot_tables/flint/nothing.json",
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              "flintfall:banana_frond"
+            ]
+          }
+        ]
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "flintfall:hanging": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('flintfall:age') == 2",
+        "components": {
+          "minecraft:loot": "loot_tables/flint/hanging_banana.json"
+        }
+      }
+    ]
+  }
+}

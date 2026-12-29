@@ -11,7 +11,7 @@ CAR_PARTS = {'car_wheel': 'Car Wheel', 'steering_wheel': 'Steering Wheel', 'car_
 CART_PARTS = {'wooden_wheel': 'Wooden Wheel', 'wagon_bed': 'Wagon Bed', 'wagon_cover': 'Wagon Cover', 'horse_harness': 'Horse Harness'}
 RUBBER = {'tree_tap': 'Tree Tap', 'latex': 'Latex', 'rubber': 'Rubber'}
 NAMES = {'car': 'Car', 'wagon': 'Wagon', 'storage_trailer': 'Storage Trailer', **CAR_PARTS, **CART_PARTS, **RUBBER}
-WORDS = {'fuel': 'It needs fuel. Use coal or charcoal on it', 'full': 'The tank is full', 'fueled': 'Fuel: %s%%', 'car': 'Forward: drive. Back: brake. It turns where you look. Sneak and use it to open the trunk', 'hud': 'Speed %s   Fuel %s%%',
+WORDS = {'fuel': 'It needs gasoline. A refinery makes it out of crude oil', 'wrong': 'A car runs on gasoline. A refinery makes it out of crude oil', 'full': 'The tank is full', 'fueled': 'Fuel: %s%%', 'car': 'Forward: drive. Back: brake. It turns where you look. Sneak and use it to open the trunk', 'hud': 'Speed %s   Fuel %s%%',
     'wagon': 'Forward: go. Back: stop. The horses turn where you look', 'no_horse': 'It takes two horses to pull this. Sneak and use the wagon with them close by', 'hitched': '%s hitched up. Sneak and use to let go again', 'one_more': '%s hitched up. A wagon needs one more horse', 'unhitched': 'Let go',
     'nobody': 'Bring your own tame horse closer. A donkey or a mule can pull a storage trailer too', 'no_donkey': 'Donkeys and mules cannot pull a wagon. It takes two horses', 'lost': 'It came loose', 'busy': 'That animal already pulls something', 'no_saddle': 'Put a saddle on it first. The harness fastens to the saddle and the bridle', 'tapped': 'There is no latex left in this one. Try one with its bark on'}
 

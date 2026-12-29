@@ -1,5 +1,6 @@
 package dev.livingseasons.air;
 
+import dev.livingseasons.drive.Fuel;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.lab.Chemistry;
 import dev.livingseasons.lab.Nukes;
@@ -62,8 +63,8 @@ import java.util.stream.Stream;
 public class Aircraft extends VehicleEntity {
 	/** Blocks a tick. Below LIFTS the wings of a plane carry nothing. */
 	public static final double FAST = 1.2, CRUISES = 0.6, LIFTS = 0.4, HOVERS = 0.75, CRASHES = 0.6;
-	/** Ticks that a full tank lasts, and a piece of coal. */
-	public static final int TANK = 24000, COAL = 2400;
+	/** Ticks that a full tank lasts. */
+	public static final int TANK = 24000;
 	/** Ticks in which the second hit has to come. */
 	private static final int SURE = 60;
 
@@ -321,9 +322,10 @@ public class Aircraft extends VehicleEntity {
 	@Override
 	public InteractionResult interact(Player p, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		int load = s.is(Chemistry.NUKE.asItem()) ? 1 : s.is(Chemistry.HYDROGEN_BOMB.asItem()) ? 2 : 0, burns = s.is(Items.COAL) || s.is(Items.CHARCOAL) ? COAL : s.is(Items.COAL_BLOCK) ? COAL * 9 : 0;
+		int load = s.is(Chemistry.NUKE.asItem()) ? 1 : s.is(Chemistry.HYDROGEN_BOMB.asItem()) ? 2 : 0;
+		boolean can = Fuel.isFuel(s);
 		boolean off = p.isSecondaryUseActive() && s.isEmpty() && bomb() != 0;
-		if (load == 0 && burns == 0 && !off) {
+		if (load == 0 && !can && !off) {
 			if (p.isSecondaryUseActive()) return InteractionResult.PASS;
 			if (level().isClientSide()) return InteractionResult.SUCCESS;
 			if (!p.startRiding(this)) return InteractionResult.PASS;
@@ -343,12 +345,13 @@ public class Aircraft extends VehicleEntity {
 				say(p, "loaded", block(load).getName());
 				level().playSound(null, this, SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 1, 0.8F);
 			}
-		} else if (fuel > TANK - burns / 2) say(p, "full");
+		} else if (!s.is(Fuel.JET)) say(p, "wrong");
+		else if (fuel > TANK - Fuel.CAN / 2) say(p, "full");
 		else {
-			fill(fuel + burns);
-			s.consume(1, p);
+			fill(fuel + Fuel.CAN);
+			Fuel.swap(p, s, Fuel.EMPTY);
 			say(p, "fueled", percent());
-			level().playSound(null, this, SoundEvents.GRAVEL_PLACE, SoundSource.NEUTRAL, 1, 0.8F);
+			level().playSound(null, this, SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 1, 1.2F);
 		}
 		return InteractionResult.SUCCESS;
 	}

@@ -7,26 +7,68 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/ls_backpack"
+        "default": "textures/entity/ls_backpack",
+        "pack_white": "textures/entity/parachute/pack_white",
+        "pack_orange": "textures/entity/parachute/pack_orange",
+        "pack_magenta": "textures/entity/parachute/pack_magenta",
+        "pack_light_blue": "textures/entity/parachute/pack_light_blue",
+        "pack_yellow": "textures/entity/parachute/pack_yellow",
+        "pack_lime": "textures/entity/parachute/pack_lime",
+        "pack_pink": "textures/entity/parachute/pack_pink",
+        "pack_gray": "textures/entity/parachute/pack_gray",
+        "pack_light_gray": "textures/entity/parachute/pack_light_gray",
+        "pack_cyan": "textures/entity/parachute/pack_cyan",
+        "pack_purple": "textures/entity/parachute/pack_purple",
+        "pack_blue": "textures/entity/parachute/pack_blue",
+        "pack_brown": "textures/entity/parachute/pack_brown",
+        "pack_green": "textures/entity/parachute/pack_green",
+        "pack_red": "textures/entity/parachute/pack_red",
+        "pack_black": "textures/entity/parachute/pack_black",
+        "white": "textures/entity/parachute/white",
+        "orange": "textures/entity/parachute/orange",
+        "magenta": "textures/entity/parachute/magenta",
+        "light_blue": "textures/entity/parachute/light_blue",
+        "yellow": "textures/entity/parachute/yellow",
+        "lime": "textures/entity/parachute/lime",
+        "pink": "textures/entity/parachute/pink",
+        "gray": "textures/entity/parachute/gray",
+        "light_gray": "textures/entity/parachute/light_gray",
+        "cyan": "textures/entity/parachute/cyan",
+        "purple": "textures/entity/parachute/purple",
+        "blue": "textures/entity/parachute/blue",
+        "brown": "textures/entity/parachute/brown",
+        "green": "textures/entity/parachute/green",
+        "red": "textures/entity/parachute/red",
+        "black": "textures/entity/parachute/black"
       },
       "geometry": {
-        "default": "geometry.ls.backpack"
+        "default": "geometry.ls.backpack",
+        "canopy": "geometry.ls.parachute"
       },
       "animations": {
-        "worn": "animation.ls.backpack.worn"
+        "worn": "animation.ls.backpack.worn",
+        "opens": "animation.ls.parachute.opens"
       },
       "scripts": {
         "pre_animation": [
           "variable.off = math.min_angle(query.ride_body_y_rotation - query.body_y_rotation);",
           "variable.along = math.clamp(variable.off, -85, 85);",
-          "variable.missing = variable.off - variable.along + (math.abs(variable.along) > 50 ? 0.2 * variable.along : 0);"
+          "variable.missing = variable.off - variable.along + (math.abs(variable.along) > 50 ? 0.2 * variable.along : 0);",
+          "variable.open = math.lerp(variable.open, q.property('ls:open') ? 1 : 0, math.min(1, q.delta_time * 7));"
         ],
         "animate": [
-          "worn"
+          "worn",
+          "opens"
+        ],
+        "initialize": [
+          "variable.open = 0;"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.ls.backpack",
+        {
+          "controller.render.ls.parachute": "q.property('ls:open')"
+        }
       ]
     }
   }

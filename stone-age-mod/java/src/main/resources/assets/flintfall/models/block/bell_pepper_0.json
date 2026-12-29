@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/crop",
+	"textures": {
+		"crop": "flintfall:block/bell_pepper_0"
+	}
+}

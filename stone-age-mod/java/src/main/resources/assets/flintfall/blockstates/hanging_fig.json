@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "living_seasons:block/hanging_fig_0"
+    },
+    "age=1": {
+      "model": "living_seasons:block/hanging_fig_1"
+    },
+    "age=2": {
+      "model": "living_seasons:block/hanging_fig_2"
+    }
+  }
+}

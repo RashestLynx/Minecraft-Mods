@@ -80,6 +80,7 @@ public class Vehicles {
 	}
 
 	public static void init() {
+		Fuel.init();
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {
 			for (Item i : List.of(CAR_ITEM, WAGON_ITEM, TRAILER_ITEM)) e.accept(i);
 			CAR_PARTS.forEach(e::accept);

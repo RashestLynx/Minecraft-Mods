@@ -1,0 +1,79 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:banana_crown",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:banana_crown.name",
+      "minecraft:geometry": "geometry.ls.banana_crown",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_banana_leaf",
+          "render_method": "alpha_test"
+        },
+        "banana_leaf": {
+          "texture": "ls_banana_leaf",
+          "render_method": "alpha_test"
+        },
+        "banana_stem": {
+          "texture": "ls_banana_stem",
+          "render_method": "alpha_test"
+        },
+        "banana_rib": {
+          "texture": "ls_banana_rib",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -3.5,
+          0,
+          -3.5
+        ],
+        "size": [
+          7,
+          10,
+          7
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          0,
+          -4
+        ],
+        "size": [
+          8,
+          14,
+          8
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:loot": "loot_tables/flint/banana_crown.json",
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "flintfall:banana_stem"
+            ]
+          }
+        ]
+      },
+      "tag:wood": {}
+    },
+    "permutations": []
+  }
+}

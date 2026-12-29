@@ -1,7 +1,8 @@
 import { world, system, ItemStack } from "@minecraft/server";
+import * as Oil from "./oil.js";
 import * as W from "./world.js";
 import * as Horse from "./horse.js";
-import { hands, clamp, wrap, rad, creative, ray, pay, onGround, BURNS, TANK } from "./aircraft.js";
+import { hands, clamp, wrap, rad, creative, ray, pay, onGround, CAN, TANK } from "./aircraft.js";
 import { WORDS } from "./drivewords.js";
 
 /**
@@ -306,10 +307,10 @@ export function hitch(p, e) {
 /** Before the game's own answer. True if that should not come. */
 export function touched({ player: p, target: e, itemStack: s }) {
   if (!isOurs(e)) return false;
-  const kind = e.typeId, burns = kind === CAR && !p.isSneaking ? BURNS[s?.typeId] : 0;
+  const kind = e.typeId, can = kind === CAR && !p.isSneaking && Oil.isFuel(s?.typeId);
   // Sneaking opens the trunk of a car, and hitches or unhitches what is pulled.
   if (p.isSneaking && kind === CAR) return false;
-  if (!burns && !p.isSneaking) {
+  if (!can && !p.isSneaking) {
     if (kind !== TRAILER) system.run(() => {
       if (!e.isValid || !p.isValid || driverOf(e)?.id !== p.id) return;
       const c = of(e);
@@ -319,14 +320,15 @@ export function touched({ player: p, target: e, itemStack: s }) {
   }
   system.run(() => {
     if (!e.isValid || !p.isValid) return;
-    if (!burns) return hitch(p, e);
+    if (!can) return hitch(p, e);
     const c = of(e);
-    if (c.fuel > TANK - burns / 2) return say(c, p, "full");
-    c.fuel = Math.min(TANK, c.fuel + burns);
+    if (s.typeId !== Oil.GASOLINE) return say(c, p, "wrong");
+    if (c.fuel > TANK - CAN / 2) return say(c, p, "full");
+    c.fuel = Math.min(TANK, c.fuel + CAN);
     e.setDynamicProperty("ls:fuel", c.fuel);
-    pay(p, s.typeId);
+    Oil.emptied(p);
     say(c, p, "fueled", percent(c));
-    e.dimension.playSound("dig.gravel", e.location, { pitch: 0.8 });
+    e.dimension.playSound("bucket.empty_water", e.location, { pitch: 1.2 });
   });
   return true;
 }

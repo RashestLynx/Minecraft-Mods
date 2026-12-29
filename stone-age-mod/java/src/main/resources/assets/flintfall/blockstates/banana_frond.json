@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_seasons:block/banana_frond_block"
+    },
+    "facing=east": {
+      "model": "living_seasons:block/banana_frond_block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_seasons:block/banana_frond_block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_seasons:block/banana_frond_block",
+      "y": 270
+    }
+  }
+}

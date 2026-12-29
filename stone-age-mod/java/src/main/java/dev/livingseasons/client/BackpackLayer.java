@@ -20,6 +20,7 @@ import net.minecraft.resources.Identifier;
 /** The backpack on somebody's back. */
 public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	public static final RenderStateDataKey<Boolean> WORN = RenderStateDataKey.create(() -> "living_seasons:backpack");
+	public static final RenderStateDataKey<net.minecraft.world.item.DyeColor> CHUTE = RenderStateDataKey.create(() -> "living_seasons:chute");
 	private static final ModelLayerLocation SHAPE = new ModelLayerLocation(LivingSeasons.id("backpack"), "main");
 	private static final Identifier LEATHER = LivingSeasons.id("textures/entity/backpack.png");
 
@@ -46,9 +47,10 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState s, float yaw, float pitch) {
 		if (s.isInvisible || !s.getDataOrDefault(WORN, false)) return;
+		var chute = s.getDataOrDefault(CHUTE, null);
 		pose.pushPose();
 		getParentModel().body.translateAndRotate(pose);
-		renderColoredCutoutModel(pack, LEATHER, pose, out, light, s, -1, 1);
+		renderColoredCutoutModel(pack, chute == null ? LEATHER : LivingSeasons.id("textures/entity/parachute/pack_" + chute.getName() + ".png"), pose, out, light, s, -1, 1);
 		pose.popPose();
 	}
 }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:refinery"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SCS",
+      "CFC",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:refinery",
+      "count": 1
+    }
+  }
+}

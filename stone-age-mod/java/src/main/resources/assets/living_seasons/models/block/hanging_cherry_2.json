@@ -1,0 +1,286 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/rough_cord",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "fruit_cherry": "living_seasons:block/fruit_cherry"
+  },
+  "elements": [
+    {
+      "from": [
+        5.7,
+        10,
+        7.7
+      ],
+      "to": [
+        6.3,
+        16,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            10,
+            6.3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            10,
+            6.3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            10,
+            6.3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            10,
+            6.3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            7.7,
+            6.3,
+            8.3
+          ]
+        },
+        "down": {
+          "texture": "#rough_cord",
+          "uv": [
+            5.7,
+            7.7,
+            6.3,
+            8.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.7,
+        11,
+        7.7
+      ],
+      "to": [
+        10.3,
+        16,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            11,
+            10.3,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            11,
+            10.3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            11,
+            10.3,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            11,
+            10.3,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            7.7,
+            10.3,
+            8.3
+          ]
+        },
+        "down": {
+          "texture": "#rough_cord",
+          "uv": [
+            9.7,
+            7.7,
+            10.3,
+            8.3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        7,
+        6.5
+      ],
+      "to": [
+        7.5,
+        10,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            13,
+            7.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            13,
+            7.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            13,
+            7.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            13,
+            7.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            6.5,
+            7.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            4.5,
+            6.5,
+            7.5,
+            9.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        8,
+        6.5
+      ],
+      "to": [
+        11.5,
+        11,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            13,
+            11.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            13,
+            11.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            13,
+            11.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            13,
+            11.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            6.5,
+            11.5,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#fruit_cherry",
+          "uv": [
+            8.5,
+            6.5,
+            11.5,
+            9.5
+          ]
+        }
+      }
+    }
+  ]
+}

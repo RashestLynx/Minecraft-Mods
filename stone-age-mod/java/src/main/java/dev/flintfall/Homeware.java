@@ -42,7 +42,7 @@ public final class Homeware {
     static BlockBehaviour.Properties p(MapColor c, float s, SoundType t) { return Reg.props().mapColor(c).strength(s).sound(t); }
     /** Blocks that also come as stairs and slabs. The first two already existed. */
     public static final List<String> SETS = List.of("thatch", "cob", "drystone", "rammed_earth", "wattle_and_daub", "plaster", "ochre_plaster", "sage_plaster", "sky_plaster", "slate_tiles");
-    public static final List<String> CROPS = List.of("onion", "cabbage", "turnip", "parsnip", "rye", "soybean", "spelt", "peanut", "amaranth", "fennel"), BERRIES = List.of("blueberries", "cranberries");
+    public static final List<String> CROPS = List.of("onion", "cabbage", "turnip", "parsnip", "rye", "soybean", "spelt", "peanut", "amaranth", "fennel", "tomato", "corn", "cucumber", "bell_pepper", "eggplant", "lettuce"), BERRIES = List.of("blueberries", "cranberries", "strawberries", "raspberries", "blackberries", "gooseberries");
     public static final Map<String, Reg<? extends Block>> PLANTS = new LinkedHashMap<>();
     static {
         for (String n : SETS) {
@@ -100,6 +100,7 @@ public final class Homeware {
     static void init() {}
 
     // ---- plants ----
+    static boolean isBerry(ItemStack s) { for (String b : BERRIES) if (s.is(Flintfall.item(b))) return true; return false; }
     public static class Crop extends CropBlock {
         final String name;
         Crop(String n, Properties p) { super(p); name = n; }
@@ -145,7 +146,7 @@ public final class Homeware {
         }
     }
     public static ItemStack driedFruit(ItemStack s) {
-        return s.is(Orchard.FRUIT) || s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || s.is(Items.MELON_SLICE) || s.is(Flintfall.item("blueberries")) || s.is(Flintfall.item("cranberries")) ? new ItemStack(Flintfall.item("dried_fruit")) : ItemStack.EMPTY;
+        return s.is(Orchard.FRUIT) || s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES) || s.is(Items.MELON_SLICE) || isBerry(s) ? new ItemStack(Flintfall.item("dried_fruit")) : ItemStack.EMPTY;
     }
     public static class DisplayBE extends ModBlocks.SyncedBE {
         public static final int DRY = 4800;

@@ -58,7 +58,7 @@ public class AircraftTest {
 		}
 		for (Item i : Aircraft.PARTS) check(h, made.contains(i), "a plan for " + i);
 		check(h, made.contains(Aircraft.PLANE_ITEM) && made.contains(Aircraft.HELICOPTER_ITEM), "both can be put together");
-		check(h, VehicleBench.plans(l).size() == 1 + Aircraft.PARTS.size() + 2 + dev.livingseasons.drive.Vehicles.CAR_PARTS.size() + 1, "sneaking tells of all of them");
+		check(h, VehicleBench.plans(l).size() == 1 + Aircraft.PARTS.size() + 2 + dev.livingseasons.drive.Vehicles.CAR_PARTS.size() + 3, "sneaking tells of all of them");
 		check(h, l.recipeAccess().getRecipes().stream().anyMatch(r -> r.id().identifier().getPath().equals("vehicle_workbench")), "the workbench is craftable");
 		h.succeed();
 	}
@@ -141,9 +141,12 @@ public class AircraftTest {
 		a.interact(p, InteractionHand.MAIN_HAND);
 		a.interact(p, InteractionHand.MAIN_HAND);
 		check(h, a.bomb() == 1 && p.getMainHandItem().getCount() == 1, "one nuke, no more");
-		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COAL, 20));
-		for (int i = 0; i < 20; i++) a.interact(p, InteractionHand.MAIN_HAND);
-		check(h, a.percent() == 100 && p.getMainHandItem().getCount() == 10, "ten pieces of coal fill it: " + a.percent() + " " + p.getMainHandItem());
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(dev.livingseasons.drive.Fuel.GASOLINE, 1));
+		a.interact(p, InteractionHand.MAIN_HAND);
+		check(h, a.percent() == 0 && p.getMainHandItem().getCount() == 1, "it does not fly on gasoline");
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(dev.livingseasons.drive.Fuel.JET, 5));
+		for (int i = 0; i < 5; i++) a.interact(p, InteractionHand.MAIN_HAND);
+		check(h, a.percent() == 100 && p.getMainHandItem().getCount() == 3 && p.getInventory().countItem(dev.livingseasons.drive.Fuel.EMPTY) == 2, "two cans of jet fuel fill it: " + a.percent() + " " + p.getMainHandItem());
 		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		p.setShiftKeyDown(true);
 		a.interact(p, InteractionHand.MAIN_HAND);

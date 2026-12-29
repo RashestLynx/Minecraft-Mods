@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/fruit_pollen",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "fruit_pollen": "living_seasons:block/fruit_pollen"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#fruit_pollen",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

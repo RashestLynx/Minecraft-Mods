@@ -41,6 +41,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		FeralRenderer.register();
 		BeastRenderer.register();
 		BackpackLayer.register();
+		ParachuteClient.register();
 		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 		FallingTrees.init();

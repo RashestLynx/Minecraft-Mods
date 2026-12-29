@@ -1141,7 +1141,43 @@
   "flintfall:turnip_crop": {
     "sound": "grass"
   },
+  "flintfall:tomato_crop": {
+    "sound": "grass"
+  },
+  "flintfall:corn_crop": {
+    "sound": "grass"
+  },
+  "flintfall:cucumber_crop": {
+    "sound": "grass"
+  },
+  "flintfall:bell_pepper_crop": {
+    "sound": "grass"
+  },
+  "flintfall:eggplant_crop": {
+    "sound": "grass"
+  },
+  "flintfall:lettuce_crop": {
+    "sound": "grass"
+  },
   "flintfall:wild_turnip": {
+    "sound": "grass"
+  },
+  "flintfall:wild_tomato": {
+    "sound": "grass"
+  },
+  "flintfall:wild_corn": {
+    "sound": "grass"
+  },
+  "flintfall:wild_cucumber": {
+    "sound": "grass"
+  },
+  "flintfall:wild_bell_pepper": {
+    "sound": "grass"
+  },
+  "flintfall:wild_eggplant": {
+    "sound": "grass"
+  },
+  "flintfall:wild_lettuce": {
     "sound": "grass"
   },
   "flintfall:parsnip_crop": {
@@ -1187,6 +1223,18 @@
     "sound": "grass"
   },
   "flintfall:blueberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:strawberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:raspberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:blackberries_bush": {
+    "sound": "sweet_berry_bush"
+  },
+  "flintfall:gooseberries_bush": {
     "sound": "sweet_berry_bush"
   },
   "flintfall:cranberries_bush": {
@@ -1307,6 +1355,57 @@
     "sound": "metal"
   },
   "ls:vehicle_workbench": {
+    "sound": "metal"
+  },
+  "flintfall:hanging_apple": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_pear": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_plum": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_cherry": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_peach": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_mango": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_orange": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_lime": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_fig": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_pine_nuts": {
+    "sound": "grass"
+  },
+  "flintfall:hanging_banana": {
+    "sound": "grass"
+  },
+  "flintfall:banana_stem": {
+    "sound": "wood"
+  },
+  "flintfall:banana_crown": {
+    "sound": "grass"
+  },
+  "flintfall:banana_frond": {
+    "sound": "grass"
+  },
+  "flintfall:banana_shoot": {
+    "sound": "grass"
+  },
+  "ls:oil_pump": {
+    "sound": "metal"
+  },
+  "ls:refinery": {
     "sound": "metal"
   }
 }

@@ -1,6 +1,7 @@
 /** Written by tools/gen_vehicles.py. Change the words there, not here. */
 export const WORDS = {
-  "fuel": "It needs fuel. Use coal or charcoal on it",
+  "fuel": "It needs gasoline. A refinery makes it out of crude oil",
+  "wrong": "A car runs on gasoline. A refinery makes it out of crude oil",
   "full": "The tank is full",
   "fueled": "Fuel: %s%%",
   "car": "Forward: drive. Back: brake. It turns where you look. Sneak and use it to open the trunk",

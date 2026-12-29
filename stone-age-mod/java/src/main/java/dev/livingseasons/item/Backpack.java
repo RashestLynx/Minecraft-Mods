@@ -57,6 +57,16 @@ public class Backpack extends Item {
 		super(props);
 	}
 
+	/** The color of the parachute on it, if it has one. */
+	public static @org.jspecify.annotations.Nullable DyeColor chute(ItemStack pack) {
+		return pack.is(BACKPACK) ? pack.get(DataComponents.BASE_COLOR) : null;
+	}
+
+	@Override
+	public net.minecraft.network.chat.Component getName(ItemStack s) {
+		return chute(s) == null ? super.getName(s) : net.minecraft.network.chat.Component.translatable("item.living_seasons.parachute_backpack");
+	}
+
 	public static void init() {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> e.accept(BACKPACK));
 		PayloadTypeRegistry.playC2S().register(Key.TYPE, Key.CODEC);
@@ -98,7 +108,7 @@ public class Backpack extends Item {
 		else p.setAttached(WORN, pack);
 	}
 
-	private static void rustle(Player p) {
+	static void rustle(Player p) {
 		p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1, 0.9F);
 	}
 

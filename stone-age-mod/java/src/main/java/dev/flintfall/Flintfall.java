@@ -218,16 +218,16 @@ public final class Flintfall implements net.fabricmc.api.ModInitializer {
     public static boolean burns(net.minecraft.world.level.block.state.BlockState s) { return (s.is(FIREPIT.get()) || s.is(Deep.OVEN.get())) && s.getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT).orElse(false); }
     /** How long Flintfall's food keeps and how warm its clothes are, in the Stone Age mod's own terms. */
     static void fitIn() {
-        for (String n : java.util.List.of("meal", "blueberries", "cranberries")) dev.livingseasons.world.Spoilage.keep(5, item(n));
-        for (String n : java.util.List.of("milk_jug", "apple_juice_jug", "berry_juice_jug", "vegetable_pie", "pear", "cherry", "plum", "peach", "fig")) dev.livingseasons.world.Spoilage.keep(8, item(n));
-        for (String n : java.util.List.of("onion", "cabbage", "turnip", "parsnip", "fennel")) dev.livingseasons.world.Spoilage.keep(20, item(n));
+        for (String n : java.util.List.of("meal", "blueberries", "cranberries", "strawberries", "raspberries", "blackberries", "gooseberries", "lettuce")) dev.livingseasons.world.Spoilage.keep(5, item(n));
+        for (String n : java.util.List.of("milk_jug", "apple_juice_jug", "berry_juice_jug", "vegetable_pie", "pear", "cherry", "plum", "peach", "fig", "banana", "mango", "tomato", "cucumber", "bell_pepper", "eggplant")) dev.livingseasons.world.Spoilage.keep(8, item(n));
+        for (String n : java.util.List.of("onion", "cabbage", "turnip", "parsnip", "fennel", "corn", "orange", "lime")) dev.livingseasons.world.Spoilage.keep(20, item(n));
         for (var i : ITEMS.getEntries()) { String n = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i.get()).getPath(); if (n.matches(".*(dried|pickled|cheese|cider|wine|mead|ale_|brandy|honey|jam|salted|smoked|poultice|bandage).*")) dev.livingseasons.world.Spoilage.keep(n.startsWith("dried") ? 120 : 0, i.get()); }
         for (String p : java.util.List.of("helmet", "chestplate", "leggings", "boots")) { dev.livingseasons.item.WarmArmor.warm(item("wool_" + p), .2f); dev.livingseasons.item.WarmArmor.warm(item("fur_" + p), .235f); dev.livingseasons.item.WarmArmor.warm(item("linen_" + p), .08f); dev.livingseasons.item.WarmArmor.warm(item("wicker_" + p), .03f); }
         dev.livingseasons.item.WarmArmor.warm(item("thread_cloak"), .25f);
         for (var r : new net.minecraft.world.item.crafting.RecipeSerializer<?>[]{net.minecraft.world.item.crafting.RecipeSerializer.SHAPED_RECIPE, net.minecraft.world.item.crafting.RecipeSerializer.SHAPELESS_RECIPE, net.minecraft.world.item.crafting.RecipeSerializer.CAMPFIRE_COOKING_RECIPE}) net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization.synchronizeRecipeSerializer(r);
     }
     @Override public void onInitialize() {
-        Data.init(); Smithing.init(); Machines.init(); Homestead.init(); Wilds.init(); Cellar.init(); Chisel.init(); Story.init(); Homeware.init(); Deep.init(); Orchard.init(); Comfort.init(); Beasts.init(); Frost.init();
+        Data.init(); Smithing.init(); Machines.init(); Homestead.init(); Wilds.init(); Cellar.init(); Chisel.init(); Story.init(); Homeware.init(); Deep.init(); Orchard.init(); WildFruit.init(); Comfort.init(); Beasts.init(); Frost.init();
         Reg.all();
         ModEvents.init(); Land.init(); fitIn();
         net.fabricmc.fabric.api.registry.FuelRegistryEvents.BUILD.register((b, c) -> b.add(item("firewood"), 400));

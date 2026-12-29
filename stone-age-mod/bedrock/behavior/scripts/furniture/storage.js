@@ -331,7 +331,7 @@ function stow(e) {
   for (let i = 0; c && i < c.size; i++) {
     const s = c.getItem(i);
     if (!s) continue;
-    if (/linen_sack$|backpack$|shulker_box$|bundle$/.test(s.typeId)) e.dimension.spawnItem(s, e.location);
+    if (/linen_sack$|backpack|shulker_box$|bundle$/.test(s.typeId)) e.dimension.spawnItem(s, e.location);
     else all.push([i, pack(s)]);
   }
   c?.clearAll();

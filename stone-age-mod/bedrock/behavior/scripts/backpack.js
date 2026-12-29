@@ -1,6 +1,8 @@
 import { world, system, EquipmentSlot, ItemStack, StructureSaveMode } from "@minecraft/server";
 import { later } from "./later.js";
 import * as Food from "./food.js";
+import * as Parachute from "./parachute.js";
+import { COLORS } from "./chutewords.js";
 
 /**
  * Using a backpack puts it on. No pack can add slots to the inventory here, so what is in it opens as a window: crouch,
@@ -13,6 +15,9 @@ import * as Food from "./food.js";
 const BAG = "ls:backpack", STORE = "ls:backpack_store", SHOWN = "ls:backpack_worn", ID = "ls:pack";
 /** On a player: the number of the one on the back, and the name somebody gave it. */
 const BACK = "ls:back", NAME = "ls:back_name";
+/** On a player: the color of the parachute on that backpack, from 1. */
+const CHUTE = "ls:back_chute", WITH = "ls:parachute_backpack_";
+export const isBag = (id) => id === BAG || !!id?.startsWith(WITH);
 const EVERY = 10, WAIT = 20, LINGER = 60;
 /** player id -> { p, id, dim, store, saved, low, until }. low: at the feet, to be used. */
 const out = new Map();
@@ -45,9 +50,13 @@ const worn = (p) => {
   return typeof id === "string" ? id : undefined;
 };
 
+export const wears = (p) => !!worn(p);
+export const chuteOf = (p) => (worn(p) ? p.getDynamicProperty(CHUTE) ?? 0 : 0);
+export const setChute = (p, color) => p.setDynamicProperty(CHUTE, color || undefined);
+
 /** The one on the back, as a thing again. */
 function asItem(p) {
-  const item = new ItemStack(BAG), name = p.getDynamicProperty(NAME);
+  const item = new ItemStack(chuteOf(p) ? WITH + COLORS[chuteOf(p) - 1] : BAG), name = p.getDynamicProperty(NAME);
   item.setDynamicProperty(ID, worn(p));
   if (typeof name === "string") item.nameTag = name;
   return item;
@@ -55,12 +64,13 @@ function asItem(p) {
 
 function putOn(p) {
   const hands = p.getComponent("minecraft:equippable"), item = hands?.getEquipment(EquipmentSlot.Mainhand);
-  if (item?.typeId !== BAG) return;
+  if (!isBag(item?.typeId)) return;
   const s = out.get(p.id);
   if (s && !end(p.id, s)) return;
   const was = worn(p) ? asItem(p) : undefined, id = numberOf(item, () => {});
   p.setDynamicProperty(BACK, id);
   p.setDynamicProperty(NAME, item.nameTag);
+  setChute(p, item.typeId === BAG ? 0 : COLORS.indexOf(item.typeId.slice(WITH.length)) + 1);
   hands.setEquipment(EquipmentSlot.Mainhand, was);
   p.playSound("armor.equip_leather");
   p.onScreenDisplay.setActionBar("Backpack on. Crouch and look at your feet: use opens it, a hit takes it off");
@@ -73,6 +83,7 @@ function takeOff(p) {
   const hands = p.getComponent("minecraft:equippable"), item = asItem(p);
   p.setDynamicProperty(BACK, undefined);
   p.setDynamicProperty(NAME, undefined);
+  setChute(p, 0);
   if (!hands.getEquipment(EquipmentSlot.Mainhand)) hands.setEquipment(EquipmentSlot.Mainhand, item);
   else {
     const rest = inside(p).addItem(item);
@@ -145,7 +156,7 @@ function noBags(s) {
   const c = inside(s.store);
   for (let i = 0; i < c.size; i++) {
     const item = c.getItem(i);
-    if (item?.typeId !== BAG) continue;
+    if (!isBag(item?.typeId)) continue;
     c.setItem(i, undefined);
     const rest = s.p.isValid ? inside(s.p)?.addItem(item) : item;
     if (rest) s.dim.spawnItem(rest, s.p.isValid ? s.p.location : s.store.location);
@@ -194,7 +205,7 @@ const room = (c, item) => {
 function leftLying(p) {
   if (inside(p)?.emptySlotsCount !== 0) return [];
   return p.dimension.getEntities({ type: "minecraft:item", location: p.location, maxDistance: 1.8 }).filter((e) => {
-    if (e.getComponent("minecraft:item")?.itemStack.typeId === BAG) return false;
+    if (isBag(e.getComponent("minecraft:item")?.itemStack.typeId)) return false;
     if (!lying.has(e.id)) lying.set(e.id, system.currentTick);
     return system.currentTick - lying.get(e.id) >= WAIT;
   });
@@ -280,9 +291,15 @@ function sweep() {
   for (const d of new Set(world.getAllPlayers().map((p) => p.dimension.id)))
     for (const e of world.getDimension(d).getEntities({ type: SHOWN })) if (!kept.has(e.id)) e.remove();
 }
+function paint(p, e) {
+  const color = chuteOf(p), open = !!color && Parachute.isOpen(p);
+  if (e.getProperty("ls:color") !== color) e.setProperty("ls:color", color);
+  if (e.getProperty("ls:open") !== open) e.setProperty("ls:open", open);
+}
 function show(p) {
   const id = worn(p), e = seen.get(p.id);
   if (e?.isValid) {
+    if (id && e.dimension.id === p.dimension.id) paint(p, e);
     if (id && e.dimension.id === p.dimension.id && (system.currentTick % 20 || e.getComponent("minecraft:riding")?.entityRidingOn?.id === p.id)) return;
     e.remove();
     seen.delete(p.id);
@@ -300,7 +317,7 @@ function show(p) {
 // ---------------------------------------------------------------- what people do
 
 export function used(player, item) {
-  if (item?.typeId === BAG) later(0, () => player.isValid && putOn(player));
+  if (isBag(item?.typeId)) later(0, () => player.isValid && putOn(player));
 }
 
 export function struck(player, entity) {
@@ -332,6 +349,7 @@ export function died(player) {
   player.dimension.spawnItem(asItem(player), player.location);
   player.setDynamicProperty(BACK, undefined);
   player.setDynamicProperty(NAME, undefined);
+  setChute(player, 0);
 }
 
 /** One left out when the game was closed. All that was in it was written down. */

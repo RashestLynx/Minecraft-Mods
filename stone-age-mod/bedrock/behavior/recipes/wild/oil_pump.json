@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:oil_pump"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SSS",
+      "PE ",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "P": {
+        "item": "minecraft:piston"
+      },
+      "E": {
+        "item": "ls:engine"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:oil_pump",
+      "count": 1
+    }
+  }
+}

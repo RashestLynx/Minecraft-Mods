@@ -164,7 +164,8 @@ export function forgetNear(x, z, r) {
 }
 
 /** The game calls leaves, water and farmland passable, so ask for everything and leave out what only lies on the ground. */
-const LYING = [FROZEN_CROP, ...LOOSE, ...PLANTS, "minecraft:kelp", "minecraft:seagrass", "minecraft:sea_pickle"];
+const HANGING = ["hanging_apple", "hanging_pear", "hanging_plum", "hanging_cherry", "hanging_peach", "hanging_mango", "hanging_orange", "hanging_lime", "hanging_fig", "hanging_pine_nuts", "hanging_banana", "banana_frond"].map((n) => "flintfall:" + n);
+const LYING = [FROZEN_CROP, ...HANGING, ...LOOSE, ...PLANTS, "minecraft:kelp", "minecraft:seagrass", "minecraft:sea_pickle"];
 const lying = new Set(LYING), ANYTHING = { includeLiquidBlocks: true, includePassableBlocks: true };
 
 const underIce = new Set([GLACIER]);

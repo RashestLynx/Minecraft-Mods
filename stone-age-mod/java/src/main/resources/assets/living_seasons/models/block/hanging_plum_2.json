@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/rough_bark",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "fruit_plum": "living_seasons:block/fruit_plum"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        12,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#rough_bark",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        13,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#fruit_plum",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        }
+      }
+    }
+  ]
+}

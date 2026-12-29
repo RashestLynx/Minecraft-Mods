@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "flintfall:block/banana_shoot_0"
+    },
+    "age=1": {
+      "model": "flintfall:block/banana_shoot_1"
+    }
+  }
+}

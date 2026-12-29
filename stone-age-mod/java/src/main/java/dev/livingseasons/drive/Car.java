@@ -19,13 +19,12 @@ import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
-/** Four seats, a trunk, and a motor that burns coal. It turns towards where its driver looks, as fast as its wheels let it. */
+/** Four seats, a trunk, and a motor that burns gasoline. It turns towards where its driver looks, as fast as its wheels let it. */
 public class Car extends Rolling {
 	/** Blocks a tick, and how much of that it gains and loses in one. */
 	public static final double FAST = 0.9, GAINS = 0.012, BRAKES = 0.035, BACK = 0.2;
@@ -120,18 +119,18 @@ public class Car extends Rolling {
 	@Override
 	public InteractionResult interact(Player p, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		int burns = s.is(Items.COAL) || s.is(Items.CHARCOAL) ? Aircraft.COAL : s.is(Items.COAL_BLOCK) ? Aircraft.COAL * 9 : 0;
 		if (level().isClientSide()) return InteractionResult.SUCCESS;
 		if (p.isSecondaryUseActive()) open(p);
-		else if (burns == 0) {
+		else if (Fuel.isFuel(s) && !s.is(Fuel.GASOLINE)) say(p, "wrong");
+		else if (!s.is(Fuel.GASOLINE)) {
 			if (!p.startRiding(this)) return InteractionResult.PASS;
 			if (driver() == p) say(p, powered() ? "car" : "fuel");
-		} else if (fuel > Aircraft.TANK - burns / 2) say(p, "full");
+		} else if (fuel > Aircraft.TANK - Fuel.CAN / 2) say(p, "full");
 		else {
-			fill(fuel + burns);
-			s.consume(1, p);
+			fill(fuel + Fuel.CAN);
+			Fuel.swap(p, s, Fuel.EMPTY);
 			say(p, "fueled", percent());
-			level().playSound(null, this, SoundEvents.GRAVEL_PLACE, SoundSource.NEUTRAL, 1, 0.8F);
+			level().playSound(null, this, SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 1, 1.2F);
 		}
 		return InteractionResult.SUCCESS_SERVER;
 	}

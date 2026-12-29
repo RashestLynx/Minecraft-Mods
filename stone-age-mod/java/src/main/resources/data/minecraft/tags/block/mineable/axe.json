@@ -193,6 +193,8 @@
     "living_seasons:healer_hut_post",
     "living_seasons:crafter_hut_post",
     "living_seasons:tamer_hut_post",
-    "living_seasons:rabbit_snare"
+    "living_seasons:rabbit_snare",
+    "flintfall:banana_stem",
+    "flintfall:banana_crown"
   ]
 }

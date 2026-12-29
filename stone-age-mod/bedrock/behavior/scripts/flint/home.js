@@ -45,7 +45,7 @@ define("crate", {
   fresh: () => ({ n: 0 }),
   click(s, p, h, { sneak }) {
     const d = s.d, max = (o) => unpack({ ...o, n: 1 })?.maxAmount ?? 64;
-    if (h && (!d.kind || alike(d.kind, h)) && !/shulker_box$|backpack$|linen_sack$|bundle$/.test(h.typeId)) {
+    if (h && (!d.kind || alike(d.kind, h)) && !/shulker_box$|backpack|linen_sack$|bundle$/.test(h.typeId)) {
       d.kind ??= { ...pack(h), n: 1 };
       const n = Math.min(sneak ? 1 : h.amount, max(d.kind) * 32 - d.n);
       d.n += n;

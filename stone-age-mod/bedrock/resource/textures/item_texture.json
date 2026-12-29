@@ -1445,6 +1445,18 @@
     "ff_blueberries": {
       "textures": "textures/items/flint/blueberries"
     },
+    "ff_strawberries": {
+      "textures": "textures/items/flint/strawberries"
+    },
+    "ff_raspberries": {
+      "textures": "textures/items/flint/raspberries"
+    },
+    "ff_blackberries": {
+      "textures": "textures/items/flint/blackberries"
+    },
+    "ff_gooseberries": {
+      "textures": "textures/items/flint/gooseberries"
+    },
     "ff_brass_lantern": {
       "textures": "textures/items/flint/brass_lantern"
     },
@@ -1970,6 +1982,18 @@
     "ff_peach": {
       "textures": "textures/items/flint/peach"
     },
+    "ff_orange": {
+      "textures": "textures/items/flint/orange"
+    },
+    "ff_mango": {
+      "textures": "textures/items/flint/mango"
+    },
+    "ff_lime": {
+      "textures": "textures/items/flint/lime"
+    },
+    "ff_banana": {
+      "textures": "textures/items/flint/banana"
+    },
     "ff_peach_sapling": {
       "textures": "textures/items/flint/peach_sapling"
     },
@@ -2074,6 +2098,9 @@
     },
     "ff_roasted_peanuts": {
       "textures": "textures/items/flint/roasted_peanuts"
+    },
+    "ff_pine_nuts": {
+      "textures": "textures/items/flint/pine_nuts"
     },
     "ff_rope": {
       "textures": "textures/items/flint/rope"
@@ -2294,8 +2321,44 @@
     "ff_turnip": {
       "textures": "textures/items/flint/turnip"
     },
+    "ff_tomato": {
+      "textures": "textures/items/flint/tomato"
+    },
+    "ff_corn": {
+      "textures": "textures/items/flint/corn"
+    },
+    "ff_cucumber": {
+      "textures": "textures/items/flint/cucumber"
+    },
+    "ff_bell_pepper": {
+      "textures": "textures/items/flint/bell_pepper"
+    },
+    "ff_eggplant": {
+      "textures": "textures/items/flint/eggplant"
+    },
+    "ff_lettuce": {
+      "textures": "textures/items/flint/lettuce"
+    },
     "ff_turnip_seeds": {
       "textures": "textures/items/flint/turnip_seeds"
+    },
+    "ff_tomato_seeds": {
+      "textures": "textures/items/flint/tomato_seeds"
+    },
+    "ff_corn_seeds": {
+      "textures": "textures/items/flint/corn_seeds"
+    },
+    "ff_cucumber_seeds": {
+      "textures": "textures/items/flint/cucumber_seeds"
+    },
+    "ff_bell_pepper_seeds": {
+      "textures": "textures/items/flint/bell_pepper_seeds"
+    },
+    "ff_eggplant_seeds": {
+      "textures": "textures/items/flint/eggplant_seeds"
+    },
+    "ff_lettuce_seeds": {
+      "textures": "textures/items/flint/lettuce_seeds"
     },
     "ff_unfinished_work": {
       "textures": "textures/items/flint/unfinished_work"
@@ -2533,6 +2596,72 @@
     },
     "ls_rubber": {
       "textures": "textures/items/ls_rubber"
+    },
+    "ff_banana_shoot": {
+      "textures": "textures/items/flint/banana_shoot"
+    },
+    "ls_fuel_can": {
+      "textures": "textures/items/ls_fuel_can"
+    },
+    "ls_crude_oil": {
+      "textures": "textures/items/ls_crude_oil"
+    },
+    "ls_gasoline": {
+      "textures": "textures/items/ls_gasoline"
+    },
+    "ls_jet_fuel": {
+      "textures": "textures/items/ls_jet_fuel"
+    },
+    "ls_parachute": {
+      "textures": "textures/items/ls_parachute"
+    },
+    "ls_parachute_backpack_white": {
+      "textures": "textures/items/ls_parachute_backpack_white"
+    },
+    "ls_parachute_backpack_orange": {
+      "textures": "textures/items/ls_parachute_backpack_orange"
+    },
+    "ls_parachute_backpack_magenta": {
+      "textures": "textures/items/ls_parachute_backpack_magenta"
+    },
+    "ls_parachute_backpack_light_blue": {
+      "textures": "textures/items/ls_parachute_backpack_light_blue"
+    },
+    "ls_parachute_backpack_yellow": {
+      "textures": "textures/items/ls_parachute_backpack_yellow"
+    },
+    "ls_parachute_backpack_lime": {
+      "textures": "textures/items/ls_parachute_backpack_lime"
+    },
+    "ls_parachute_backpack_pink": {
+      "textures": "textures/items/ls_parachute_backpack_pink"
+    },
+    "ls_parachute_backpack_gray": {
+      "textures": "textures/items/ls_parachute_backpack_gray"
+    },
+    "ls_parachute_backpack_light_gray": {
+      "textures": "textures/items/ls_parachute_backpack_light_gray"
+    },
+    "ls_parachute_backpack_cyan": {
+      "textures": "textures/items/ls_parachute_backpack_cyan"
+    },
+    "ls_parachute_backpack_purple": {
+      "textures": "textures/items/ls_parachute_backpack_purple"
+    },
+    "ls_parachute_backpack_blue": {
+      "textures": "textures/items/ls_parachute_backpack_blue"
+    },
+    "ls_parachute_backpack_brown": {
+      "textures": "textures/items/ls_parachute_backpack_brown"
+    },
+    "ls_parachute_backpack_green": {
+      "textures": "textures/items/ls_parachute_backpack_green"
+    },
+    "ls_parachute_backpack_red": {
+      "textures": "textures/items/ls_parachute_backpack_red"
+    },
+    "ls_parachute_backpack_black": {
+      "textures": "textures/items/ls_parachute_backpack_black"
     }
   }
 }

@@ -2,6 +2,7 @@ package dev.livingseasons.test;
 
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.air.VehicleBench;
+import dev.livingseasons.drive.Fuel;
 import dev.livingseasons.drive.Car;
 import dev.livingseasons.drive.Cart;
 import dev.livingseasons.core.Season;
@@ -96,7 +97,7 @@ public class VehicleTest {
 		check(h, craft(table, "", "minecraft:chest", "", "wooden_wheel", "wagon_bed", "wooden_wheel", "", "horse_harness", "").is(Vehicles.TRAILER_ITEM), "a storage trailer");
 		check(h, craft(table, k, i, "", "", i, "", "", "", "").is(Vehicles.TREE_TAP), "a tree tap");
 		check(h, h.getLevel().recipeAccess().getRecipes().stream().anyMatch(x -> x.id().identifier().equals(LivingSeasons.id("rubber"))), "latex is smelted");
-		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 4, "the workbench tells of the car too");
+		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 6, "the workbench tells of the car too");
 		p.discard();
 		h.succeed();
 	}
@@ -120,6 +121,77 @@ public class VehicleTest {
 	}
 
 	/** On a long road high up, where nothing else is. */
+	@GameTest
+	public void oilBecomesFuel(GameTestHelper h) {
+		ServerLevel l = h.getLevel();
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setGameMode(GameType.SURVIVAL);
+		h.setBlock(1, 1, 1, VehicleBench.BLOCK);
+		h.setBlock(2, 1, 1, Blocks.CRAFTING_TABLE);
+		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
+		p.snapTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
+		var bench = new VehicleBench.Menu(1, p.getInventory(), ContainerLevelAccess.create(l, at));
+		String s = "steel_ingot", c = "minecraft:copper_ingot", i = "minecraft:iron_ingot";
+		check(h, craft(bench, s, s, s, "minecraft:piston", "engine", "", s, "", s).is(item("oil_pump")), "an oil pump");
+		check(h, craft(bench, s, c, s, c, "minecraft:furnace", c, s, s, s).is(item("refinery")), "a refinery");
+		check(h, craft(new CraftingMenu(2, p.getInventory(), ContainerLevelAccess.create(l, at.east())), i, s, "", i, i, "", "", "", "").getCount() == 2, "two fuel cans");
+		p.getInventory().clearContent();
+
+		check(h, Fuel.oily("desert") && Fuel.oily("mangrove_swamp") && !Fuel.oily("plains"), "where the oil is");
+		h.setBlock(5, 1, 5, Blocks.SAND);
+		h.setBlock(5, 2, 5, Fuel.PUMP);
+		h.setBlock(3, 1, 5, Blocks.OAK_PLANKS);
+		h.setBlock(3, 2, 5, Fuel.PUMP);
+		Fuel.PumpEntity pump = (Fuel.PumpEntity) l.getBlockEntity(h.absolutePos(new BlockPos(5, 2, 5))), idle = (Fuel.PumpEntity) l.getBlockEntity(h.absolutePos(new BlockPos(3, 2, 5)));
+		for (int t = 0; t < Fuel.POOR * 9; t++) {
+			pump.tick(l, pump.getBlockState());
+			idle.tick(l, idle.getBlockState());
+		}
+		check(h, pump.oil == 8 && idle.oil == 0, "it fills eight cans out of the ground, not out of a floor: " + pump.oil + " " + idle.oil);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Fuel.EMPTY, 3));
+		for (int n = 0; n < 3; n++) use(h, p, 5, 2, 5);
+		check(h, pump.oil == 5 && p.getInventory().countItem(Fuel.CRUDE) == 3 && p.getInventory().countItem(Fuel.EMPTY) == 0, "three cans of it: " + pump.oil);
+
+		h.setBlock(6, 2, 2, Fuel.REFINERY);
+		Fuel.RefineryEntity r = (Fuel.RefineryEntity) l.getBlockEntity(h.absolutePos(new BlockPos(6, 2, 2)));
+		p.getInventory().clearContent();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Fuel.CRUDE, 3));
+		for (int n = 0; n < 3; n++) use(h, p, 6, 2, 2);
+		check(h, r.crude == 3 && p.getInventory().countItem(Fuel.EMPTY) == 3, "the cans come back empty");
+		for (int t = 0; t < Fuel.COOKS * 2; t++) r.tick(l, r.getBlockState());
+		check(h, r.crude == 3 && r.gasoline == 0, "nothing without a fire");
+		p.getInventory().clearContent();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COAL));
+		use(h, p, 6, 2, 2);
+		for (int t = 0; t < Fuel.COOKS; t++) r.tick(l, r.getBlockState());
+		check(h, r.gasoline == 1 && r.crude == 2 && r.getBlockState().getValue(Fuel.Refinery.LIT), "a can of gasoline out of a can of oil");
+		p.setShiftKeyDown(true);
+		use(h, p, 6, 2, 2);
+		p.setShiftKeyDown(false);
+		for (int t = 0; t < Fuel.COOKS + 1; t++) r.tick(l, r.getBlockState());
+		check(h, r.jet == 1 && r.crude == 0 && !r.getBlockState().getValue(Fuel.Refinery.LIT), "a can of jet fuel out of two: " + r.jet + " " + r.crude);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Fuel.EMPTY, 2));
+		for (int n = 0; n < 2; n++) use(h, p, 6, 2, 2);
+		check(h, p.getInventory().countItem(Fuel.JET) == 1 && p.getInventory().countItem(Fuel.GASOLINE) == 1 && r.jet + r.gasoline == 0, "both into cans");
+
+		Car car = Vehicles.CAR.create(l, EntitySpawnReason.COMMAND);
+		car.snapTo(h.absoluteVec(new Vec3(3, 2, 3)));
+		p.getInventory().clearContent();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Fuel.JET));
+		car.interact(p, InteractionHand.MAIN_HAND);
+		check(h, car.percent() == 0 && car.getPassengers().isEmpty() && p.getMainHandItem().is(Fuel.JET), "no jet fuel in a car");
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Fuel.GASOLINE));
+		car.interact(p, InteractionHand.MAIN_HAND);
+		check(h, car.percent() == 50 && p.getInventory().countItem(Fuel.EMPTY) == 1, "a can of gasoline is half a tank: " + car.percent());
+		p.discard();
+		h.succeed();
+	}
+
+	private static void use(GameTestHelper h, ServerPlayer p, int x, int y, int z) {
+		BlockPos at = h.absolutePos(new BlockPos(x, y, z));
+		h.getLevel().getBlockState(at).useItemOn(p.getMainHandItem(), h.getLevel(), p, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
+	}
+
 	@GameTest
 	public void theCarDrives(GameTestHelper h) {
 		ServerLevel l = h.getLevel();

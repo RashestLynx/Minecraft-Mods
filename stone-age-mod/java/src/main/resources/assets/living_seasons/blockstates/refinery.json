@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "living_seasons:block/refinery"
+    },
+    "lit=true": {
+      "model": "living_seasons:block/refinery_lit"
+    }
+  }
+}

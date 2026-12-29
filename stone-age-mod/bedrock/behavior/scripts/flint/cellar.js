@@ -93,7 +93,7 @@ const look = (f) => LOOK[f] ?? "tannin";
 
 function squeezes(id = "") {
   if (/^minecraft:(apple|melon_slice)$|^flintfall:pear$/.test(id)) return "apple_juice";
-  if (/^minecraft:(sweet|glow)_berries$|^flintfall:(blueberries|cranberries)$/.test(id) || GROUPS.orchard_fruit.includes(id)) return "berry_juice";
+  if (/^minecraft:(sweet|glow)_berries$|^flintfall:\w+berries$/.test(id) || GROUPS.orchard_fruit.includes(id)) return "berry_juice";
   if (id === "minecraft:honeycomb") return "honey";
   return id === "flintfall:curd_bundle" ? "cheese" : undefined;
 }

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.parachute.opens": {
+      "loop": true,
+      "bones": {
+        "canopy": {
+          "rotation": [
+            0,
+            "variable.missing",
+            0
+          ],
+          "scale": [
+            "0.15 + variable.open * 0.85",
+            "0.4 + variable.open * 0.6",
+            "0.15 + variable.open * 0.85"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { world, system, ItemStack, InputButton, ButtonState } from "@minecraft/server";
+import * as Oil from "./oil.js";
 import * as W from "./world.js";
 import { BOMBS, detonate } from "./lab/nukes.js";
 import { WORDS } from "./flightwords.js";
@@ -9,7 +10,8 @@ const PLANE = "ls:propeller_plane", HELICOPTER = "ls:helicopter", BOMB = "ls:fal
 export const FAST = 1.2, CRUISES = 0.6, LIFTS = 0.4, HOVERS = 0.75, CRASHES = 0.6;
 /** Ticks that a full tank lasts, and what burns. */
 export const TANK = 24000;
-export const BURNS = { "minecraft:coal": 2400, "minecraft:charcoal": 2400, "minecraft:coal_block": 21600 };
+/** How long a can of fuel lasts. */
+export const CAN = 12000;
 /** Ticks in which the second hit has to come, how often one has to hit one to take it down, and how a bomb falls. */
 const SURE = 60, HITS = 3, PULL = 0.045, DRAG = 0.99;
 const LOAD = [undefined, "ls:nuke", "ls:hydrogen_bomb"];
@@ -254,8 +256,8 @@ export function pay(p, id) {
 /** Before the game lets somebody get in. True if it should not. */
 export function touched({ player: p, target: e, itemStack: s }) {
   if (!isCraft(e)) return false;
-  const load = LOAD.indexOf(s?.typeId), burns = BURNS[s?.typeId], off = p.isSneaking && !s && e.getProperty("ls:bomb") > 0;
-  if (load < 1 && !burns && !off) {
+  const load = LOAD.indexOf(s?.typeId), can = Oil.isFuel(s?.typeId), off = p.isSneaking && !s && e.getProperty("ls:bomb") > 0;
+  if (load < 1 && !can && !off) {
     if (p.isSneaking) return true;
     system.run(() => {
       const c = e.isValid && of(e);
@@ -278,13 +280,14 @@ export function touched({ player: p, target: e, itemStack: s }) {
       pay(p, s.typeId);
       say(c, p, "loaded", BOMBS[s.typeId][0]);
       sound("place.chain");
-    } else if (c.fuel > TANK - burns / 2) say(c, p, "full");
+    } else if (s.typeId !== Oil.JET) say(c, p, "wrong");
+    else if (c.fuel > TANK - CAN / 2) say(c, p, "full");
     else {
-      c.fuel = Math.min(TANK, c.fuel + burns);
+      c.fuel = Math.min(TANK, c.fuel + CAN);
       save(c);
-      pay(p, s.typeId);
+      Oil.emptied(p);
       say(c, p, "fueled", percent(c));
-      sound("dig.gravel");
+      sound("bucket.empty_water");
     }
   });
   return true;

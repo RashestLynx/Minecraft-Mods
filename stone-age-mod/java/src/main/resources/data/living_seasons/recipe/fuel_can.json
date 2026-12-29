@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IS",
+    "II"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 2,
+    "id": "living_seasons:fuel_can"
+  }
+}

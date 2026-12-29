@@ -1,6 +1,7 @@
 /** Written by tools/gen_aircraft.py. Change the words there, not here. */
 export const WORDS = {
-  "fuel": "It needs fuel. Use coal or charcoal on it",
+  "fuel": "It needs jet fuel. A refinery makes it out of crude oil",
+  "wrong": "This flies on jet fuel. A refinery makes it out of crude oil",
   "full": "The tank is full",
   "fueled": "Fuel: %s%%",
   "loaded": "%s loaded. Sneak and use an empty hand to take it off",

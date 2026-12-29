@@ -70,6 +70,8 @@ export function bring(kind, { x, y, z }, n, foals) {
     }
     try {
       const e = W.dim.spawnEntity(kind, at, { spawnEvent: foals && i % 3 === 2 ? "minecraft:entity_born" : undefined });
+      // Now and then the game itself makes one a foal.
+      if (!(foals && i % 3 === 2) && e.getComponent("minecraft:is_baby")) e.triggerEvent("minecraft:ageable_grow_up");
       e.addTag(WILD);
       came.push(e);
     } catch (e) {

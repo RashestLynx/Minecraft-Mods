@@ -8,8 +8,8 @@ road are 30 guns, a laboratory and nukes. Or play it as Normal and pick what you
 This mod used to be called **Living Seasons**. It is the same mod, with everything in it, and your worlds go on as they were.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Animal traps](#animal-traps) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Fruit and berries](#fruit-berries-and-vegetables) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Vehicles](#vehicles) · [Wagons](#wagons-and-trailers) · [Animal traps](#animal-traps) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![I survived the Minecraft Stone Age. Gary didn't.](https://i.ytimg.com/vi/-6CsdaKPNFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=-6CsdaKPNFk)
 
@@ -44,7 +44,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals |
+| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose |
 | 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
 | 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
 | 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
@@ -94,10 +94,11 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[The Ferals](#the-ferals)** | Mad people in the woods who raid your home at night. Take their camp, or build traps and walls |
 | **[Flintfall](#flintfall)** | About 560 more items: chip stone, cast bronze, build windmills, make cheese and wine, explore ruins and beat two bosses |
 | **[Cozy home](#cozy-home)** | Rest by a fire in a furnished room: wounds heal and the cold takes longer |
-| **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it |
+| **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it. Put a [parachute](#parachute) on it, dyed any color |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
 | **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
+| **[Fruit, berries and vegetables](#fruit-berries-and-vegetables)** | Ten kinds of trees that bear fruit to pick, six kinds of berry bushes, banana trees, tomatoes, corn and more, each in its own biomes |
 | **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, northern lights, ice fishing |
 | **[Almanac and thermometer](#almanac-and-thermometer)** | The date, the days to winter, the temperature and a forecast |
 | **[Goals](#goals)** | Eleven things to do in a year |
@@ -107,6 +108,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Animal traps](#animal-traps)** | Four traps to craft, from a rabbit snare to a bear trap. Put bait in and come back later |
 | **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
 | **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
+| **[Vehicles](#vehicles)** | Planes, helicopters and cars that you build out of their parts. Hang a nuke under one and drop it |
+| **[Wagons and trailers](#wagons-and-trailers)** | A wagon for two horses and a storage trailer, with harness and reins, and wild herds to tame |
 | **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
 | **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, a sabertooth to ride, and a bola to catch them |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), 12 warmer [fur clothes](#fur-clothes), torches that light your way in your hand |
@@ -193,6 +196,7 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Flashlight on and off** | Right mouse button | The same |
 | **Put the backpack on, take it off** | B, or right-click with it in your hand, or use its slot in the inventory | Right mouse button with it in your hand to put it on. Crouch, look at your feet and hit to take it off |
 | **Open the backpack** | It is part of the inventory | Crouch, look at your feet, right mouse button |
+| **Open the parachute, let go of it** | Space while you fall, Left Shift | The same |
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
@@ -212,6 +216,7 @@ On Java you can change the reload, backpack, handbook and whistle keys under Opt
 | **Put the backpack on** | LT | L2 | ZL |
 | **Open the backpack** (crouch, look at your feet) | LT | L2 | ZL |
 | **Take the backpack off** (crouch, look at your feet) | RT | R2 | ZR |
+| **Open the parachute, let go of it** | A, B | Cross, Circle | A, B |
 | **Whistle for your horse, pat it while you ride** (bone whistle) | LT | L2 | ZL |
 | **Switch to another gun** | LB, RB | L1, R1 | L, R |
 
@@ -483,6 +488,37 @@ Every crop has its own months. In the others it still grows, only four times slo
 | Pumpkins | September to November |
 
 Bone meal works at any time but winter. Deserts, savannas, jungles and badlands have no seasons, so everything grows there all year.
+
+## Fruit, berries and vegetables
+
+![Vegetables from just planted to ripe, trees with their own fruit, and banana trees from a shoot to ripe bananas](docs/fruit_and_vegetables.png)
+
+**Fruit hangs in the trees.** Blossoms come in April and May, green fruit from June on, and then it ripens. Click a ripe one to pick it. More grows until fall, and
+winter takes what is left. Jungles, savannas and other warm places have fruit all year. Leaves you placed yourself grow none.
+
+| Tree | Fruit | Tree | Fruit |
+|---|---|---|---|
+| Oak | Apples | Jungle | Mangoes |
+| Birch | Pears | Acacia | Oranges |
+| Dark oak | Plums | Mangrove | Limes |
+| Cherry | Cherries | Pale oak | Figs |
+| Azalea | Peaches | Spruce | Pine nuts |
+
+**Wild plants** come up here and there, each in its own biomes. They also come up in land you have already explored.
+
+| Where | What grows there |
+|---|---|
+| Jungle | Banana trees |
+| Forest, birch forest, cherry grove | Raspberries, blackberries, strawberries, gooseberries |
+| Taiga and other cold land | Gooseberries, blueberries, raspberries |
+| Plains and meadow | Strawberries, corn, tomatoes, lettuce, cucumbers |
+| Savanna and badlands | Bell peppers, eggplants, tomatoes, corn |
+| Swamp | Cranberries, blackberries, cucumbers |
+| Hills | Gooseberries, blueberries |
+
+- **Berry bushes:** plant the berries on grass or dirt. Click a ripe bush to pick it, and it bears again.
+- **Vegetables:** break a wild one for its seeds and sow them on farmland, like wheat.
+- **Bananas:** break the top of a banana tree and you get shoots. Plant one, and it grows into a tree with bunches to pick. Bone meal helps.
 
 ## Something good in every season
 
@@ -857,7 +893,7 @@ Some villagers sell an egg with a worker in it, for 16 emeralds:
 In Java the egg is one of the villager's trades. In Bedrock, sneak and use the villager.
 
 1. Use the egg on the ground where the work is. The worker stays within 12 blocks of that place.
-2. Put a chest, a barrel or a piece of furniture with room in it next to it. Seeds, feed, food and fuel go in there, and so does all it brings in.
+2. Put a chest, a barrel or a piece of furniture with room in it next to it. Seeds, feed, food and fuel go in there, and so does all it brings in. To choose which one, click the worker with a chest or a barrel in your hand, then click the one it should use or put yours down. When it is full, the worker uses the next one nearby.
 3. Pay it. Use the worker to open its pockets and put gold, emeralds or diamonds in, as much as it can hold. Gold pays for 1 day of work, an emerald for 2 days, a diamond for 5 days.
 
 Sneak and use it with an empty
@@ -874,6 +910,7 @@ Survivors work for food, and each one needs a house with a bed.
 - **Any house of yours works too.** Sneak and click a survivor with an empty hand, then click the bed they should have. What stands next to the bed decides the work.
 - **Pay them with food.** Hand it to them or put it in the chest. A hungry survivor stops working and tells you.
 - **At night** they go to bed. In the morning they get up and work.
+- **Give them a chest of their own.** Sneak and click a survivor with an empty hand, then click the chest. What they bring in goes there, and when it is full, into the next chest nearby.
 
 | Hut | Next to the bed | What they do |
 |---|---|---|
@@ -920,6 +957,55 @@ A tame horse, donkey or mule learns to trust you. There are four levels, and eac
 - **It goes down instead of dying.** Bring it herb medicine, a golden carrot or a golden apple within 90 seconds and it gets up again.
 
 **Horse brush:** three planks over plant fiber, hide, plant fiber. **Bone whistle:** a bone next to plant fiber.
+
+## Vehicles
+
+Everything with an engine is made at the **vehicle workbench**: three steel ingots over planks, a crafting table, planks, over steel, nothing, steel. Make the parts
+there first, then put them together there. Sneak and use the workbench on Java, or just use it on Bedrock, to see how each part is made.
+
+![A car, a plane and a helicopter with a bomb under it](docs/aircraft.jpg)
+
+| | Parts |
+|---|---|
+| **Plane** | Engine, propeller, 2 wings, body, tail, landing gear, controls, bomb rack |
+| **Helicopter** | Engine, main rotor, tail rotor, cabin, tail, skids, controls, bomb rack |
+| **Car** | Engine, 4 wheels, steering wheel, body, seats |
+
+- **Rubber** is for engines, wheels and landing gear. Make a **tree tap** and use it on a log: the bark comes off and latex runs out. Jungle, acacia and mangrove give twice as much. Smelt the latex.
+- **Fuel:** cars run on gasoline, planes and helicopters on jet fuel. See [Fuel](#fuel). One can fills half a tank: use it on the vehicle.
+- **Plane:** look where you want to fly and hold forward to go faster. Look up to take off.
+- **Helicopter:** jump goes up. Look down and go forward to come down. Let go and it hovers.
+- **Car:** forward drives, back brakes, and it turns where you look. Four can ride. Sneak and use it to open the trunk.
+- **A few blows** take any of them apart so that you can carry it.
+
+**Dropping a [nuke](#nukes).** Use a nuke or a hydrogen bomb on a plane or a helicopter and it hangs under it. Sneak and use an empty hand to take it off again.
+The line above your hotbar shows how high you have to be. In the air, hit once to get ready and once more to drop it. Then get out of there.
+
+### Fuel
+
+![Three oil pumps, a refinery and a vehicle workbench](docs/fuel.jpg)
+
+1. Craft **fuel cans** on a crafting table: iron, steel, iron over two iron ingots.
+2. Make an **oil pump** at the vehicle workbench and put it on natural ground in the Overworld. In deserts, badlands, swamps, on beaches and in the ocean it fills a can a minute, anywhere else one in three minutes. Use an empty can on it to take the oil.
+3. Make a **refinery** there too. Use cans of crude oil on it, and coal or charcoal to light it.
+4. One can of oil makes one can of **gasoline**. Two make one can of **jet fuel**. Sneak and use an empty hand on it to switch between them. Use an empty can to take the fuel out.
+
+## Wagons and trailers
+
+![A wagon with two horses](docs/wagon.jpg)
+
+These are made on a crafting table, out of wooden wheels, a wagon bed and a horse harness.
+
+| | Pulled by | What for |
+|---|---|---|
+| **Wagon** | Two horses | Four can ride. It also takes a wagon cover |
+| **Storage trailer** | A horse, a donkey or a mule | 54 slots. The bed takes a chest |
+
+1. Tame the animals and put a saddle on each. The harness fastens to the saddle and the bridle.
+2. Bring them close, then sneak and use the wagon or the trailer. The same lets them go again.
+3. Sit down and hold forward. The horses turn where you look and stay side by side.
+
+**Wild herds.** Horses come to plains, savannas and meadows, donkeys to savannas, meadows, hills and deserts. In spring they bring foals. In winter you find them only where it is warm.
 
 ## Deer and reindeer
 
@@ -1104,6 +1190,25 @@ Craft it from 6 hide or leather and 2 plant fiber or string:
 - When you die it drops with everything in it, unless you keep your inventory.
 
 On Java the extra slots are in your own inventory screen, not in the screens of chests and crafting tables. In Creative, use **B** or right-click: the slot is only in the Survival inventory.
+
+### Parachute
+
+![Somebody under an open red parachute, and somebody with a blue one on the backpack](docs/parachute.jpg)
+
+A parachute goes on your backpack, so you keep all 27 slots. Craft it from three wool, two string and a leather:
+
+| | | |
+|---|---|---|
+| Wool | Wool | Wool |
+| String | | String |
+| | Leather | |
+
+1. Put your backpack on, then use the parachute. The roll on top of the backpack shows that it is there.
+2. **Jump while you fall** to open it. It needs at least four blocks of air below you.
+3. You drift to where you look. Hold forward to go faster and back to slow down. Nothing hurts when you land.
+4. **Sneak** to let go of it. You can open it again in the same fall.
+
+**Any color:** use a dye while you wear it. All 16 work, as often as you like. It stays on the backpack for good and is ready again after every landing.
 
 ## Falling trees
 
