@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:pit_cover_7"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SFS",
+      "LLL"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "L": {
+        "item": "minecraft:mangrove_leaves"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "result": {
+      "item": "ls:pit_cover",
+      "count": 4
+    }
+  }
+}

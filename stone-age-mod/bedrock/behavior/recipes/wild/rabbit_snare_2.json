@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rabbit_snare_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "FS",
+      "SF"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:string"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "result": {
+      "item": "ls:rabbit_snare",
+      "count": 1
+    }
+  }
+}

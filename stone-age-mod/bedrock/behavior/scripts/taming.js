@@ -55,15 +55,15 @@ const tangled = new Map();
 export const isTangled = (e) => (tangled.get(e.id) ?? 0) > system.currentTick;
 
 /** Its legs are caught: it can neither run nor bite. While it is, another one does not hold it any longer. */
-export function tangle(e) {
+export function tangle(e, longer) {
   if (isTangled(e)) return;
-  const strong = e.typeId === "minecraft:player" || (e.getComponent("minecraft:health")?.effectiveMax ?? 0) >= 50, ticks = strong ? STRONG : HOLDS;
+  const strong = e.typeId === "minecraft:player" || (e.getComponent("minecraft:health")?.effectiveMax ?? 0) >= 50, ticks = longer ?? (strong ? STRONG : HOLDS);
   tangled.set(e.id, system.currentTick + ticks);
   e.addEffect("slowness", ticks, { amplifier: 20, showParticles: false });
   e.addEffect("weakness", ticks, { amplifier: 30, showParticles: false });
 }
 
-function free(e) {
+export function free(e) {
   tangled.delete(e.id);
   e.removeEffect("slowness");
   e.removeEffect("weakness");

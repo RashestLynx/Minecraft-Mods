@@ -9,7 +9,7 @@ This mod used to be called **Living Seasons**. It is the same mod, with everythi
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Animal traps](#animal-traps) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![I survived the Minecraft Stone Age. Gary didn't.](https://i.ytimg.com/vi/-6CsdaKPNFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=-6CsdaKPNFk)
 
@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.28.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.29.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.30.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.31.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.28.0** | **1.30.0** | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
+| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals |
+| 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
 | 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
 | 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
 | 1.25.0 | 1.27.0 | [Giants of the seasons](#giants-of-the-seasons): four bosses, a hunting horn that calls them, and trophies that give you a power. A [cozy home](#cozy-home) heals you and keeps the cold off. On Bedrock, sabertooths no longer stop biting after they creep up or leap, packs howl and mammoths rear up as they should |
@@ -103,6 +104,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
 | **[Your own camp](#your-own-camp)** | Free survivors or let them find you. They live in huts and hunt, heal, repair and tend animals for food |
+| **[Animal traps](#animal-traps)** | Four traps to craft, from a rabbit snare to a bear trap. Put bait in and come back later |
 | **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
 | **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
 | **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
@@ -999,6 +1001,25 @@ People who lost their minds in the woods. They make camp not far from you once a
 | **Palisade** | Logs and plant fiber or string | A wall nobody can jump over |
 
 Sneak to cross stakes and snares unhurt. Turn the Ferals on or off with **Ferals in the woods** in the settings, in a world on [Normal](#stone-age-or-normal).
+
+## Animal traps
+
+![A rabbit snare, a deadfall and a bear trap: with bait in front, gone off behind, with a rabbit and a dire wolf caught. On the right a covered pit](docs/traps.jpg)
+
+Craft them on a crafting table, or the first one in your inventory. They work day and night while you do something else.
+
+| Trap | Made from | What it does |
+|---|---|---|
+| **Rabbit snare** | 2 plant fiber or string and 2 sticks | Holds rabbits, chickens, foxes and other small animals alive and unhurt |
+| **Deadfall** | 3 cobblestone, a stick and plant fiber or string | A stone that falls on anything up to the size of a cow |
+| **Covered pit**, 4 pieces | 3 leaves of one kind, 2 sticks and plant fiber or string | Lay it over a hole. It looks like grass and gives way under everything bigger than a rabbit. Put [stakes](#the-ferals) at the bottom |
+| **Bear trap** | 6 iron or bronze ingots and plant fiber or string | Bites hard and holds even a cave bear for 15 seconds, and most animals for a minute |
+
+- **Bait.** Set the trap on grass, dirt, sand, stone or snow and use food on it. Carrots, apples, berries, seeds and wheat bring rabbits, deer and pigs. Raw meat in a bear trap brings wolves, hyenas, bears and sabertooths. A rabbit snare only takes greens.
+- **Then go away.** Animals are shy: something only comes while you are more than 16 blocks away, but not so far that the place stops running. It takes a few minutes. What comes by itself is held for 10 minutes after it is caught.
+- **What is under a deadfall** waits for you: touch the stone to take the meat, and touch it again to set it.
+- **A dire wolf or a sabertooth in a bear trap** can be [tamed](#taming), as with a bola.
+- **Sneak** to cross a trap unhurt. Step into a bear trap yourself and you bleed. Your tame animals and your workers know where the traps are.
 
 ## Flintfall
 

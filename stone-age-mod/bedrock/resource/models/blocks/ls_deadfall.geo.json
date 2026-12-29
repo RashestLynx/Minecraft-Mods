@@ -1,0 +1,1351 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ls.deadfall",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "set",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                7,
+                -6
+              ],
+              "size": [
+                14,
+                4,
+                12
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    1,
+                    2
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    1,
+                    2
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -5,
+                0,
+                -5
+              ],
+              "size": [
+                1.5,
+                7,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    3,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "south": {
+                  "uv": [
+                    3,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "east": {
+                  "uv": [
+                    3,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "west": {
+                  "uv": [
+                    3,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "up": {
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    1.5,
+                    1.5
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "down": {
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    1.5,
+                    1.5
+                  ],
+                  "material_instance": "rough_bark"
+                }
+              }
+            },
+            {
+              "origin": [
+                3.5,
+                0,
+                -5
+              ],
+              "size": [
+                1.5,
+                7,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    11.5,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "south": {
+                  "uv": [
+                    11.5,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "east": {
+                  "uv": [
+                    11.5,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "west": {
+                  "uv": [
+                    11.5,
+                    9
+                  ],
+                  "uv_size": [
+                    1.5,
+                    7
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "up": {
+                  "uv": [
+                    11.5,
+                    3
+                  ],
+                  "uv_size": [
+                    1.5,
+                    1.5
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "down": {
+                  "uv": [
+                    11.5,
+                    3
+                  ],
+                  "uv_size": [
+                    1.5,
+                    1.5
+                  ],
+                  "material_instance": "rough_bark"
+                }
+              }
+            },
+            {
+              "origin": [
+                -6,
+                0,
+                3
+              ],
+              "size": [
+                12,
+                7,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    2,
+                    9
+                  ],
+                  "uv_size": [
+                    12,
+                    7
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    2,
+                    9
+                  ],
+                  "uv_size": [
+                    12,
+                    7
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    2,
+                    9
+                  ],
+                  "uv_size": [
+                    3,
+                    7
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    2,
+                    9
+                  ],
+                  "uv_size": [
+                    3,
+                    7
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -0.6,
+                0,
+                -2
+              ],
+              "size": [
+                1.2,
+                7,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    7.4,
+                    9
+                  ],
+                  "uv_size": [
+                    1.2,
+                    7
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "south": {
+                  "uv": [
+                    7.4,
+                    9
+                  ],
+                  "uv_size": [
+                    1.2,
+                    7
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "east": {
+                  "uv": [
+                    7.4,
+                    9
+                  ],
+                  "uv_size": [
+                    1.2,
+                    7
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "west": {
+                  "uv": [
+                    7.4,
+                    9
+                  ],
+                  "uv_size": [
+                    1.2,
+                    7
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "up": {
+                  "uv": [
+                    7.4,
+                    6
+                  ],
+                  "uv_size": [
+                    1.2,
+                    1.2
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "down": {
+                  "uv": [
+                    7.4,
+                    6
+                  ],
+                  "uv_size": [
+                    1.2,
+                    1.2
+                  ],
+                  "material_instance": "rough_cut"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "sprung",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                0,
+                -7
+              ],
+              "size": [
+                14,
+                4,
+                12
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -6,
+                0,
+                5
+              ],
+              "size": [
+                12,
+                5,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    2,
+                    13
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    2,
+                    13
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                5,
+                1,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    15
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    15
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    15
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    15
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ],
+                  "material_instance": "rough_bark"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "full",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                2,
+                -7
+              ],
+              "size": [
+                14,
+                4,
+                12
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    14,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    12
+                  ],
+                  "uv_size": [
+                    12,
+                    4
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    14,
+                    12
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -6,
+                0,
+                5
+              ],
+              "size": [
+                12,
+                5,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "south": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    12,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "east": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "west": {
+                  "uv": [
+                    2,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "up": {
+                  "uv": [
+                    2,
+                    13
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                },
+                "down": {
+                  "uv": [
+                    2,
+                    13
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ],
+                  "material_instance": "rough_stone"
+                }
+              }
+            },
+            {
+              "origin": [
+                -4,
+                0,
+                -6
+              ],
+              "size": [
+                8,
+                2,
+                9
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    4,
+                    14
+                  ],
+                  "uv_size": [
+                    8,
+                    2
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "south": {
+                  "uv": [
+                    4,
+                    14
+                  ],
+                  "uv_size": [
+                    8,
+                    2
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "east": {
+                  "uv": [
+                    4,
+                    14
+                  ],
+                  "uv_size": [
+                    9,
+                    2
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "west": {
+                  "uv": [
+                    4,
+                    14
+                  ],
+                  "uv_size": [
+                    9,
+                    2
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "up": {
+                  "uv": [
+                    4,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    9
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "down": {
+                  "uv": [
+                    4,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    9
+                  ],
+                  "material_instance": "rough_cord"
+                }
+              }
+            },
+            {
+              "origin": [
+                -1,
+                0.4,
+                -9
+              ],
+              "size": [
+                2,
+                1.4,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    7,
+                    14.6
+                  ],
+                  "uv_size": [
+                    2,
+                    1.4
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    14.6
+                  ],
+                  "uv_size": [
+                    2,
+                    1.4
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "east": {
+                  "uv": [
+                    7,
+                    14.6
+                  ],
+                  "uv_size": [
+                    3,
+                    1.4
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    14.6
+                  ],
+                  "uv_size": [
+                    3,
+                    1.4
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "up": {
+                  "uv": [
+                    7,
+                    13
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ],
+                  "material_instance": "rough_cord"
+                },
+                "down": {
+                  "uv": [
+                    7,
+                    13
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ],
+                  "material_instance": "rough_cord"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "meat",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.4,
+                0,
+                -0.4
+              ],
+              "size": [
+                2.8,
+                1.6,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    6.6,
+                    14.4
+                  ],
+                  "uv_size": [
+                    2.8,
+                    1.6
+                  ],
+                  "material_instance": "trap_meat"
+                },
+                "south": {
+                  "uv": [
+                    6.6,
+                    14.4
+                  ],
+                  "uv_size": [
+                    2.8,
+                    1.6
+                  ],
+                  "material_instance": "trap_meat"
+                },
+                "east": {
+                  "uv": [
+                    6.6,
+                    14.4
+                  ],
+                  "uv_size": [
+                    2.4,
+                    1.6
+                  ],
+                  "material_instance": "trap_meat"
+                },
+                "west": {
+                  "uv": [
+                    6.6,
+                    14.4
+                  ],
+                  "uv_size": [
+                    2.4,
+                    1.6
+                  ],
+                  "material_instance": "trap_meat"
+                },
+                "up": {
+                  "uv": [
+                    6.6,
+                    7.6
+                  ],
+                  "uv_size": [
+                    2.8,
+                    2.4
+                  ],
+                  "material_instance": "trap_meat"
+                },
+                "down": {
+                  "uv": [
+                    6.6,
+                    7.6
+                  ],
+                  "uv_size": [
+                    2.8,
+                    2.4
+                  ],
+                  "material_instance": "trap_meat"
+                }
+              }
+            },
+            {
+              "origin": [
+                1.4,
+                0.5,
+                0.4
+              ],
+              "size": [
+                1,
+                0.6,
+                0.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    9.4,
+                    15.4
+                  ],
+                  "uv_size": [
+                    1,
+                    0.6
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "south": {
+                  "uv": [
+                    9.4,
+                    15.4
+                  ],
+                  "uv_size": [
+                    1,
+                    0.6
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "east": {
+                  "uv": [
+                    9.4,
+                    15.4
+                  ],
+                  "uv_size": [
+                    0.8,
+                    0.6
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "west": {
+                  "uv": [
+                    9.4,
+                    15.4
+                  ],
+                  "uv_size": [
+                    0.8,
+                    0.6
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "up": {
+                  "uv": [
+                    9.4,
+                    8.4
+                  ],
+                  "uv_size": [
+                    1,
+                    0.8
+                  ],
+                  "material_instance": "rough_cut"
+                },
+                "down": {
+                  "uv": [
+                    9.4,
+                    8.4
+                  ],
+                  "uv_size": [
+                    1,
+                    0.8
+                  ],
+                  "material_instance": "rough_cut"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "greens",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.6,
+                0,
+                0
+              ],
+              "size": [
+                2.2,
+                1.4,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    6.4,
+                    14.6
+                  ],
+                  "uv_size": [
+                    2.2,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "south": {
+                  "uv": [
+                    6.4,
+                    14.6
+                  ],
+                  "uv_size": [
+                    2.2,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "east": {
+                  "uv": [
+                    6.4,
+                    14.6
+                  ],
+                  "uv_size": [
+                    1.4,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "west": {
+                  "uv": [
+                    6.4,
+                    14.6
+                  ],
+                  "uv_size": [
+                    1.4,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "up": {
+                  "uv": [
+                    6.4,
+                    8
+                  ],
+                  "uv_size": [
+                    2.2,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "down": {
+                  "uv": [
+                    6.4,
+                    8
+                  ],
+                  "uv_size": [
+                    2.2,
+                    1.4
+                  ],
+                  "material_instance": "trap_greens"
+                }
+              }
+            },
+            {
+              "origin": [
+                0.6,
+                0.3,
+                0.2
+              ],
+              "size": [
+                1.4,
+                0.7,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8.6,
+                    15.3
+                  ],
+                  "uv_size": [
+                    1.4,
+                    0.7
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "south": {
+                  "uv": [
+                    8.6,
+                    15.3
+                  ],
+                  "uv_size": [
+                    1.4,
+                    0.7
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "east": {
+                  "uv": [
+                    8.6,
+                    15.3
+                  ],
+                  "uv_size": [
+                    1,
+                    0.7
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "west": {
+                  "uv": [
+                    8.6,
+                    15.3
+                  ],
+                  "uv_size": [
+                    1,
+                    0.7
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "up": {
+                  "uv": [
+                    8.6,
+                    8.2
+                  ],
+                  "uv_size": [
+                    1.4,
+                    1
+                  ],
+                  "material_instance": "trap_greens"
+                },
+                "down": {
+                  "uv": [
+                    8.6,
+                    8.2
+                  ],
+                  "uv_size": [
+                    1.4,
+                    1
+                  ],
+                  "material_instance": "trap_greens"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

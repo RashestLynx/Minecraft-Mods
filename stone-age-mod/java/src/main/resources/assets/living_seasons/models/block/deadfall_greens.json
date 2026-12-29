@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/trap_greens",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "trap_greens": "living_seasons:block/trap_greens"
+  },
+  "elements": [
+    {
+      "from": [
+        6.4,
+        0,
+        8.0
+      ],
+      "to": [
+        8.6,
+        1.4,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            14.6,
+            8.6,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            14.6,
+            8.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            14.6,
+            7.8,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            14.6,
+            7.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            8.0,
+            8.6,
+            9.4
+          ]
+        },
+        "down": {
+          "texture": "#trap_greens",
+          "uv": [
+            6.4,
+            8.0,
+            8.6,
+            9.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.6,
+        0.3,
+        8.2
+      ],
+      "to": [
+        10,
+        1,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            15.3,
+            10.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            15.3,
+            10.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            15.3,
+            9.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            15.3,
+            9.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            8.2,
+            10.0,
+            9.2
+          ]
+        },
+        "down": {
+          "texture": "#trap_greens",
+          "uv": [
+            8.6,
+            8.2,
+            10.0,
+            9.2
+          ]
+        }
+      }
+    }
+  ]
+}

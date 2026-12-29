@@ -1310,3 +1310,7 @@ item.spawn_egg.entity.ls:scout_owl.name=Owl Spawn Egg
 entity.ls:dugout_canoe.name=Dugout Canoe
 item.ls:horse_brush=Horse Brush
 item.ls:bone_whistle=Bone Whistle
+tile.ls:rabbit_snare.name=Rabbit Snare
+tile.ls:deadfall.name=Deadfall
+tile.ls:pit_cover.name=Covered Pit
+tile.ls:bear_trap.name=Bear Trap

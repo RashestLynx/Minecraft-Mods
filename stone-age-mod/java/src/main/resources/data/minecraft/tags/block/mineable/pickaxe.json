@@ -126,6 +126,8 @@
 		"flintfall:sage_plaster_slab",
 		"flintfall:sky_plaster",
 		"flintfall:sky_plaster_stairs",
-		"flintfall:sky_plaster_slab"
+		"flintfall:sky_plaster_slab",
+		"living_seasons:deadfall",
+		"living_seasons:bear_trap"
 	]
 }

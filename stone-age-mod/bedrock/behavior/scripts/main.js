@@ -42,6 +42,7 @@ import * as Taming from "./taming.js";
 import * as Horse from "./horse.js";
 import * as Giants from "./giants.js";
 import * as Ferals from "./ferals.js";
+import * as Traps from "./traps.js";
 import * as Cozy from "./cozy.js";
 import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
@@ -64,6 +65,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
   Ferals.register(blockComponentRegistry);
+  Traps.register(blockComponentRegistry);
   Extras.register(blockComponentRegistry, itemComponentRegistry);
   Thermometer.register(blockComponentRegistry);
   Flint.register(blockComponentRegistry, itemComponentRegistry);
@@ -102,6 +104,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Horse.tick);
   every(Giants.tick);
   every(Ferals.tick);
+  every(Traps.tick);
   every(Cozy.tick);
   every(LeftHand.tick);
   every(Survive.tickFires);
@@ -267,6 +270,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
   broken(block);
   Flint.broken(block, player, brokenBlockPermutation, itemStackBeforeBreak);
   Ferals.broken(block, brokenBlockPermutation);
+  Traps.broken(block, brokenBlockPermutation);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());

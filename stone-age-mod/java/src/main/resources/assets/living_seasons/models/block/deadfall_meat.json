@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/trap_meat",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "trap_meat": "living_seasons:block/trap_meat"
+  },
+  "elements": [
+    {
+      "from": [
+        6.6,
+        0,
+        7.6
+      ],
+      "to": [
+        9.4,
+        1.6,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            14.4,
+            9.4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            14.4,
+            9.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            14.4,
+            9.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            14.4,
+            9.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            7.6,
+            9.4,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#trap_meat",
+          "uv": [
+            6.6,
+            7.6,
+            9.4,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.4,
+        0.5,
+        8.4
+      ],
+      "to": [
+        10.4,
+        1.1,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            15.4,
+            10.4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            15.4,
+            10.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            15.4,
+            10.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            15.4,
+            10.2,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            8.4,
+            10.4,
+            9.2
+          ]
+        },
+        "down": {
+          "texture": "#rough_cut",
+          "uv": [
+            9.4,
+            8.4,
+            10.4,
+            9.2
+          ]
+        }
+      }
+    }
+  ]
+}

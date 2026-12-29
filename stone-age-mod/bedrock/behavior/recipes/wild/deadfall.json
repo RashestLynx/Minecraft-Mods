@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:deadfall"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CCC",
+      " SF"
+    ],
+    "key": {
+      "C": {
+        "tag": "minecraft:stone_crafting_materials"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "result": {
+      "item": "ls:deadfall",
+      "count": 1
+    }
+  }
+}

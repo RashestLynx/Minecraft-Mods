@@ -31,7 +31,8 @@
       "dev.livingseasons.test.CampTest",
       "dev.flintfall.FlintTest",
       "dev.livingseasons.test.ExtrasTest",
-      "dev.livingseasons.test.HorseTest"
+      "dev.livingseasons.test.HorseTest",
+      "dev.livingseasons.test.TrapTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
@@ -52,7 +53,8 @@
       "dev.flintfall.FlintClientTest",
       "dev.livingseasons.test.ExtrasClientTest",
       "dev.livingseasons.test.CampClientTest",
-      "dev.livingseasons.test.HorseClientTest"
+      "dev.livingseasons.test.HorseClientTest",
+      "dev.livingseasons.test.TrapClientTest"
     ]
   },
   "depends": {

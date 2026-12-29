@@ -1323,6 +1323,18 @@
     },
     "ls_cave_painting_fire": {
       "textures": "textures/blocks/ls_cave_painting_fire"
+    },
+    "ls_trap_iron": {
+      "textures": "textures/blocks/ls_trap_iron"
+    },
+    "ls_trap_meat": {
+      "textures": "textures/blocks/ls_trap_meat"
+    },
+    "ls_trap_greens": {
+      "textures": "textures/blocks/ls_trap_greens"
+    },
+    "ls_pit_leaves": {
+      "textures": "textures/blocks/ls_pit_leaves"
     }
   }
 }

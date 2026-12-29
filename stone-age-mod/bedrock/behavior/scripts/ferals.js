@@ -7,6 +7,7 @@ import * as Taming from "./taming.js";
 import * as Warmth from "./warmth.js";
 import { WORDS } from "./feralwords.js";
 import * as Camp from "./workers/camp.js";
+import * as Traps from "./traps.js";
 
 /** People who went mad in the woods: where their camps are, who holds them, the raids, and the traps against them. How its people fight is in entities/wild. */
 const ALPHA = "ls:feral_alpha", BRAWLER = "ls:feral_brawler", ARCHER = "ls:feral_archer", FIRE = "ls:bonfire", STAKES = "ls:stakes", SNARE = "ls:snare";
@@ -307,7 +308,7 @@ function folk() {
 
 /** Who stands on stakes right now. */
 const pricked = new Map();
-const sly = (e) => (e.typeId === "minecraft:player" ? e.isSneaking || /Creative|Spectator/.test(e.getGameMode()) : !!e.getDynamicProperty("ls:camp"));
+const sly = (e) => Traps.sly(e);
 
 /** Who sneaks gets across, and those of a camp know where theirs are. */
 export function stepped(e, block) {
@@ -331,6 +332,7 @@ function feel() {
       try {
         const b = e.isValid && e.dimension.getBlock(e.location);
         if (b && (b.typeId === STAKES || b.typeId === SNARE)) stepped(e, b);
+        else if (b && Traps.isTrap(b.typeId)) Traps.stepped(e, b);
       } catch (err) {
         /* asleep */
       }

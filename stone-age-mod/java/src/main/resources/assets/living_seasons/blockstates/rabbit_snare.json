@@ -1,0 +1,38 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "set": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/rabbit_snare"
+      }
+    },
+    {
+      "when": {
+        "set": "false"
+      },
+      "apply": {
+        "model": "living_seasons:block/rabbit_snare_sprung"
+      }
+    },
+    {
+      "when": {
+        "set": "true",
+        "bait": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/rabbit_snare_greens"
+      }
+    },
+    {
+      "when": {
+        "set": "true",
+        "bait": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/rabbit_snare_meat"
+      }
+    }
+  ]
+}

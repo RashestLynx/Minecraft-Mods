@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#minecraft:stone_crafting_materials",
+    "S": "minecraft:stick",
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ]
+  },
+  "pattern": [
+    "CCC",
+    " SF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:deadfall"
+  }
+}

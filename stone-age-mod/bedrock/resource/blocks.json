@@ -1293,5 +1293,17 @@
   },
   "ls:cave_painting": {
     "sound": "stone"
+  },
+  "ls:rabbit_snare": {
+    "sound": "wood"
+  },
+  "ls:deadfall": {
+    "sound": "stone"
+  },
+  "ls:pit_cover": {
+    "sound": "grass"
+  },
+  "ls:bear_trap": {
+    "sound": "metal"
   }
 }

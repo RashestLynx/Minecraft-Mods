@@ -101,7 +101,7 @@ SHAPES = {'stakes': [q for x, z, h in ((1, 2, 8), (6, 0, 6), (11, 3, 9), (3, 7, 
     'bonfire': [(x, 0, z, x + 4, h, z + 4, R) for x, z, h in ((0, 0, 3), (6, -1, 4), (12, 0, 3), (13, 6, 4), (12, 12, 3), (6, 13, 4), (0, 12, 3), (-1, 6, 4))] + [(3, 0, 5, 13, 3, 8, B), (3, 0, 9, 13, 3, 12, B), (5, 3, 3, 8, 6, 13, B), (9, 3, 3, 12, 6, 13, B)]}
 FLAMES = [(-2, 5, 8, 18, 25, 8, 'fire'), (8, 5, -2, 8, 25, 18, 'fire')]
 def model(name, boxes, fire=False):
-    tex = {t: f'living_seasons:block/{t}' for t in (B, C, R, K)}
+    tex = {t: f'living_seasons:block/{t}' for t in dict.fromkeys((B, C, R, K, *(b[6] for b in boxes)))}
     look = lambda b: {k: {'texture': '#' + b[6]} for k in ('north', 'south', 'east', 'west', 'up', 'down')}
     parts = [{'from': list(b[:3]), 'to': list(b[3:6]), 'faces': look(b)} for b in boxes]
     # A face takes its place on the picture from its place in the block, so what sticks out has to say it.

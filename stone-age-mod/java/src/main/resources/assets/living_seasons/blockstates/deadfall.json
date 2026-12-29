@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "set": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/deadfall"
+      }
+    },
+    {
+      "when": {
+        "set": "false",
+        "full": "false"
+      },
+      "apply": {
+        "model": "living_seasons:block/deadfall_sprung"
+      }
+    },
+    {
+      "when": {
+        "set": "false",
+        "full": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/deadfall_full"
+      }
+    },
+    {
+      "when": {
+        "set": "true",
+        "bait": "1"
+      },
+      "apply": {
+        "model": "living_seasons:block/deadfall_greens"
+      }
+    },
+    {
+      "when": {
+        "set": "true",
+        "bait": "2"
+      },
+      "apply": {
+        "model": "living_seasons:block/deadfall_meat"
+      }
+    }
+  ]
+}

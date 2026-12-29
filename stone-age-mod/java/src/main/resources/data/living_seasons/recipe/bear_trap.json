@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": [
+      "minecraft:iron_ingot",
+      "living_seasons:bronze_ingot"
+    ],
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ]
+  },
+  "pattern": [
+    "I I",
+    "IFI",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bear_trap"
+  }
+}

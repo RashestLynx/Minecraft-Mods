@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ],
+    "L": "#minecraft:leaves"
+  },
+  "pattern": [
+    "SFS",
+    "LLL"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_seasons:pit_cover"
+  }
+}

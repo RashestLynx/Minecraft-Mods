@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/rough_stone",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            12,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            12,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            1,
+            15,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rough_stone",
+          "uv": [
+            1,
+            1,
+            15,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        13
+      ],
+      "to": [
+        14,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            11,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            11,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            11,
+            5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            11,
+            5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#rough_stone",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        2
+      ],
+      "to": [
+        12,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            14,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            14,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            14,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            2,
+            12,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#rough_cord",
+          "uv": [
+            4,
+            2,
+            12,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0.4,
+        -1
+      ],
+      "to": [
+        9,
+        1.8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            14.6,
+            9,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            14.6,
+            9,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            14.6,
+            10,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            14.6,
+            10,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#rough_cord",
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

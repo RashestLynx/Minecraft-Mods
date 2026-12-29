@@ -36,7 +36,7 @@ public abstract class TrapBlock extends Block {
 	}
 
 	/** Whether it does anything to this one. */
-	static boolean catches(Entity who) {
+	public static boolean catches(Entity who) {
 		return who instanceof LivingEntity l && l.isAlive() && !(l instanceof Player p && (p.isShiftKeyDown() || p.isCreative() || p.isSpectator())) && !(l instanceof Feral t && t.camp() != null);
 	}
 

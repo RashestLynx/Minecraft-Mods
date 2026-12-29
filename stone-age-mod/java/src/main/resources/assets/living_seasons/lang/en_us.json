@@ -1066,5 +1066,14 @@
   "living_seasons.horse.down": "%s is badly hurt and went down. Bring it herb medicine, a golden carrot or a golden apple within 90 seconds",
   "living_seasons.horse.stamina": "Stamina %s",
   "living_seasons.horse.no_whistle": "You need a bone whistle to call your horse",
-  "key.living_seasons.whistle": "Whistle for / Pat Your Horse"
+  "key.living_seasons.whistle": "Whistle for / Pat Your Horse",
+  "block.living_seasons.rabbit_snare": "Rabbit Snare",
+  "block.living_seasons.deadfall": "Deadfall",
+  "block.living_seasons.pit_cover": "Covered Pit",
+  "block.living_seasons.bear_trap": "Bear Trap",
+  "living_seasons.trap.greens": "Put a carrot, berries, seeds or other greens in it as bait",
+  "living_seasons.trap.any": "Put raw meat or greens in it as bait",
+  "living_seasons.trap.baited": "Baited. Now stay away for a while: animals are shy of people",
+  "living_seasons.trap.full": "Something is still caught in it",
+  "living_seasons.trap.wrong": "No animal comes to this trap for that"
 }
