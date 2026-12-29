@@ -34,6 +34,7 @@
       "dev.livingseasons.test.HorseTest",
       "dev.livingseasons.test.TrapTest",
       "dev.livingseasons.test.AircraftTest",
+      "dev.livingseasons.test.GpsTest",
       "dev.livingseasons.test.ParachuteTest",
       "dev.livingseasons.test.VehicleTest",
       "dev.flintfall.GardenTest"
@@ -60,6 +61,7 @@
       "dev.livingseasons.test.HorseClientTest",
       "dev.livingseasons.test.TrapClientTest",
       "dev.livingseasons.test.AircraftClientTest",
+      "dev.livingseasons.test.GpsClientTest",
       "dev.livingseasons.test.VehicleClientTest",
       "dev.flintfall.GardenClientTest"
     ]

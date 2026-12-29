@@ -7,6 +7,7 @@ import dev.livingseasons.lab.Nukes;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,7 +65,7 @@ public class Aircraft extends VehicleEntity {
 	/** Blocks a tick. Below LIFTS the wings of a plane carry nothing. */
 	public static final double FAST = 1.2, CRUISES = 0.6, LIFTS = 0.4, HOVERS = 0.75, CRASHES = 0.6;
 	/** Ticks that a full tank lasts. */
-	public static final int TANK = 24000;
+	public static final int TANK = 144000;
 	/** Ticks in which the second hit has to come. */
 	private static final int SURE = 60;
 
@@ -83,11 +84,16 @@ public class Aircraft extends VehicleEntity {
 	private static final EntityDataAccessor<Integer> BOMB = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.INT);
 	/** In hundredths. */
 	private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.INT);
+	/** Where the autopilot is going, if it is on. */
+	private static final EntityDataAccessor<java.util.Optional<BlockPos>> AUTO = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
 	private static final EntityDataAccessor<Boolean> RUNS = SynchedEntityData.defineId(Aircraft.class, EntityDataSerializers.BOOLEAN);
 
 	private final InterpolationHandler glide = new InterpolationHandler(this, 3);
 	private int fuel, sure, quiet;
 	private double speed;
+	/** How high the autopilot flies now, whether it comes down, and whether the pilot let go of the keys since it is on. */
+	private double holds;
+	private boolean lands, free, told;
 	/** How fast it is turning, so that no turn begins or ends at once. */
 	private float turns, tips;
 	private @org.jspecify.annotations.Nullable Vec3 was;
@@ -169,7 +175,9 @@ public class Aircraft extends VehicleEntity {
 		glide.interpolate();
 		if (isLocalInstanceAuthoritative()) {
 			LivingEntity pilot = getControllingPassenger();
-			setDeltaMovement(steer(pilot == null ? Input.EMPTY : hands.apply(pilot), pilot == null ? getYRot() : pilot.getYRot(), pilot == null ? 0 : pilot.getXRot(), pilot != null && powered()));
+			BlockPos to = auto();
+			if (to != null && pilot != null && powered()) setDeltaMovement(guided(to));
+			else setDeltaMovement(steer(pilot == null ? Input.EMPTY : hands.apply(pilot), pilot == null ? getYRot() : pilot.getYRot(), pilot == null ? 0 : pilot.getXRot(), pilot != null && powered()));
 			go();
 		} else setDeltaMovement(Vec3.ZERO);
 		applyEffectsFromBlocks();
@@ -247,6 +255,140 @@ public class Aircraft extends VehicleEntity {
 		return v.add(want.subtract(v).scale(0.09));
 	}
 
+	// ---------------------------------------------------------------- the autopilot
+
+	public @org.jspecify.annotations.Nullable BlockPos auto() {
+		return entityData.get(AUTO).orElse(null);
+	}
+
+	public void auto(@org.jspecify.annotations.Nullable BlockPos to) {
+		entityData.set(AUTO, java.util.Optional.ofNullable(to));
+		free = told = false;
+	}
+
+	/** Switches it on. */
+	public void autopilot(Player p, dev.livingseasons.item.Gps.Pin to) {
+		if (!powered()) say(p, "fuel");
+		else if (isPlane() && onGround() && !runway()) tell(p, "runway");
+		else if (covered()) tell(p, "roof");
+		else {
+			auto(new BlockPos(to.x(), 0, to.z()));
+			tell(p, "on", to.name());
+		}
+	}
+
+	private void tell(Player p, String key, Object... with) {
+		p.displayClientMessage(Component.translatable("living_seasons.gps." + key, with), true);
+		quiet = 60;
+	}
+
+	public void hush() {
+		quiet = 50;
+	}
+
+	private int top(double x, double z) {
+		return level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+	}
+
+	/** Whether leaves or a roof are over it, or right next to it. */
+	private boolean covered() {
+		for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (top(getX() + x, getZ() + z) > getY() + 1.5) return true;
+		return false;
+	}
+
+	/** Whether there is nothing in the way of a take-off straight ahead. */
+	private boolean runway() {
+		double y = Math.toRadians(getYRot());
+		for (int i = 2; i <= 60; i++) for (int s = -2; s <= 2; s += 2) {
+			int h = top(getX() - Math.sin(y) * i + Math.cos(y) * s, getZ() + Math.cos(y) * i + Math.sin(y) * s);
+			if (h > getY() + Math.max(1, (i - 24) * 0.4) || i < 14 && h < getY() - 1.5) return false;
+		}
+		return true;
+	}
+
+	/** The highest ground from here on that way. */
+	private int ridge(float way, double far) {
+		int most = top(getX(), getZ());
+		double y = Math.toRadians(way);
+		for (int i = 6; i <= far; i += 6) most = Math.max(most, top(getX() - Math.sin(y) * i, getZ() + Math.cos(y) * i));
+		return most;
+	}
+
+	private boolean steep() {
+		double y = Math.toRadians(getYRot());
+		for (int i = 12; i <= 132; i += 6) if (top(getX() - Math.sin(y) * i, getZ() + Math.cos(y) * i) + 6 > getY() + i * 0.5) return true;
+		return false;
+	}
+
+	/** Turns it and tells where it goes next, on the way to there. */
+	public Vec3 guided(BlockPos to) {
+		double dx = to.getX() + 0.5 - getX(), dz = to.getZ() + 0.5 - getZ(), far = Math.hypot(dx, dz);
+		float way = dev.livingseasons.item.Gps.way(dx, dz);
+		boolean ground = onGround();
+		int here = top(getX(), getZ());
+		if (isPlane()) {
+			double want = Math.min(level().getMaxY() + 50, Math.max(ridge(getYRot(), 132), ridge(way, Math.min(far, 132))) + 45);
+			holds = Math.max(want, holds - 0.1);
+			if (holds > want + 60) holds = want;
+			if (ground || getY() < here + 12) return plane(AHEAD, getYRot(), !ground || speed > LIFTS + 0.1 ? -25 : 0, true);
+			// What is too steep to climb over at once it climbs up to in circles. Over the place it goes around it.
+			float look = steep() ? getYRot() + 60 : way + 90 - (float) Mth.clamp((far - 60) * 2, -45, 90);
+			double up = holds - getY();
+			return plane(far > 160 || up > 8 ? AHEAD : Input.EMPTY, look, (float) Mth.clamp(-up * 1.5, -40, 20), true);
+		}
+		Vec3 v = getDeltaMovement();
+		double want = Math.min(level().getMaxY() + 50, ridge(way, Math.min(far, 72)) + 25), flat = Math.min(HOVERS, far * 0.08), rise;
+		if (far < 1.5) lands = true;
+		else if (far > 6) lands = false;
+		if (lands) rise = getY() - here > 8 ? -0.35 : -0.12;
+		else {
+			rise = Mth.clamp((want - getY()) * 0.08, -0.3, 0.4);
+			if (getY() < here + 10 || ridge(way, Math.min(far, 24)) > getY() - 4) flat = 0;
+		}
+		if (far > 4 && !ground) turn(way, 6);
+		else turns *= 0.8F;
+		double a = Math.toRadians(way);
+		tip(flat > 0.1 ? 12 : 0, 1.5F);
+		return v.add(new Vec3(-Math.sin(a) * flat, rise, Math.cos(a) * flat).subtract(v).scale(0.09));
+	}
+
+	private static final Input AHEAD = new Input(true, false, false, false, false, false, false);
+
+	/** Whoever presses a key flies by themselves again. */
+	private void watch(@org.jspecify.annotations.Nullable ServerPlayer pilot) {
+		BlockPos to = auto();
+		if (to == null) return;
+		if (pilot == null || !powered()) {
+			auto(null);
+			return;
+		}
+		Input in = hands.apply(pilot);
+		boolean pressed = in.forward() || in.backward() || in.left() || in.right() || in.jump();
+		var pin = dev.livingseasons.item.Gps.pins(pilot).target();
+		String name = pin == null ? "" : pin.name();
+		double far = Math.hypot(to.getX() + 0.5 - getX(), to.getZ() + 0.5 - getZ());
+		if (!pressed) free = true;
+		else if (free) {
+			auto(null);
+			tell(pilot, "manual");
+			return;
+		}
+		if (isPlane()) {
+			if (far < 80 && !told) {
+				told = true;
+				tell(pilot, "circles", name);
+			}
+		} else if (far < 4 && onGround()) {
+			auto(null);
+			tell(pilot, "landed", name);
+			dev.livingseasons.item.Gps.arrived(pilot);
+		} else if (far < 4 && above() <= 2 && !level().getFluidState(new BlockPos(getBlockX(), top(getX(), getZ()) - 1, getBlockZ())).isEmpty()) {
+			auto(null);
+			tell(pilot, "water");
+			dev.livingseasons.item.Gps.arrived(pilot);
+		}
+	}
+
 	private double high(double up) {
 		return up > 0 && getY() > level().getMaxY() + 60 ? 0 : up;
 	}
@@ -258,11 +400,12 @@ public class Aircraft extends VehicleEntity {
 		was = position();
 		ServerPlayer pilot = getControllingPassenger() instanceof ServerPlayer p ? p : null;
 		boolean on = pilot != null && powered();
+		watch(pilot);
 		if (on != runs()) entityData.set(RUNS, on);
 		if (on && !pilot.isCreative() && (!onGround() || went.lengthSqr() > 1.0E-4)) fill(fuel - 1);
 		if (sure > 0) sure--;
 		if (quiet > 0) quiet--;
-		else if (pilot != null && tickCount % 5 == 0) pilot.displayClientMessage(dials(level), true);
+		else if (pilot != null && tickCount % 5 == 0) pilot.displayClientMessage(Component.empty().append(dials(level)).append(dev.livingseasons.item.Gps.dial(pilot)).append(auto() == null ? Component.empty() : Component.literal("  [").append(Component.translatable("living_seasons.gps.auto")).append("]")), true);
 	}
 
 	public int above() {
@@ -428,7 +571,7 @@ public class Aircraft extends VehicleEntity {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder b) {
 		super.defineSynchedData(b);
-		b.define(BOMB, 0).define(FUEL, 0).define(RUNS, false);
+		b.define(BOMB, 0).define(FUEL, 0).define(RUNS, false).define(AUTO, java.util.Optional.empty());
 	}
 
 	@Override

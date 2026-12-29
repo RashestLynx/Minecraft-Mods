@@ -2662,6 +2662,9 @@
     },
     "ls_parachute_backpack_black": {
       "textures": "textures/items/ls_parachute_backpack_black"
+    },
+    "ls_gps": {
+      "textures": "textures/items/ls_gps"
     }
   }
 }

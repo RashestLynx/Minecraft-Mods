@@ -44,7 +44,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose |
+| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose |
 | 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
 | 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
 | 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
@@ -108,7 +108,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Animal traps](#animal-traps)** | Four traps to craft, from a rabbit snare to a bear trap. Put bait in and come back later |
 | **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
 | **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
-| **[Vehicles](#vehicles)** | Planes, helicopters and cars that you build out of their parts. Hang a nuke under one and drop it |
+| **[Vehicles](#vehicles)** | Planes, helicopters and cars that you build out of their parts. Hang a nuke under one and drop it. A [GPS](#gps-and-autopilot) shows the way, and its autopilot flies you there |
 | **[Wagons and trailers](#wagons-and-trailers)** | A wagon for two horses and a storage trailer, with harness and reins, and wild herds to tame |
 | **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
 | **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, a sabertooth to ride, and a bola to catch them |
@@ -197,6 +197,8 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Put the backpack on, take it off** | B, or right-click with it in your hand, or use its slot in the inventory | Right mouse button with it in your hand to put it on. Crouch, look at your feet and hit to take it off |
 | **Open the backpack** | It is part of the inventory | Crouch, look at your feet, right mouse button |
 | **Open the parachute, let go of it** | Space while you fall, Left Shift | The same |
+| **Open the GPS** | Right mouse button with it in your hand, also while you drive or fly | The same |
+| **Switch the autopilot off** | Any flying key: W, A, S, D or Space | The same |
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
@@ -217,6 +219,8 @@ On Java you can change the reload, backpack, handbook and whistle keys under Opt
 | **Open the backpack** (crouch, look at your feet) | LT | L2 | ZL |
 | **Take the backpack off** (crouch, look at your feet) | RT | R2 | ZR |
 | **Open the parachute, let go of it** | A, B | Cross, Circle | A, B |
+| **Open the GPS** | LT | L2 | ZL |
+| **Switch the autopilot off** | Left stick or A | Left stick or Cross | Left stick or A |
 | **Whistle for your horse, pat it while you ride** (bone whistle) | LT | L2 | ZL |
 | **Switch to another gun** | LB, RB | L1, R1 | L, R |
 
@@ -972,7 +976,7 @@ there first, then put them together there. Sneak and use the workbench on Java, 
 | **Car** | Engine, 4 wheels, steering wheel, body, seats |
 
 - **Rubber** is for engines, wheels and landing gear. Make a **tree tap** and use it on a log: the bark comes off and latex runs out. Jungle, acacia and mangrove give twice as much. Smelt the latex.
-- **Fuel:** cars run on gasoline, planes and helicopters on jet fuel. See [Fuel](#fuel). One can fills half a tank: use it on the vehicle.
+- **Fuel:** cars run on gasoline, planes and helicopters on jet fuel. See [Fuel](#fuel). One can fills half a tank: use it on the vehicle. A full tank lasts two hours, enough to fly 80,000 blocks out and back again. Standing still on the ground uses none.
 - **Plane:** look where you want to fly and hold forward to go faster. Look up to take off.
 - **Helicopter:** jump goes up. Look down and go forward to come down. Let go and it hovers.
 - **Car:** forward drives, back brakes, and it turns where you look. Four can ride. Sneak and use it to open the trunk.
@@ -989,6 +993,26 @@ The line above your hotbar shows how high you have to be. In the air, hit once t
 2. Make an **oil pump** at the vehicle workbench and put it on natural ground in the Overworld. In deserts, badlands, swamps, on beaches and in the ocean it fills a can a minute, anywhere else one in three minutes. Use an empty can on it to take the oil.
 3. Make a **refinery** there too. Use cans of crude oil on it, and coal or charcoal to light it.
 4. One can of oil makes one can of **gasoline**. Two make one can of **jet fuel**. Sneak and use an empty hand on it to switch between them. Use an empty can to take the fuel out.
+
+### GPS and autopilot
+
+![The GPS screen with three places, and a helicopter on autopilot](docs/gps.jpg)
+
+Craft a **GPS** on a crafting table:
+
+| | | |
+|---|---|---|
+| Iron ingot | Glass pane | Iron ingot |
+| Redstone | Compass | Redstone |
+| Iron ingot | Battery | Iron ingot |
+
+- **Pin places.** Use it to open its screen. Pin the spot where you are and give it a name, or type in X and Z. It keeps 50 places, and you keep them when you die.
+- **Be guided.** Choose **Guide me** next to a place. An arrow and the distance show on your screen while you hold the GPS, and all the time in a car, a plane or a helicopter.
+- **Autopilot.** Sit in a plane or a helicopter as the pilot, open the GPS and choose **Autopilot** next to a place. It takes off, flies over hills and mountains. It uses fuel as always, so check the gauge before a long trip.
+- **Helicopters land** at the place by themselves. **Planes circle** over it until you take over and land. To take off by itself, a plane needs about 60 blocks of open ground in front of it, and neither may stand under trees or a roof.
+- **Take over** at any time: press any flying key. The arrow stays.
+
+It only guides you to places in the dimension you are in.
 
 ## Wagons and trailers
 

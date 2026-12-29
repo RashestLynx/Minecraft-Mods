@@ -81,6 +81,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.Phone.init();
 		dev.livingseasons.item.Backpack.init();
 		dev.livingseasons.item.Parachute.init();
+		dev.livingseasons.item.Gps.init();
 		dev.livingseasons.beast.Beasts.init();
 		dev.livingseasons.feral.Ferals.init();
 		dev.livingseasons.trap.AnimalTraps.init();

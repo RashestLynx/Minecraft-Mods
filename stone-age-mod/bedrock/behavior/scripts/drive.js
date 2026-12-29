@@ -3,6 +3,8 @@ import * as Oil from "./oil.js";
 import * as W from "./world.js";
 import * as Horse from "./horse.js";
 import { hands, clamp, wrap, rad, creative, ray, pay, onGround, CAN, TANK } from "./aircraft.js";
+import * as Gps from "./gps.js";
+import { line } from "./phone.js";
 import { WORDS } from "./drivewords.js";
 
 /**
@@ -130,7 +132,7 @@ function car(c) {
   if (power && !creative(p) && fast > 0.01) c.fuel = Math.max(0, c.fuel - 1);
   if (t % 40 === 0) e.setDynamicProperty("ls:fuel", c.fuel);
   if (power && t % 12 === 0) e.dimension.playSound("ls.car_engine", e.location, { volume: 0.6, pitch: 0.75 + Math.min(1, fast) * 0.75 });
-  if (t % 5 === 0 && t > c.quiet) p.onScreenDisplay.setActionBar(text("hud", Math.round(fast * 20), percent(c)));
+  if (t % 5 === 0 && t > c.quiet && !Gps.hushed(p)) line(p, text("hud", Math.round(fast * 20), percent(c)) + Gps.dial(p));
   if (fast > 0.35 && t % 2 === 0) runsOver(c, p, a, fast);
 }
 

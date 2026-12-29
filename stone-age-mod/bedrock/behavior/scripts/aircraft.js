@@ -2,6 +2,8 @@ import { world, system, ItemStack, InputButton, ButtonState } from "@minecraft/s
 import * as Oil from "./oil.js";
 import * as W from "./world.js";
 import { BOMBS, detonate } from "./lab/nukes.js";
+import * as Gps from "./gps.js";
+import { line } from "./phone.js";
 import { WORDS } from "./flightwords.js";
 
 /** A plane that goes where its pilot looks, and a helicopter that also stands still in the air. A bomb fits under either. */
@@ -9,9 +11,9 @@ const PLANE = "ls:propeller_plane", HELICOPTER = "ls:helicopter", BOMB = "ls:fal
 /** Blocks a tick. Below LIFTS the wings of a plane carry nothing. */
 export const FAST = 1.2, CRUISES = 0.6, LIFTS = 0.4, HOVERS = 0.75, CRASHES = 0.6;
 /** Ticks that a full tank lasts, and what burns. */
-export const TANK = 24000;
+export const TANK = 144000;
 /** How long a can of fuel lasts. */
-export const CAN = 12000;
+export const CAN = TANK / 2;
 /** Ticks in which the second hit has to come, how often one has to hit one to take it down, and how a bomb falls. */
 const SURE = 60, HITS = 3, PULL = 0.045, DRAG = 0.99;
 const LOAD = [undefined, "ls:nuke", "ls:hydrogen_bomb"];
@@ -25,7 +27,7 @@ export const hands = {
 };
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180, rad = Math.PI / 180;
-const isCraft = (e) => e?.typeId === PLANE || e?.typeId === HELICOPTER;
+export const isCraft = (e) => e?.typeId === PLANE || e?.typeId === HELICOPTER;
 export const creative = (p) => p.getGameMode() === "Creative";
 const text = (key, ...with_) => {
   let i = 0;
@@ -122,13 +124,124 @@ function helicopter(c, keys, look, tilt, power, manned, ground) {
   return { x: v.x + (want.x - v.x) * 0.09, y: v.y + (want.y - v.y) * 0.09, z: v.z + (want.z - v.z) * 0.09 };
 }
 
+// ---------------------------------------------------------------- the autopilot
+
+/** What somebody flies, if they do. */
+export function flownBy(p) {
+  const e = p.getComponent("minecraft:riding")?.entityRidingOn;
+  return isCraft(e) && pilotOf(e)?.id === p.id ? of(e) : undefined;
+}
+
+/** Switches it on. */
+export function autopilot(c, p, n) {
+  if (c.fuel <= 0 && !creative(p)) return say(c, p, "fuel");
+  if (c.e.typeId === PLANE && onGround(c.e) && !runway(c)) return Gps.say(p, "runway");
+  if (covered(c.e)) return Gps.say(p, "roof");
+  c.auto = { x: n.x + 0.5, z: n.z + 0.5, free: false, told: false, lands: false, holds: undefined, seen: new Map() };
+  Gps.say(p, "on", n.n);
+}
+
+/** The first free height over there, and the lowest there is where nobody knows. */
+function top(e, x, z) {
+  try {
+    const b = e.dimension.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) });
+    return b ? b.y + 1 : e.dimension.heightRange.min;
+  } catch (x) {
+    return e.dimension.heightRange.min;
+  }
+}
+
+/** Heights on that way, every six blocks. Asked for anew twice a second. */
+function heights(c, slot, way, far) {
+  const s = c.auto.seen, t = system.currentTick, was = s.get(slot);
+  if (was && t - was.t < 8) return was.all;
+  const { x, z } = c.e.location, dx = -Math.sin(way * rad), dz = Math.cos(way * rad), all = [[0, top(c.e, x, z)]];
+  for (let i = 6; i <= far; i += 6) all.push([i, top(c.e, x + dx * i, z + dz * i)]);
+  s.set(slot, { t, all });
+  return all;
+}
+const ridge = (all, far = 999) => Math.max(...all.filter(([i]) => i <= far).map(([, h]) => h));
+
+/** Whether leaves or a roof are over it, or right next to it. */
+const covered = (e) => [-1, 0, 1].some((x) => [-1, 0, 1].some((z) => top(e, e.location.x + x, e.location.z + z) > e.location.y + 1.5));
+
+/** Whether there is nothing in the way of a take-off straight ahead. */
+function runway(c) {
+  const { x, y, z } = c.e.location, dx = -Math.sin(c.yaw * rad), dz = Math.cos(c.yaw * rad);
+  for (let i = 2; i <= 60; i += 2) for (const s of [-2, 0, 2]) {
+    const h = top(c.e, x + dx * i - dz * s, z + dz * i + dx * s);
+    if (h > y + Math.max(1, (i - 24) * 0.4) || (i < 14 && h < y - 1.5)) return false;
+  }
+  return true;
+}
+
+/** Turns it and tells where it goes next, on the way to there. */
+function guided(c, ground) {
+  const { e, auto: a, v } = c, l = e.location, dx = a.x - l.x, dz = a.z - l.z, far = Math.hypot(dx, dz), way = Gps.way(dx, dz), most = e.dimension.heightRange.max + 50;
+  if (e.typeId === PLANE) {
+    const ahead = heights(c, "ahead", c.yaw, 132), there = heights(c, "there", way, Math.min(132, far)), here = ahead[0][1];
+    const want = Math.min(most, Math.max(ridge(ahead), ridge(there)) + 45);
+    a.holds = Math.max(want, (a.holds ?? want) - 0.1);
+    if (ground || l.y < here + 12) return plane(c, { ahead: 1 }, c.yaw, !ground || c.speed > LIFTS + 0.1 ? -25 : 0, true, true, ground);
+    // What is too steep to climb over at once it climbs up to in circles. Over the place it goes around it.
+    const steep = ahead.some(([i, h]) => i > 6 && h + 6 > l.y + i * 0.5), up = a.holds - l.y;
+    const look = steep ? c.yaw + 60 : way + 90 - clamp((far - 60) * 2, -45, 90);
+    return plane(c, { ahead: far > 160 || up > 8 ? 1 : 0 }, look, clamp(-up * 1.5, -40, 20), true, true, ground);
+  }
+  const there = heights(c, "there", way, Math.min(72, far)), here = top(e, l.x, l.z), want = Math.min(most, ridge(there) + 25);
+  let flat = Math.min(HOVERS, far * 0.08), rise;
+  if (far < 1.5) a.lands = true;
+  else if (far > 6) a.lands = false;
+  if (a.lands) rise = l.y - here > 8 ? -0.35 : -0.12;
+  else {
+    rise = clamp((want - l.y) * 0.08, -0.3, 0.4);
+    if (l.y < here + 10 || ridge(there, 24) > l.y - 4) flat = 0;
+  }
+  if (far > 4 && !ground) turn(c, way, 6);
+  else c.turns *= 0.8;
+  tip(c, flat > 0.1 ? 12 : 0, 1.5);
+  const go = { x: -Math.sin(way * rad) * flat, y: rise, z: Math.cos(way * rad) * flat };
+  return { x: v.x + (go.x - v.x) * 0.09, y: v.y + (go.y - v.y) * 0.09, z: v.z + (go.z - v.z) * 0.09 };
+}
+
+/** Whoever presses a key flies by themselves again. */
+function watch(c, pilot, power, keys, ground) {
+  const a = c.auto;
+  if (!a) return;
+  const { e } = c, l = e.location, far = Math.hypot(a.x - l.x, a.z - l.z), name = pilot ? (Gps.target(pilot)?.n ?? "") : "";
+  const off = (key, done) => {
+    c.auto = undefined;
+    Gps.say(pilot, key, name);
+    if (done) Gps.arrived(pilot);
+  };
+  if (!power) return void (c.auto = undefined);
+  if (Math.abs(keys.ahead) < 0.1 && Math.abs(keys.side) < 0.1 && !keys.jump) a.free = true;
+  else if (a.free) return off("manual");
+  if (e.typeId === PLANE) {
+    if (far < 80 && !a.told) {
+      a.told = true;
+      Gps.say(pilot, "circles", name);
+    }
+  } else if (far < 4 && ground) off("landed", true);
+  else if (far < 4 && above(e) <= 2 && wet(e, l)) off("water", true);
+}
+
+function wet(e, l) {
+  try {
+    return !!e.dimension.getTopmostBlock({ x: Math.floor(l.x), z: Math.floor(l.z) })?.isLiquid;
+  } catch (x) {
+    return false;
+  }
+}
+
 function fly(c, pilot) {
   const { e } = c, l = e.location, ground = onGround(e), power = !!pilot && (c.fuel > 0 || creative(pilot));
   c.went = c.was ? { x: l.x - c.was.x, y: l.y - c.was.y, z: l.z - c.was.z } : { x: 0, y: 0, z: 0 };
   if (c.was && hit(c, ground)) return crash(e);
   c.was = l;
   const keys = pilot ? hands.of(pilot) : { ahead: 0, side: 0, jump: false }, look = keys.look ?? { x: 0, y: c.yaw }, before = c.yaw;
-  c.v = (e.typeId === PLANE ? plane : helicopter)(c, keys, look.y, look.x, power, !!pilot, ground);
+  watch(c, pilot, power, keys, ground);
+  c.v = c.auto ? guided(c, ground) : (e.typeId === PLANE ? plane : helicopter)(c, keys, look.y, look.x, power, !!pilot, ground);
   if (c.v.y > 0 && l.y > e.dimension.heightRange.max + 60) c.v.y = 0;
   const now = e.getVelocity();
   e.applyImpulse({ x: c.v.x - now.x, y: c.v.y - now.y, z: c.v.z - now.z });
@@ -149,7 +262,7 @@ function fly(c, pilot) {
   if (t % 40 === 0) save(c);
   if (power && t % 12 === 0) e.dimension.playSound(e.typeId === PLANE ? "ls.propeller" : "ls.rotor", l, { volume: 0.8, pitch: 0.8 + Math.min(1.2, Math.hypot(c.v.x, c.v.z)) * 0.4 });
   if (c.sure && t > c.sure) c.sure = 0;
-  if (t % 5 === 0 && t > c.quiet) pilot.onScreenDisplay.setActionBar(dials(c));
+  if (t % 5 === 0 && t > c.quiet && !Gps.hushed(pilot)) line(pilot, dials(c) + Gps.dial(pilot) + (c.auto ? `  [${Gps.text("auto")}]` : ""));
 }
 
 /** Whether it was stopped by something in its way. */

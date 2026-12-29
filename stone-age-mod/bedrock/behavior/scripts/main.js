@@ -55,6 +55,7 @@ import * as Wounds from "./wounds.js";
 import * as DeepWinter from "./deepwinter.js";
 import * as Extras from "./extras.js";
 import * as Aircraft from "./aircraft.js";
+import * as Gps from "./gps.js";
 import * as Drive from "./drive.js";
 import * as Herds from "./herds.js";
 
@@ -122,6 +123,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Extras.tick);
   every(Aircraft.tick);
   every(Drive.tick);
+  every(Gps.tick);
   every(Herds.tick);
   every(Heat.tick);
   every(Hail.tick);
@@ -314,7 +316,7 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => Almanac.used(source, itemStack.typeId));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => Heat.swallowed(source, itemStack.typeId));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity.typeId === "minecraft:player" && Goals.died(deadEntity), { entityTypes: ["minecraft:player"] });
-world.afterEvents.playerLeave.subscribe(({ playerId }) => (Goals.left(playerId), Wounds.left(playerId)));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => (Goals.left(playerId), Gps.left(playerId), Wounds.left(playerId)));
 
 world.beforeEvents.entityHurt.subscribe((e) => {
   Flint.hurt(e);
@@ -343,6 +345,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Guns.used(source, itemStack);
   Flashlight.used(source, itemStack);
   Phone.used(source, itemStack);
+  Gps.used(source, itemStack);
   Lab.used(source, itemStack);
   Backpack.used(source, itemStack);
   Parachute.used(source, itemStack);

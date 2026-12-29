@@ -42,6 +42,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BeastRenderer.register();
 		BackpackLayer.register();
 		ParachuteClient.register();
+		dev.livingseasons.item.Gps.open = () -> Minecraft.getInstance().setScreen(new GpsScreen());
 		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
 		FallingTrees.init();

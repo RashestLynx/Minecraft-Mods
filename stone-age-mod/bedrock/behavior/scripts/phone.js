@@ -39,7 +39,14 @@ export function holds(p) {
   return worn?.getEquipment(EquipmentSlot.Mainhand)?.typeId === PHONE || worn?.getEquipment(EquipmentSlot.Offhand)?.typeId === PHONE;
 }
 /** The flames of the warmth bar are on the phone meanwhile. */
-export const inHand = (p) => people.has(p.id);
+export const inHand = (p) => people.has(p.id) || system.currentTick - (lines.get(p.id) ?? -99) < 10;
+/** Other things that are read all the time carry the warmth bar with them too. */
+const lines = new Map();
+export function line(p, says) {
+  lines.set(p.id, system.currentTick);
+  const [, end = "", start = ""] = (flames(p) || sweat(p)).match(/§f(.*)\n(.*)/) ?? [], warm = start + end;
+  p.onScreenDisplay.setActionBar(says + (warm ? "   " + warm : ""));
+}
 
 const measure = (p) => warmthAt(p.location, underRoof(p));
 /** How warm it is at a spot, in °C; the thermometer on the wall asks this too. */
