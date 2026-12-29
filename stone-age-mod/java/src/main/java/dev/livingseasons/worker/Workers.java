@@ -35,6 +35,7 @@ public class Workers {
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(WORKER, Worker.attributes());
 		for (Job j : Job.values()) {
+			if (j.survivor()) continue;
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, LivingSeasons.id(j.name + "_egg"));
 			EGGS.put(j, Registry.register(BuiltInRegistries.ITEM, key, new WorkerEgg(j, new Item.Properties().stacksTo(1).setId(key))));
 		}
@@ -49,7 +50,7 @@ public class Workers {
 
 	public static void offer(Villager v) {
 		for (Job j : Job.values()) {
-			if (!v.getVillagerData().profession().is(j.sells)) continue;
+			if (j.survivor() || !v.getVillagerData().profession().is(j.sells)) continue;
 			Item egg = EGGS.get(j);
 			if (v.getOffers().stream().noneMatch(o -> o.getResult().is(egg))) v.getOffers().add(new MerchantOffer(new ItemCost(Items.EMERALD, PRICE), new ItemStack(egg), 2, 10, 0.05F));
 		}

@@ -1,0 +1,72 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:tamer_hut_post",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ls:taken": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.hut_post",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_rough_bark",
+          "render_method": "alpha_test"
+        },
+        "sign": {
+          "texture": "ls_tamer_hut_post",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:display_name": "tile.ls:tamer_hut_post.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#5c422a",
+      "minecraft:collision_box": {
+        "origin": [
+          -4,
+          0,
+          -4
+        ],
+        "size": [
+          8,
+          16,
+          8
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          0,
+          -4
+        ],
+        "size": [
+          8,
+          16,
+          8
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:loot": "loot_tables/blocks/ls_nothing.json",
+      "minecraft:tick": {
+        "interval_range": [
+          1200,
+          1600
+        ],
+        "looping": true
+      },
+      "ls:hut_post": {}
+    }
+  }
+}

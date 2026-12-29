@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "living_seasons:block/rough_bark",
+    "post": "living_seasons:block/rough_bark",
+    "sign": "living_seasons:block/tamer_hut_post"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#post",
+          "uv": [
+            6,
+            6,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#post",
+          "uv": [
+            6,
+            6,
+            9,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8,
+        5.5
+      ],
+      "to": [
+        13,
+        14,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8,
+        9.5
+      ],
+      "to": [
+        13,
+        14,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#sign",
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

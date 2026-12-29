@@ -188,6 +188,10 @@
     "flintfall:nest_box",
     "flintfall:wattle_and_daub",
     "flintfall:wattle_and_daub_stairs",
-    "flintfall:wattle_and_daub_slab"
+    "flintfall:wattle_and_daub_slab",
+    "living_seasons:hunter_hut_post",
+    "living_seasons:healer_hut_post",
+    "living_seasons:crafter_hut_post",
+    "living_seasons:tamer_hut_post"
   ]
 }

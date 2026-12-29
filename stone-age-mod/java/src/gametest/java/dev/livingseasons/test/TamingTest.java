@@ -213,7 +213,7 @@ public class TamingTest {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 60)
+	@GameTest(maxTicks = 200)
 	public void tusksBringTreesDownButNotHouses(GameTestHelper h) {
 		floor(h);
 		ServerLevel l = h.getLevel();
@@ -224,15 +224,17 @@ public class TamingTest {
 		for (int y = 2; y < 6; y++) h.setBlock(3, y, 5, Blocks.OAK_LOG);
 		m.strike(p, l);
 		for (int y = 2; y < 6; y++) check(h, h.getBlockState(new BlockPos(3, y, 5)).isAir(), "the whole trunk is gone, also " + y);
-		int logs = l.getEntitiesOfClass(ItemEntity.class, m.getBoundingBox().inflate(8)).stream().filter(e -> e.getItem().is(Items.OAK_LOG)).mapToInt(e -> e.getItem().getCount()).sum();
-		check(h, logs == 4, "its wood lies there, 4 not " + logs);
-		for (int y = 2; y < 6; y++) {
-			h.setBlock(3, y, 5, Blocks.OAK_LOG);
-			h.setBlock(4, y, 5, Blocks.OAK_PLANKS);
-		}
-		m.strike(p, l);
-		check(h, h.getBlockState(new BlockPos(3, 2, 5)).is(Blocks.OAK_LOG), "what somebody built stays");
-		h.succeed();
+		h.runAfterDelay(90, () -> {
+			int logs = l.getEntitiesOfClass(ItemEntity.class, m.getBoundingBox().inflate(12)).stream().filter(e -> e.getItem().is(Items.OAK_LOG)).mapToInt(e -> e.getItem().getCount()).sum();
+			check(h, logs == 4, "its wood lies there, 4 not " + logs);
+			for (int y = 2; y < 6; y++) {
+				h.setBlock(3, y, 5, Blocks.OAK_LOG);
+				h.setBlock(4, y, 5, Blocks.OAK_PLANKS);
+			}
+			m.strike(p, l);
+			check(h, h.getBlockState(new BlockPos(3, 2, 5)).is(Blocks.OAK_LOG), "what somebody built stays");
+			h.succeed();
+		});
 	}
 
 	@GameTest(maxTicks = 100)

@@ -28,7 +28,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.ls.beast"
+        "controller.render.ls.sabertooth"
       ],
       "spawn_egg": {
         "texture": "ls_sabertooth_spawn_egg",

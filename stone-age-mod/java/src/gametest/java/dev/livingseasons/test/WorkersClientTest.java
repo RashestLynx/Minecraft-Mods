@@ -40,7 +40,7 @@ public class WorkersClientTest implements FabricClientGameTest {
 					k.setYHeadRot(180);
 					k.setYBodyRot(180);
 					l.addFreshEntity(k);
-					player.getInventory().setItem(j.ordinal(), new ItemStack(Workers.EGGS.get(j)));
+					if (Workers.EGGS.containsKey(j)) player.getInventory().setItem(j.ordinal(), new ItemStack(Workers.EGGS.get(j)));
 				}
 				l.setBlockAndUpdate(o.offset(-4, 0, 3), ModBlocks.STOVE.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-5, 0, 3), Blocks.CHEST.defaultBlockState());

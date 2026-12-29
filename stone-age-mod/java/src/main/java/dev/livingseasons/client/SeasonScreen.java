@@ -91,6 +91,7 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("nights", config.darkNights, wide, (c, on) -> c.darkNights = on)));
 		rows.addChild(rule(toggle("giants", config.seasonBosses, wide, (c, on) -> c.seasonBosses = on)));
 		rows.addChild(rule(toggle("ferals", config.feralPeople, wide, (c, on) -> c.feralPeople = on)));
+		rows.addChild(rule(toggle("wounds", config.wounds, wide, (c, on) -> c.wounds = on)));
 		rows.addChild(rule(toggle("rustStorms", config.rustStorms, wide, (c, on) -> c.rustStorms = on)));
 		rows.addChild(rule(toggle("soil", config.soil, wide, (c, on) -> c.soil = on)));
 		rows.addChild(rule(toggle("diet", config.diet, wide, (c, on) -> c.diet = on)));

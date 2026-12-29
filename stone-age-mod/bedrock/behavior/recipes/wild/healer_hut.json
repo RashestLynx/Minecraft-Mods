@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:healer_hut"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TTT",
+      "LXL",
+      "LHL"
+    ],
+    "key": {
+      "T": {
+        "item": "flintfall:thatch"
+      },
+      "L": {
+        "tag": "minecraft:logs"
+      },
+      "X": {
+        "item": "ls:leaf_bandage"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:hide"
+      }
+    ],
+    "result": {
+      "item": "ls:healer_hut",
+      "count": 1
+    }
+  }
+}

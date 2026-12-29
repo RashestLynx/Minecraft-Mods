@@ -8,6 +8,10 @@ const FURNITURE = /^lf:(fridge|freezer|large_freezer|nightstand|desk|dresser|boo
 /** The last row of its window is what it carries for its work. The rows above are for its pay. */
 const BAG = 9;
 export const isPay = (id) => id === "minecraft:gold_ingot" || id === "minecraft:emerald" || id === "minecraft:diamond";
+/** How much a bite of it is. The game tells that only of food that came with a pack. */
+const FOOD = { apple: 4, golden_apple: 4, enchanted_golden_apple: 4, baked_potato: 5, beef: 3, beetroot: 1, beetroot_soup: 6, bread: 5, carrot: 3, chicken: 2, cod: 2, cooked_beef: 8, cooked_chicken: 6, cooked_cod: 5, cooked_mutton: 6, cooked_porkchop: 8,
+  cooked_rabbit: 5, cooked_salmon: 6, cookie: 2, dried_kelp: 1, glow_berries: 2, golden_carrot: 6, honey_bottle: 6, melon_slice: 2, mushroom_stew: 6, mutton: 2, porkchop: 3, potato: 1, pumpkin_pie: 8, rabbit: 3, rabbit_stew: 10, salmon: 2, sweet_berries: 2, tropical_fish: 1 };
+export const foodIn = (s) => (s.typeId.startsWith("minecraft:") ? (FOOD[s.typeId.slice(10)] ?? 0) : (s.getComponent("minecraft:food")?.nutrition ?? 0));
 const all = (e) => e.getComponent("minecraft:inventory").container;
 
 /** Some slots of a container, used like a container of their own. */
@@ -51,8 +55,13 @@ export const bagOf = (e) => new Part(all(e), all(e).size - BAG, BAG);
 export const pocketOf = (e) => new Part(all(e), 0, all(e).size - BAG);
 
 /** Pay that lies among its work goes up to the rest, and what is no pay down to where it can work with it. */
-export function tidy(e, busy) {
+export function tidy(e, busy, eats) {
   const bag = bagOf(e), pocket = pocketOf(e);
+  if (eats) {
+    // What a survivor hunts, or carries to the animals, is not its own dinner.
+    for (const [i, s] of slots(pocket)) if (!foodIn(s)) pocket.setItem(i, bag.addItem(s));
+    return;
+  }
   if (!busy) move(pocket, bag, (id) => !isPay(id));
   move(bag, pocket, isPay);
 }

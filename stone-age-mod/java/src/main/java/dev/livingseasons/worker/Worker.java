@@ -3,6 +3,12 @@ package dev.livingseasons.worker;
 import dev.livingfurniture.block.StorageEntity;
 import dev.livingfurniture.block.StoveEntity;
 import dev.livingfurniture.block.TrashCanBlock;
+import dev.livingseasons.age.StoneAge;
+import dev.livingseasons.beast.Beasts;
+import dev.livingseasons.beast.Companion;
+import dev.livingseasons.camp.Camp;
+import dev.livingseasons.camp.HutPost;
+import dev.livingseasons.care.Wounds;
 import dev.livingseasons.core.SeasonClock;
 import dev.livingseasons.world.Breeding;
 import dev.livingseasons.world.Seasonal;
@@ -27,7 +33,10 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -40,8 +49,11 @@ import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -118,6 +130,12 @@ public class Worker extends PathfinderMob {
 	private boolean loading;
 	/** What it would tell you: the end of a translation key. */
 	private String note = "idle";
+	/** Who set it free. */
+	private @Nullable EntityReference<LivingEntity> friend;
+	/** Where it sleeps. */
+	private @Nullable BlockPos bed;
+	/** When it does the next thing that takes its time. */
+	private long again;
 	private final Map<BlockPos, Long> skip = new HashMap<>();
 
 	public Worker(EntityType<? extends Worker> type, Level level) {
@@ -133,9 +151,22 @@ public class Worker extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		goalSelector.addGoal(0, new FloatGoal(this));
-		goalSelector.addGoal(1, new PanicGoal(this, 0.8));
-		goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Zombie.class, 8, 0.6, 0.7));
+		goalSelector.addGoal(1, new PanicGoal(this, 0.8) {
+			@Override
+			public boolean canUse() {
+				return job() != Job.HUNTER && super.canUse();
+			}
+		});
+		goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Zombie.class, 8, 0.6, 0.7) {
+			@Override
+			public boolean canUse() {
+				return job() != Job.HUNTER && super.canUse();
+			}
+		});
 		goalSelector.addGoal(2, new OpenDoorGoal(this, true));
+		goalSelector.addGoal(1, new Guard());
+		goalSelector.addGoal(2, new Along());
+		goalSelector.addGoal(2, new Sleep());
 		goalSelector.addGoal(3, new Work());
 		goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.45) {
 			@Override
@@ -162,6 +193,7 @@ public class Worker extends PathfinderMob {
 		entityData.set(JOB, job.ordinal());
 		home = where.immutable();
 		paid = paidFor;
+		setNoAi(job == Job.CAPTIVE);
 		setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(job.tool));
 		setDropChance(EquipmentSlot.MAINHAND, 0);
 	}
@@ -185,7 +217,15 @@ public class Worker extends PathfinderMob {
 	// ---------------------------------------------------------------- pay
 
 	/** Ticks of work one of these buys. */
-	public static int worth(ItemStack s) {
+	private int worth(ItemStack s) {
+		if (job().survivor()) return s.has(net.minecraft.core.component.DataComponents.FOOD) && !s.is(Items.ROTTEN_FLESH) ? s.get(net.minecraft.core.component.DataComponents.FOOD).nutrition() * MEAL : 0;
+		return buys(s);
+	}
+
+	/** Ticks of work a survivor does for each point of food in what it eats. Bread lasts it half a day. */
+	public static final int MEAL = 2400;
+
+	public static int buys(ItemStack s) {
 		return s.is(Items.GOLD_INGOT) ? DAY : s.is(Items.EMERALD) ? 2 * DAY : s.is(Items.DIAMOND) ? 5 * DAY : 0;
 	}
 
@@ -195,6 +235,30 @@ public class Worker extends PathfinderMob {
 		ItemStack held = player.getItemInHand(hand);
 		if (held.is(Items.LEAD) || held.is(Items.NAME_TAG)) return InteractionResult.PASS;
 		if (level().isClientSide()) return InteractionResult.SUCCESS;
+		if (job() == Job.CAPTIVE) {
+			free(player);
+			return InteractionResult.SUCCESS;
+		}
+		if (isSleeping()) {
+			tell(player, "asleep");
+			return InteractionResult.SUCCESS;
+		}
+		// Fed by hand, whatever it is doing.
+		if (job().settles() && worth(held) > 0) {
+			paid += worth(held);
+			held.consume(1, player);
+			playSound(SoundEvents.GENERIC_EAT.value(), 1, getVoicePitch());
+			player.displayClientMessage(Component.translatable("living_seasons.worker.fed", days(covers()), Component.translatable("living_seasons.worker." + note)), true);
+			return InteractionResult.SUCCESS;
+		}
+		if (player.isShiftKeyDown() && held.isEmpty() && job().survivor()) {
+			Camp.show(player, this);
+			return InteractionResult.SUCCESS;
+		}
+		if (job() == Job.SURVIVOR) {
+			follow(player);
+			return InteractionResult.SUCCESS;
+		}
 		if (player.isShiftKeyDown() && held.isEmpty()) {
 			player.setItemInHand(hand, WorkerEgg.of(job(), paid));
 			if (hasCustomName()) player.getItemInHand(hand).set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, getCustomName());
@@ -218,8 +282,8 @@ public class Worker extends PathfinderMob {
 		long has = covers();
 		playSound(has > had ? SoundEvents.VILLAGER_YES : has > 0 ? SoundEvents.VILLAGER_AMBIENT : SoundEvents.VILLAGER_NO, 1, getVoicePitch());
 		if (has > had) ((ServerLevel) level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.5, getZ(), 8, 0.4, 0.5, 0.4, 0);
-		if (has <= 0) tell(p, "unpaid");
-		else p.displayClientMessage(Component.translatable("living_seasons.worker.status", days(has), Component.translatable("living_seasons.worker." + note)), false);
+		if (has <= 0) tell(p, job().survivor() ? "hungry" : "unpaid");
+		else p.displayClientMessage(Component.translatable(job().survivor() ? "living_seasons.worker.fed" : "living_seasons.worker.status", days(has), Component.translatable("living_seasons.worker." + note)), false);
 	}
 
 	/** How long it works for all it has: what it has taken already and what is still in its pocket. */
@@ -238,16 +302,261 @@ public class Worker extends PathfinderMob {
 			pocket.removeItem(i, 1);
 			return true;
 		}
+		return job().settles() && dines();
+	}
+
+	/** A survivor helps itself to the food in its chest. */
+	private boolean dines() {
+		if (!(level() instanceof ServerLevel level) || tickCount % 40 != 0) return false;
+		Container c = nearest(level, Worker::holds) instanceof BlockEntity e ? inside(level, e) : null;
+		for (int i = 0; c != null && i < c.getContainerSize(); i++) {
+			int worth = worth(c.getItem(i));
+			if (worth == 0) continue;
+			paid += worth;
+			c.removeItem(i, 1);
+			playSound(SoundEvents.GENERIC_EAT.value(), 0.7F, getVoicePitch());
+			return true;
+		}
 		return false;
+	}
+
+	// ---------------------------------------------------------------- survivors
+
+	/** Cuts the ropes. */
+	public void free(Player by) {
+		hire(Job.SURVIVOR, blockPosition(), 0);
+		friend = EntityReference.of(by);
+		playSound(SoundEvents.LEAD_BREAK, 1, 1);
+		((ServerLevel) level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.5, getZ(), 10, 0.4, 0.5, 0.4, 0);
+		camp(by, "freed");
+	}
+
+	/** Comes along, or waits here. */
+	private void follow(Player who) {
+		boolean stay = friend != null && friend.matches(who);
+		friend = stay ? null : EntityReference.of(who);
+		home = blockPosition();
+		camp(who, stay ? "waits" : "follows");
+	}
+
+	private static void camp(Player p, String what) {
+		p.displayClientMessage(Component.translatable("living_seasons.camp." + what), false);
+	}
+
+	public boolean livesAt(BlockPos post) {
+		return job().settles() && home.equals(post);
+	}
+
+	public @Nullable BlockPos bed() {
+		return bed;
+	}
+
+	/** Moves into this hut and takes up the work that goes with it. */
+	public void settle(ServerLevel level, BlockPos post) {
+		BlockState s = level.getBlockState(post);
+		if (!(s.getBlock() instanceof HutPost h)) return;
+		level.setBlockAndUpdate(post, s.setValue(HutPost.TAKEN, true));
+		settled(level, post, h.job, Camp.bedNear(level, post, this), friend == null ? null : friend.getEntity(level, LivingEntity.class));
+	}
+
+	/** Gets this bed for its own, in whatever house it stands. */
+	public void moveIn(ServerLevel level, BlockPos bed, Job job, Player by) {
+		vacate(level);
+		settled(level, bed, job, bed, by);
+	}
+
+	private void settled(ServerLevel level, BlockPos at, Job job, @Nullable BlockPos bed, @Nullable LivingEntity by) {
+		if (!bag.isEmpty() && job != job()) empty();
+		hire(job, at, Math.max(paid, DAY / 2));
+		this.bed = bed;
+		again = level.getGameTime() + 100;
+		friend = null;
+		if (by instanceof Player p) p.displayClientMessage(Component.translatable("living_seasons.worker.hello." + job.name), false);
+		playAmbientSound();
+	}
+
+	private void vacate(ServerLevel level) {
+		if (isSleeping()) stopSleeping();
+		BlockState s = level.getBlockState(home);
+		if (job().settles() && s.getBlock() instanceof HutPost) level.setBlockAndUpdate(home, s.setValue(HutPost.TAKEN, false));
+		bed = null;
+	}
+
+	private void leave(ServerLevel level) {
+		vacate(level);
+		empty();
+		again = level.getGameTime() + 200;
+		hire(Job.SURVIVOR, blockPosition(), 0);
+	}
+
+	/** Looks for a hut, and out again when its own was torn down. */
+	private void roof(ServerLevel level) {
+		if (tickCount % 20 != 0) return;
+		if (job() == Job.SURVIVOR) {
+			BlockPos post = again > level.getGameTime() ? null : Camp.free(level, blockPosition());
+			if (post != null) settle(level, post);
+		} else if (level.isLoaded(home)) {
+			if (bed != null && Camp.bed(level, bed) == null) bed = null;
+			if (bed == null) bed = Camp.bedNear(level, home, this);
+			// A hut is its post, any other house is the bed in it.
+			if (!(level.getBlockState(home).getBlock() instanceof HutPost) && bed == null) leave(level);
+			else if (bed != null && !(level.getBlockState(home).getBlock() instanceof HutPost)) home = bed;
+		}
+	}
+
+	/** To bed after dark, up again with the sun. */
+	private class Sleep extends Goal {
+		private int tries;
+
+		Sleep() {
+			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+		}
+
+		private boolean tired() {
+			return job().settles() && bed != null && level().isDarkOutside() && hurtTime == 0 && !visited() && level() instanceof ServerLevel level && Camp.bed(level, bed) != null;
+		}
+
+		@Override
+		public boolean canUse() {
+			return tired() && distanceToSqr(bed.getCenter()) < 64 * 64;
+		}
+
+		@Override
+		public void start() {
+			tries = 0;
+		}
+
+		@Override
+		public void stop() {
+			if (isSleeping()) stopSleeping();
+			setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(job().tool));
+			getNavigation().stop();
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		@Override
+		public void tick() {
+			if (isSleeping()) {
+				if (tickCount % 100 == 0) Worker.this.heal(1);
+				return;
+			}
+			if (!tired()) return;
+			if (distanceToSqr(bed.getCenter()) < 5 || ++tries > 600) {
+				getNavigation().stop();
+				// Somebody else may be lying in it.
+				if (!level().getBlockState(bed).getValue(net.minecraft.world.level.block.BedBlock.OCCUPIED)) {
+					startSleeping(bed);
+					setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+				}
+			} else if (tries % 20 == 1) getNavigation().moveTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5, 0.6);
+		}
+	}
+
+	/** Follows whoever set it free. */
+	private class Along extends Goal {
+		private int wait;
+
+		Along() {
+			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+		}
+
+		private @Nullable LivingEntity who() {
+			LivingEntity e = job() != Job.SURVIVOR || friend == null ? null : friend.getEntity(level(), LivingEntity.class);
+			return e == null || !e.isAlive() || e.isSpectator() || distanceToSqr(e) < 9 ? null : e;
+		}
+
+		@Override
+		public boolean canUse() {
+			return who() != null;
+		}
+
+		@Override
+		public void start() {
+			wait = 0;
+		}
+
+		@Override
+		public void stop() {
+			getNavigation().stop();
+		}
+
+		@Override
+		public void tick() {
+			LivingEntity e = who();
+			if (e == null) return;
+			getLookControl().setLookAt(e);
+			if (--wait > 0) return;
+			wait = 5;
+			BlockPos spot = distanceToSqr(e) > 24 * 24 ? beside(e.blockPosition()) : null;
+			if (spot != null) teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+			else getNavigation().moveTo(e, 0.75);
+		}
+	}
+
+	/** The hunter keeps what is wild and mad away from the camp. */
+	private class Guard extends Goal {
+		private @Nullable LivingEntity foe;
+		private int draw;
+
+		Guard() {
+			setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+		}
+
+		private boolean fits(LivingEntity e) {
+			return e instanceof Enemy && e.isAlive() && !(e instanceof Companion c && c.tame()) && distanceToSqr(e) < 256 && hasLineOfSight(e);
+		}
+
+		@Override
+		public boolean canUse() {
+			if (job() != Job.HUNTER || paid <= 0 || (tickCount + getId()) % 10 != 0) return false;
+			foe = null;
+			for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(16, 6, 16), this::fits)) if (foe == null || distanceToSqr(e) < distanceToSqr(foe)) foe = e;
+			return foe != null;
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return foe != null && fits(foe);
+		}
+
+		@Override
+		public void start() {
+			getNavigation().stop();
+			draw = 10;
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		@Override
+		public void tick() {
+			if (foe == null) return;
+			getLookControl().setLookAt(foe, 30, 30);
+			if (--draw > 0) return;
+			draw = 30;
+			Arrow a = new Arrow(level(), Worker.this, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
+			a.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
+			double x = foe.getX() - getX(), y = foe.getY(0.33) - a.getY(), z = foe.getZ() - getZ();
+			a.shoot(x, y + Math.hypot(x, z) * 0.2, z, 1.6F, 4);
+			level().addFreshEntity(a);
+			playSound(SoundEvents.ARROW_SHOOT, 1, 1);
+		}
 	}
 
 	/** Pay that lies among its work goes up to the rest, and what is no pay down to where it can work with it. */
 	private void tidy() {
 		if (!loading) shift(pocket, bag, false);
-		shift(bag, pocket, true);
+		// What a survivor hunts, or carries to the animals, is not its own dinner.
+		if (!job().survivor()) shift(bag, pocket, true);
 	}
 
-	private static void shift(SimpleContainer from, SimpleContainer to, boolean pay) {
+	private void shift(SimpleContainer from, SimpleContainer to, boolean pay) {
 		for (int i = 0; i < from.getContainerSize(); i++) {
 			ItemStack s = from.getItem(i);
 			if (!s.isEmpty() && worth(s) > 0 == pay) from.setItem(i, to.addItem(s));
@@ -270,8 +579,10 @@ public class Worker extends PathfinderMob {
 			getNavigation().stop();
 			return;
 		}
+		if (job().survivor()) roof(level);
+		if (job() == Job.SURVIVOR || job() == Job.CAPTIVE) return;
 		if (paid <= 0 && !payday() || --paid > 0 || payday()) return;
-		for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 48 * 48) p.displayClientMessage(Component.translatable("living_seasons.worker.over", getDisplayName()), false);
+		for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 48 * 48) p.displayClientMessage(Component.translatable(job().survivor() ? "living_seasons.camp.hungry" : "living_seasons.worker.over", getDisplayName()), false);
 	}
 
 	@Override
@@ -303,12 +614,13 @@ public class Worker extends PathfinderMob {
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean byPlayer) {
 		super.dropCustomDeathLoot(level, source, byPlayer);
 		empty();
-		spawnAtLocation(level, WorkerEgg.of(job(), paid));
+		if (!job().survivor()) spawnAtLocation(level, WorkerEgg.of(job(), paid));
+		else if (level.getBlockState(home).getBlock() instanceof HutPost && job().settles()) level.setBlockAndUpdate(home, level.getBlockState(home).setValue(HutPost.TAKEN, false));
 	}
 
 	@Override
 	public ItemStack getPickResult() {
-		return WorkerEgg.of(job(), 0);
+		return job().survivor() ? ItemStack.EMPTY : WorkerEgg.of(job(), 0);
 	}
 
 	@Override
@@ -338,6 +650,9 @@ public class Worker extends PathfinderMob {
 		out.putLong("work", home.asLong());
 		out.putInt("paid", paid);
 		out.putBoolean("loading", loading);
+		EntityReference.store(friend, out, "friend");
+		out.putLong("again", again);
+		out.storeNullable("bed", BlockPos.CODEC, bed);
 		bag.storeAsItemList(out.list("bag", ItemStack.CODEC));
 		pocket.storeAsItemList(out.list("pay", ItemStack.CODEC));
 	}
@@ -347,6 +662,9 @@ public class Worker extends PathfinderMob {
 		super.readAdditionalSaveData(in);
 		hire(Job.of(in.getStringOr("job", "farmer")), BlockPos.of(in.getLongOr("work", blockPosition().asLong())), in.getIntOr("paid", 0));
 		loading = in.getBooleanOr("loading", false);
+		friend = EntityReference.read(in, "friend");
+		again = in.getLongOr("again", 0);
+		bed = in.read("bed", BlockPos.CODEC).orElse(null);
 		bag.fromItemList(in.listOrEmpty("bag", ItemStack.CODEC));
 		pocket.fromItemList(in.listOrEmpty("pay", ItemStack.CODEC));
 	}
@@ -354,7 +672,7 @@ public class Worker extends PathfinderMob {
 	// ---------------------------------------------------------------- work
 
 	/** Somewhere to go and what to do there. */
-	private record Task(BlockPos at, @Nullable Animal who, Runnable act) {
+	private record Task(BlockPos at, @Nullable LivingEntity who, Runnable act) {
 	}
 
 	private class Work extends Goal {
@@ -441,6 +759,11 @@ public class Worker extends PathfinderMob {
 			case FARMER -> farm(level, chest);
 			case BREEDER -> breed(level, chest);
 			case COOK -> cook(level, chest);
+			case HUNTER -> hunt(level, chest);
+			case HEALER -> heal(level, chest);
+			case CRAFTER -> craft(level, chest);
+			case TAMER -> tend(level, chest);
+			default -> null;
 		};
 	}
 
@@ -711,6 +1034,146 @@ public class Worker extends PathfinderMob {
 			a.playSound(SoundEvents.GENERIC_EAT.value(), 0.6F, 1);
 			return;
 		}
+	}
+
+	// ---------------------------------------------------------------- the hunter
+
+	/** Ticks between two trips. */
+	private static final int TRIP = 3000;
+
+	private @Nullable Task hunt(ServerLevel level, BlockEntity chest) {
+		if (!bag.isEmpty()) return store(level, chest);
+		if (!level.isBrightOutside()) return idle("night");
+		if (level.getGameTime() < again) return idle("rests");
+		// Out of the camp to where the animals are.
+		double turn = random.nextDouble() * Math.PI * 2;
+		int x = (int) Math.floor(home.getX() + Math.cos(turn) * 14), z = (int) Math.floor(home.getZ() + Math.sin(turn) * 14);
+		BlockPos at = new BlockPos(x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+		return go(at, () -> {
+			again = level.getGameTime() + TRIP;
+			swing(InteractionHand.MAIN_HAND);
+			playSound(SoundEvents.ARROW_SHOOT, 1, 1);
+			// There is little to hunt in winter.
+			boolean winter = dev.livingseasons.world.Winter.cold(level, home);
+			if (winter && random.nextInt(3) == 0) return;
+			bag.addItem(new ItemStack(Beasts.GAME_MEAT, winter ? 1 : 1 + random.nextInt(3)));
+			if (random.nextInt(2) == 0) bag.addItem(new ItemStack(StoneAge.HIDE));
+			if (random.nextInt(3) == 0) bag.addItem(new ItemStack(random.nextBoolean() ? Items.FEATHER : Items.BONE, 1 + random.nextInt(2)));
+		});
+	}
+
+	// ---------------------------------------------------------------- the healer
+
+	/** How many leaf bandages it keeps ready. */
+	private static final int READY = 8;
+
+	private @Nullable Task heal(ServerLevel level, BlockEntity chest) {
+		if (level.getGameTime() >= again) {
+			LivingEntity worst = null;
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(home).inflate(16, 6, 16), this::patient)) if (worst == null || e.getHealth() / e.getMaxHealth() < worst.getHealth() / worst.getMaxHealth()) worst = e;
+			if (worst != null) {
+				LivingEntity who = worst;
+				note = "working";
+				return new Task(who.blockPosition(), who, () -> {
+					again = level.getGameTime() + 60;
+					who.heal(4);
+					Wounds.cure(who);
+					level.sendParticles(ParticleTypes.HEART, who.getX(), who.getY() + who.getBbHeight(), who.getZ(), 4, 0.3, 0.2, 0.3, 0);
+					playSound(SoundEvents.WOOL_PLACE, 1, 1.3F);
+				});
+			}
+		}
+		if (!bag.isEmpty()) return store(level, chest);
+		Container c = inside(level, chest);
+		if (count(c, s -> s.is(Wounds.LEAF_BANDAGE)) < READY && count(c, s -> s.is(StoneAge.PLANT_FIBER)) >= 2) return go(chest.getBlockPos(), () -> {
+			Container in = inside(level, chest);
+			if (count(in, s -> s.is(StoneAge.PLANT_FIBER)) < 2) return;
+			use(in, StoneAge.PLANT_FIBER, 2);
+			bag.addItem(new ItemStack(Wounds.LEAF_BANDAGE));
+		});
+		return idle("healthy");
+	}
+
+	private boolean patient(LivingEntity e) {
+		if (!e.isAlive() || e.isSpectator() || e == this && e.getHealth() >= e.getMaxHealth()) return false;
+		boolean ours = e instanceof Player || e instanceof Worker w && w.job() != Job.CAPTIVE || e instanceof Companion c && c.tame() || e instanceof TamableAnimal t && t.isTame() || e instanceof AbstractHorse h && h.isTamed();
+		return ours && (e.getHealth() < e.getMaxHealth() || Wounds.any(e));
+	}
+
+	/** Uses up that many of it. */
+	private static void use(Container c, Item what, int n) {
+		for (int i = 0; i < c.getContainerSize() && n > 0; i++) if (c.getItem(i).is(what)) n -= c.removeItem(i, n).getCount();
+		c.setChanged();
+	}
+
+	// ---------------------------------------------------------------- the crafter
+
+	/** What it makes: out of these, one of each, so many of that. */
+	private record Made(List<Item> from, Item to, int n) {
+	}
+
+	private static final List<Made> MAKES = List.of(new Made(List.of(Items.STICK, StoneAge.FLINT_SHARD, Items.FEATHER), Items.ARROW, 4), new Made(List.of(Items.STICK, Items.FLINT, Items.FEATHER), Items.ARROW, 4));
+
+	private @Nullable Task craft(ServerLevel level, BlockEntity chest) {
+		if (!bag.isEmpty()) return store(level, chest);
+		if (level.getGameTime() < again) return idle("rests");
+		Container c = inside(level, chest);
+		if (count(c, ItemStack::isDamaged) > 0) return go(chest.getBlockPos(), () -> {
+			again = level.getGameTime() + 100;
+			Container in = inside(level, chest);
+			for (int i = 0; in != null && i < in.getContainerSize(); i++) {
+				ItemStack s = in.getItem(i);
+				if (!s.isDamaged()) continue;
+				s.setDamageValue(Math.max(0, s.getDamageValue() - Math.max(5, s.getMaxDamage() / 25)));
+				in.setChanged();
+				break;
+			}
+			swing(InteractionHand.MAIN_HAND);
+			level.playSound(null, chest.getBlockPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4F, 1.3F);
+		});
+		for (Made m : MAKES) if (m.from.stream().allMatch(i -> count(c, s -> s.is(i)) > 0) && count(c, s -> s.is(m.to)) < 64) return go(chest.getBlockPos(), () -> {
+			again = level.getGameTime() + 200;
+			Container in = inside(level, chest);
+			if (in == null || !m.from.stream().allMatch(i -> count(in, s -> s.is(i)) > 0)) return;
+			m.from.forEach(i -> use(in, i, 1));
+			bag.addItem(new ItemStack(m.to, m.n));
+			swing(InteractionHand.MAIN_HAND);
+		});
+		return idle("whole");
+	}
+
+	// ---------------------------------------------------------------- the beast tamer
+
+	private @Nullable Task tend(ServerLevel level, BlockEntity chest) {
+		Container c = inside(level, chest);
+		String why = "no_beasts";
+		if (level.getGameTime() >= again) for (Companion b : level.getEntitiesOfClass(Companion.class, new AABB(home).inflate(16, 6, 16), b -> b.isAlive() && b.tame())) {
+			why = "idle";
+			if (!b.wantsCare()) continue;
+			if (count(bag, b::eats) > 0) {
+				note = "working";
+				return new Task(b.blockPosition(), b, () -> {
+					again = level.getGameTime() + 200;
+					for (int i = 0; i < bag.getContainerSize(); i++) if (b.eats(bag.getItem(i))) {
+						bag.removeItem(i, 1);
+						b.cared(level);
+						return;
+					}
+				});
+			}
+			if (count(c, b::eats) == 0) {
+				why = "no_beast_food";
+				continue;
+			}
+			return go(chest.getBlockPos(), () -> {
+				Container in = inside(level, chest);
+				if (in != null) take(in, b::eats, 4);
+				lid(level, chest.getBlockPos());
+			});
+		}
+		else why = "rests";
+		if (!bag.isEmpty() && !why.equals("rests")) return store(level, chest);
+		return idle(why);
 	}
 
 	// ---------------------------------------------------------------- the cook

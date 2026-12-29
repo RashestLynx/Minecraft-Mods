@@ -10,21 +10,33 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.EnumSet;
 
-/** Creeps up without a sound, then leaps. The leap hurts the most. */
-public class Sabertooth extends Beast {
+/**
+ * Creeps up without a sound, then leaps. The leap hurts the most. Tangled in a bola it takes raw meat, and one that has
+ * been won over carries a saddle, runs faster than any horse and leaps with its rider.
+ */
+public class Sabertooth extends Companion {
 	public static final int DAMAGE = 6, LEAP = 10;
 	/** Nearer than this it stops creeping and runs. */
 	private static final double CREEPS = 9;
@@ -56,7 +68,132 @@ public class Sabertooth extends Beast {
 	protected void registerGoals() {
 		super.registerGoals();
 		goalSelector.addGoal(2, new Leap());
-		targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Deer.class, 60, true, false, null));
+		targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Deer.class, 60, true, false, (who, level) -> !tame()));
+	}
+
+	// ---------------------------------------------------------------- winning one over
+
+	@Override
+	public boolean eats(ItemStack food) {
+		return food.is(DireWolf.FOOD);
+	}
+
+	@Override
+	protected int meals() {
+		return 7;
+	}
+
+	/** Longer than a bola holds, so every meal takes another throw. */
+	@Override
+	protected int hungryAfter() {
+		return 240;
+	}
+
+	@Override
+	protected int growsIn() {
+		return 48000;
+	}
+
+	@Override
+	protected void measure() {
+		getAttribute(Attributes.MAX_HEALTH).setBaseValue(isYoung() ? 14 : tame() ? 60 : 36);
+		getAttribute(Attributes.SCALE).setBaseValue(isYoung() ? 0.5 : 1);
+	}
+
+	@Override
+	protected @Nullable String refuses(Player who, ServerLevel level) {
+		return isYoung() || hasEffect(Bola.TANGLED) ? null : "tangle";
+	}
+
+	@Override
+	public boolean dares(LivingEntity who, ServerLevel level) {
+		return tame() ? follows(who) : !isYoung();
+	}
+
+	@Override
+	protected boolean liesDown() {
+		return true;
+	}
+
+	// ---------------------------------------------------------------- riding
+
+	@Override
+	public boolean canUseSlot(EquipmentSlot slot) {
+		return slot == EquipmentSlot.SADDLE ? isAlive() && tame() && !isYoung() : super.canUseSlot(slot);
+	}
+
+	@Override
+	public InteractionResult mobInteract(Player who, InteractionHand hand) {
+		ItemStack held = who.getItemInHand(hand);
+		if (tame() && !isYoung() && !eats(held)) {
+			if (isSaddled() && !isVehicle() && !who.isSecondaryUseActive() && !held.is(Items.SHEARS)) {
+				if (!level().isClientSide()) who.startRiding(this);
+				return InteractionResult.SUCCESS;
+			}
+			if (!held.isEmpty()) {
+				InteractionResult r = held.interactLivingEntity(who, this, hand);
+				if (r.consumesAction()) return r;
+			}
+		}
+		return super.mobInteract(who, hand);
+	}
+
+	@Override
+	public @Nullable LivingEntity getControllingPassenger() {
+		return isSaddled() && getFirstPassenger() instanceof Player p ? p : super.getControllingPassenger();
+	}
+
+	@Override
+	protected void tickRidden(Player rider, Vec3 input) {
+		super.tickRidden(rider, input);
+		setRot(rider.getYRot(), rider.getXRot() * 0.3F);
+		yRotO = yBodyRot = yHeadRot = getYRot();
+		if (rest > 0 && level().isClientSide()) rest--;
+		// It leaps where its rider looks.
+		if (rider.isJumping() && onGround() && rest == 0) {
+			rest = 30;
+			Vec3 way = Vec3.directionFromRotation(0, getYRot());
+			setDeltaMovement(way.x * 1.15, 0.55, way.z * 1.15);
+			needsSync = true;
+		}
+	}
+
+	@Override
+	protected Vec3 getRiddenInput(Player rider, Vec3 input) {
+		return new Vec3(rider.xxa * 0.4, 0, rider.zza < 0 ? rider.zza * 0.3 : rider.zza);
+	}
+
+	/** Faster than a good horse. */
+	@Override
+	protected float getRiddenSpeed(Player rider) {
+		return (float) getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.1F;
+	}
+
+	@Override
+	protected void addPassenger(Entity who) {
+		super.addPassenger(who);
+		if (!level().isClientSide()) setTarget(null);
+	}
+
+	/** Where its rider gets off, it stays. */
+	@Override
+	protected void removePassenger(Entity who) {
+		super.removePassenger(who);
+		if (!level().isClientSide() && isAlive() && who instanceof Player) order(true);
+	}
+
+	/** Falls on its feet, and so does its rider. */
+	@Override
+	public boolean causeFallDamage(double far, float much, DamageSource source) {
+		return !tame() && super.causeFallDamage(far, much, source);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		// Whatever it lands on with a rider feels it.
+		if (level() instanceof ServerLevel level && getFirstPassenger() instanceof Player rider && !onGround() && tickCount % 5 == 0)
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.6), e -> e != this && e != rider && e.isAlive() && e instanceof net.minecraft.world.entity.monster.Enemy && canAttack(e))) doHurtTarget(level, e);
 	}
 
 	@Override

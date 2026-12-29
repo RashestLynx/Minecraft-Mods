@@ -2407,6 +2407,45 @@
     },
     "ls_almanac": {
       "textures": "textures/items/ls_almanac"
+    },
+    "ls_hunter_hut": {
+      "textures": "textures/items/ls_hunter_hut"
+    },
+    "ls_healer_hut": {
+      "textures": "textures/items/ls_healer_hut"
+    },
+    "ls_crafter_hut": {
+      "textures": "textures/items/ls_crafter_hut"
+    },
+    "ls_tamer_hut": {
+      "textures": "textures/items/ls_tamer_hut"
+    },
+    "ls_leaf_bandage": {
+      "textures": "textures/items/ls_leaf_bandage"
+    },
+    "ls_splint": {
+      "textures": "textures/items/ls_splint"
+    },
+    "ls_herb_medicine": {
+      "textures": "textures/items/ls_herb_medicine"
+    },
+    "ls_snow_shelter": {
+      "textures": "textures/items/ls_snow_shelter"
+    },
+    "ls_cave_paint": {
+      "textures": "textures/items/ls_cave_paint"
+    },
+    "ls_dugout_canoe": {
+      "textures": "textures/items/ls_dugout_canoe"
+    },
+    "ls_scout_owl_spawn_egg": {
+      "textures": "textures/items/ls_scout_owl_spawn_egg"
+    },
+    "ls_horse_brush": {
+      "textures": "textures/items/ls_horse_brush"
+    },
+    "ls_bone_whistle": {
+      "textures": "textures/items/ls_bone_whistle"
     }
   }
 }

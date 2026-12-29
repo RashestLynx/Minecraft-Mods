@@ -1,5 +1,6 @@
 import * as W from "./world.js";
 import { fishing } from "./gifts.js";
+import { hole } from "./deepwinter.js";
 import { block, typeAt, perm, SIDES, THIN, AIR, rnd } from "./world.js";
 
 /** Lakes freeze from the shore in: thin ice first, thick ice later. Only water the season froze thaws again. */
@@ -25,7 +26,7 @@ export function freeze(x, z, boost, ocean) {
     }
     return;
   }
-  if (fishing(x, z)) return;
+  if (fishing(x, z) || hole(x, z)) return;
   if (!c.water || ocean || c.g !== c.bare || Math.random() >= 0.35 * boost) return;
   const b = block(x, y, z);
   if (b?.typeId !== WATER || b.permutation.getState("liquid_depth") !== 0 || W.warm(x, z) || typeAt(x, y + 1, z) !== AIR) return;

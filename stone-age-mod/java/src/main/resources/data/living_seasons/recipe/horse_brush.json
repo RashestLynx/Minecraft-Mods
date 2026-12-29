@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "#minecraft:planks",
+    "F": "living_seasons:plant_fiber",
+    "H": "living_seasons:hide"
+  },
+  "pattern": [
+    "WWW",
+    "FHF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:horse_brush"
+  }
+}

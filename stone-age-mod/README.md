@@ -9,7 +9,7 @@ This mod used to be called **Living Seasons**. It is the same mod, with everythi
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.27.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.28.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.29.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.30.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.27.0** | **1.29.0** | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
+| **1.28.0** | **1.30.0** | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
+| 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
 | 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
 | 1.25.0 | 1.27.0 | [Giants of the seasons](#giants-of-the-seasons): four bosses, a hunting horn that calls them, and trophies that give you a power. A [cozy home](#cozy-home) heals you and keeps the cold off. On Bedrock, sabertooths no longer stop biting after they creep up or leap, packs howl and mammoths rear up as they should |
 | 1.24.1 | 1.26.1 | The [phone](#phone) starts on °F, and tells you on the item that using it switches to °C and back |
@@ -101,7 +102,11 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Goals](#goals)** | Eleven things to do in a year |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
-| **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, and a bola to catch them |
+| **[Your own camp](#your-own-camp)** | Free survivors or let them find you. They live in huts and hunt, heal, repair and tend animals for food |
+| **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
+| **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
+| **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
+| **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, a sabertooth to ride, and a bola to catch them |
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), 12 warmer [fur clothes](#fur-clothes), torches that light your way in your hand |
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
@@ -111,7 +116,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
 | **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight |
 | **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
-| **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree comes down |
+| **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree tips over. Do not stand under it |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
@@ -176,6 +181,11 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Hit with a bayonet** | Left mouse button | The same |
 | **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
 | **Handbook: how to make everything** | H | Type `/handbook` |
+| **Whistle for your horse** | J, with a bone whistle in your inventory, or use the whistle | Right mouse button with the bone whistle in your hand |
+| **Pat your horse while you ride it** | J | Right mouse button with the bone whistle in your hand |
+| **Gallop** | Hold forward and sprint | Keep riding straight ahead. It starts after a second |
+| **Slide to a halt** | Pull back out of a gallop | The same |
+| **Make your horse rear** (from bond level 2) | Hold back and sprint while it stands | Pull back while it stands |
 | **Settings and season menu** | Esc, then **Seasons...** | Type `/seasons` |
 | **Get up from a seat** | Left Shift | The same |
 | **Flashlight on and off** | Right mouse button | The same |
@@ -184,7 +194,7 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Nuke: choose the time** | Right-click it | Right-click it, then choose. This starts it |
 | **Nuke: start or stop** | Left Shift and right-click with an empty hand | Right-click it again to stop it |
 
-On Java you can change the reload, backpack and handbook keys under Options, Controls, Key Binds.
+On Java you can change the reload, backpack, handbook and whistle keys under Options, Controls, Key Binds.
 
 ### Controller
 
@@ -200,12 +210,13 @@ On Java you can change the reload, backpack and handbook keys under Options, Con
 | **Put the backpack on** | LT | L2 | ZL |
 | **Open the backpack** (crouch, look at your feet) | LT | L2 | ZL |
 | **Take the backpack off** (crouch, look at your feet) | RT | R2 | ZR |
+| **Whistle for your horse, pat it while you ride** (bone whistle) | LT | L2 | ZL |
 | **Switch to another gun** | LB, RB | L1, R1 | L, R |
 
 An empty gun reloads by itself.
 
 **Java** has no controller support of its own. You need a separate mod for it, such as [Controlify](https://modrinth.com/mod/controlify). Shooting is
-its button for use, and aiming its button for sneak. Reload and the backpack are keys of this mod, so add them to Controlify's radial menu.
+its button for use, and aiming its button for sneak. Reload, the backpack and the whistle are keys of this mod, so add them to Controlify's radial menu.
 
 ## Stone Age or Normal
 
@@ -616,6 +627,12 @@ Winter is something to get ready for.
 
 Pick one under **Harsh winter** in the settings, or switch it off. It starts on Normal. On Easy a roof is enough to warm you up.
 
+### Deep winter
+
+- **Chop a hole in the ice** with any axe and fish through it. It stays open for a day, then freezes over.
+- **A house of snow** keeps you warm. Craft the kit from 7 snow blocks around a hide, and use it on the ground. A house you build yourself out of snow works too, if it has walls, a roof and only one way out.
+- **Frostbite:** without any warmth for 25 seconds your fingers freeze and you lose two hearts, later four. You also catch a fever. Only warming up by a fire brings the hearts back.
+
 ## Staying warm
 
 A blizzard hurts at once if you have nothing warm on. Warm armor or a torch in either hand gives you ten flames above the
@@ -844,6 +861,62 @@ In Java the egg is one of the villager's trades. In Bedrock, sneak and use the v
 Sneak and use it with an empty
 hand to take it along: it goes back into its egg, with its name and what is left of its pay. One that dies leaves its egg behind.
 
+## Your own camp
+
+![Four huts with thatched roofs, each with the survivor who lives in it](docs/camp.jpg)
+
+Survivors work for food, and each one needs a house with a bed.
+
+- **Find one.** The Ferals keep a captive tied up in their [camps](#the-ferals). Click them to cut the ropes and they follow you. Survivors also come by themselves to an empty hut, by day.
+- **Build a hut.** Use the kit on flat ground and the whole hut stands there: walls, roof, chest, bed and workbench. Whoever lives there does what the hut is for.
+- **Any house of yours works too.** Sneak and click a survivor with an empty hand, then click the bed they should have. What stands next to the bed decides the work.
+- **Pay them with food.** Hand it to them or put it in the chest. A hungry survivor stops working and tells you.
+- **At night** they go to bed. In the morning they get up and work.
+
+| Hut | Next to the bed | What they do |
+|---|---|---|
+| **Hunter** | Fletching table | Brings meat, hide, bones and feathers, and shoots at monsters near the camp. Finds less in winter |
+| **Healer** | Cauldron | Heals you, the others and your animals, and makes bandages from plant fiber in the chest |
+| **Crafter** | Crafting table | Repairs what lies damaged in the chest, and makes arrows |
+| **Beast tamer** | Hay bale | Feeds and heals your tame animals from the chest |
+
+Every hut is three thatch over two logs with something between them, over two logs with a hide between them: flint for the hunter, a leaf bandage for the
+healer, a crafting table for the crafter, a bola for the tamer.
+
+## Wounds and medicine
+
+| Wound | From | What it does | What helps |
+|---|---|---|---|
+| **Bleeding** | A hard blow or bite | Takes your health for 45 seconds, and may go bad afterwards | Leaf bandage |
+| **Broken leg** | A long fall | You are slow and cannot jump well for 6 minutes | Splint |
+| **Infection** | A cut nobody looked after | Makes you weak and hurts now and then | Herb medicine |
+| **Fever** | The cold | Slow and tired | Herb medicine |
+| **Frostbite** | [The cold](#deep-winter) | Fewer hearts | Warmth |
+
+- **Leaf bandage** (2): leaves, plant fiber, leaves in a row.
+- **Splint:** sticks with plant fiber or string between them, and a stick under each end.
+- **Herb medicine:** a small flower, over a mushroom, over a bowl.
+
+A bandage or medicine works on others too: click them with it. Turn it all off with **Wounds** in the [settings](#settings).
+
+## Horses
+
+A tame horse, donkey or mule learns to trust you. There are four levels, and each one makes it stronger.
+
+| Level | Hearts | Speed | Gallops for | Hears you from | |
+|---|---|---|---|---|---|
+| **1 Wary** | | | 8 seconds | 32 blocks | Predators spook it, and it throws you off |
+| **2 Familiar** | +2 | +5% | 11 seconds | 64 blocks | Rears when you ask it to |
+| **3 Trusting** | +4 | +10% | 15 seconds | 128 blocks | Kicks enemies that come close. Hardly ever spooked |
+| **4 Devoted** | +6 | +15% | 20 seconds | 200 blocks | Nothing spooks it |
+
+- **What brings you closer:** riding it, leading it, feeding it, brushing it with a **horse brush** and patting it. Hitting it does the opposite. Food, brushing and pats count again after a while.
+- **Gallop** costs stamina. The bar above your hotbar shows how much is left. A winded horse has to walk for a bit. See [Controls](#controls).
+- **Whistle** and it comes, over steps and around walls. It comes only if it is not tied up and near enough to hear you.
+- **It goes down instead of dying.** Bring it herb medicine, a golden carrot or a golden apple within 90 seconds and it gets up again.
+
+**Horse brush:** three planks over plant fiber, hide, plant fiber. **Bone whistle:** a bone next to plant fiber.
+
 ## Deer and reindeer
 
 ![A reindeer calf, a saddled reindeer with a rider, a fawn, a doe and a buck](docs/deer.jpg)
@@ -973,7 +1046,14 @@ F F F
 - **A tame wolf** follows you, hunts what you hit and bites whoever hits you. Click it with an empty hand and it guards that place: it lies down and goes for monsters that come near, also at night while you sleep. Click it again and it follows.
 - **A tame mammoth** can be ridden once it is grown. Put a saddle on it: three hide over two plant fiber make one. It throws you off four times before it lets you. Then steer it like a horse, and **jump** to swing its tusks: that hits hard and knocks trees down.
 - **Give the mammoth a chest** and it carries 27 stacks. Sneak and use it to open them.
+- **A sabertooth** takes 7 meals of raw meat, each one with its legs tangled in a bola. Put a saddle on it and ride: it is faster than a horse, lands on its feet, and **jump** makes it leap at whatever is in front of you.
 - If you feed one of them for the first time and leave it for 5 minutes, it forgets you.
+
+## Owl, canoe and cave paintings
+
+- **The scout owl** lives in forests and taigas. Offer it raw meat until it is yours. It flies with you, hoots when enemies come near and marks them: on Java they glow, on Bedrock it shows them with particles and tells you the direction. Click it with an empty hand and it sits.
+- **The dugout canoe** is about 40 percent faster than a boat and carries two. Craft it from 5 logs in the shape of a boat.
+- **Cave paint** is charcoal over a clay ball over a bowl. Use it on a wall to paint, and on a painting to change it. There are eight.
 
 ## Backpack
 
@@ -1004,8 +1084,9 @@ On Java the extra slots are in your own inventory screen, not in the screens of 
 
 ## Falling trees
 
-Cut the lowest log of a tree and the whole tree comes down. All of its logs drop at the stump, and the leaves drop their saplings and
-apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
+Cut the lowest log of a tree and the whole tree tips over, away from you. It crushes whoever stands in the way, and the top hits hardest.
+A wall, a hill or another trunk stops it. Once it lies on the ground it breaks into its blocks: every log drops where it landed, and the
+leaves drop their saplings and apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
 
 Turn it off with **Trees Fall** in the settings (on Bedrock: **Whole trees fall**), in a world on [Normal](#stone-age-or-normal).
 
@@ -1197,6 +1278,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
 | Dangerous animals | On | [Dire wolves, sabertooths, cave bears, hyenas and mammoths](#dangerous-animals) |
+| Wounds | On | [Bleeding, broken legs, infection, fever and frostbite](#wounds-and-medicine). Off at first in worlds from before this version |
 | Ferals in the woods | On | [Camps and night raids](#the-ferals). Off at first in a world on Normal |
 | Giants of the seasons | On | [One great beast every season](#giants-of-the-seasons). Off at first in a world on Normal |
 | Dangerous nights | On | More animals hunt in the dark, and [night stalkers](#dangerous-animals) come out |

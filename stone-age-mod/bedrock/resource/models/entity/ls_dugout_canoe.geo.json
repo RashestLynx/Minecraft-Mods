@@ -1,0 +1,237 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ls.dugout_canoe",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 5,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "hull",
+          "pivot": [
+            0,
+            3,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                0,
+                -20
+              ],
+              "size": [
+                12,
+                2,
+                40
+              ],
+              "uv": [
+                0,
+                46
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                1,
+                -20
+              ],
+              "size": [
+                2,
+                6,
+                40
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                6,
+                1,
+                -20
+              ],
+              "size": [
+                2,
+                6,
+                40
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                1,
+                -23
+              ],
+              "size": [
+                12,
+                7,
+                3
+              ],
+              "uv": [
+                0,
+                88
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                2,
+                -27
+              ],
+              "size": [
+                6,
+                7,
+                4
+              ],
+              "uv": [
+                104,
+                46
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                1,
+                20
+              ],
+              "size": [
+                12,
+                7,
+                3
+              ],
+              "uv": [
+                0,
+                88
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                2,
+                23
+              ],
+              "size": [
+                6,
+                7,
+                4
+              ],
+              "uv": [
+                104,
+                46
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_paddle",
+          "pivot": [
+            9,
+            8,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            20.054
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                6,
+                -4
+              ],
+              "size": [
+                18,
+                2,
+                2
+              ],
+              "uv": [
+                46,
+                88
+              ]
+            },
+            {
+              "origin": [
+                17,
+                5,
+                -4
+              ],
+              "size": [
+                7,
+                6,
+                1
+              ],
+              "uv": [
+                30,
+                88
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_paddle",
+          "pivot": [
+            -9,
+            8,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            -20.054
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -22,
+                6,
+                -4
+              ],
+              "size": [
+                18,
+                2,
+                2
+              ],
+              "uv": [
+                46,
+                88
+              ]
+            },
+            {
+              "origin": [
+                -24,
+                5,
+                -4
+              ],
+              "size": [
+                7,
+                6,
+                1
+              ],
+              "uv": [
+                30,
+                88
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

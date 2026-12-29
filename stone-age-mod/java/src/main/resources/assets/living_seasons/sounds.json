@@ -82,5 +82,11 @@
     "sounds": [
       "living_seasons:beast_trumpet"
     ]
+  },
+  "beast.hoot": {
+    "subtitle": "subtitles.living_seasons.hoot",
+    "sounds": [
+      "living_seasons:beast_hoot"
+    ]
   }
 }

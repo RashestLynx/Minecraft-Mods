@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "flintfall:thatch",
+    "L": "#minecraft:logs",
+    "X": "minecraft:flint",
+    "H": "living_seasons:hide"
+  },
+  "pattern": [
+    "TTT",
+    "LXL",
+    "LHL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hunter_hut"
+  }
+}

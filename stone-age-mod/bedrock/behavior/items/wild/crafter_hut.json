@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:crafter_hut",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_crafter_hut",
+      "minecraft:display_name": {
+        "value": "item.ls:crafter_hut"
+      },
+      "minecraft:max_stack_size": 4,
+      "ls:builds": {}
+    }
+  }
+}

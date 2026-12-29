@@ -10,9 +10,14 @@
           "type": "int",
           "range": [
             0,
-            2
+            8
           ],
           "default": 0,
+          "client_sync": true
+        },
+        "ls:asleep": {
+          "type": "bool",
+          "default": false,
           "client_sync": true
         }
       }
@@ -93,6 +98,234 @@
             }
           ]
         }
+      },
+      "ls:team_4": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_4"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_5": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_5"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_6": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_6"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_7": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_7"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_8": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_8"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_9": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_9"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_10": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_10"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_11": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_11"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_12": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_12"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_13": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_13"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_14": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_14"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
+      },
+      "ls:team_15": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": false,
+          "must_reach": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ls_spot_15"
+              },
+              "max_dist": 40
+            }
+          ]
+        }
       }
     },
     "components": {
@@ -167,10 +400,16 @@
         "priority": 1,
         "close_door_after": true
       },
-      "minecraft:behavior.move_towards_target": {
+      "minecraft:attack": {
+        "damage": 0
+      },
+      "minecraft:behavior.melee_attack": {
         "priority": 2,
         "speed_multiplier": 1.0,
-        "within_radius": 40
+        "track_target": true,
+        "require_complete_path": false,
+        "reach_multiplier": 0.5,
+        "cooldown_time": 2
       },
       "minecraft:behavior.random_stroll": {
         "priority": 6,
@@ -194,7 +433,19 @@
           "component_groups": [
             "ls:team_1",
             "ls:team_2",
-            "ls:team_3"
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
           ]
         },
         "add": {
@@ -208,7 +459,19 @@
           "component_groups": [
             "ls:team_0",
             "ls:team_2",
-            "ls:team_3"
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
           ]
         },
         "add": {
@@ -222,7 +485,19 @@
           "component_groups": [
             "ls:team_0",
             "ls:team_1",
-            "ls:team_3"
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
           ]
         },
         "add": {
@@ -236,12 +511,336 @@
           "component_groups": [
             "ls:team_0",
             "ls:team_1",
-            "ls:team_2"
+            "ls:team_2",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
           ]
         },
         "add": {
           "component_groups": [
             "ls:team_3"
+          ]
+        }
+      },
+      "ls:team_4": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_4"
+          ]
+        }
+      },
+      "ls:team_5": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_5"
+          ]
+        }
+      },
+      "ls:team_6": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_6"
+          ]
+        }
+      },
+      "ls:team_7": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_7"
+          ]
+        }
+      },
+      "ls:team_8": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_8"
+          ]
+        }
+      },
+      "ls:team_9": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_9"
+          ]
+        }
+      },
+      "ls:team_10": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_10"
+          ]
+        }
+      },
+      "ls:team_11": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_11"
+          ]
+        }
+      },
+      "ls:team_12": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_13",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_12"
+          ]
+        }
+      },
+      "ls:team_13": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_14",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_13"
+          ]
+        }
+      },
+      "ls:team_14": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_14"
+          ]
+        }
+      },
+      "ls:team_15": {
+        "remove": {
+          "component_groups": [
+            "ls:team_0",
+            "ls:team_1",
+            "ls:team_2",
+            "ls:team_3",
+            "ls:team_4",
+            "ls:team_5",
+            "ls:team_6",
+            "ls:team_7",
+            "ls:team_8",
+            "ls:team_9",
+            "ls:team_10",
+            "ls:team_11",
+            "ls:team_12",
+            "ls:team_13",
+            "ls:team_14"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ls:team_15"
           ]
         }
       }

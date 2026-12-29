@@ -31,6 +31,25 @@
         }
       ]
     },
+    "controller.render.ls.sabertooth": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saddle": "query.property('ls:saddled')"
+        }
+      ]
+    },
     "controller.render.ls.mammoth": {
       "geometry": "Geometry.default",
       "materials": [

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bone_whistle"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BF"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bone"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bone"
+      }
+    ],
+    "result": {
+      "item": "ls:bone_whistle",
+      "count": 1
+    }
+  }
+}

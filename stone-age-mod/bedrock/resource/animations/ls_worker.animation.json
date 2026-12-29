@@ -19,6 +19,23 @@
           ]
         }
       }
+    },
+    "animation.ls_worker.lie": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            -90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            3,
+            0
+          ]
+        }
+      }
     }
   }
 }

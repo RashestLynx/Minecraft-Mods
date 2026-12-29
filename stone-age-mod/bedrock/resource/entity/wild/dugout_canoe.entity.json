@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:dugout_canoe",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_dugout_canoe"
+      },
+      "geometry": {
+        "default": "geometry.ls.dugout_canoe"
+      },
+      "animations": {
+        "paddles": "animation.ls.canoe.paddles"
+      },
+      "scripts": {
+        "animate": [
+          "paddles"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ]
+    }
+  }
+}

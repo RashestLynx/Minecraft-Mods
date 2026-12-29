@@ -124,7 +124,7 @@ public abstract class Companion extends Beast implements OwnableEntity {
 
 	// ---------------------------------------------------------------- what the kinds differ in
 
-	protected abstract boolean eats(ItemStack food);
+	public abstract boolean eats(ItemStack food);
 
 	/** Meals until it is tame, and ticks between two of them. */
 	protected abstract int meals();
@@ -212,6 +212,19 @@ public abstract class Companion extends Beast implements OwnableEntity {
 		}
 		playSound(SoundEvents.GENERIC_EAT.value(), 1, getVoicePitch());
 		usePlayerItem(who, hand, food);
+	}
+
+	/** Hurt, or still growing. */
+	public boolean wantsCare() {
+		return young || getHealth() < getMaxHealth();
+	}
+
+	/** A beast tamer has fed it. */
+	public void cared(ServerLevel level) {
+		if (young) grows = Math.max(1, grows - MEAL);
+		heal(8);
+		show(level, ParticleTypes.HAPPY_VILLAGER);
+		playSound(SoundEvents.GENERIC_EAT.value(), 1, getVoicePitch());
 	}
 
 	/** Follow me, or guard this place. */

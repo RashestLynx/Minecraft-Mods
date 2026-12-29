@@ -7,7 +7,13 @@
           "Array.jobs": [
             "Texture.farmer",
             "Texture.breeder",
-            "Texture.cook"
+            "Texture.cook",
+            "Texture.hunter",
+            "Texture.healer",
+            "Texture.crafter",
+            "Texture.tamer",
+            "Texture.survivor",
+            "Texture.captive"
           ]
         }
       },
@@ -25,7 +31,10 @@
           "*": true
         },
         {
-          "brim": "query.property('ls:job') != 2"
+          "brim": "query.property('ls:job') != 2 && query.property('ls:job') < 7"
+        },
+        {
+          "hat": "query.property('ls:job') < 7"
         }
       ]
     }

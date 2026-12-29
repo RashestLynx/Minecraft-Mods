@@ -49,7 +49,7 @@ public class Beasts {
 	public static final SoundEvent HOWL = sound("howl"), ROAR = sound("roar"), WHISPER = sound("whisper"), LAUGH = sound("laugh"), TRUMPET = sound("trumpet");
 
 	public static final EntityType<DireWolf> DIRE_WOLF = type("dire_wolf", EntityType.Builder.of(DireWolf::new, MobCategory.MONSTER).sized(0.9F, 1.15F).eyeHeight(1));
-	public static final EntityType<Sabertooth> SABERTOOTH = type("sabertooth", EntityType.Builder.of(Sabertooth::new, MobCategory.MONSTER).sized(1.1F, 1.25F).eyeHeight(1.1F));
+	public static final EntityType<Sabertooth> SABERTOOTH = type("sabertooth", EntityType.Builder.of(Sabertooth::new, MobCategory.MONSTER).sized(1.1F, 1.25F).eyeHeight(1.1F).passengerAttachments(new Vec3(0, 1.2, -0.05)));
 	public static final EntityType<CaveBear> CAVE_BEAR = type("cave_bear", EntityType.Builder.of(CaveBear::new, MobCategory.MONSTER).sized(1.5F, 1.6F).eyeHeight(1.2F));
 	public static final EntityType<NightStalker> NIGHT_STALKER = type("night_stalker", EntityType.Builder.of(NightStalker::new, MobCategory.MONSTER).sized(0.8F, 1.3F).eyeHeight(1.2F));
 	public static final EntityType<Hyena> HYENA = type("hyena", EntityType.Builder.of(Hyena::new, MobCategory.MONSTER).sized(0.9F, 1.2F).eyeHeight(1.1F));
@@ -110,6 +110,7 @@ public class Beasts {
 		FabricDefaultAttributeRegistry.register(MAMMOTH, Mammoth.attributes());
 		GIANTS.forEach((k, t) -> FabricDefaultAttributeRegistry.register(t, Giant.attributes(k)));
 		Giants.init();
+		ScoutOwl.init();
 		List<Item> eggs = new ArrayList<>();
 		List<EntityType<? extends Beast>> all = new ArrayList<>(List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH));
 		all.addAll(GIANTS.values());

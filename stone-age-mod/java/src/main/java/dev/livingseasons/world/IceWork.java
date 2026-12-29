@@ -36,6 +36,7 @@ public class IceWork {
 		}
 		if (!s.is(Blocks.WATER) || s.getValue(LiquidBlock.LEVEL) != 0 || level.random.nextDouble() >= 0.35 * boost) return;
 		if (SnowPhysics.warm(level, x, g, z) || !level.getBlockState(p.above()).isAir() || level.getBiome(p).is(BiomeTags.IS_OCEAN)) return;
+		if (DeepWinter.hole(level, p)) return;
 		boolean shore = false;
 		for (Direction d : Direction.Plane.HORIZONTAL) {
 			BlockPos n = p.relative(d);

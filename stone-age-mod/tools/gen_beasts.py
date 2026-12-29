@@ -38,6 +38,8 @@ MODELS = {
         ('tail', 'body', (0, 2, 10), (0.6, 0, 0), [('tail', -1, 0, -1, 2, 5, 2)]),
         ('head', None, (0, 6.5, -8.5), (0, 0, 0), [('head', -4, -4, -6, 8, 7, 7), ('snout', -2.5, -1, -9, 5, 3, 3)]),
         ('fangs', 'head', (0, 2, -8), (0, 0, 0), [('fang', -2.3, 0, -0.5, 1, 5, 1), ('fang', 1.3, 0, -0.5, 1, 5, 1)]),
+        # Only seen when it wears one.
+        ('saddle', 'body', (0, 0, 0), (0, 0, 0), [('saddle', -5, -1, 0, 10, 7, 9), ('roll', -4, -2.5, 7, 8, 2, 2)]),
     ] + ears(3, -3.5, -2, 2, 2) + legs(14.5, 4, 3, -5, 7.5)),
     'cave_bear': (128, 128, [
         ('body', None, (0, 1, 0), (0, 0, 0), [('body', -7, 0, -8, 14, 13, 20)]),
@@ -79,7 +81,7 @@ def without(name, *gone): return [p for p in MODELS[name][2] if p[0] not in gone
 MODELS.update({
     'storm_wolf': (128, 128, without('dire_wolf', 'collar') + spikes('spark', ('mane', (0, -4.5, -2), (-0.5, 0, 0), 2, 6), ('mane', (0, -4.5, 2), (-0.7, 0, 0), 2, 5), ('mane', (-3.5, -4, 0), (-0.5, 0, -0.5), 1, 5), ('mane', (3.5, -4, 0), (-0.5, 0, 0.5), 1, 5),
         ('body', (0, 0.5, 4), (-0.8, 0, 0), 2, 4), ('body', (0, 0.5, 7), (-0.9, 0, 0), 1, 3), ('head', (0, -3.5, -1), (-0.6, 0, 0), 1, 3))),
-    'ember_sabertooth': (128, 128, without('sabertooth') + spikes('flame', ('shoulders', (0, -5, -2), (-0.3, 0, 0), 2, 5), ('shoulders', (-3, -5, 1), (-0.5, 0, -0.35), 2, 4), ('shoulders', (3, -5, 1), (-0.5, 0, 0.35), 2, 4), ('shoulders', (0, -5, 3), (-0.7, 0, 0), 2, 4),
+    'ember_sabertooth': (128, 128, without('sabertooth', 'saddle') + spikes('flame', ('shoulders', (0, -5, -2), (-0.3, 0, 0), 2, 5), ('shoulders', (-3, -5, 1), (-0.5, 0, -0.35), 2, 4), ('shoulders', (3, -5, 1), (-0.5, 0, 0.35), 2, 4), ('shoulders', (0, -5, 3), (-0.7, 0, 0), 2, 4),
         ('body', (0, 0.5, 5), (-0.7, 0, 0), 2, 3), ('head', (0, -3.5, -2), (-0.4, 0, 0), 2, 3))),
     'elder_bear': (128, 128, without('cave_bear') + [('moss_back', 'body', (0, 0, 0), (0, 0, 0), [('moss', -7.5, -1, -6, 15, 4, 16)]), ('moss_head', 'head', (0, 0, 0), (0, 0, 0), [('moss', -3, -5, -5, 6, 2, 5)])]
         + spikes('horn', ('body', (0, 0, -5), (-0.4, 0, 0), 2, 6), ('body', (0, 0, 0), (-0.6, 0, 0), 2, 5), ('body', (0, 0, 5), (-0.8, 0, 0), 2, 4))),
@@ -245,10 +247,10 @@ F = lambda v: f'{float(v)}F'
 def picture(img, *paths):
     for p in paths: p.parent.mkdir(parents=True, exist_ok=True); img.save(p)
 
-def java_shapes():
+def java_shapes(models=None, owner='BeastShapes', by='gen_beasts'):
     out = ['package dev.livingseasons.client;', '', *(f'import net.minecraft.client.model.geom.{n};' for n in ('PartPose', 'builders.CubeListBuilder', 'builders.LayerDefinition', 'builders.MeshDefinition', 'builders.PartDefinition')), '',
-           '/** Written by tools/gen_beasts.py. Change the shapes there, not here. */', 'final class BeastShapes {', '\tprivate BeastShapes() {', '\t}']
-    for name, (tw, th, parts) in [*MODELS.items(), ('backpack', WORN)]:
+           '/** Written by tools/{by}.py. Change the shapes there, not here. */'.format(by=by), f'final class {owner} {{', f'\tprivate {owner}() {{', '\t}']
+    for name, (tw, th, parts) in models or [*MODELS.items(), ('backpack', WORN)]:
         uv, camel = pack(parts, tw, th), ''.join(w.title() if i else w for i, w in enumerate(name.split('_')))
         parents = {p[1] for p in parts if p[1]}
         out += ['', f'\tstatic LayerDefinition {camel}() {{', '\t\tMeshDefinition mesh = new MeshDefinition();', '\t\tPartDefinition root = mesh.getRoot();']
@@ -257,7 +259,7 @@ def java_shapes():
             pose = f'PartPose.offsetAndRotation({", ".join(F(v) for v in (*piv, *rot))})' if any(rot) else f'PartPose.offset({", ".join(map(F, piv))})'
             out.append(f'\t\t{f"PartDefinition {part} = " if part in parents else ""}{parent or "root"}.addOrReplaceChild("{part}", CubeListBuilder.create(){cubes}, {pose});')
         out += [f'\t\treturn LayerDefinition.create(mesh, {tw}, {th});', '\t}']
-    write(ROOT/'java/src/main/java/dev/livingseasons/client/BeastShapes.java', '\n'.join(out + ['}', '']))
+    write(ROOT/'java/src/main/java/dev/livingseasons/client/{owner}.java'.format(owner=owner), '\n'.join(out + ['}', '']))
 
 def bedrock_shape(name):
     tw, th, parts = MODELS[name]; uv, at, bones = pack(parts, tw, th), {}, []
@@ -841,7 +843,7 @@ def bedrock_data():
         write(RP/f'entity/wild/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': f'ls:{n}', 'materials': {'default': 'entity_emissive' if n in GLOWS and not n.endswith('mammoth') else 'entity_emissive_alpha' if n in GLOWS else 'entity_alphatest'},
             'textures': {'default': f'textures/entity/ls_{n}'}, 'geometry': {'default': f'geometry.ls.{n}'}, 'animations': {'walk': 'animation.ls.beast.walk', 'look': 'animation.common.look_at_target', 'crouch': 'animation.ls.beast.crouch', 'lie': 'animation.ls.beast.lie', **({'rear': 'animation.ls.giant.rear'} if n in GIANTS else {})},
             'scripts': {'animate': ['walk', 'look', {'crouch': "query.property('ls:stalking')"}] if n == 'sabertooth' else ['walk', 'look', {'lie': "query.property('ls:rests')"}] if n == 'dire_wolf' else ['walk', 'look', {'rear': "query.property('ls:rears')"}] if n in GIANTS else ['walk', 'look']},
-            'render_controllers': [f'controller.render.ls.{n}' if n in ('dire_wolf', 'mammoth') else 'controller.render.ls.beast'], 'spawn_egg': {'texture': f'ls_{n}_spawn_egg', 'texture_index': 0}}}})
+            'render_controllers': [f'controller.render.ls.{n}' if n in ('dire_wolf', 'mammoth', 'sabertooth') else 'controller.render.ls.beast'], 'spawn_egg': {'texture': f'ls_{n}_spawn_egg', 'texture_index': 0}}}})
     swing = lambda ph: [f'math.cos(query.modified_distance_moved * 38.17 + {ph}) * 50 * query.modified_move_speed', 0, 0]
     write(RP/'animations/ls_beasts.animation.json', {'format_version': '1.8.0', 'animations': {
         'animation.ls.beast.walk': {'loop': True, 'bones': {'right_hind_leg': {'rotation': swing(0)}, 'left_hind_leg': {'rotation': swing(180)}, 'right_front_leg': {'rotation': swing(180)}, 'left_front_leg': {'rotation': swing(0)},
@@ -854,7 +856,7 @@ def bedrock_data():
         'animation.ls.beast.crouch': {'loop': True, 'bones': {'body': {'position': [0, -2.5, 0]}, 'head': {'position': [0, -4, 0]}}}}})
     write(RP/'render_controllers/ls_beasts.render_controllers.json', {'format_version': '1.8.0', 'render_controllers': {f'controller.render.ls.{n}': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'],
         # What people put on them is only there when they wear it.
-        **({'part_visibility': [{'*': True}, *({bone: f"query.property('ls:{when}')"} for bone, when in worn.items())]} if worn else {})} for n, worn in (('beast', {}), ('dire_wolf', {'collar': 'tame'}), ('mammoth', {'saddle': 'saddled', 'chests': 'packed'}))}})
+        **({'part_visibility': [{'*': True}, *({bone: f"query.property('ls:{when}')"} for bone, when in worn.items())]} if worn else {})} for n, worn in (('beast', {}), ('dire_wolf', {'collar': 'tame'}), ('sabertooth', {'saddle': 'saddled'}), ('mammoth', {'saddle': 'saddled', 'chests': 'packed'}))}})
     merge(RP/'sounds/sound_definitions.json', lambda d: d['sound_definitions'].update({f'ls.beast.{s}': {'category': 'hostile', 'max_distance': 64 if s == 'howl' else 48 if s == 'trumpet' else 24, 'sounds': [f'sounds/beasts/beast_{s}']} for s in SOUNDS}))
     def voice(ambient, hurt, death, step, pitch):
         return {'volume': 1, 'pitch': pitch, 'events': {**({'ambient': ambient} if ambient else {}), 'hurt': hurt, 'death': death, 'step': {'sound': step, 'volume': 0.15, 'pitch': 1}}}
@@ -867,7 +869,7 @@ def bedrock_data():
 
 def companion(name, groups, events, props, extra, change, is_):
     """What the two that can be tamed have on top. scripts/taming.js decides when."""
-    wolf = name == 'dire_wolf'
+    wolf, cat = name != 'mammoth', name == 'sabertooth'
     for flag in ('tame', 'young', 'rests', 'saddled', 'packed', 'broken'): props[f'ls:{flag}'] = {'type': 'bool', 'default': False, 'client_sync': True}
     person, owner = is_('player'), {'test': 'is_owner', 'subject': 'other', 'value': True}
     holds = lambda *what: {'any_of': [{'test': 'has_equipment', 'subject': 'other', 'domain': 'hand', 'value': w} for w in what]}
@@ -908,6 +910,14 @@ def companion(name, groups, events, props, extra, change, is_):
     events['ls:rise'] = {'set_property': {'ls:rests': False}}
     sit = button('sit' if wolf else 'stand', owner)
     groups['ls:tame']['minecraft:interact'] = {'interactions': [feed, sit]}
+    if cat:
+        # Never young, and it lets nobody but its owner up.
+        groups['ls:tame_grown'] |= {'minecraft:health': {'value': 60, 'max': 60}, 'minecraft:attack': {'damage': 9}, 'minecraft:damage_sensor': {'triggers': [{'cause': 'fall', 'deals_damage': 'no'}]}}
+        groups['ls:unsaddled'] = {'minecraft:interact': {'interactions': [feed, button('saddle', holds('saddle')), sit]}}
+        groups['ls:saddled'] = {'minecraft:is_saddled': {}, 'minecraft:behavior.player_ride_tamed': {'priority': 1}, 'minecraft:input_ground_controlled': {}, 'minecraft:interact': {'interactions': [feed]},
+            'minecraft:rideable': {'seat_count': 1, 'family_types': ['player'], 'crouching_skip_interact': True, 'interact_text': 'action.interact.ride.horse', 'seats': [{'position': [0, .95, -.05]}]}}
+        events['ls:tame_grown'] = change(['ls:tame_grown', 'ls:unsaddled'])
+        events['ls:saddle'] = change(['ls:saddled'], ['ls:unsaddled'], set_property={'ls:saddled': True, 'ls:broken': True})
     if wolf: return
     saddle = lambda what, event, *more: {'on_interact': {'filters': {'all_of': [person, holds(what), *more]}, 'event': event, 'target': 'self'}, 'swing': True}
     pack = button('attachchest', holds('chest'))
@@ -973,7 +983,7 @@ def bedrock_minds():
             events = {'ls:young': change(['ls:calf']), 'ls:charge': change(['ls:charging']), 'ls:settle': {'remove': {'component_groups': ['ls:charging']}}}
             extra |= {'minecraft:type_family': {'family': ['mammoth', 'beast', 'mob']}, 'minecraft:knockback_resistance': {'value': 1}, 'minecraft:follow_range': {'value': 48, 'max': 64},
                 'minecraft:behavior.melee_attack': {'priority': 4, 'speed_multiplier': 1.7, 'track_target': True}, 'minecraft:behavior.random_stroll': {'priority': 6, 'speed_multiplier': .7}}
-        if name in ('dire_wolf', 'mammoth'): companion(name, groups, events, props, extra, change, is_)
+        if name in ('dire_wolf', 'mammoth', 'sabertooth'): companion(name, groups, events, props, extra, change, is_)
         write(BP/f'entities/wild/{name}.json', {'format_version': '1.21.100', 'minecraft:entity': {'description': {'identifier': f'ls:{name}', 'spawn_category': 'creature' if name == 'mammoth' else 'monster', 'is_spawnable': True, 'is_summonable': True, **({'properties': props} if props else {})},
             'component_groups': groups, 'components': {
                 'minecraft:type_family': {'family': [name, 'beast', 'monster', 'mob']}, 'minecraft:health': {'value': health, 'max': health}, 'minecraft:attack': {'damage': bite}, 'minecraft:movement': {'value': speed},

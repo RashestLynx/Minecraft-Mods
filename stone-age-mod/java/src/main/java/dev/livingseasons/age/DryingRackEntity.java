@@ -32,9 +32,10 @@ public class DryingRackEntity extends BlockEntity {
 		return !dried(s).isEmpty();
 	}
 
-	/** Meat turns to dried meat, fruit to dried fruit. */
+	/** Meat turns to dried meat, fruit to dried fruit, hide to leather. */
 	private static ItemStack dried(ItemStack s) {
 		if (RAW_MEAT.contains(s.getItem())) return new ItemStack(StoneAge.DRIED_MEAT);
+		if (s.is(StoneAge.HIDE)) return new ItemStack(Items.LEATHER);
 		return dev.flintfall.Homeware.driedFruit(s);
 	}
 

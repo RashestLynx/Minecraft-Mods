@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:snow_shelter",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_snow_shelter",
+      "minecraft:display_name": {
+        "value": "item.ls:snow_shelter"
+      },
+      "minecraft:max_stack_size": 4,
+      "ls:builds": {}
+    }
+  }
+}

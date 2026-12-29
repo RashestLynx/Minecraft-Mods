@@ -42,6 +42,114 @@
             "ls_spot_3"
           ]
         }
+      },
+      "ls:team_4": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_4"
+          ]
+        }
+      },
+      "ls:team_5": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_5"
+          ]
+        }
+      },
+      "ls:team_6": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_6"
+          ]
+        }
+      },
+      "ls:team_7": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_7"
+          ]
+        }
+      },
+      "ls:team_8": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_8"
+          ]
+        }
+      },
+      "ls:team_9": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_9"
+          ]
+        }
+      },
+      "ls:team_10": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_10"
+          ]
+        }
+      },
+      "ls:team_11": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_11"
+          ]
+        }
+      },
+      "ls:team_12": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_12"
+          ]
+        }
+      },
+      "ls:team_13": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_13"
+          ]
+        }
+      },
+      "ls:team_14": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_14"
+          ]
+        }
+      },
+      "ls:team_15": {
+        "minecraft:type_family": {
+          "family": [
+            "inanimate",
+            "ls_spot",
+            "ls_spot_15"
+          ]
+        }
       }
     },
     "components": {
@@ -98,6 +206,90 @@
         "add": {
           "component_groups": [
             "ls:team_3"
+          ]
+        }
+      },
+      "ls:team_4": {
+        "add": {
+          "component_groups": [
+            "ls:team_4"
+          ]
+        }
+      },
+      "ls:team_5": {
+        "add": {
+          "component_groups": [
+            "ls:team_5"
+          ]
+        }
+      },
+      "ls:team_6": {
+        "add": {
+          "component_groups": [
+            "ls:team_6"
+          ]
+        }
+      },
+      "ls:team_7": {
+        "add": {
+          "component_groups": [
+            "ls:team_7"
+          ]
+        }
+      },
+      "ls:team_8": {
+        "add": {
+          "component_groups": [
+            "ls:team_8"
+          ]
+        }
+      },
+      "ls:team_9": {
+        "add": {
+          "component_groups": [
+            "ls:team_9"
+          ]
+        }
+      },
+      "ls:team_10": {
+        "add": {
+          "component_groups": [
+            "ls:team_10"
+          ]
+        }
+      },
+      "ls:team_11": {
+        "add": {
+          "component_groups": [
+            "ls:team_11"
+          ]
+        }
+      },
+      "ls:team_12": {
+        "add": {
+          "component_groups": [
+            "ls:team_12"
+          ]
+        }
+      },
+      "ls:team_13": {
+        "add": {
+          "component_groups": [
+            "ls:team_13"
+          ]
+        }
+      },
+      "ls:team_14": {
+        "add": {
+          "component_groups": [
+            "ls:team_14"
+          ]
+        }
+      },
+      "ls:team_15": {
+        "add": {
+          "component_groups": [
+            "ls:team_15"
           ]
         }
       }

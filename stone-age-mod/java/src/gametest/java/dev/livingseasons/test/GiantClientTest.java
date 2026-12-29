@@ -113,6 +113,11 @@ public class GiantClientTest implements FabricClientGameTest {
 					return "";
 				});
 				context.waitTicks(60);
+				// New land gets its light a little later.
+				for (int k = 0; k < 40 && !w.getServer().computeOnServer(server -> { ServerPlayer p = server.overworld().players().getFirst(); return server.overworld().canSeeSky(BlockPos.containing(p.getEyePosition())); }); k++) {
+					if (k % 10 == 0) System.out.println("[giants] dark " + w.getServer().computeOnServer(server -> { ServerPlayer p = server.overworld().players().getFirst(); return p.position() + " " + server.overworld().getBlockState(p.blockPosition()) + " ground " + server.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, p.getBlockX(), p.getBlockZ()); }));
+					context.waitTicks(10);
+				}
 				w.getServer().runOnServer(server -> {
 					ServerLevel l = server.overworld();
 					String said = Giants.call(l, l.players().getFirst()).toString();

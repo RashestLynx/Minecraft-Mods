@@ -1,8 +1,22 @@
 package dev.livingseasons.world;
 
+import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
+import dev.livingseasons.core.Topple;
+import dev.livingseasons.net.TopplePayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,38 +35,102 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-/** Cut through the foot of a tree and all of it comes down. Its wood lands where it stood. Sneak to take a single block. */
+/**
+ * Cut through the foot of a tree and all of it tips over, away from whoever did it, onto whoever stands there.
+ * Then it breaks up, and every log lies where it landed. Sneak to take a single block.
+ */
 public class Timber {
 	private static final int MOST_LOGS = 300, MOST_LEAVES = 900, WIDE = 9;
+	/** What the trunk does to somebody for every block a tick it is going, and at most. */
+	private static final double HARD = 42, WORST = 30;
+	public static final ResourceKey<DamageType> TREE = ResourceKey.create(Registries.DAMAGE_TYPE, LivingSeasons.id("falling_tree"));
 
-	/** Leaves that hang in the air once the game has noticed that their tree is gone. */
-	private record Crown(ServerLevel level, ArrayDeque<BlockPos> leaves, long from) {
+	private static class Falling {
+		final ServerLevel level;
+		final Topple way;
+		final float[] swing;
+		final Map<BlockPos, List<ItemStack>> drops = new LinkedHashMap<>();
+		final List<BlockPos> logs;
+		final @Nullable Player by;
+		final Set<Entity> hit = new HashSet<>();
+		int age;
+
+		Falling(ServerLevel level, Topple way, List<BlockPos> logs, Player by) {
+			this.level = level;
+			this.way = way;
+			this.logs = logs;
+			this.by = by;
+			swing = way.swing();
+			hit.add(by.getVehicle());
+		}
+
+		/** Whether it is done. */
+		boolean tick() {
+			age++;
+			if (age < swing.length) crush(swing[age - 1], swing[age]);
+			if (age == swing.length - 1) {
+				Vec3 middle = way.at(way.cut().above(way.high() / 2), way.stop());
+				level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 1, 0.5F);
+				level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.WOOD_FALL, SoundSource.BLOCKS, 3, 0.5F);
+			}
+			if (age < swing.length + Topple.LIES) return false;
+			breakUp();
+			return true;
+		}
+
+		private void crush(float from, float to) {
+			if (to < 0.25F) return;
+			AABB all = null;
+			for (BlockPos p : logs) {
+				AABB one = AABB.ofSize(way.at(p, to), 1.2, 1.2, 1.2);
+				all = all == null ? one : all.minmax(one);
+			}
+			if (all == null) return;
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, all, e -> e.isAlive() && !e.isSpectator() && !hit.contains(e))) {
+				// The part of it that hits hardest.
+				double speed = -1;
+				for (BlockPos p : logs) {
+					// Halfway too, or the tip would skip over somebody small.
+					Vec3 now = way.at(p, to);
+					if (e.getBoundingBox().intersects(AABB.ofSize(now, 1, 1, 1)) || e.getBoundingBox().intersects(AABB.ofSize(way.at(p, (from + to) / 2), 1, 1, 1))) speed = Math.max(speed, now.distanceTo(way.at(p, from)));
+				}
+				if (speed < 0) continue;
+				hit.add(e);
+				e.hurtServer(level, level.damageSources().source(TREE, by == null || by.isRemoved() ? null : by), (float) Math.min(WORST, 2 + HARD * speed));
+			}
+		}
+
+		void breakUp() {
+			drops.forEach((p, what) -> {
+				Vec3 at = way.at(p, way.stop());
+				BlockPos q = BlockPos.containing(at);
+				// Not into the ground, where it would be thrown about.
+				for (int i = 0; i < 3 && level.getBlockState(q).isCollisionShapeFullBlock(level, q); i++) q = q.above();
+				for (ItemStack s : what) Block.popResource(level, q, s);
+			});
+		}
 	}
 
-	private static final List<Crown> CROWNS = new ArrayList<>();
+	private static final List<Falling> FALLING = new ArrayList<>();
 
 	public static void init() {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, s, be) -> {
 			if (level instanceof ServerLevel l && SeasonConfig.INSTANCE.treesFall && !player.isShiftKeyDown() && s.is(BlockTags.LOGS)) fell(l, player, pos, s.getBlock());
 		});
-		ServerWorldEvents.UNLOAD.register((server, level) -> CROWNS.removeIf(c -> c.level == level));
-		ServerTickEvents.END_WORLD_TICK.register(level -> {
-			for (Crown c : CROWNS) {
-				if (c.level != level || level.getGameTime() < c.from) continue;
-				for (int i = 0; i < 25 && !c.leaves.isEmpty(); i++) {
-					BlockPos p = c.leaves.poll();
-					if (!level.isLoaded(p)) continue;
-					BlockState s = level.getBlockState(p);
-					if (s.is(BlockTags.LEAVES) && s.hasProperty(LeavesBlock.DISTANCE) && s.getValue(LeavesBlock.DISTANCE) == 7 && !s.getValue(LeavesBlock.PERSISTENT)) level.destroyBlock(p, true);
-				}
-			}
-			CROWNS.removeIf(c -> c.leaves.isEmpty());
+		// Nobody loses the wood of a tree that was still on its way down.
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			FALLING.forEach(Falling::breakUp);
+			FALLING.clear();
 		});
+		ServerTickEvents.END_WORLD_TICK.register(level -> FALLING.removeIf(f -> f.level == level && f.tick()));
 	}
 
 	/** What may touch a tree that nobody built with. */
@@ -102,23 +180,65 @@ public class Timber {
 	private static void fell(ServerLevel level, Player player, BlockPos cut, Block log, ItemStack tool) {
 		Set<BlockPos> logs = tree(level, cut, log);
 		if (logs.isEmpty()) return;
-		ArrayDeque<BlockPos> leaves = crown(level, logs);
-		List<ItemStack> wood = new ArrayList<>();
-		for (BlockPos p : logs) {
+		Collection<BlockPos> leaves = own(level, logs, crown(level, logs));
+		Vec3 away = Vec3.atCenterOf(cut).subtract(player.position()).multiply(1, 0, 1);
+		if (away.lengthSqr() < 0.04) away = Vec3.directionFromRotation(0, player.getYRot());
+		away = away.normalize();
+		int high = logs.stream().mapToInt(p -> p.getY() - cut.getY()).max().orElse(1) + 1;
+		Topple way = new Topple(cut, (float) away.x, (float) away.z, high, 0);
+		Set<BlockPos> all = new LinkedHashSet<>(logs);
+		all.addAll(leaves);
+		way = new Topple(cut, way.dx(), way.dz(), high, lies(level, way, logs, all));
+		Falling f = new Falling(level, way, List.copyOf(logs), player);
+		List<Integer> shown = new ArrayList<>();
+		for (BlockPos p : all) {
 			BlockState s = level.getBlockState(p);
-			if (!player.hasInfiniteMaterials()) for (ItemStack d : Block.getDrops(s, level, p, null, player, tool)) if (wood.stream().noneMatch(w -> add(w, d))) wood.add(d.copy());
-			level.destroyBlock(p, false, player);
+			boolean wood = logs.contains(p);
+			if (!wood || !player.hasInfiniteMaterials()) f.drops.put(p, Block.getDrops(s, level, p, null, player, wood ? tool : ItemStack.EMPTY));
+			// What is hidden inside the crown is not worth sending.
+			if (wood || java.util.Arrays.stream(Direction.values()).anyMatch(d -> !all.contains(p.relative(d)))) {
+				shown.add(TopplePayload.pack(cut, p));
+				shown.add(Block.getId(s));
+			}
 		}
-		for (ItemStack w : wood) Block.popResource(level, cut, w);
+		TopplePayload payload = new TopplePayload(cut, way.dx(), way.dz(), high, way.stop(), shown);
+		for (ServerPlayer p : PlayerLookup.around(level, Vec3.atCenterOf(cut), 160)) ServerPlayNetworking.send(p, payload);
+		for (BlockPos p : all) level.removeBlock(p, false);
 		if (!player.hasInfiniteMaterials() && !tool.isEmpty()) tool.hurtAndBreak(logs.size(), player, EquipmentSlot.MAINHAND);
 		level.playSound(null, cut, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 0.7F, 0.6F);
-		if (!leaves.isEmpty()) CROWNS.add(new Crown(level, leaves, level.getGameTime() + 30));
+		FALLING.add(f);
 	}
 
-	private static boolean add(ItemStack to, ItemStack what) {
-		if (!ItemStack.isSameItemSameComponents(to, what) || to.getCount() + what.getCount() > to.getMaxStackSize()) return false;
-		to.grow(what.getCount());
-		return true;
+	/** How far it leans when the trunk comes to rest: flat on the ground, or against a hill, a house or another tree. */
+	private static float lies(ServerLevel level, Topple way, Set<BlockPos> logs, Set<BlockPos> own) {
+		BlockPos cut = way.cut();
+		// Branches break, the trunk does not.
+		List<BlockPos> trunk = logs.stream().filter(p -> Math.abs(p.getX() - cut.getX()) <= 1 && Math.abs(p.getZ() - cut.getZ()) <= 1).toList();
+		float step = 0.03F, lean = 0.12F;
+		for (; lean < 2; lean += step) for (BlockPos p : trunk) {
+			Vec3 at = way.at(p, lean + step);
+			BlockPos q = BlockPos.containing(at.x, at.y - 0.4, at.z);
+			if (own.contains(q) || q.equals(cut) || !level.isLoaded(q)) continue;
+			BlockState s = level.getBlockState(q);
+			if (!s.is(BlockTags.LEAVES) && !s.getCollisionShape(level, q).isEmpty()) return lean;
+		}
+		return lean;
+	}
+
+	/** Those of the leaves that no other tree holds. Leaves somebody put there stay, too. */
+	private static List<BlockPos> own(ServerLevel level, Set<BlockPos> logs, Collection<BlockPos> leaves) {
+		if (leaves.isEmpty()) return List.of();
+		BlockPos.MutableBlockPos a = leaves.iterator().next().mutable(), b = a.mutable();
+		for (BlockPos p : leaves) {
+			a.set(Math.min(a.getX(), p.getX()), Math.min(a.getY(), p.getY()), Math.min(a.getZ(), p.getZ()));
+			b.set(Math.max(b.getX(), p.getX()), Math.max(b.getY(), p.getY()), Math.max(b.getZ(), p.getZ()));
+		}
+		List<BlockPos> others = new ArrayList<>();
+		for (BlockPos p : BlockPos.betweenClosed(a.offset(-4, -4, -4), b.offset(4, 4, 4))) if (level.getBlockState(p).is(BlockTags.LOGS) && !logs.contains(p)) others.add(p.immutable());
+		return leaves.stream().filter(p -> {
+			BlockState s = level.getBlockState(p);
+			return !(s.hasProperty(LeavesBlock.PERSISTENT) && s.getValue(LeavesBlock.PERSISTENT)) && others.stream().noneMatch(o -> o.distManhattan(p) <= 4);
+		}).toList();
 	}
 
 	/** The leaves that hang on these logs, from the inside out. */

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "flintfall:thatch",
+    "L": "#minecraft:logs",
+    "X": "living_seasons:leaf_bandage",
+    "H": "living_seasons:hide"
+  },
+  "pattern": [
+    "TTT",
+    "LXL",
+    "LHL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:healer_hut"
+  }
+}

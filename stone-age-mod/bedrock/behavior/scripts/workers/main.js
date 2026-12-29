@@ -1,18 +1,28 @@
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { later } from "../later.js";
+import * as W from "../world.js";
 import * as Farmer from "./farmer.js";
 import * as Breeder from "./breeder.js";
 import * as Cook from "./cook.js";
-import { bagOf, pocketOf, tidy, slots, empty, chestOf } from "./chests.js";
+import { bagOf, pocketOf, tidy, slots, empty, chestOf, foodIn } from "./chests.js";
+import * as Camp from "./camp.js";
+import { WORDS } from "../campwords.js";
 
 /**
  * Hired villagers. Each works around the place where its egg was used, for as long as it is paid, and keeps everything
  * in the nearest chest. Scripts cannot tell a mob where to walk, so it is made to follow an unseen marker.
  */
 const WORKER = "ls:worker", SPOT = "ls:worker_spot", DAY = 24000, PRICE = 16;
-export const JOBS = ["farmer", "breeder", "cook"];
-const WORK = { farmer: Farmer.find, breeder: Breeder.find, cook: Cook.find };
+export const JOBS = ["farmer", "breeder", "cook", "hunter", "healer", "crafter", "tamer", "survivor", "captive"];
+/** Those that live in a camp of yours. They work for food. */
+export const settles = (job) => ["hunter", "healer", "crafter", "tamer"].includes(job);
+const eats = (e) => settles(jobOf(e)) || jobOf(e) === "survivor";
+/** Ticks of work for each point of food. Bread lasts half a day. */
+const MEAL = 2400;
+const WORK = { farmer: Farmer.find, breeder: Breeder.find, cook: Cook.find};
+/** Those of a camp are looked up late: the two files need each other. */
+const workOf = (job) => WORK[job] ?? Camp.WORK[job];
 /** What one of these pays for. */
 const WORTH = { "minecraft:gold_ingot": DAY, "minecraft:emerald": 2 * DAY, "minecraft:diamond": 5 * DAY };
 /** Which villager sells which egg, by the number of its profession. */
@@ -29,6 +39,7 @@ const TALK = {
   idle: "There is nothing to do right now.", working: "I am working.", cooking: "It is on the stove.", no_chest: "I need a chest or a barrel nearby.",
   full: "The chest is full.", no_seeds: "There are no seeds in the chest.", winter: "The ground is frozen. I start again in spring.",
   no_animals: "There are no animals here.", crowded: "There are enough animals here: 16 of a kind.", not_season: "The animals here have no young at this time of the year.",
+  ...WORDS.worker,
   no_feed: "There is no feed for the animals in the chest.", no_stove: "I need a stove nearby.", no_food: "There is nothing to cook in the chest.", no_fuel: "There is no fuel in the chest.",
 };
 
@@ -37,18 +48,19 @@ const all = new Map();
 const title = (job) => job[0].toUpperCase() + job.slice(1);
 export const jobOf = (e) => JOBS[e.getProperty("ls:job")] ?? "farmer";
 const paid = (e) => e.getDynamicProperty("ls:paid") ?? 0;
+/** Ticks of work one of these buys. */
+const worth = (e, s) => (eats(e) ? foodIn(s) * MEAL : (WORTH[s.typeId] ?? 0));
 /** How long it works for all it has: what it has taken already and what is still in its pocket. */
 function covers(e) {
   let n = paid(e);
-  for (const [, s] of slots(pocketOf(e))) n += (WORTH[s.typeId] ?? 0) * s.amount;
+  for (const [, s] of slots(pocketOf(e))) n += worth(e, s) * s.amount;
   return n;
 }
 /** It takes one more out of its pocket. Whether there was one. */
-function payday(e) {
-  const c = pocketOf(e);
+function payday(e, c = pocketOf(e)) {
   for (const [i, s] of slots(c)) {
-    if (!WORTH[s.typeId]) continue;
-    e.setDynamicProperty("ls:paid", paid(e) + WORTH[s.typeId]);
+    if (!worth(e, s)) continue;
+    e.setDynamicProperty("ls:paid", paid(e) + worth(e, s));
     if (s.amount > 1) {
       s.amount--;
       c.setItem(i, s);
@@ -56,6 +68,14 @@ function payday(e) {
     return true;
   }
   return false;
+}
+/** A survivor helps itself to the food in its chest. */
+function dines(e) {
+  if (!settles(jobOf(e)) || system.currentTick % 40) return false;
+  const c = chestOf({ dim: e.dimension, home: e.getDynamicProperty("ls:home") ?? e.location, skipped: () => false })?.get();
+  if (!c || !payday(e, c)) return false;
+  e.dimension.playSound("random.eat", e.location, { volume: 0.7 });
+  return true;
 }
 const days = (ticks) => String(Math.max(0.1, Math.round((ticks * 10) / DAY) / 10));
 
@@ -81,19 +101,47 @@ export function loaded(entity) {
 }
 
 const SIDE = { Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0] };
+/** Somebody with this job, at this place. */
+/** Those that work side by side each follow a marker of their own. */
+const TEAMS = 16;
+function joins(e, home) {
+  const near = e.dimension.getEntities({ type: WORKER, location: home, maxDistance: 80 }).filter((o) => o.id !== e.id), taken = new Set(near.map((o) => o.getDynamicProperty("ls:team") ?? 0));
+  let team = e.getDynamicProperty("ls:team") ?? 0;
+  for (let i = 0; i < TEAMS && taken.has(team); i++) team = (team + 1) % TEAMS;
+  const s = all.get(e.id);
+  if (s) drop(s);
+  e.setDynamicProperty("ls:team", team);
+  e.triggerEvent(`ls:team_${team}`);
+}
+
+export function person(dim, job, home, paidFor = 0, name = "") {
+  const e = dim.spawnEntity(WORKER, { x: home.x + 0.5, y: home.y, z: home.z + 0.5 });
+  e.setProperty("ls:job", JOBS.indexOf(job));
+  joins(e, home);
+  e.setDynamicProperty("ls:home", home);
+  e.setDynamicProperty("ls:paid", paidFor);
+  e.nameTag = name;
+  know(e);
+  return e;
+}
+
+/** Takes up another job, in another place. */
+export function hire(e, job, home, paidFor) {
+  joins(e, home);
+  e.setProperty("ls:job", JOBS.indexOf(job));
+  e.setDynamicProperty("ls:home", home);
+  e.setDynamicProperty("ls:paid", paidFor);
+  e.setDynamicProperty("ls:loading", undefined);
+  const s = all.get(e.id);
+  if (s) drop(s), (s.wait = 0), (s.note = "idle");
+}
+export const everybody = () => all.values();
+export const paidFor = paid;
+
 /** The egg becomes a worker, right there. */
 export function put(player, block, face, egg) {
   const job = egg.typeId.slice(3, -4), dim = block.dimension, [dx, dy, dz] = block.isAir ? [0, 0, 0] : SIDE[face] ?? SIDE.Up;
-  const home = { x: block.x + dx, y: block.y + dy, z: block.z + dz }, e = dim.spawnEntity(WORKER, { x: home.x + 0.5, y: home.y, z: home.z + 0.5 });
-  e.setProperty("ls:job", JOBS.indexOf(job));
-  // Four that work side by side can each follow a marker of their own.
-  const team = dim.getEntities({ type: WORKER, location: home, maxDistance: 40 }).length % 4;
-  e.setDynamicProperty("ls:team", team);
-  e.triggerEvent(`ls:team_${team}`);
-  e.setDynamicProperty("ls:home", home);
-  e.setDynamicProperty("ls:paid", egg.getDynamicProperty("ls:paid") ?? 0);
-  e.nameTag = egg.nameTag ?? "";
-  know(e);
+  const home = { x: block.x + dx, y: block.y + dy, z: block.z + dz }, e = person(dim, job, home, egg.getDynamicProperty("ls:paid"), egg.nameTag);
   dim.playSound("mob.villager.haggle", home);
   player.sendMessage(TALK.hello[job]);
   if (player.getGameMode() !== "Creative") spend(player, egg.typeId, 1);
@@ -130,6 +178,11 @@ function forget(id) {
 /** Somebody uses a worker, or one of the villagers that sell the eggs. Whether that was ours. */
 export function touched(player, target, item) {
   if (target.typeId === WORKER) {
+    if (eats(target) || jobOf(target) === "captive") {
+      const what = Camp.touched(player, target, item);
+      if (what) later(0, () => player.isValid && target.isValid && what());
+      return !!what;
+    }
     // Its window opens by itself. Only with an empty hand it can be taken along.
     if (item || !player.isSneaking) return false;
     later(0, () => player.isValid && target.isValid && takeAlong(player, target));
@@ -167,7 +220,7 @@ export function closed(player, e) {
   const s = e?.isValid && e.typeId === WORKER && all.get(e.id);
   if (!s) return;
   s.guest = undefined;
-  tidy(e, e.getDynamicProperty("ls:loading"));
+  tidy(e, e.getDynamicProperty("ls:loading"), eats(e));
   const has = covers(e), at = e.location;
   e.dimension.playSound(has > (s.had ?? has) ? "mob.villager.yes" : has > 0 ? "mob.villager.idle" : "mob.villager.no", at);
   if (has > (s.had ?? has)) for (let i = 0; i < 6; i++) e.dimension.spawnParticle("minecraft:villager_happy", { x: at.x + Math.random() - 0.5, y: at.y + 1 + Math.random(), z: at.z + Math.random() - 0.5 });
@@ -176,7 +229,17 @@ export function closed(player, e) {
 
 export function tell(player, e) {
   const has = covers(e);
+  if (eats(e)) return player.sendMessage(has > 0 ? fedFor(e) : TALK.hungry);
   player.sendMessage(has > 0 ? `Paid for ${days(has)} days. ${TALK[all.get(e.id)?.note ?? "idle"]}` : "I am not paid. Gold buys 1 day of work, an emerald 2 days, a diamond 5 days. Put as much as you like into my pockets.");
+}
+
+export const fedFor = (e) => TALK.fed.replace("%s", days(covers(e))).replace("%s", TALK[all.get(e.id)?.note ?? "idle"]);
+/** Fed by hand, whatever it is doing. */
+export function feed(player, e, s) {
+  e.setDynamicProperty("ls:paid", paid(e) + worth(e, s));
+  if (player.getGameMode() !== "Creative") spend(player, s.typeId, 1);
+  e.dimension.playSound("random.eat", e.location);
+  player.onScreenDisplay.setActionBar(fedFor(e));
 }
 
 const visited = (s) => {
@@ -215,7 +278,7 @@ export async function offer(player, job) {
 export function died(e) {
   if (e.typeId !== WORKER) return;
   try {
-    e.dimension.spawnItem(egg(e), e.location);
+    if (WORK[jobOf(e)]) e.dimension.spawnItem(egg(e), e.location);
     empty(e);
   } catch (err) {
     // Gone before it could be asked.
@@ -236,15 +299,16 @@ export function tick() {
       drop(s);
       continue;
     }
-    if (paid(s.e) <= 0 && !payday(s.e)) {
+    if ((eats(s.e) || jobOf(s.e) === "captive") && Camp.lives(s)) continue;
+    if (paid(s.e) <= 0 && !payday(s.e) && !dines(s.e)) {
       drop(s);
       continue;
     }
     const left = paid(s.e) - EACH;
     s.e.setDynamicProperty("ls:paid", Math.max(0, left));
-    if (left <= 0 && !payday(s.e)) {
+    if (left <= 0 && !payday(s.e) && !dines(s.e)) {
       const { x, y, z } = s.e.location;
-      for (const p of s.e.dimension.getPlayers({ location: { x, y, z }, maxDistance: 48 })) p.sendMessage(`${s.e.nameTag || `Your ${jobOf(s.e)}`} is not paid any more and has stopped working.`);
+      for (const p of s.e.dimension.getPlayers({ location: { x, y, z }, maxDistance: 48 })) p.sendMessage(eats(s.e) ? WORDS.camp.hungry.replace("%s", s.e.nameTag || WORDS.worker[`name.${jobOf(s.e)}`]) : `${s.e.nameTag || `Your ${jobOf(s.e)}`} is not paid any more and has stopped working.`);
       continue;
     }
     if (s.task) go(s);
@@ -253,13 +317,13 @@ export function tick() {
 }
 
 function look(s) {
-  tidy(s.e, s.e.getDynamicProperty("ls:loading"));
+  tidy(s.e, s.e.getDynamicProperty("ls:loading"), eats(s.e));
   const home = s.e.getDynamicProperty("ls:home") ?? s.e.location;
   for (const [k, until] of s.skip) if (until <= system.currentTick) s.skip.delete(k);
   const me = { e: s.e, dim: s.e.dimension, home, bag: bagOf(s.e), skipped: (p) => s.skip.has(`${Math.floor(p.x)},${Math.floor(p.y)},${Math.floor(p.z)}`) };
   me.chest = chestOf(me);
   // Each finder says what is in the way, or where to go and what to do there.
-  const found = me.chest ? WORK[jobOf(s.e)](me) : "no_chest";
+  const found = me.chest ? workOf(jobOf(s.e))(me) : "no_chest";
   if (typeof found === "string") {
     s.note = found;
     s.wait = 60;
@@ -268,6 +332,15 @@ function look(s) {
   s.note = "working";
   s.task = found;
   s.tried = 0;
+}
+
+/** Follows an unseen marker to this place, or stops where it is. */
+export function walk(s, to) {
+  if (!to) return drop(s);
+  if (!s.spot?.isValid) {
+    s.spot = s.e.dimension.spawnEntity(SPOT, to);
+    s.spot.triggerEvent(`ls:team_${s.e.getDynamicProperty("ls:team") ?? 0}`);
+  } else if (Math.hypot(s.spot.location.x - to.x, s.spot.location.y - to.y, s.spot.location.z - to.z) > 2) s.spot.teleport(to);
 }
 
 function drop(s) {
@@ -306,9 +379,11 @@ function go(s) {
   s.tried = 0;
 }
 
+/** Whether somebody fits in there. Blocks of the mod never say that they are solid. */
+export const free = (b) => !!b && !b.isLiquid && (b.isAir || W.isPlant(b.typeId) || W.isSnow(b.typeId) || (b.typeId.startsWith("minecraft:") && !/fence|wall|glass|door|gate|bed|chest|cauldron/.test(b.typeId) && !b.isSolid));
+
 /** Somewhere to stand next to it. */
 export function beside(dim, to) {
-  const free = (b) => b && !b.isLiquid && (b.isAir || !/fence|wall|glass|door|gate/.test(b.typeId)) && !b.isSolid;
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 0]]) for (const dy of [0, 1, -1]) {
     const p = { x: Math.floor(to.x) + dx, y: Math.floor(to.y) + dy, z: Math.floor(to.z) + dz };
     try {

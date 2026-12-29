@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:tamer_hut",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_tamer_hut",
+      "minecraft:display_name": {
+        "value": "item.ls:tamer_hut"
+      },
+      "minecraft:max_stack_size": 4,
+      "ls:builds": {}
+    }
+  }
+}

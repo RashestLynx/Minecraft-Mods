@@ -7,6 +7,7 @@ world before you go back to one. The Stone Age Mod was called Living Seasons bef
 
 | Version | Download |
 |---|---|
+| 1.27.0 | [stone-age-mod-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/90d827c/stone-age-mod/download/stone-age-mod-java.jar) |
 | 1.26.0 | [stone-age-mod-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/bdef109/stone-age-mod/download/stone-age-mod-java.jar) |
 | 1.25.0 | [stone-age-mod-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/c030a4e/stone-age-mod/download/stone-age-mod-java.jar) |
 | 1.24.1 | [stone-age-mod-java.jar](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/78bf5e3/stone-age-mod/download/stone-age-mod-java.jar) |
@@ -40,6 +41,7 @@ world before you go back to one. The Stone Age Mod was called Living Seasons bef
 
 | Version | Download |
 |---|---|
+| 1.29.0 | [stone-age-mod-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/90d827c/stone-age-mod/download/stone-age-mod-bedrock.mcaddon) |
 | 1.28.0 | [stone-age-mod-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/bdef109/stone-age-mod/download/stone-age-mod-bedrock.mcaddon) |
 | 1.27.0 | [stone-age-mod-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/c030a4e/stone-age-mod/download/stone-age-mod-bedrock.mcaddon) |
 | 1.26.1 | [stone-age-mod-bedrock.mcaddon](https://raw.githubusercontent.com/RashestLynx/Stone-Age-Mod/78bf5e3/stone-age-mod/download/stone-age-mod-bedrock.mcaddon) |

@@ -218,6 +218,47 @@ public class GunsTest {
 		p.gameMode.destroyBlock(at);
 	}
 
+	@GameTest(maxTicks = 260)
+	public void treesTipOver(GameTestHelper helper) {
+		ServerLevel l = helper.getLevel();
+		ServerPlayer p = player(helper);
+		p.setNoGravity(true);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+		BlockPos o = helper.absolutePos(new BlockPos(1, 180, 1)), w = o.offset(0, 25, 0);
+		net.minecraft.world.entity.npc.villager.Villager[] who = new net.minecraft.world.entity.npc.villager.Villager[3];
+		int[] at = {-5, -5, 3};
+		for (int i = 0; i < 2; i++) {
+			BlockPos b = i == 0 ? o : w;
+			for (BlockPos q : BlockPos.betweenClosed(b.offset(-5, -1, -11), b.offset(5, -1, 5))) l.setBlockAndUpdate(q, Blocks.GRASS_BLOCK.defaultBlockState());
+			tree(l, b, 7, Blocks.OAK_LOG, Blocks.OAK_LEAVES);
+		}
+		// The second tree stands before a wall.
+		for (BlockPos q : BlockPos.betweenClosed(w.offset(-3, 0, -3), w.offset(3, 4, -3))) l.setBlockAndUpdate(q, Blocks.STONE.defaultBlockState());
+		for (int i = 0; i < 3; i++) {
+			who[i] = net.minecraft.world.entity.EntityType.VILLAGER.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+			who[i].setNoAi(true);
+			BlockPos b = i == 1 ? w : o;
+			who[i].snapTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5 + at[i], 0, 0);
+			l.addFreshEntity(who[i]);
+		}
+		for (BlockPos b : new BlockPos[]{o, w}) {
+			p.teleportTo(b.getX() + 0.5, b.getY(), b.getZ() + 2.5);
+			chop(l, p, b);
+		}
+		helper.runAfterDelay(15, () -> {
+			check(who[0].isAlive() && logs(l, o, Blocks.OAK_LOG) == 0, "it takes a moment to fall", who[0].getHealth());
+		});
+		helper.runAfterDelay(120, () -> {
+			check(!who[0].isAlive(), "it crushes whoever it lands on", who[0].getHealth());
+			check(who[1].isAlive() && who[1].getHealth() == 20, "a wall stops it", who[1].getHealth());
+			check(who[2].getHealth() == 20 && p.getHealth() == 20, "nobody behind it is hurt", who[2].getHealth());
+			var wood = l.getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(16, 6, 16)).stream().filter(e -> e.getItem().is(Items.OAK_LOG)).toList();
+			double far = wood.stream().mapToDouble(e -> o.getZ() + 0.5 - e.getZ()).max().orElse(0);
+			check(wood.stream().mapToInt(e -> e.getItem().getCount()).sum() == 7 && far > 4 && far < 9, "every log lies where it landed", wood.size() + " piles, the last " + far + " blocks off");
+			helper.succeed();
+		});
+	}
+
 	@GameTest(maxTicks = 200)
 	public void treesFallInOnePiece(GameTestHelper helper) {
 		ServerLevel l = helper.getLevel();
@@ -239,8 +280,7 @@ public class GunsTest {
 		l.getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
 		int worn = axe.getDamageValue();
 		chop(l, p, o);
-		int wood = l.getEntitiesOfClass(ItemEntity.class, around).stream().filter(e -> e.getItem().is(Items.OAK_LOG)).mapToInt(e -> e.getItem().getCount()).sum();
-		check(logs(l, o, Blocks.OAK_LOG) == 0 && wood == 6 && axe.getDamageValue() - worn == 6, "cutting the foot brings it all down and drops all the wood", wood + " wood, axe wears " + (axe.getDamageValue() - worn));
+		check(logs(l, o, Blocks.OAK_LOG) == 0 && axe.getDamageValue() - worn == 6, "cutting the foot brings it all down", "axe wears " + (axe.getDamageValue() - worn));
 		// Four trunks: it stands until the last is through.
 		BlockPos b = o.offset(0, 25, 0);
 		for (int i = 0; i < 4; i++) for (int y = 0; y < 8; y++) l.setBlockAndUpdate(b.offset(i & 1, y, i >> 1), Blocks.DARK_OAK_LOG.defaultBlockState());

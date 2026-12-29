@@ -395,6 +395,21 @@
             "volume": 0.15
           }
         }
+      },
+      "ls:scout_owl": {
+        "volume": 0.8,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "events": {
+          "ambient": {
+            "sound": "ls.beast.hoot",
+            "volume": 0.5
+          },
+          "hurt": "mob.parrot.hurt",
+          "death": "mob.parrot.death"
+        }
       }
     }
   }

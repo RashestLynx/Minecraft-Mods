@@ -69,7 +69,7 @@ export function call(p) {
   if (p.dimension.id !== "minecraft:overworld" || Warmth.underRoof(p)) return say("surface");
   if (fallen(id)) return say("gone", GIANTS[id].name, season(id));
   if (about().length) return say("here");
-  return say(come(p, 64) ? "comes." + short(id) : "nowhere");
+  return say(come(p, 240) ? "comes." + short(id) : "nowhere");
 }
 
 export function used(p, item) {

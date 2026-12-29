@@ -6,6 +6,7 @@ import { players } from "./engine.js";
 import * as Survive from "./survive.js";
 import * as Heater from "./heater.js";
 import { inHand } from "./phone.js";
+import { snug } from "./deepwinter.js";
 import { danger, thermometer } from "./almanac.js";
 
 /**
@@ -121,10 +122,14 @@ function cold(p, me, tick) {
   me.out = storm || (winter && outside(p));
   if (!me.out && me.left >= 1) return show(p, me);
   const was = me.left, chill = ((1 - protection(p)) * (p.getDynamicProperty("ls:cozy") ? 0.5 : 1)) / (p.getDynamicProperty("ls:power") === "ls:frost_mammoth" ? 3 : 1);
-  if (tick % (EVERY * 3) === 0 || me.out !== wasOut) me.fire = byFire(p);
+  if (tick % (EVERY * 3) === 0 || me.out !== wasOut) {
+    me.fire = byFire(p);
+    me.snug = snug(p);
+  }
   if (me.fire) me.left += EVERY / (FIRE * 20);
   // In winter walls keep the cold out, but only a fire makes you warm. On easy, walls are enough.
-  else if (!me.out && (!winter || Survive.harsh() === 1)) me.left += EVERY / (SHELTER * 20);
+  // A house of snow does.
+  else if (!me.out && (!winter || me.snug || Survive.harsh() === 1)) me.left += EVERY / (SHELTER * 20);
   if (me.out) {
     if (!storm) me.left -= Survive.drain(p) * chill * EVERY;
     else me.left = chill >= 0.999 && !me.fire ? 0 : me.left - (chill * EVERY) / (BARE * 20);

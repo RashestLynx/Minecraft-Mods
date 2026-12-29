@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:snow_shelter"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "SHS",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:snow"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:hide"
+      }
+    ],
+    "result": {
+      "item": "ls:snow_shelter",
+      "count": 1
+    }
+  }
+}

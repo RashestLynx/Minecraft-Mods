@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:healer_hut",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_healer_hut",
+      "minecraft:display_name": {
+        "value": "item.ls:healer_hut"
+      },
+      "minecraft:max_stack_size": 4,
+      "ls:builds": {}
+    }
+  }
+}

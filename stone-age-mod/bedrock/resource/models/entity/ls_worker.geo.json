@@ -16,6 +16,14 @@
       },
       "bones": [
         {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "body",
           "pivot": [
             0,
@@ -56,7 +64,8 @@
               ],
               "inflate": 0.5
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "head",
@@ -250,7 +259,8 @@
                 22
               ]
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "left_leg",
@@ -277,7 +287,8 @@
               ],
               "mirror": true
             }
-          ]
+          ],
+          "parent": "root"
         }
       ]
     }

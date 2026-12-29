@@ -126,7 +126,7 @@ public class Mammoth extends Companion {
 	// ---------------------------------------------------------------- winning one over
 
 	@Override
-	protected boolean eats(ItemStack food) {
+	public boolean eats(ItemStack food) {
 		return food.is(FOOD);
 	}
 

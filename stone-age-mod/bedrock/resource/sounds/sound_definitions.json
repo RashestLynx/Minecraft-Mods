@@ -172,6 +172,13 @@
       "sounds": [
         "sounds/beasts/beast_trumpet"
       ]
+    },
+    "ls.beast.hoot": {
+      "category": "neutral",
+      "max_distance": 32,
+      "sounds": [
+        "sounds/beasts/beast_hoot"
+      ]
     }
   }
 }

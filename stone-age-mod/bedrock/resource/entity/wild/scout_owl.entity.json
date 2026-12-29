@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:scout_owl",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_scout_owl"
+      },
+      "geometry": {
+        "default": "geometry.ls.scout_owl"
+      },
+      "animations": {
+        "flies": "animation.ls.owl.flies",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "flies": "query.is_on_ground || query.property('ls:sits') ? 0 : 1"
+          },
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ],
+      "spawn_egg": {
+        "texture": "ls_scout_owl_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

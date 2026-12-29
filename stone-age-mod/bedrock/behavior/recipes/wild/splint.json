@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:splint"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SFS",
+      "S S"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "result": {
+      "item": "ls:splint",
+      "count": 1
+    }
+  }
+}

@@ -57,12 +57,12 @@ public final class ModItems {
         @Override public ItemUseAnimation getUseAnimation(ItemStack s) { return ItemUseAnimation.BRUSH; }
         @Override public int getUseDuration(ItemStack s, LivingEntity e) { return 40; }
         @Override public InteractionResult use(Level l, Player p, InteractionHand h) {
-            if (p.getHealth() >= p.getMaxHealth()) return InteractionResult.PASS;
+            if (p.getHealth() >= p.getMaxHealth() && !p.hasEffect(dev.livingseasons.care.Wounds.BLEEDING) && !p.hasEffect(dev.livingseasons.care.Wounds.INFECTION)) return InteractionResult.PASS;
             p.startUsingItem(h);
             return InteractionResult.CONSUME;
         }
         @Override public ItemStack finishUsingItem(ItemStack s, Level l, LivingEntity e) {
-            if (!l.isClientSide()) { e.heal(heal); e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0)); }
+            if (!l.isClientSide()) { e.removeEffect(dev.livingseasons.care.Wounds.BLEEDING); if (heal < 6) e.removeEffect(dev.livingseasons.care.Wounds.INFECTION); e.heal(heal); e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0)); }
             s.consume(1, e);
             return s;
         }

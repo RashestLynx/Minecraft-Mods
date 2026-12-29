@@ -84,6 +84,12 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.feral.Ferals.init();
 		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.worker.Workers.init();
+		dev.livingseasons.camp.Camp.init();
+		dev.livingseasons.camp.CavePainting.init();
+		dev.livingseasons.camp.Canoe.init();
+		dev.livingseasons.care.Wounds.init();
+		dev.livingseasons.horse.Bond.init();
+		dev.livingseasons.world.DeepWinter.init();
 		dev.livingseasons.age.StoneAge.init();
 		dev.livingseasons.age.BronzeAge.init();
 		dev.livingseasons.age.Ages.init();
@@ -117,6 +123,7 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(dev.livingseasons.net.TopplePayload.TYPE, dev.livingseasons.net.TopplePayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(SeasonPayload.TYPE, SeasonPayload.CODEC);
 
 		// Something green for the winter: spruces mixed into the woods that go bare, and a few out in the open.
@@ -138,6 +145,7 @@ public class LivingSeasons implements ModInitializer {
 				if (player.tickCount % 20 == 11) {
 					dev.livingseasons.item.Cozy.tick(level, player);
 					dev.livingseasons.beast.Giants.keep(player);
+					dev.livingseasons.care.Wounds.tick(level, player);
 				}
 			}
 			dev.livingseasons.lab.Nukes.tick(level);

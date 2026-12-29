@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#minecraft:small_flowers",
+    "M": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom"
+    ],
+    "B": "minecraft:bowl"
+  },
+  "pattern": [
+    "F",
+    "M",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:herb_medicine"
+  }
+}

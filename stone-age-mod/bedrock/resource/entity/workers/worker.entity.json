@@ -9,19 +9,33 @@
       "textures": {
         "farmer": "textures/entity/worker/farmer",
         "breeder": "textures/entity/worker/breeder",
-        "cook": "textures/entity/worker/cook"
+        "cook": "textures/entity/worker/cook",
+        "hunter": "textures/entity/worker/hunter",
+        "healer": "textures/entity/worker/healer",
+        "crafter": "textures/entity/worker/crafter",
+        "tamer": "textures/entity/worker/tamer",
+        "survivor": "textures/entity/worker/survivor",
+        "captive": "textures/entity/worker/captive"
       },
       "geometry": {
         "default": "geometry.ls_worker"
       },
       "animations": {
         "walk": "animation.ls_worker.walk",
-        "look": "animation.common.look_at_target"
+        "look": "animation.common.look_at_target",
+        "lie": "animation.ls_worker.lie"
       },
       "scripts": {
         "animate": [
-          "walk",
-          "look"
+          {
+            "walk": "!query.property('ls:asleep')"
+          },
+          {
+            "look": "!query.property('ls:asleep')"
+          },
+          {
+            "lie": "query.property('ls:asleep')"
+          }
         ]
       },
       "render_controllers": [

@@ -6,6 +6,7 @@ import { coldAt } from "./survive.js";
 import * as Taming from "./taming.js";
 import * as Warmth from "./warmth.js";
 import { WORDS } from "./feralwords.js";
+import * as Camp from "./workers/camp.js";
 
 /** People who went mad in the woods: where their camps are, who holds them, the raids, and the traps against them. How its people fight is in entities/wild. */
 const ALPHA = "ls:feral_alpha", BRAWLER = "ls:feral_brawler", ARCHER = "ls:feral_archer", FIRE = "ls:bonfire", STAKES = "ls:stakes", SNARE = "ls:snare";
@@ -104,6 +105,10 @@ export function build(at) {
     put(2 * s, 1, 6, "ls:palisade");
     put(2 * s, 2, 6, "minecraft:skeleton_skull", { facing_direction: 1 });
   }
+  // Somebody they have caught, tied to a post.
+  put(4, 0, -3, "ls:palisade");
+  put(4, 1, -3, "ls:palisade");
+  Camp.captive(W.dim, { x: at.x + 3, y: at.y, z: at.z - 3 });
   W.forgetNear(at.x, at.z, 8);
   const c = { at: { ...at }, yours: false, beaten: false, raids: 0, last: world.getAbsoluteTime() };
   camps().push(c);

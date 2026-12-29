@@ -20,11 +20,16 @@ public class GunHud {
 
 	public static final KeyMapping BACKPACK = new KeyMapping("key.living_seasons.backpack", InputConstants.KEY_B, KeyMapping.Category.INVENTORY);
 
+	/** Whistles for the horse, or pats it from the saddle. */
+	public static final KeyMapping WHISTLE = new KeyMapping("key.living_seasons.whistle", InputConstants.KEY_J, KeyMapping.Category.GAMEPLAY);
+
 	public static void register() {
+		KeyBindingHelper.registerKeyBinding(WHISTLE);
 		KeyBindingHelper.registerKeyBinding(RELOAD);
 		KeyBindingHelper.registerKeyBinding(BACKPACK);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (RELOAD.consumeClick()) if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof Gun) ClientPlayNetworking.send(new ReloadPayload());
+			while (WHISTLE.consumeClick()) if (mc.player != null) ClientPlayNetworking.send(new dev.livingseasons.horse.Bond.Key());
 			while (BACKPACK.consumeClick()) if (mc.player != null) ClientPlayNetworking.send(new dev.livingseasons.item.Backpack.Key());
 		});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, LivingSeasons.id("gun"), (g, delta) -> {

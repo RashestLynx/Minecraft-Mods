@@ -60,6 +60,8 @@ public class SeasonConfig {
 	public boolean seasonBosses = true;
 	/** People who went mad in the woods make camp and raid homes at night. */
 	public boolean feralPeople = true;
+	/** Cuts bleed, legs break, dirt gets into wounds and the cold bites. */
+	public boolean wounds = true;
 	/** Storms that bring the rusty machines of old out of the ground. */
 	public boolean rustStorms = true;
 	/** Fields run dry of what a crop eats. */
@@ -147,7 +149,7 @@ public class SeasonConfig {
 	public static String calm() {
 		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.seasonBosses = c.feralPeople = c.rustStorms = c.soil = c.diet = c.steadiness = c.rifts = false;
+		c.wounds = c.seasonBosses = c.feralPeople = c.rustStorms = c.soil = c.diet = c.steadiness = c.rifts = false;
 		c.noWinterFarming = c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = c.predators = c.darkNights = false;
 		c.cropSeasons = c.summerHeat = c.sandstorms = c.hail = false;
 		return GSON.toJson(c);
@@ -159,6 +161,7 @@ public class SeasonConfig {
 		if (c != null && !json.contains("\"predators\"")) c.predators = c.darkNights = false;
 		if (c != null && !json.contains("\"seasonBosses\"")) c.seasonBosses = false;
 		if (c != null && !json.contains("\"feralPeople\"")) c.feralPeople = false;
+		if (c != null && !json.contains("\"wounds\"")) c.wounds = false;
 		if (c != null && !json.contains("\"rustStorms\"")) c.rustStorms = c.soil = c.diet = c.steadiness = c.rifts = false;
 		if (c != null && !json.contains("\"cropSeasons\"")) c.cropSeasons = c.summerHeat = c.sandstorms = c.hail = false;
 		return c;

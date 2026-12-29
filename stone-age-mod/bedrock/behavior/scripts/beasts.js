@@ -68,7 +68,7 @@ function think(e, t) {
   if (!m) minds.set(e.id, (m = { howl: t + 60, rest: 0, pack: -1, dark: undefined }));
   m.seen = t;
   if (e.hasTag("ls_wild") && !e.nameTag && !e.getDynamicProperty("ls:trust") && (world.getDifficulty() === Difficulty.Peaceful || !(e.typeId === STALKER ? config.darkNights : config.predators))) return e.remove();
-  if (e.typeId === WOLF || e.typeId === MAMMOTH) {
+  if (e.typeId === WOLF || e.typeId === MAMMOTH || e.typeId === CAT) {
     Taming.think(e, t);
     if (Taming.isTame(e) || (e.typeId === WOLF && Taming.isYoung(e))) return;
   }
@@ -124,7 +124,7 @@ export function pace(e, speed) {
 /** Near enough, a sabertooth leaps. It runs past that distance in no time, so this is looked at more often. */
 function pounce(e, t) {
   const m = minds.get(e.id), prey = m?.prey;
-  if (!prey?.isValid) return;
+  if (!prey?.isValid || Taming.isTame(e)) return;
   const at = e.location, gap = far(prey.location, at);
   if (t < m.rest || Taming.isTangled(e) || gap < 3 || gap > 7 || !e.isOnGround || Math.abs(prey.location.y - at.y) > 3) return;
   m.rest = t + 100;
@@ -138,7 +138,7 @@ function pounce(e, t) {
 
 /** A hurt one minds neither fire nor light for a while. */
 export function hurt({ hurtEntity: e, damageSource }) {
-  if (e?.isValid && (e.typeId === WOLF || e.typeId === MAMMOTH)) {
+  if (e?.isValid && (e.typeId === WOLF || e.typeId === MAMMOTH || e.typeId === CAT)) {
     if (Taming.isTame(e)) return;
     Taming.hurt(e, damageSource?.damagingEntity);
     if (e.typeId === WOLF && Taming.isYoung(e)) return;

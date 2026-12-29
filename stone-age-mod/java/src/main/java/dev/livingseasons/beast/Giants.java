@@ -143,7 +143,7 @@ public class Giants {
 		if (level.dimension() != Level.OVERWORLD || !level.canSeeSky(BlockPos.containing(who.getEyePosition()))) return Component.translatable("living_seasons.giant.surface");
 		if (fallen(level, kind)) return Component.translatable("living_seasons.giant.gone", type(kind).getDescription(), season(kind));
 		if (out(level)) return Component.translatable("living_seasons.giant.here");
-		return come(level, who, 60) ? Component.translatable("living_seasons.giant.comes." + kind.getSerializedName()) : Component.translatable("living_seasons.giant.nowhere");
+		return come(level, who, 600) ? Component.translatable("living_seasons.giant.comes." + kind.getSerializedName()) : Component.translatable("living_seasons.giant.nowhere");
 	}
 
 	/** Brings the giant of the season, out of sight of this one. */

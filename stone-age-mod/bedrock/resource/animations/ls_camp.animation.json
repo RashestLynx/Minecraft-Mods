@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.canoe.paddles": {
+      "loop": true,
+      "bones": {
+        "left_paddle": {
+          "rotation": [
+            "query.has_rider ? math.sin(query.modified_distance_moved * 120) * 25 : 0",
+            0,
+            "query.has_rider ? math.cos(query.modified_distance_moved * 120) * 14 : 0"
+          ]
+        },
+        "right_paddle": {
+          "rotation": [
+            "query.has_rider ? math.sin(query.modified_distance_moved * 120) * 25 : 0",
+            0,
+            "query.has_rider ? math.cos(query.modified_distance_moved * 120) * -14 : 0"
+          ]
+        }
+      }
+    },
+    "animation.ls.owl.flies": {
+      "loop": true,
+      "bones": {
+        "right_wing": {
+          "rotation": [
+            0,
+            0,
+            "55 + math.sin(query.life_time * 1100) * 45"
+          ]
+        },
+        "left_wing": {
+          "rotation": [
+            0,
+            0,
+            "-55 - math.sin(query.life_time * 1100) * 45"
+          ]
+        },
+        "right_leg": {
+          "rotation": [
+            35,
+            0,
+            0
+          ]
+        },
+        "left_leg": {
+          "rotation": [
+            35,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

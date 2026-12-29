@@ -45,6 +45,7 @@ const SWITCHES = [
   ["darkNights", "Dangerous nights: more of them after dark, and night stalkers"],
   ["seasonBosses", "Giants of the seasons: one great beast every season, with a trophy that gives a power"],
   ["feralPeople", "Ferals in the woods: camps to conquer, and raids on your home at night"],
+  ["wounds", "Wounds: cuts bleed, hard falls break legs, and the cold gives you fever and frostbite"],
   ["rustStorms", "Rust storms: now and then one blows in, with machines from another time"],
   ["soil", "Tired soil: change crops or feed the field, or harvests get slow"],
   ["diet", "Eating a mix of foods gives you more hearts"],

@@ -36,6 +36,8 @@ export const DEFAULTS = {
   seasonBosses: true,
   /** People who went mad in the woods make camp and raid homes at night. */
   feralPeople: true,
+  /** Cuts bleed, falls break legs, and the cold leaves fever and frostbite. */
+  wounds: true,
   /** Storms of rust that bring machines from another time. */
   rustStorms: true,
   /** The same crop on the same field again and again wears it out. */
@@ -92,7 +94,7 @@ export const START_YEAR = 0.7;
 export const config = { ...DEFAULTS };
 /** What was chosen, which waits while the world is played as the Stone Age. */
 export const chosen = { ...DEFAULTS };
-const RULES = ["stoneAge", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "predators", "seasonBosses", "feralPeople", "darkNights", "rustStorms", "soil", "diet", "steadiness", "rifts", "cropSeasons", "summerHeat", "sandstorms", "hail"];
+const RULES = ["stoneAge", "wounds", "noWinterFarming", "foodSpoils", "breedingSeasons", "roofsCollapse", "avalanches", "blizzards", "floods", "glaciers", "dunes", "wildfires", "severeStorms", "tornadoes", "hotAir", "smoke", "predators", "seasonBosses", "feralPeople", "darkNights", "rustStorms", "soil", "diet", "steadiness", "rifts", "cropSeasons", "summerHeat", "sandstorms", "hail"];
 /** Normal starts out as the game without the mod: nothing that hurts people, breaks things or changes a rule of the game. */
 const CALM = { winterSurvival: 0 };
 /** The Stone Age. */
@@ -133,6 +135,7 @@ export function loadConfig() {
     if (saved.mode && !("predators" in saved)) chosen.predators = chosen.darkNights = false;
     if (saved.mode && !("seasonBosses" in saved)) chosen.seasonBosses = false;
     if (saved.mode && !("feralPeople" in saved)) chosen.feralPeople = false;
+    if (saved.mode && !("wounds" in saved)) chosen.wounds = false;
     if (saved.mode && !("rustStorms" in saved)) chosen.rustStorms = chosen.soil = chosen.diet = chosen.steadiness = chosen.rifts = false;
     if (saved.mode && !("cropSeasons" in saved)) chosen.cropSeasons = chosen.summerHeat = chosen.sandstorms = chosen.hail = false;
     // From the first version with ages. A world from before that keeps everything the way it was set.

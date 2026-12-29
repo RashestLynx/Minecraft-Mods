@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:dugout_canoe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L L",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "tag": "minecraft:logs_that_burn"
+      }
+    },
+    "unlock": [
+      {
+        "tag": "minecraft:logs_that_burn"
+      }
+    ],
+    "result": {
+      "item": "ls:dugout_canoe",
+      "count": 1
+    }
+  }
+}

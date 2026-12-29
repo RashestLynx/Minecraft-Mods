@@ -8,7 +8,8 @@ import * as W from "./world.js";
  * Dire wolves and mammoths can be won over, slowly: they have to eat out of the same hand several times, get hungry only now
  * and then, and forget all of it when they are hurt or left alone. Afterwards they follow their owner, or guard a place.
  */
-const WOLF = "ls:dire_wolf", MAMMOTH = "ls:mammoth";
+const WOLF = "ls:dire_wolf", MAMMOTH = "ls:mammoth", CAT = "ls:sabertooth";
+const KINDS = [WOLF, MAMMOTH, CAT];
 const MEAT = new Set(["ls:game_meat", "deermod:venison", ...["beef", "porkchop", "mutton", "chicken", "rabbit"].map((n) => "minecraft:" + n)]);
 const GREENS = new Set(["wheat", "sweet_berries", "apple", "carrot"].map((n) => "minecraft:" + n));
 /** What one meal takes off the time a young one needs to grow, and ticks without one after which it trusts nobody. */
@@ -23,7 +24,7 @@ export const isYoung = (e) => e.getProperty("ls:young") === true;
 const ownerOf = (e) => e.getDynamicProperty("ls:hand");
 const get = (e, k, or = 0) => e.getDynamicProperty(k) ?? or;
 const say = (p, text) => p.onScreenDisplay.setActionBar(text);
-const called = (e) => e.nameTag || (e.typeId === WOLF ? "The dire wolf" : "The mammoth");
+const called = (e) => e.nameTag || ({ [WOLF]: "The dire wolf", [MAMMOTH]: "The mammoth", [CAT]: "The sabertooth" }[e.typeId]);
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 function show(e, what, n = 6) {
@@ -82,7 +83,7 @@ world.afterEvents.projectileHitEntity.subscribe((e) => {
   if (who?.isValid && who.getComponent("minecraft:health")) {
     tangle(who);
     // It does no harm, but nobody likes it. These two would not trust the thrower any more.
-    if (![WOLF, MAMMOTH, "minecraft:player"].includes(who.typeId) && e.source?.isValid) who.applyDamage(0.01, { cause: "entityAttack", damagingEntity: e.source });
+    if (![...KINDS, "minecraft:player"].includes(who.typeId) && e.source?.isValid) who.applyDamage(0.01, { cause: "entityAttack", damagingEntity: e.source });
   }
 });
 world.afterEvents.projectileHitBlock.subscribe((e) => {
@@ -90,11 +91,11 @@ world.afterEvents.projectileHitBlock.subscribe((e) => {
   landed(e.location, e.dimension, e.source, false);
   if (e.projectile.isValid) e.projectile.remove();
 });
-const isTameKind = (e) => (e.typeId === WOLF || e.typeId === MAMMOTH) && isTame(e);
+const isTameKind = (e) => KINDS.includes(e.typeId) && isTame(e);
 
 // ---------------------------------------------------------------- winning one over
 
-const meals = (e) => (e.typeId === MAMMOTH ? 6 : isYoung(e) ? 4 : e.getProperty("ls:leader") ? 8 : 5);
+const meals = (e) => (e.typeId === CAT ? 7 : e.typeId === MAMMOTH ? 6 : isYoung(e) ? 4 : e.getProperty("ls:leader") ? 8 : 5);
 /** For a grown wolf longer than a bola holds, so every meal takes another throw. */
 const hungryAfter = (e) => (e.typeId === MAMMOTH || isYoung(e) ? 400 : 240);
 const growsIn = (e) => (e.typeId === MAMMOTH ? 72000 : 48000);
@@ -109,6 +110,7 @@ export const onAngry = (run) => (angry = run);
 /** Why it takes nothing from this person as things are. */
 function refuses(e, p) {
   const near = (range) => e.dimension.getEntities({ type: e.typeId, location: e.location, maxDistance: range }).filter((o) => o.id !== e.id && !isTame(o) && !isYoung(o));
+  if (e.typeId === CAT) return isTangled(e) ? undefined : "It will not let you near. Tangle it with a bola first";
   if (e.typeId === WOLF) {
     if (near(PACK).length) return "Not while its pack is near";
     return isYoung(e) || isTangled(e) ? undefined : "It will not let you near. Tangle it with a bola first";
@@ -134,6 +136,7 @@ export function tame(e, p) {
     if (!e.isValid || !p.isValid) return;
     e.getComponent("minecraft:tameable")?.tame(p);
     e.triggerEvent("ls:tamed");
+    if (e.typeId === CAT) e.triggerEvent("ls:run");
     e.triggerEvent(isYoung(e) ? "ls:tame_young" : "ls:tame_grown");
     later(2, () => e.isValid && e.getComponent("minecraft:health").resetToMaxValue());
   });
@@ -168,6 +171,19 @@ function feed(e, p) {
   pay(p);
 }
 
+/** What the beast tamer has to know. */
+export const eats = (e, id) => (e.typeId === MAMMOTH ? GREENS : MEAT).has(id);
+export function wantsCare(e) {
+  const h = e.getComponent("minecraft:health");
+  return KINDS.includes(e.typeId) && isTame(e) && ((isYoung(e) && !!get(e, "ls:grows")) || h.currentValue < h.effectiveMax);
+}
+export function cared(e) {
+  if (isYoung(e)) e.setDynamicProperty("ls:grows", Math.max(1, get(e, "ls:grows") - MEAL));
+  heal(e, 6);
+  show(e, "minecraft:villager_happy");
+  e.dimension.playSound("random.eat", e.location, { pitch: 0.8 });
+}
+
 /** Follow me, or guard this place. */
 export function order(e, stay) {
   e.setDynamicProperty("ls:post", stay ? e.location : undefined);
@@ -177,13 +193,13 @@ export function order(e, stay) {
 
 /** A click on one of them. Whether it was ours. */
 export function touched({ player: p, target: e, itemStack }) {
-  if (e.typeId !== WOLF && e.typeId !== MAMMOTH) return false;
+  if (!KINDS.includes(e.typeId)) return false;
   const id = itemStack?.typeId, sneaking = p.isSneaking;
   let what;
-  if ((e.typeId === WOLF ? MEAT : GREENS).has(id)) what = () => feed(e, p);
+  if (eats(e, id)) what = () => feed(e, p);
   else if (isTame(e)) {
-    const big = e.typeId === MAMMOTH && !isYoung(e);
-    const wears = { "minecraft:chest": ["ls:packed", "ls:pack", "mob.horse.armor"], "minecraft:saddle": ["ls:saddled", "ls:saddle", "mob.horse.leather"] }[id];
+    const big = e.typeId === CAT || (e.typeId === MAMMOTH && !isYoung(e));
+    const wears = e.typeId === CAT && id === "minecraft:chest" ? undefined : { "minecraft:chest": ["ls:packed", "ls:pack", "mob.horse.armor"], "minecraft:saddle": ["ls:saddled", "ls:saddle", "mob.horse.leather"] }[id];
     if (big && wears && !e.getProperty(wears[0]))
       what = () => {
         if (e.getProperty(wears[0])) return;
@@ -264,7 +280,7 @@ function rest(e, on) {
 
 export function died(e) {
   try {
-    if (e?.typeId !== MAMMOTH && e?.typeId !== WOLF) return;
+    if (!KINDS.includes(e?.typeId)) return;
     if (!isTame(e)) return;
     const at = e.location;
     if (e.getProperty("ls:packed")) e.dimension.spawnItem(new ItemStack("minecraft:chest"), at);
@@ -280,7 +296,7 @@ export function died(e) {
 const riderOf = (e) => e.getComponent("minecraft:rideable")?.getRiders().find((r) => r?.typeId === "minecraft:player");
 const mountOf = (p) => {
   const m = p.getComponent("minecraft:riding")?.entityRidingOn;
-  return m?.isValid && m.typeId === MAMMOTH ? m : undefined;
+  return m?.isValid && (m.typeId === MAMMOTH || m.typeId === CAT) ? m : undefined;
 };
 /** Who sits on which one, since when, and when it throws them off or may strike again. */
 const rides = new Map();
@@ -354,9 +370,24 @@ world.afterEvents.playerButtonInput.subscribe(({ player, button, newButtonState 
   if (button !== InputButton.Jump || newButtonState !== ButtonState.Pressed) return;
   const e = mountOf(player), ride = rides.get(player.id);
   if (!e || !ride || !e.getProperty("ls:broken") || system.currentTick < ride.next) return;
+  if (e.typeId === CAT) return leap(e, player, ride);
   ride.next = system.currentTick + STRIKE;
   strike(e, player);
 });
+
+/** It leaps where its rider looks, and whatever it lands on gets its teeth. */
+export function leap(e, p, ride) {
+  if (!e.isOnGround) return;
+  ride.next = system.currentTick + STRIKE;
+  const turn = (p.getRotation().y * Math.PI) / 180;
+  e.applyImpulse({ x: -Math.sin(turn) * 1.1, y: 0.55, z: Math.cos(turn) * 1.1 });
+  e.dimension.playSound("ls.beast.roar", e.location, { volume: 1.2 });
+  const hit = new Set();
+  for (let i = 3; i < 24; i += 2) later(i, () => {
+    if (!e.isValid || !p.isValid || (i > 5 && e.isOnGround)) return;
+    for (const o of e.dimension.getEntities({ location: e.location, maxDistance: 2.6, families: ["monster"], excludeTags: ["ls_tame"] })) if (!hit.has(o.id) && hit.add(o.id)) o.applyDamage(9, { cause: "entityAttack", damagingEntity: p });
+  });
+}
 
 export function tick() {
   const t = system.currentTick;
@@ -381,7 +412,7 @@ export function tick() {
       }
       continue;
     }
-    if (mayBuild(p) && far(ride.at, e.location) > 0.1) shove(e);
+    if (e.typeId === MAMMOTH && mayBuild(p) && far(ride.at, e.location) > 0.1) shove(e);
     ride.at = e.location;
   }
 }

@@ -39,6 +39,7 @@ import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
 import * as Beasts from "./beasts.js";
 import * as Taming from "./taming.js";
+import * as Horse from "./horse.js";
 import * as Giants from "./giants.js";
 import * as Ferals from "./ferals.js";
 import * as Cozy from "./cozy.js";
@@ -46,6 +47,10 @@ import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
 import * as Thermometer from "./thermometer.js";
 import * as Flint from "./flint/main.js";
+import * as Camp from "./workers/camp.js";
+import * as Wounds from "./wounds.js";
+import * as DeepWinter from "./deepwinter.js";
+import * as Extras from "./extras.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -59,6 +64,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
   Ferals.register(blockComponentRegistry);
+  Extras.register(blockComponentRegistry, itemComponentRegistry);
   Thermometer.register(blockComponentRegistry);
   Flint.register(blockComponentRegistry, itemComponentRegistry);
   registerCommands(customCommandRegistry);
@@ -93,6 +99,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(HotAir.tick);
   every(Beasts.tick);
   every(Taming.tick);
+  every(Horse.tick);
   every(Giants.tick);
   every(Ferals.tick);
   every(Cozy.tick);
@@ -100,6 +107,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Survive.tickFires);
   every(Backpack.tick);
   every(Flint.tick);
+  every(Wounds.tick);
+  every(Extras.tick);
   every(Heat.tick);
   every(Hail.tick);
   every(Gifts.tick);
@@ -160,7 +169,7 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block, beforeItem
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
@@ -180,6 +189,9 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Backpack.loaded(entity));
 world.beforeEvents.playerLeave.subscribe(({ player }) => Backpack.leaving(player));
 world.afterEvents.entityHurt.subscribe(Beasts.hurt);
+world.afterEvents.entityHurt.subscribe(Wounds.struck, { entityTypes: ["minecraft:player"] });
+world.afterEvents.entityHurt.subscribe(({ hurtEntity }) => Camp.hurt(hurtEntity), { entityTypes: ["ls:worker"] });
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Wounds.died(deadEntity), { entityTypes: ["minecraft:player"] });
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Taming.died(deadEntity));
@@ -193,6 +205,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Guns.struck(damagingEntity, hitEntity);
   Beasts.bit({ damagingEntity, hitEntity });
   Backpack.struck(damagingEntity, hitEntity);
+  Extras.struck({ damagingEntity, hitEntity });
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
@@ -205,12 +218,12 @@ world.afterEvents.itemStopUse.subscribe(({ source }) => {
 });
 world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => (Guns.letGo(source), Flint.released(source, itemStack)));
 world.afterEvents.playerSwingStart?.subscribe(({ player }) => Guns.swung(player));
-world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(source, itemStack), Flint.ate(source, itemStack)));
+world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(source, itemStack), Flint.ate(source, itemStack), itemStack?.typeId.startsWith("flintfall:") && Wounds.used(source, itemStack)));
 
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (Camp.used(e) || DeepWinter.used(e) || LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack) return;
   if (!tooCold(block, itemStack.typeId)) {
     const word = e.isFirstEvent === false ? undefined : Crops.advice(block, itemStack.typeId);
@@ -283,10 +296,11 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => Almanac.used(source, itemStack.typeId));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => Heat.swallowed(source, itemStack.typeId));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity.typeId === "minecraft:player" && Goals.died(deadEntity), { entityTypes: ["minecraft:player"] });
-world.afterEvents.playerLeave.subscribe(({ playerId }) => Goals.left(playerId));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => (Goals.left(playerId), Wounds.left(playerId)));
 
 world.beforeEvents.entityHurt.subscribe((e) => {
   Flint.hurt(e);
+  Horse.hurt(e);
   if (e.damageSource.cause === "fall" && overworld(e.hurtEntity.dimension) && Leaves.cushions(e.hurtEntity)) e.cancel = true;
 });
 
@@ -315,4 +329,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Backpack.used(source, itemStack);
   Giants.used(source, itemStack);
   Flint.usedItem(source, itemStack);
+  Extras.usedItem(source, itemStack);
+  Horse.usedItem(source, itemStack);
+  if (itemStack?.typeId.startsWith("ls:")) Wounds.used(source, itemStack);
 });

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hunter_hut"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TTT",
+      "LXL",
+      "LHL"
+    ],
+    "key": {
+      "T": {
+        "item": "flintfall:thatch"
+      },
+      "L": {
+        "tag": "minecraft:logs"
+      },
+      "X": {
+        "item": "minecraft:flint"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:hide"
+      }
+    ],
+    "result": {
+      "item": "ls:hunter_hut",
+      "count": 1
+    }
+  }
+}

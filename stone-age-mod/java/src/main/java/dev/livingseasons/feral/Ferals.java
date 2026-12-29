@@ -205,6 +205,9 @@ public class Ferals {
 		folk(level, at, Feral.Kind.ALPHA, 1);
 		folk(level, at, Feral.Kind.BRAWLER, 3 + more);
 		folk(level, at, Feral.Kind.ARCHER, 2 + more);
+		put(level, at.offset(4, 0, -3), PALISADE.defaultBlockState());
+		put(level, at.offset(4, 1, -3), PALISADE.defaultBlockState());
+		dev.livingseasons.camp.Camp.captive(level, at.offset(3, 0, -3));
 		return c;
 	}
 

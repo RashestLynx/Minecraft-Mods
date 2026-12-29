@@ -218,7 +218,7 @@ export function placed(player, block) {
 }
 
 const RACK = "ls:drying_rack", HUNG = "ls:hung", DONE = "ls:done";
-const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "minecraft:cod", "minecraft:salmon", "deermod:venison", "ls:game_meat"]);
+const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "minecraft:cod", "minecraft:salmon", "deermod:venison", "ls:game_meat", "ls:hide"]);
 /** Ticks until meat is dry, seven and a half minutes, and how often a rack looks. */
 export const TAKES = 9000;
 const STEP = 100;
@@ -262,9 +262,9 @@ function touchRack(player, b, slot, id, face, sneaking) {
 }
 
 function hanging(meat, n, done) {
-  if (done) return [["ls:dried_meat", n]];
   const count = new Map();
-  for (const m of meat) count.set(m, (count.get(m) ?? 0) + 1);
+  // A hide dries to leather.
+  for (const m of done ? meat.map((m) => (m === "ls:hide" ? "minecraft:leather" : "ls:dried_meat")) : meat) count.set(m, (count.get(m) ?? 0) + 1);
   return [...count];
 }
 

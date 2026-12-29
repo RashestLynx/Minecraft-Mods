@@ -43,6 +43,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BackpackLayer.register();
 		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
+		FallingTrees.init();
 
 		var particles = ParticleFactoryRegistry.getInstance();
 		particles.register(LivingSeasons.DRIFTING_LEAF, SeasonParticles.Leaf::provider);
@@ -99,6 +100,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			Hearths.tick(mc, level);
 			PhoneScreen.tick(mc, level);
 			HotAir.tick(mc, level);
+			FallingTrees.tick(mc, level);
 			Funnel.show(mc, level);
 			MushroomCloud.tick(mc, level);
 			WindSound.keepPlaying(mc, level);

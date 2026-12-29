@@ -42,7 +42,8 @@
     "client.BackpackStateMixin",
     "client.RecipeBookComponentMixin",
     "client.SlotAccessor",
-    "client.HoveredSlot"
+    "client.HoveredSlot",
+    "client.HorseDownMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
