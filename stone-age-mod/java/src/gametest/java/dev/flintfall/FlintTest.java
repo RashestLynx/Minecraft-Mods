@@ -383,4 +383,16 @@ public class FlintTest {
         for (String a : List.of("flint_axe", "minecraft:copper_axe", "bronze_axe", "steel_axe", "copper_hammer", "copper_saw")) { ItemStack r = st(a, 1).getRecipeRemainder(); ok(h, r.is(st(a, 1).getItem()) && r.getDamageValue() == 1, a + " leaves " + r); } h.succeed();
     }
     @GameTest public void everythingUsesTheHandbooksTools(GameTestHelper h) { ok(h, Flintfall.burns(Flintfall.FIREPIT.get().defaultBlockState().setValue(ModBlocks.LIT, true)) && !Flintfall.burns(Flintfall.FIREPIT.get().defaultBlockState()), "firepit warmth"); h.succeed(); }
+    /** New land saves its traders on another thread. One that looked for its maps then froze the game for good. */
+    @GameTest public void aTraderIsSavedWithoutLookingForMaps(net.minecraft.gametest.framework.GameTestHelper h) {
+        var l = h.getLevel(); var t = Story.TRADER.get().create(l, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE); t.kind(3); var at = h.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2)); t.snapTo(at.getX(), at.getY(), at.getZ(), 0, 0);
+        var saved = new net.minecraft.world.level.storage.ValueOutput[1];
+        try {
+            java.util.concurrent.CompletableFuture.runAsync(() -> { var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, l.registryAccess()); t.saveWithoutId(out); saved[0] = out; }).get(5, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (Exception e) { h.fail(net.minecraft.network.chat.Component.literal("saving a trader waits for the server: " + e)); }
+        var tag = ((net.minecraft.world.level.storage.TagValueOutput) saved[0]).buildResult();
+        if (tag.contains("Offers")) h.fail(net.minecraft.network.chat.Component.literal("no goods before somebody asks"));
+        if (t.getOffers().size() < 6) h.fail(net.minecraft.network.chat.Component.literal("then it has its goods: " + t.getOffers().size()));
+        h.succeed();
+    }
 }

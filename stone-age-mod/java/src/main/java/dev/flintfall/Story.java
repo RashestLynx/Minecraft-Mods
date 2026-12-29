@@ -101,7 +101,10 @@ public final class Story {
             MapItemSavedData.addTargetDecoration(m, b, "+", MapDecorationTypes.RED_X); m.set(DataComponents.ITEM_NAME, Component.translatable("item.flintfall." + name));
             offers.add(new MerchantOffer(new ItemCost(it("rusty_gear"), gears), m, 3, 0, 0));
         }
-        @Override public void addAdditionalSaveData(ValueOutput t) { super.addAdditionalSaveData(t); t.putInt("Kind", kind()); t.putLong("Restock", restock); }
+        /** New land saves the traders in it while it is still being made. Looking for their maps then would wait for that same land forever, so they get their goods when somebody first asks. */
+        private boolean saves;
+        @Override public MerchantOffers getOffers() { return offers == null && saves ? new MerchantOffers() : super.getOffers(); }
+        @Override public void addAdditionalSaveData(ValueOutput t) { saves = true; try { super.addAdditionalSaveData(t); } finally { saves = false; } t.putInt("Kind", kind()); t.putLong("Restock", restock); }
         @Override public void readAdditionalSaveData(ValueInput t) { super.readAdditionalSaveData(t); if (t.contains("Kind")) entityData.set(KIND, t.getIntOr("Kind", 0)); restock = t.getLongOr("Restock", 0); }
         @Override protected SoundEvent getAmbientSound() { return isTrading() ? SoundEvents.WANDERING_TRADER_TRADE : SoundEvents.WANDERING_TRADER_AMBIENT; }
         @Override protected SoundEvent getHurtSound(DamageSource d) { return SoundEvents.WANDERING_TRADER_HURT; }
