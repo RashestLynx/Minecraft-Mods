@@ -11,9 +11,9 @@ This mod used to be called **Living Seasons**. It is the same mod, with everythi
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
 [Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
-[![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
+[![I survived the Minecraft Stone Age. Gary didn't.](https://i.ytimg.com/vi/-6CsdaKPNFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=-6CsdaKPNFk)
 
-**[Watch the update video on YouTube](https://www.youtube.com/watch?v=2lexAzcjuJM)** (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
+**[Watch it on YouTube: I survived the Stone Age, Gary didn't](https://www.youtube.com/watch?v=-6CsdaKPNFk)** (8:18) · [Winter video](https://www.youtube.com/watch?v=2lexAzcjuJM) (3:02) · [First video](https://www.youtube.com/watch?v=MXPpqSHpDtM) (2:47) · [Short](https://www.youtube.com/shorts/xt0gpl7qEDg) (0:40)  
 Short clips of nearly everything in it: [YouTube Shorts](https://www.youtube.com/@rashestlynx7743/shorts) · [TikTok](https://www.tiktok.com/@rashestlynx)
 
 ![A year in the mod: summer, fall, snowstorms, a blizzard, an avalanche, spring floods, wildfire](docs/year.jpg)
@@ -900,6 +900,8 @@ healer, a crafting table for the crafter, a bola for the tamer.
 A bandage or medicine works on others too: click them with it. Turn it all off with **Wounds** in the [settings](#settings).
 
 ## Horses
+
+![Brushing a tame horse, with hearts around it](docs/horse.jpg)
 
 A tame horse, donkey or mule learns to trust you. There are four levels, and each one makes it stronger.
 

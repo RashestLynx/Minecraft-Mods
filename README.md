@@ -4,7 +4,7 @@ Start in the Stone Age and climb back up to today while the seasons change the w
 
 **[Everything about it](stone-age-mod/)** · [Install on Java](stone-age-mod/README.md#install-java) · [Install on Bedrock](stone-age-mod/README.md#install-bedrock) · [Update from an older version](stone-age-mod/README.md#update-from-an-older-version) · [Keyboard and controller](stone-age-mod/README.md#controls) · [Settings](stone-age-mod/README.md#settings) · [Commands](stone-age-mod/README.md#commands)
 
-[![Watch the Stone Age Mod video](https://i.ytimg.com/vi/2lexAzcjuJM/mqdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
+[![Watch the Stone Age Mod video](https://i.ytimg.com/vi/-6CsdaKPNFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=-6CsdaKPNFk)
 
 ## Download
 
