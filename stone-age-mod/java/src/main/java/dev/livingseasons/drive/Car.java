@@ -1,0 +1,166 @@
+package dev.livingseasons.drive;
+
+import dev.livingseasons.air.Aircraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+
+/** Four seats, a trunk, and a motor that burns coal. It turns towards where its driver looks, as fast as its wheels let it. */
+public class Car extends Rolling {
+	/** Blocks a tick, and how much of that it gains and loses in one. */
+	public static final double FAST = 0.9, GAINS = 0.012, BRAKES = 0.035, BACK = 0.2;
+	private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Car.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> RUNS = SynchedEntityData.defineId(Car.class, EntityDataSerializers.BOOLEAN);
+
+	private int fuel, quiet;
+	private double speed;
+	private float turns;
+	private Vec3 was = Vec3.ZERO;
+	/** How far the front wheels are turned, for the eye. */
+	public float wheel, wheelO;
+
+	public Car(EntityType<? extends Car> type, Level level) {
+		super(type, level, 27);
+	}
+
+	public int percent() {
+		return entityData.get(FUEL);
+	}
+
+	public void fill(int ticks) {
+		fuel = Mth.clamp(ticks, 0, Aircraft.TANK);
+		entityData.set(FUEL, Mth.ceil(fuel * 100F / Aircraft.TANK));
+	}
+
+	public boolean runs() {
+		return entityData.get(RUNS);
+	}
+
+	private boolean powered() {
+		return percent() > 0 || driver() != null && driver().isCreative();
+	}
+
+	@Override
+	public @org.jspecify.annotations.Nullable LivingEntity getControllingPassenger() {
+		return driver();
+	}
+
+	@Override
+	protected void drive() {
+		if (isLocalInstanceAuthoritative()) {
+			Player p = driver();
+			steer(p == null ? Input.EMPTY : Aircraft.hands.apply(p), p == null ? getYRot() : p.getYRot(), p != null && powered());
+		} else setDeltaMovement(Vec3.ZERO);
+		wheelO = wheel;
+		double gone = Math.hypot(getX() - xo, getZ() - zo);
+		wheel += (Mth.clamp(gone < 0.02 ? 0 : (float) (Mth.wrapDegrees(getYRot() - yRotO) / gone * 6), -32, 32) - wheel) * 0.25F;
+		if (level() instanceof ServerLevel level) serve(level);
+	}
+
+	/** A tick of driving. */
+	public void steer(Input keys, float look, boolean power) {
+		if (power && keys.forward()) speed += speed < 0 ? BRAKES : GAINS * (1.3 - speed / FAST);
+		else if (keys.backward()) speed = speed > 0.03 ? Math.max(0, speed - BRAKES) : power ? Math.max(-BACK, speed - 0.01) : speed * 0.9;
+		else speed *= 0.975;
+		speed = Mth.clamp(speed, -BACK, FAST);
+		if (isInWater()) speed *= 0.85;
+		if (Math.abs(speed) < 0.004) speed = 0;
+		// Standing it does not turn, and at full speed the bends are wide.
+		float most = (float) (Mth.clamp(Math.abs(speed) / 0.25, 0, 1) * (6 - 2.5 * Math.abs(speed) / FAST));
+		turns += (Mth.clamp(Mth.wrapDegrees(look - getYRot()) * 0.16F, -most, most) - turns) * 0.3F;
+		if (speed == 0) turns = 0;
+		setYRot(getYRot() + turns);
+		double y = Math.toRadians(getYRot()), vx = -Math.sin(y) * speed, vz = Math.cos(y) * speed;
+		roll(vx, vz);
+		if (horizontalCollision && Math.hypot(getX() - xo, getZ() - zo) < Math.abs(speed) * 0.5) speed *= 0.4;
+	}
+
+	private void serve(ServerLevel level) {
+		Vec3 went = was == Vec3.ZERO || was.distanceToSqr(position()) > 16 ? Vec3.ZERO : position().subtract(was);
+		was = position();
+		double fast = went.horizontalDistance();
+		boolean on = driver() != null && powered();
+		if (on != runs()) entityData.set(RUNS, on);
+		if (on && !driver().isCreative() && fast > 0.01) fill(fuel - 1);
+		if (quiet > 0) quiet--;
+		else if (driver() != null && tickCount % 5 == 0) driver().displayClientMessage(Vehicles.word("hud", Math.round(fast * 20), percent()), true);
+		if (fast < 0.35) return;
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.3).expandTowards(went.x, 0, went.z), e -> !e.isPassenger() && !(e instanceof Player) && !(e instanceof TamableAnimal t && t.isTame()) && !(e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse h && h.isTamed()))) {
+			if (!e.hurtServer(level, level.damageSources().mobAttack(driver()), (float) (fast * 14))) continue;
+			e.push(went.x, 0.35, went.z);
+			level.playSound(null, this, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 1, 0.7F);
+		}
+	}
+
+	private void say(Player p, String key, Object... with) {
+		p.displayClientMessage(Vehicles.word(key, with), true);
+		quiet = 50;
+	}
+
+	@Override
+	public InteractionResult interact(Player p, InteractionHand hand) {
+		ItemStack s = p.getItemInHand(hand);
+		int burns = s.is(Items.COAL) || s.is(Items.CHARCOAL) ? Aircraft.COAL : s.is(Items.COAL_BLOCK) ? Aircraft.COAL * 9 : 0;
+		if (level().isClientSide()) return InteractionResult.SUCCESS;
+		if (p.isSecondaryUseActive()) open(p);
+		else if (burns == 0) {
+			if (!p.startRiding(this)) return InteractionResult.PASS;
+			if (driver() == p) say(p, powered() ? "car" : "fuel");
+		} else if (fuel > Aircraft.TANK - burns / 2) say(p, "full");
+		else {
+			fill(fuel + burns);
+			s.consume(1, p);
+			say(p, "fueled", percent());
+			level().playSound(null, this, SoundEvents.GRAVEL_PLACE, SoundSource.NEUTRAL, 1, 0.8F);
+		}
+		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	@Override
+	protected Vec3 seat(int n) {
+		return new Vec3(n % 2 == 0 ? 0.34 : -0.34, 0.72, n < 2 ? 0.02 : -0.72);
+	}
+
+	@Override
+	protected Item getDropItem() {
+		return Vehicles.CAR_ITEM;
+	}
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder b) {
+		super.defineSynchedData(b);
+		b.define(FUEL, 0).define(RUNS, false);
+	}
+
+	@Override
+	protected void addAdditionalSaveData(ValueOutput out) {
+		super.addAdditionalSaveData(out);
+		out.putInt("fuel", fuel);
+	}
+
+	@Override
+	protected void readAdditionalSaveData(ValueInput in) {
+		super.readAdditionalSaveData(in);
+		fill(in.getIntOr("fuel", 0));
+	}
+}

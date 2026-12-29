@@ -1,4 +1,5 @@
-import { BlockVolume } from "@minecraft/server";
+import { BlockVolume, BlockPermutation } from "@minecraft/server";
+import * as W from "../world.js";
 
 /** The chest a worker uses, and what it carries. */
 const NEAR = 10, CHESTS = ["minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel"];
@@ -80,19 +81,55 @@ export function blocks(dim, home, r, tall, types) {
   }
 }
 
-/** The nearest one: { at, get } where get() is what is in it, as long as it is there. */
-export function chestOf({ dim, home, skipped }) {
-  let best;
+export const isChest = (id) => CHESTS.includes(id);
+const blockAt = (dim, at) => {
+  try {
+    return dim.getBlock(at);
+  } catch (e) {
+    return undefined;
+  }
+};
+export const loadedAt = (dim, at) => !!blockAt(dim, at);
+/** What holds things at this place: a chest, or a piece of furniture. */
+export function thingAt(dim, at) {
+  const b = blockAt(dim, at);
+  if (!b) return undefined;
+  if (isChest(b.typeId)) return b;
+  return dim.getEntities({ families: ["lf_store"], location: { x: at.x + 0.5, y: at.y, z: at.z + 0.5 }, maxDistance: 1 }).find((e) => FURNITURE.test(e.typeId));
+}
+
+/** Puts a chest down next to this place, where there is room for it and nobody walks through a door. */
+export function putDown(dim, home) {
+  const free = (b) => !!b && (b.isAir || W.isPlant(b.typeId) || W.isSnow(b.typeId));
+  for (let r = 1; r < 5; r++) for (const dy of [0, 1, -1]) for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) {
+    if (Math.max(Math.abs(x), Math.abs(z)) !== r) continue;
+    const at = { x: Math.floor(home.x) + x, y: Math.floor(home.y) + dy, z: Math.floor(home.z) + z }, b = blockAt(dim, at), under = blockAt(dim, { ...at, y: at.y - 1 });
+    if (!free(b) || !free(b.above()) || !under || free(under) || under.isLiquid || /farmland|path|fence|wall|door|bed|leaves|chest|cactus|slab|stairs/.test(under.typeId)) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => /door|gate|chest/.test(blockAt(dim, { x: at.x + dx, y: at.y, z: at.z + dz })?.typeId ?? ""))) continue;
+    b.setPermutation(BlockPermutation.resolve("minecraft:chest", { "minecraft:cardinal_direction": Math.abs(x) > Math.abs(z) ? (x > 0 ? "west" : "east") : z > 0 ? "north" : "south" }));
+    dim.playSound("dig.wood", at);
+    return at;
+  }
+  return undefined;
+}
+
+/** Those it may use, the one it was given first, then the nearest: { at, get } where get() is what is in it, as long as it is there. */
+export function chestsOf({ dim, home, skipped, own }) {
+  const all = [];
   const better = (at, thing) => {
     const d = far(at, home);
-    if (d <= NEAR + 1 && !skipped(at) && (!best || d < best.d)) best = { d, at, get: () => inside(thing) };
+    if (d <= NEAR + 1 && !skipped(at)) all.push({ d, at, get: () => inside(thing) });
   };
   for (const at of blocks(dim, home, NEAR, NEAR, CHESTS)) better(at, dim.getBlock(at));
   for (const e of dim.getEntities({ families: ["lf_store"], location: home, maxDistance: NEAR + 1 })) {
     const { x, y, z } = e.location;
     if (FURNITURE.test(e.typeId)) better({ x: Math.floor(x), y: Math.floor(y + 0.01), z: Math.floor(z) }, e);
   }
-  return best?.get() ? best : undefined;
+  if (own && !skipped(own)) {
+    const thing = thingAt(dim, own);
+    if (inside(thing)) all.push({ d: -1, at: own, get: () => inside(thing) });
+  }
+  return all.filter((c) => c.get()).sort((a, b) => a.d - b.d);
 }
 
 export function* slots(c) {
@@ -131,10 +168,10 @@ export function lid(dim, at) {
 }
 
 /** The way to the chest, to put away everything. */
-export function store({ dim, bag, chest }) {
-  const c = chest.get();
-  const room = [...slots(bag)].some(([, mine]) => c.emptySlotsCount > 0 || [...slots(c)].some(([, there]) => there.isStackableWith(mine) && there.amount < there.maxAmount));
-  if (!room) return "full";
+export function store({ dim, bag, chests }) {
+  // Where its own is full, the next one nearby will do.
+  const chest = chests.map((c) => [c, c.get()]).find(([, c]) => c && [...slots(bag)].some(([, mine]) => c.emptySlotsCount > 0 || [...slots(c)].some(([, there]) => there.isStackableWith(mine) && there.amount < there.maxAmount)))?.[0];
+  if (!chest) return "full";
   return { at: chest.at, act() {
     const into = chest.get();
     if (!into) return;

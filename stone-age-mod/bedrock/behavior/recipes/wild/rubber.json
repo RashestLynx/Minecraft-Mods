@@ -1,0 +1,13 @@
+{
+  "format_version": "1.17",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "ls:rubber"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "ls:latex",
+    "output": "ls:rubber"
+  }
+}

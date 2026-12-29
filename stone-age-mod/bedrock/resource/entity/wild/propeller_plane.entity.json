@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:propeller_plane",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_propeller_plane"
+      },
+      "geometry": {
+        "default": "geometry.ls.propeller_plane"
+      },
+      "animations": {
+        "flies": "animation.ls.propeller_plane.flies"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pitch = 0;",
+          "v.roll = 0;"
+        ],
+        "pre_animation": [
+          "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 9));",
+          "v.roll = math.lerp(v.roll, q.property('ls:roll'), math.min(1, q.delta_time * 9));"
+        ],
+        "animate": [
+          "flies"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.aircraft"
+      ]
+    }
+  }
+}

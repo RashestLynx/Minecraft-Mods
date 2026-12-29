@@ -1305,5 +1305,8 @@
   },
   "ls:bear_trap": {
     "sound": "metal"
+  },
+  "ls:vehicle_workbench": {
+    "sound": "metal"
   }
 }

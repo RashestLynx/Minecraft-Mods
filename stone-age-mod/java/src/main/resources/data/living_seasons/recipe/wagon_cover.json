@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "K K"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "K": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:wagon_cover"
+  }
+}

@@ -5,7 +5,7 @@ import * as W from "../world.js";
 import * as Farmer from "./farmer.js";
 import * as Breeder from "./breeder.js";
 import * as Cook from "./cook.js";
-import { bagOf, pocketOf, tidy, slots, empty, chestOf, foodIn } from "./chests.js";
+import { bagOf, pocketOf, tidy, slots, empty, chestsOf, putDown, loadedAt, isChest, foodIn } from "./chests.js";
 import * as Camp from "./camp.js";
 import { WORDS } from "../campwords.js";
 
@@ -37,7 +37,7 @@ const TALK = {
     cook: "I am your cook. Put gold, emeralds or diamonds into my pockets, and a stove and a chest nearby, with food and fuel in the chest.",
   },
   idle: "There is nothing to do right now.", working: "I am working.", cooking: "It is on the stove.", no_chest: "I need a chest or a barrel nearby.",
-  full: "The chest is full.", no_seeds: "There are no seeds in the chest.", winter: "The ground is frozen. I start again in spring.",
+  no_seeds: "There are no seeds in the chest.", winter: "The ground is frozen. I start again in spring.",
   no_animals: "There are no animals here.", crowded: "There are enough animals here: 16 of a kind.", not_season: "The animals here have no young at this time of the year.",
   ...WORDS.worker,
   no_feed: "There is no feed for the animals in the chest.", no_stove: "I need a stove nearby.", no_food: "There is nothing to cook in the chest.", no_fuel: "There is no fuel in the chest.",
@@ -72,8 +72,7 @@ function payday(e, c = pocketOf(e)) {
 /** A survivor helps itself to the food in its chest. */
 function dines(e) {
   if (!settles(jobOf(e)) || system.currentTick % 40) return false;
-  const c = chestOf({ dim: e.dimension, home: e.getDynamicProperty("ls:home") ?? e.location, skipped: () => false })?.get();
-  if (!c || !payday(e, c)) return false;
+  if (!chestsOf({ dim: e.dimension, home: e.getDynamicProperty("ls:home") ?? e.location, own: e.getDynamicProperty("ls:chest"), skipped: () => false }).some((c) => payday(e, c.get()))) return false;
   e.dimension.playSound("random.eat", e.location, { volume: 0.7 });
   return true;
 }
@@ -131,7 +130,7 @@ export function hire(e, job, home, paidFor) {
   e.setProperty("ls:job", JOBS.indexOf(job));
   e.setDynamicProperty("ls:home", home);
   e.setDynamicProperty("ls:paid", paidFor);
-  e.setDynamicProperty("ls:loading", undefined);
+  for (const k of ["ls:loading", "ls:chest", "ls:gave"]) e.setDynamicProperty(k, undefined);
   const s = all.get(e.id);
   if (s) drop(s), (s.wait = 0), (s.note = "idle");
 }
@@ -182,6 +181,10 @@ export function touched(player, target, item) {
       const what = Camp.touched(player, target, item);
       if (what) later(0, () => player.isValid && target.isValid && what());
       return !!what;
+    }
+    if (item && isChest(item.typeId)) {
+      later(0, () => player.isValid && target.isValid && Camp.asks(player, target, "chest"));
+      return true;
     }
     // Its window opens by itself. Only with an empty hand it can be taken along.
     if (item || !player.isSneaking) return false;
@@ -300,6 +303,10 @@ export function tick() {
       continue;
     }
     if ((eats(s.e) || jobOf(s.e) === "captive") && Camp.lives(s)) continue;
+    if ((s.looks = (s.looks ?? 40) - EACH) <= 0) {
+      s.looks = 100;
+      ownChest(s.e);
+    }
     if (paid(s.e) <= 0 && !payday(s.e) && !dines(s.e)) {
       drop(s);
       continue;
@@ -316,15 +323,42 @@ export function tick() {
   }
 }
 
+/** Where there is no chest for it to work with, it puts one down. Only once in each place. */
+function ownChest(e) {
+  if (e.getDynamicProperty("ls:gave")) return;
+  const dim = e.dimension, home = e.getDynamicProperty("ls:home");
+  if (!home || !loadedAt(dim, home) || chestsOf({ dim, home, own: e.getDynamicProperty("ls:chest"), skipped: () => false }).length) return;
+  const at = putDown(dim, home);
+  if (!at) return;
+  e.setDynamicProperty("ls:gave", true);
+  e.setDynamicProperty("ls:chest", at);
+  for (const p of dim.getPlayers({ location: home, maxDistance: 24 })) p.sendMessage(WORDS.worker.chest_down);
+}
+/** Uses this chest from now on. */
+export function gets(player, e, at) {
+  const home = e.getDynamicProperty("ls:home") ?? e.location;
+  if (e.dimension.id !== player.dimension.id || Math.hypot(at.x - home.x, at.y - home.y, at.z - home.z) > 24) return player.sendMessage(WORDS.worker.chest_far);
+  e.setDynamicProperty("ls:chest", at);
+  e.dimension.playSound("mob.villager.yes", e.location);
+  player.sendMessage(WORDS.worker.chest_mine);
+}
+
 function look(s) {
   tidy(s.e, s.e.getDynamicProperty("ls:loading"), eats(s.e));
   const home = s.e.getDynamicProperty("ls:home") ?? s.e.location;
   for (const [k, until] of s.skip) if (until <= system.currentTick) s.skip.delete(k);
   const me = { e: s.e, dim: s.e.dimension, home, bag: bagOf(s.e), skipped: (p) => s.skip.has(`${Math.floor(p.x)},${Math.floor(p.y)},${Math.floor(p.z)}`) };
-  me.chest = chestOf(me);
+  me.own = s.e.getDynamicProperty("ls:chest");
+  me.chests = chestsOf(me);
+  me.chest = me.chests[0];
   // Each finder says what is in the way, or where to go and what to do there.
   const found = me.chest ? workOf(jobOf(s.e))(me) : "no_chest";
   if (typeof found === "string") {
+    // Nobody finds out by looking at it that nothing goes on.
+    if (found === "full" && s.note !== "full" && system.currentTick > (s.said ?? 0)) {
+      s.said = system.currentTick + 6000;
+      for (const p of me.dim.getPlayers({ location: home, maxDistance: 48 })) p.sendMessage(WORDS.worker.chest_full.replace("%s", s.e.nameTag || `Your ${jobOf(s.e)}`));
+    }
     s.note = found;
     s.wait = 60;
     return;

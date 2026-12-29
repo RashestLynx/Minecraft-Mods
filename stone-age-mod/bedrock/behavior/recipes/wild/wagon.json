@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wagon"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WCW",
+      "HBH",
+      "W W"
+    ],
+    "key": {
+      "W": {
+        "item": "ls:wooden_wheel"
+      },
+      "C": {
+        "item": "ls:wagon_cover"
+      },
+      "B": {
+        "item": "ls:wagon_bed"
+      },
+      "H": {
+        "item": "ls:horse_harness"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:wooden_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:wagon",
+      "count": 1
+    }
+  }
+}

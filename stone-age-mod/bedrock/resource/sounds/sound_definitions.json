@@ -179,6 +179,38 @@
       "sounds": [
         "sounds/beasts/beast_hoot"
       ]
+    },
+    "ls.propeller": {
+      "category": "neutral",
+      "min_distance": 24,
+      "max_distance": 96,
+      "sounds": [
+        "sounds/aircraft/propeller"
+      ]
+    },
+    "ls.rotor": {
+      "category": "neutral",
+      "min_distance": 24,
+      "max_distance": 96,
+      "sounds": [
+        "sounds/aircraft/rotor"
+      ]
+    },
+    "ls.bomb_falls": {
+      "category": "neutral",
+      "min_distance": 24,
+      "max_distance": 96,
+      "sounds": [
+        "sounds/aircraft/bomb_falls"
+      ]
+    },
+    "ls.car_engine": {
+      "category": "neutral",
+      "min_distance": 12,
+      "max_distance": 48,
+      "sounds": [
+        "sounds/aircraft/car_engine"
+      ]
     }
   }
 }

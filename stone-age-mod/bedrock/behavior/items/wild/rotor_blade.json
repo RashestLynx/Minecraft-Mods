@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:rotor_blade",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_rotor_blade",
+      "minecraft:display_name": {
+        "value": "item.ls:rotor_blade"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

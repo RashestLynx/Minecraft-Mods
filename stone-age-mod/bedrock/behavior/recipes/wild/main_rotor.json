@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:main_rotor"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "B B",
+      " S ",
+      "B B"
+    ],
+    "key": {
+      "B": {
+        "item": "ls:rotor_blade"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rotor_blade"
+      }
+    ],
+    "result": {
+      "item": "ls:main_rotor",
+      "count": 1
+    }
+  }
+}

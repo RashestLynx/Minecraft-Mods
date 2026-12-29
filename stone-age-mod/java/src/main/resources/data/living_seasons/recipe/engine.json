@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "PBP",
+    "URU"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "U": "living_seasons:rubber",
+    "P": "minecraft:piston",
+    "B": "living_seasons:battery",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:engine"
+  }
+}

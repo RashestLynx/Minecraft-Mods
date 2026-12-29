@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "SSS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:landing_skids"
+  }
+}

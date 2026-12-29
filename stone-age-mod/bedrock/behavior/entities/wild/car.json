@@ -1,0 +1,167 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "component_groups": {
+      "ls:seats": {
+        "minecraft:rideable": {
+          "seat_count": 4,
+          "family_types": [
+            "player",
+            "ls_worker",
+            "wolf"
+          ],
+          "interact_text": "action.interact.mount",
+          "seats": [
+            {
+              "position": [
+                0.34,
+                0.1,
+                0.02
+              ],
+              "third_person_camera_radius": 7
+            },
+            {
+              "position": [
+                -0.34,
+                0.1,
+                0.02
+              ],
+              "third_person_camera_radius": 7
+            },
+            {
+              "position": [
+                0.34,
+                0.1,
+                -0.72
+              ],
+              "third_person_camera_radius": 7
+            },
+            {
+              "position": [
+                -0.34,
+                0.1,
+                -0.72
+              ],
+              "third_person_camera_radius": 7
+            }
+          ]
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "ls:seats"
+          ]
+        }
+      },
+      "ls:seats": {
+        "add": {
+          "component_groups": [
+            "ls:seats"
+          ]
+        }
+      },
+      "ls:trunk": {
+        "remove": {
+          "component_groups": [
+            "ls:seats"
+          ]
+        }
+      }
+    },
+    "description": {
+      "identifier": "ls:car",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ls:pace": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:pitch": {
+          "type": "float",
+          "range": [
+            -60.0,
+            60.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:steer": {
+          "type": "float",
+          "range": [
+            -45.0,
+            45.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "ls_vehicle"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 1.8,
+        "height": 1.4
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:breathable": {
+        "breathes_water": true
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.0625,
+        "controlled_value": 1.0625,
+        "jump_prevented_value": 1.0625
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "deals_damage": "no"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:inventory": {
+        "container_type": "container",
+        "inventory_size": 27,
+        "can_be_siphoned_from": false
+      }
+    }
+  }
+}

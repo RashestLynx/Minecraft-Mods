@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:storage_trailer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      "WBW",
+      " H "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "W": {
+        "item": "ls:wooden_wheel"
+      },
+      "B": {
+        "item": "ls:wagon_bed"
+      },
+      "H": {
+        "item": "ls:horse_harness"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:horse_harness"
+      }
+    ],
+    "result": {
+      "item": "ls:storage_trailer",
+      "count": 1
+    }
+  }
+}

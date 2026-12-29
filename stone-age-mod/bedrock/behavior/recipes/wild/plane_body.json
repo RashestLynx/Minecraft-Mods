@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:plane_body"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "AAA",
+      "ALA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:plane_body",
+      "count": 1
+    }
+  }
+}

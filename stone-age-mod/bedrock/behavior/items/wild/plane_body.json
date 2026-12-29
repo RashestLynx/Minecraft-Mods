@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:plane_body",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_plane_body",
+      "minecraft:display_name": {
+        "value": "item.ls:plane_body"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

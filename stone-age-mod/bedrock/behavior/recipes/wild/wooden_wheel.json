@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wooden_wheel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " W ",
+      "WKW",
+      " W "
+    ],
+    "key": {
+      "W": {
+        "tag": "minecraft:planks"
+      },
+      "K": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "result": {
+      "item": "ls:wooden_wheel",
+      "count": 1
+    }
+  }
+}

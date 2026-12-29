@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.helicopter.flies": {
+      "loop": true,
+      "bones": {
+        "all": {
+          "rotation": [
+            "v.pitch",
+            0,
+            "v.roll"
+          ]
+        },
+        "rotor": {
+          "rotation": [
+            0,
+            "q.property('ls:runs') ? math.mod(q.life_time * 1300, 360) : 0",
+            0
+          ]
+        },
+        "tail_rotor": {
+          "rotation": [
+            "q.property('ls:runs') ? math.mod(q.life_time * 1900, 360) : 0",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

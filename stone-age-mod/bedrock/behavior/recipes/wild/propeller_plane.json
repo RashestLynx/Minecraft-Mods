@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:propeller_plane"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "EPR",
+      "WBW",
+      "GTC"
+    ],
+    "key": {
+      "E": {
+        "item": "ls:engine"
+      },
+      "P": {
+        "item": "ls:propeller"
+      },
+      "R": {
+        "item": "ls:bomb_rack"
+      },
+      "W": {
+        "item": "ls:aircraft_wing"
+      },
+      "B": {
+        "item": "ls:plane_body"
+      },
+      "G": {
+        "item": "ls:landing_gear"
+      },
+      "T": {
+        "item": "ls:aircraft_tail"
+      },
+      "C": {
+        "item": "ls:aircraft_controls"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:landing_gear"
+      }
+    ],
+    "result": {
+      "item": "ls:propeller_plane",
+      "count": 1
+    }
+  }
+}

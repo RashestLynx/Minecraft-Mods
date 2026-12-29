@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:helicopter"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "EMR",
+      "OKC",
+      "TS "
+    ],
+    "key": {
+      "E": {
+        "item": "ls:engine"
+      },
+      "M": {
+        "item": "ls:main_rotor"
+      },
+      "R": {
+        "item": "ls:bomb_rack"
+      },
+      "O": {
+        "item": "ls:tail_rotor"
+      },
+      "K": {
+        "item": "ls:helicopter_cabin"
+      },
+      "C": {
+        "item": "ls:aircraft_controls"
+      },
+      "T": {
+        "item": "ls:aircraft_tail"
+      },
+      "S": {
+        "item": "ls:landing_skids"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aircraft_tail"
+      }
+    ],
+    "result": {
+      "item": "ls:helicopter",
+      "count": 1
+    }
+  }
+}

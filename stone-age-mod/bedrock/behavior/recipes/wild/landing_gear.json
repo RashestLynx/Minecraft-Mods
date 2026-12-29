@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:landing_gear"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SIS",
+      "U U"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "U": {
+        "item": "ls:rubber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:landing_gear",
+      "count": 1
+    }
+  }
+}

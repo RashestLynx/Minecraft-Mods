@@ -1,0 +1,15 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "  A",
+    "AAA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:aircraft_tail"
+  }
+}

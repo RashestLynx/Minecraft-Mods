@@ -3,6 +3,7 @@
   "package": "dev.livingseasons.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "MobGoals",
     "ServerLevelMixin",
     "BiomeMixin",
     "SnowLayerBlockMixin",
@@ -43,7 +44,8 @@
     "client.RecipeBookComponentMixin",
     "client.SlotAccessor",
     "client.HoveredSlot",
-    "client.HorseDownMixin"
+    "client.HorseDownMixin",
+    "client.ReinsMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

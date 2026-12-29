@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:car_seats"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "L L",
+      "LLL",
+      "WWW"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "result": {
+      "item": "ls:car_seats",
+      "count": 1
+    }
+  }
+}

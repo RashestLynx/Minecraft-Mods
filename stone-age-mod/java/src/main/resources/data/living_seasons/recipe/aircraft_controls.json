@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "XCX",
+    "RSR"
+  ],
+  "key": {
+    "X": "minecraft:glass_pane",
+    "C": "minecraft:compass",
+    "R": "minecraft:redstone",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:aircraft_controls"
+  }
+}

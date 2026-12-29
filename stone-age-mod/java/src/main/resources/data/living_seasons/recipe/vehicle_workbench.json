@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "W": "#minecraft:planks",
+    "C": "minecraft:crafting_table"
+  },
+  "pattern": [
+    "SSS",
+    "WCW",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:vehicle_workbench"
+  }
+}

@@ -90,6 +90,48 @@ public class WorkersTest {
 		});
 	}
 
+	/** Without a chest it puts one down, uses the one it is given, and the next one when that is full. */
+	@GameTest(maxTicks = 3000)
+	public void everyWorkerHasAChest(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos o = floor(level, 5808), given = o.offset(-5, 0, 0), next = o.offset(0, 0, -6);
+		for (int x = 3; x <= 5; x++) {
+			level.setBlockAndUpdate(o.offset(x, -1, 4), Blocks.FARMLAND.defaultBlockState().setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7));
+			level.setBlockAndUpdate(o.offset(x, 0, 4), ((CropBlock) Blocks.WHEAT).getStateForAge(0));
+		}
+		Worker w = hire(level, o, Job.FARMER, 20 * Worker.DAY);
+		var p = helper.makeMockServerPlayerInLevel();
+		p.snapTo(o.getX(), o.getY(), o.getZ());
+		Runnable ripe = () -> {
+			for (int x = 3; x <= 5; x++) level.setBlockAndUpdate(o.offset(x, 0, 4), ((CropBlock) Blocks.WHEAT).getStateForAge(7));
+		};
+		helper.startSequence().thenWaitUntil(() -> {
+			helper.assertTrue(w.chest() != null && level.getBlockState(w.chest()).is(Blocks.CHEST), Component.literal("it puts down a chest"));
+			ripe.run();
+		}).thenWaitUntil(() -> helper.assertTrue(count((Container) level.getBlockEntity(w.chest()), Items.WHEAT) == 3, Component.literal("the harvest goes in there " + w.note() + w.bag()))).thenExecute(() -> {
+			Container first = (Container) level.getBlockEntity(w.chest());
+			first.clearContent();
+			BlockPos own = w.chest();
+			chest(level, given);
+			chest(level, next);
+			for (int i = 0; i < 27; i++) if (first == level.getBlockEntity(own)) first.setItem(i, new ItemStack(Items.DIRT, 64));
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CHEST));
+			w.interact(p, InteractionHand.MAIN_HAND);
+			var hit = new net.minecraft.world.phys.BlockHitResult(given.getCenter(), net.minecraft.core.Direction.UP, given, false);
+			net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker().interact(p, level, InteractionHand.MAIN_HAND, hit);
+			helper.assertTrue(given.equals(w.chest()), Component.literal("a click gives it another one, not " + w.chest()));
+			ripe.run();
+		}).thenWaitUntil(() -> helper.assertTrue(count((Container) level.getBlockEntity(given), Items.WHEAT) == 3, Component.literal("what it was given is used " + w.note()))).thenExecute(() -> {
+			Container c = (Container) level.getBlockEntity(given);
+			for (int i = 0; i < 27; i++) c.setItem(i, new ItemStack(Items.DIRT, 64));
+			ripe.run();
+		}).thenWaitUntil(() -> helper.assertTrue(count((Container) level.getBlockEntity(next), Items.WHEAT) == 3, Component.literal("the next one, when that is full " + w.note()))).thenExecute(() -> {
+			Container c = (Container) level.getBlockEntity(next);
+			for (int i = 0; i < 27; i++) c.setItem(i, new ItemStack(Items.DIRT, 64));
+			ripe.run();
+		}).thenWaitUntil(() -> helper.assertTrue(w.note().equals("full") && count(w.bag(), Items.WHEAT) == 3, Component.literal("it says so when all are full: " + w.note()))).thenSucceed();
+	}
+
 	@GameTest(maxTicks = 4000)
 	public void theBreeder(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();

@@ -1,0 +1,111 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:wagon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_wagon"
+      },
+      "geometry": {
+        "default": "geometry.ls.wagon"
+      },
+      "animations": {
+        "rolls": "animation.ls.wagon.rolls"
+      },
+      "scripts": {
+        "initialize": [
+          "v.way = 0;",
+          "v.pitch = 0;",
+          "v.steer = 0;",
+          "v.pace = 0;",
+          "v.look = 0;",
+          "v.ax = 0;",
+          "v.az = 0;",
+          "v.ayaw = 0;",
+          "v.ahy = 0;",
+          "v.ahp = 0;",
+          "v.bx = 0;",
+          "v.bz = 0;",
+          "v.byaw = 0;",
+          "v.bhy = 0;",
+          "v.bhp = 0;"
+        ],
+        "pre_animation": [
+          "v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));",
+          "v.way = math.mod(v.way + v.pace * q.delta_time * 2292, 360);",
+          "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 8));",
+          "v.look = math.lerp(v.look, q.property('ls:look'), math.min(1, q.delta_time * 9));",
+          "v.on = q.property('ls:driven');",
+          "v.sz = q.property('ls:size');",
+          "v.ax = math.lerp(v.ax, q.property('ls:ax') * 16, math.min(1, q.delta_time * 10));",
+          "v.az = math.lerp(v.az, q.property('ls:az') * 16 + 1.2, math.min(1, q.delta_time * 10));",
+          "v.ayaw = math.lerp(v.ayaw, q.property('ls:ayaw') * 1, math.min(1, q.delta_time * 10));",
+          "v.ahy = math.lerp(v.ahy, q.property('ls:ahy') * 1, math.min(1, q.delta_time * 10));",
+          "v.ahp = math.lerp(v.ahp, q.property('ls:ahp') * 1, math.min(1, q.delta_time * 10));",
+          "v.dal = -8 * math.sin(30 + v.ahp) + -6 * math.cos(30 + v.ahp);",
+          "v.ralx = v.on ? (5.8 + 3.5 * math.cos(v.look) - 10 * math.sin(v.look)) : 4;",
+          "v.raly = v.on ? -3 : 3;",
+          "v.ralz = v.on ? (-10.6 - 3.5 * math.sin(v.look) - 10 * math.cos(v.look)) : -20;",
+          "v.raldx = (v.ax + v.sz * ((2.5 * math.cos(v.ahy) + v.dal * math.sin(v.ahy)) * math.cos(v.ayaw) + (-12 + v.dal * math.cos(v.ahy) - 2.5 * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.ralx);",
+          "v.raldy = (24 + ((4 + -8 * math.cos(30 + v.ahp) - -6 * math.sin(30 + v.ahp)) - 24) * v.sz) - (v.raly);",
+          "v.raldz = (v.az + v.sz * ((-12 + v.dal * math.cos(v.ahy) - 2.5 * math.sin(v.ahy)) * math.cos(v.ayaw) - (2.5 * math.cos(v.ahy) + v.dal * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.ralz);",
+          "v.raln = math.max(1, math.sqrt(v.raldx * v.raldx + v.raldy * v.raldy + v.raldz * v.raldz));",
+          "v.taldx = (v.ax + v.sz * ((7.5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw))) - (19);",
+          "v.taldy = (24 + ((7) - 24) * v.sz) - (11);",
+          "v.taldz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (7.5) * math.sin(v.ayaw))) - (-22);",
+          "v.taln = math.max(1, math.sqrt(v.taldx * v.taldx + v.taldy * v.taldy + v.taldz * v.taldz));",
+          "v.dar = -8 * math.sin(30 + v.ahp) + -6 * math.cos(30 + v.ahp);",
+          "v.rarx = v.on ? (5.8 + -3.5 * math.cos(v.look) - 10 * math.sin(v.look)) : -4;",
+          "v.rary = v.on ? -3 : 3;",
+          "v.rarz = v.on ? (-10.6 - -3.5 * math.sin(v.look) - 10 * math.cos(v.look)) : -20;",
+          "v.rardx = (v.ax + v.sz * ((-2.5 * math.cos(v.ahy) + v.dar * math.sin(v.ahy)) * math.cos(v.ayaw) + (-12 + v.dar * math.cos(v.ahy) - -2.5 * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.rarx);",
+          "v.rardy = (24 + ((4 + -8 * math.cos(30 + v.ahp) - -6 * math.sin(30 + v.ahp)) - 24) * v.sz) - (v.rary);",
+          "v.rardz = (v.az + v.sz * ((-12 + v.dar * math.cos(v.ahy) - -2.5 * math.sin(v.ahy)) * math.cos(v.ayaw) - (-2.5 * math.cos(v.ahy) + v.dar * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.rarz);",
+          "v.rarn = math.max(1, math.sqrt(v.rardx * v.rardx + v.rardy * v.rardy + v.rardz * v.rardz));",
+          "v.tardx = (v.ax + v.sz * ((-7.5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw))) - (5);",
+          "v.tardy = (24 + ((7) - 24) * v.sz) - (11);",
+          "v.tardz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (-7.5) * math.sin(v.ayaw))) - (-22);",
+          "v.tarn = math.max(1, math.sqrt(v.tardx * v.tardx + v.tardy * v.tardy + v.tardz * v.tardz));",
+          "v.bx = math.lerp(v.bx, q.property('ls:bx') * 16, math.min(1, q.delta_time * 10));",
+          "v.bz = math.lerp(v.bz, q.property('ls:bz') * 16 + 1.2, math.min(1, q.delta_time * 10));",
+          "v.byaw = math.lerp(v.byaw, q.property('ls:byaw') * 1, math.min(1, q.delta_time * 10));",
+          "v.bhy = math.lerp(v.bhy, q.property('ls:bhy') * 1, math.min(1, q.delta_time * 10));",
+          "v.bhp = math.lerp(v.bhp, q.property('ls:bhp') * 1, math.min(1, q.delta_time * 10));",
+          "v.dbl = -8 * math.sin(30 + v.bhp) + -6 * math.cos(30 + v.bhp);",
+          "v.rblx = v.on ? (5.8 + 3.5 * math.cos(v.look) - 10 * math.sin(v.look)) : 4;",
+          "v.rbly = v.on ? -3 : 3;",
+          "v.rblz = v.on ? (-10.6 - 3.5 * math.sin(v.look) - 10 * math.cos(v.look)) : -20;",
+          "v.rbldx = (v.bx + v.sz * ((2.5 * math.cos(v.bhy) + v.dbl * math.sin(v.bhy)) * math.cos(v.byaw) + (-12 + v.dbl * math.cos(v.bhy) - 2.5 * math.sin(v.bhy)) * math.sin(v.byaw))) - (v.rblx);",
+          "v.rbldy = (24 + ((4 + -8 * math.cos(30 + v.bhp) - -6 * math.sin(30 + v.bhp)) - 24) * v.sz) - (v.rbly);",
+          "v.rbldz = (v.bz + v.sz * ((-12 + v.dbl * math.cos(v.bhy) - 2.5 * math.sin(v.bhy)) * math.cos(v.byaw) - (2.5 * math.cos(v.bhy) + v.dbl * math.sin(v.bhy)) * math.sin(v.byaw))) - (v.rblz);",
+          "v.rbln = math.max(1, math.sqrt(v.rbldx * v.rbldx + v.rbldy * v.rbldy + v.rbldz * v.rbldz));",
+          "v.tbldx = (v.bx + v.sz * ((7.5) * math.cos(v.byaw) + (-12) * math.sin(v.byaw))) - (-5);",
+          "v.tbldy = (24 + ((7) - 24) * v.sz) - (11);",
+          "v.tbldz = (v.bz + v.sz * ((-12) * math.cos(v.byaw) - (7.5) * math.sin(v.byaw))) - (-22);",
+          "v.tbln = math.max(1, math.sqrt(v.tbldx * v.tbldx + v.tbldy * v.tbldy + v.tbldz * v.tbldz));",
+          "v.dbr = -8 * math.sin(30 + v.bhp) + -6 * math.cos(30 + v.bhp);",
+          "v.rbrx = v.on ? (5.8 + -3.5 * math.cos(v.look) - 10 * math.sin(v.look)) : -4;",
+          "v.rbry = v.on ? -3 : 3;",
+          "v.rbrz = v.on ? (-10.6 - -3.5 * math.sin(v.look) - 10 * math.cos(v.look)) : -20;",
+          "v.rbrdx = (v.bx + v.sz * ((-2.5 * math.cos(v.bhy) + v.dbr * math.sin(v.bhy)) * math.cos(v.byaw) + (-12 + v.dbr * math.cos(v.bhy) - -2.5 * math.sin(v.bhy)) * math.sin(v.byaw))) - (v.rbrx);",
+          "v.rbrdy = (24 + ((4 + -8 * math.cos(30 + v.bhp) - -6 * math.sin(30 + v.bhp)) - 24) * v.sz) - (v.rbry);",
+          "v.rbrdz = (v.bz + v.sz * ((-12 + v.dbr * math.cos(v.bhy) - -2.5 * math.sin(v.bhy)) * math.cos(v.byaw) - (-2.5 * math.cos(v.bhy) + v.dbr * math.sin(v.bhy)) * math.sin(v.byaw))) - (v.rbrz);",
+          "v.rbrn = math.max(1, math.sqrt(v.rbrdx * v.rbrdx + v.rbrdy * v.rbrdy + v.rbrdz * v.rbrdz));",
+          "v.tbrdx = (v.bx + v.sz * ((-7.5) * math.cos(v.byaw) + (-12) * math.sin(v.byaw))) - (-19);",
+          "v.tbrdy = (24 + ((7) - 24) * v.sz) - (11);",
+          "v.tbrdz = (v.bz + v.sz * ((-12) * math.cos(v.byaw) - (-7.5) * math.sin(v.byaw))) - (-22);",
+          "v.tbrn = math.max(1, math.sqrt(v.tbrdx * v.tbrdx + v.tbrdy * v.tbrdy + v.tbrdz * v.tbrdz));"
+        ],
+        "animate": [
+          "rolls"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

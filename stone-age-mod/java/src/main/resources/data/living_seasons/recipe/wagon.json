@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "HBH",
+    "W W"
+  ],
+  "key": {
+    "W": "living_seasons:wooden_wheel",
+    "C": "living_seasons:wagon_cover",
+    "B": "living_seasons:wagon_bed",
+    "H": "living_seasons:horse_harness"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:wagon"
+  }
+}

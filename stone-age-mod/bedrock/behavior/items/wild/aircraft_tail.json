@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:aircraft_tail",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_aircraft_tail",
+      "minecraft:display_name": {
+        "value": "item.ls:aircraft_tail"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

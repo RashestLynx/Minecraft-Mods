@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:steering_wheel"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      " I ",
+      "IUI",
+      " S "
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "U": {
+        "item": "ls:rubber"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:steering_wheel",
+      "count": 1
+    }
+  }
+}

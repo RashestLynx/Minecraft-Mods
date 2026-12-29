@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KI",
+    " I"
+  ],
+  "key": {
+    "K": "minecraft:stick",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:tree_tap"
+  }
+}

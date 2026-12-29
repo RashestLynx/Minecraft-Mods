@@ -1,0 +1,23 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "EMR",
+    "OKC",
+    "TS "
+  ],
+  "key": {
+    "E": "living_seasons:engine",
+    "M": "living_seasons:main_rotor",
+    "R": "living_seasons:bomb_rack",
+    "O": "living_seasons:tail_rotor",
+    "K": "living_seasons:helicopter_cabin",
+    "C": "living_seasons:aircraft_controls",
+    "T": "living_seasons:aircraft_tail",
+    "S": "living_seasons:landing_skids"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:helicopter"
+  }
+}

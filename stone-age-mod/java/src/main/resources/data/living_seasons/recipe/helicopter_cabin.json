@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XLA",
+    "AAA"
+  ],
+  "key": {
+    "X": "minecraft:glass_pane",
+    "L": "minecraft:leather",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:helicopter_cabin"
+  }
+}

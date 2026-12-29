@@ -52,6 +52,9 @@ import * as Camp from "./workers/camp.js";
 import * as Wounds from "./wounds.js";
 import * as DeepWinter from "./deepwinter.js";
 import * as Extras from "./extras.js";
+import * as Aircraft from "./aircraft.js";
+import * as Drive from "./drive.js";
+import * as Herds from "./herds.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
@@ -112,6 +115,9 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Flint.tick);
   every(Wounds.tick);
   every(Extras.tick);
+  every(Aircraft.tick);
+  every(Drive.tick);
+  every(Herds.tick);
   every(Heat.tick);
   every(Hail.tick);
   every(Gifts.tick);
@@ -172,7 +178,7 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block, beforeItem
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Aircraft.touched(e) || Drive.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
@@ -209,6 +215,8 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Beasts.bit({ damagingEntity, hitEntity });
   Backpack.struck(damagingEntity, hitEntity);
   Extras.struck({ damagingEntity, hitEntity });
+  Aircraft.struck({ damagingEntity, hitEntity });
+  Drive.struck({ damagingEntity, hitEntity });
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
@@ -220,7 +228,7 @@ world.afterEvents.itemStopUse.subscribe(({ source }) => {
   Guns.letGo(source);
 });
 world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => (Guns.letGo(source), Flint.released(source, itemStack)));
-world.afterEvents.playerSwingStart?.subscribe(({ player }) => Guns.swung(player));
+world.afterEvents.playerSwingStart?.subscribe(({ player }) => Aircraft.swung(player) || Guns.swung(player));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(source, itemStack), Flint.ate(source, itemStack), itemStack?.typeId.startsWith("flintfall:") && Wounds.used(source, itemStack)));
 
 /** Nothing takes root in frozen ground. */
@@ -256,6 +264,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Fridge.placed(block);
   Heater.placedHeater(block);
   StoneAge.placed(player, block);
+  Camp.placed(player, block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
     Survive.forgetFire(block);
     lookAgain(block.x, block.z);
@@ -334,6 +343,8 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Giants.used(source, itemStack);
   Flint.usedItem(source, itemStack);
   Extras.usedItem(source, itemStack);
+  Aircraft.usedItem(source, itemStack);
+  Drive.usedItem(source, itemStack);
   Horse.usedItem(source, itemStack);
   if (itemStack?.typeId.startsWith("ls:")) Wounds.used(source, itemStack);
 });

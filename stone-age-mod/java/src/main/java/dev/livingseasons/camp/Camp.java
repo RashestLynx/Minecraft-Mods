@@ -161,27 +161,55 @@ public class Camp {
 		return !level.getEntitiesOfClass(Worker.class, new AABB(bed).inflate(64), w -> w != but && bed.equals(w.bed())).isEmpty();
 	}
 
-	/** Whom a player is showing a bed to. */
-	private static final Map<java.util.UUID, Worker> SHOWS = new java.util.HashMap<>();
+	/** Whom a player is showing a bed or a chest to, and the place where one may just have been put down. */
+	private record Asks(Worker who, boolean chest) {
+	}
 
-	public static void show(Player p, Worker w) {
-		SHOWS.put(p.getUUID(), w);
-		p.displayClientMessage(Component.translatable("living_seasons.camp.which_bed"), false);
+	private record Placed(Player by, ServerLevel level, BlockPos a, BlockPos b) {
+	}
+
+	private static final Map<java.util.UUID, Asks> SHOWS = new java.util.HashMap<>();
+	private static final java.util.List<Placed> PLACED = new java.util.ArrayList<>();
+
+	public static boolean isChest(net.minecraft.world.item.ItemStack s) {
+		return s.is(Items.CHEST) || s.is(Items.TRAPPED_CHEST) || s.is(Items.BARREL);
+	}
+
+	public static void show(Player p, Worker w, boolean chest) {
+		SHOWS.put(p.getUUID(), new Asks(w, chest));
+		p.displayClientMessage(Component.translatable(chest ? "living_seasons.worker.which_chest" : "living_seasons.camp.which_bed"), false);
 	}
 
 	private static void beds() {
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((p, level, hand, hit) -> {
 			if (!(level instanceof ServerLevel server) || p.isSpectator() || !SHOWS.containsKey(p.getUUID())) return net.minecraft.world.InteractionResult.PASS;
-			BlockPos bed = bed(server, hit.getBlockPos());
-			if (bed == null) return net.minecraft.world.InteractionResult.PASS;
-			Worker w = SHOWS.remove(p.getUUID());
+			BlockPos bed = SHOWS.get(p.getUUID()).chest() ? null : bed(server, hit.getBlockPos());
+			boolean holds = Worker.canUse(server, hit.getBlockPos());
+			if (bed == null && !holds) {
+				if (isChest(p.getItemInHand(hand))) PLACED.add(new Placed(p, server, hit.getBlockPos(), hit.getBlockPos().relative(hit.getDirection())));
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			Worker w = SHOWS.remove(p.getUUID()).who();
 			if (!w.isAlive() || w.level() != level || w.distanceToSqr(p) > 48 * 48) return net.minecraft.world.InteractionResult.PASS;
-			if (owned(server, bed, w)) p.displayClientMessage(Component.translatable("living_seasons.camp.bed_taken"), false);
+			if (holds) w.gets(p, hit.getBlockPos());
+			else if (owned(server, bed, w)) p.displayClientMessage(Component.translatable("living_seasons.camp.bed_taken"), false);
 			else if (work(server, bed) == null) p.displayClientMessage(Component.translatable("living_seasons.camp.no_work"), false);
 			else w.moveIn(server, bed, work(server, bed), p);
 			return net.minecraft.world.InteractionResult.SUCCESS;
 		});
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> SHOWS.clear());
+		// One that was put down for it.
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> {
+			for (Placed n : PLACED) for (BlockPos at : new BlockPos[]{n.a, n.b}) {
+				if (!SHOWS.containsKey(n.by.getUUID()) || !Worker.canUse(n.level, at)) continue;
+				Worker w = SHOWS.remove(n.by.getUUID()).who();
+				if (w.isAlive() && w.level() == n.level) w.gets(n.by, at);
+			}
+			PLACED.clear();
+		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			SHOWS.clear();
+			PLACED.clear();
+		});
 	}
 
 	/** The nearest hut around here nobody lives in. */

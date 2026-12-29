@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "WWW"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:aircraft_wing"
+  }
+}

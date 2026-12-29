@@ -52,6 +52,9 @@ export function level(e) {
   return l;
 }
 export const isDown = (e) => bonds(e) && e.getDynamicProperty("ls:down") !== undefined;
+/** Whether it is on its way to somebody who whistled. */
+export const isCalled = (e) => !!now.get(e.id)?.calls;
+export const isTame = (e) => tame(e);
 export const stamina = (e) => of(e).wind ?? STAMINA[level(e) - 1];
 export const gallops = (e) => !!of(e).gallops;
 

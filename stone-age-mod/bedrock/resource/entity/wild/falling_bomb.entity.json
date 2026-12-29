@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:falling_bomb",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_falling_bomb"
+      },
+      "geometry": {
+        "default": "geometry.ls.falling_bomb"
+      },
+      "render_controllers": [
+        "controller.render.ls.aircraft"
+      ]
+    }
+  }
+}

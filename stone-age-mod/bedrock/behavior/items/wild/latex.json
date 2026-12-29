@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:latex",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_latex",
+      "minecraft:display_name": {
+        "value": "item.ls:latex"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

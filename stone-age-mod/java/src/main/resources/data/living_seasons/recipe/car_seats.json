@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "LLL",
+    "WWW"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:car_seats"
+  }
+}

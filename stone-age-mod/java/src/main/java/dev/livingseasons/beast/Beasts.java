@@ -142,6 +142,7 @@ public class Beasts {
 
 	public static void tick(ServerLevel level) {
 		Giants.tick(level);
+		dev.livingseasons.horse.WildHerds.tick(level);
 		if (level.getGameTime() % EVERY != 0 || level.getDifficulty() == Difficulty.PEACEFUL) return;
 		SeasonConfig config = SeasonConfig.INSTANCE;
 		if (!config.predators && !config.darkNights || !level.getGameRules().get(GameRules.SPAWN_MOBS) || !level.getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
@@ -200,7 +201,7 @@ public class Beasts {
 		return spot(level, p, random, near, far, CAVE_BEAR, 8);
 	}
 
-	static @Nullable BlockPos spot(ServerLevel level, net.minecraft.world.entity.player.Player p, RandomSource random, int near, int far, EntityType<? extends Beast> kind, int tries) {
+	public static @Nullable BlockPos spot(ServerLevel level, net.minecraft.world.entity.player.Player p, RandomSource random, int near, int far, EntityType<? extends Beast> kind, int tries) {
 		for (int i = 0; i < tries; i++) {
 			double turn = random.nextDouble() * Math.PI * 2, out = near + random.nextDouble() * (far - near);
 			int x = (int) Math.floor(p.getX() + Math.cos(turn) * out), z = (int) Math.floor(p.getZ() + Math.sin(turn) * out);

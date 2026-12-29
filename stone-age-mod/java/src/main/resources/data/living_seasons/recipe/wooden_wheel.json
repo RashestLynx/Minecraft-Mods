@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "WKW",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "K": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:wooden_wheel"
+  }
+}

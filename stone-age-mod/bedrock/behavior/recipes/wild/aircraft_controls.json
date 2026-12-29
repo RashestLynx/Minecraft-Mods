@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:aircraft_controls"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "XCX",
+      "RSR"
+    ],
+    "key": {
+      "X": {
+        "item": "minecraft:glass_pane"
+      },
+      "C": {
+        "item": "minecraft:compass"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "item": "ls:aircraft_controls",
+      "count": 1
+    }
+  }
+}

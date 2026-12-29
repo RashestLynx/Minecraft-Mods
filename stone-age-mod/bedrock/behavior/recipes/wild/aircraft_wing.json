@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:aircraft_wing"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "AAA",
+      "WWW"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "result": {
+      "item": "ls:aircraft_wing",
+      "count": 1
+    }
+  }
+}

@@ -2446,6 +2446,93 @@
     },
     "ls_bone_whistle": {
       "textures": "textures/items/ls_bone_whistle"
+    },
+    "ls_propeller_plane": {
+      "textures": "textures/items/ls_propeller_plane"
+    },
+    "ls_helicopter": {
+      "textures": "textures/items/ls_helicopter"
+    },
+    "ls_engine": {
+      "textures": "textures/items/ls_engine"
+    },
+    "ls_propeller": {
+      "textures": "textures/items/ls_propeller"
+    },
+    "ls_aircraft_wing": {
+      "textures": "textures/items/ls_aircraft_wing"
+    },
+    "ls_plane_body": {
+      "textures": "textures/items/ls_plane_body"
+    },
+    "ls_aircraft_tail": {
+      "textures": "textures/items/ls_aircraft_tail"
+    },
+    "ls_landing_gear": {
+      "textures": "textures/items/ls_landing_gear"
+    },
+    "ls_aircraft_controls": {
+      "textures": "textures/items/ls_aircraft_controls"
+    },
+    "ls_bomb_rack": {
+      "textures": "textures/items/ls_bomb_rack"
+    },
+    "ls_helicopter_cabin": {
+      "textures": "textures/items/ls_helicopter_cabin"
+    },
+    "ls_rotor_blade": {
+      "textures": "textures/items/ls_rotor_blade"
+    },
+    "ls_main_rotor": {
+      "textures": "textures/items/ls_main_rotor"
+    },
+    "ls_tail_rotor": {
+      "textures": "textures/items/ls_tail_rotor"
+    },
+    "ls_landing_skids": {
+      "textures": "textures/items/ls_landing_skids"
+    },
+    "ls_car": {
+      "textures": "textures/items/ls_car"
+    },
+    "ls_wagon": {
+      "textures": "textures/items/ls_wagon"
+    },
+    "ls_storage_trailer": {
+      "textures": "textures/items/ls_storage_trailer"
+    },
+    "ls_car_wheel": {
+      "textures": "textures/items/ls_car_wheel"
+    },
+    "ls_steering_wheel": {
+      "textures": "textures/items/ls_steering_wheel"
+    },
+    "ls_car_seats": {
+      "textures": "textures/items/ls_car_seats"
+    },
+    "ls_car_body": {
+      "textures": "textures/items/ls_car_body"
+    },
+    "ls_wooden_wheel": {
+      "textures": "textures/items/ls_wooden_wheel"
+    },
+    "ls_wagon_bed": {
+      "textures": "textures/items/ls_wagon_bed"
+    },
+    "ls_wagon_cover": {
+      "textures": "textures/items/ls_wagon_cover"
+    },
+    "ls_horse_harness": {
+      "textures": "textures/items/ls_horse_harness"
+    },
+    "ls_tree_tap": {
+      "textures": "textures/items/ls_tree_tap"
+    },
+    "ls_latex": {
+      "textures": "textures/items/ls_latex"
+    },
+    "ls_rubber": {
+      "textures": "textures/items/ls_rubber"
     }
   }
 }

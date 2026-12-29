@@ -17,8 +17,14 @@ export const WORDS = {
     "night": "It is too dark to hunt.",
     "rests": "I take a short rest.",
     "healthy": "Everybody is well.",
+    "chest_down": "I put down a chest for my things. Whatever I gather goes in there.",
+    "which_chest": "Which chest is mine? Click it, or put this one down for me.",
+    "chest_mine": "That is my chest now. Everything I gather goes in there.",
+    "chest_far": "That is too far from my work. It has to be within 24 blocks.",
+    "chest_full": "%s has no more room in the chest. Empty it, or put another one nearby.",
     "whole": "Nothing in the chest needs me.",
     "no_beasts": "There are no tame beasts here.",
+    "full": "The chest is full, and so is every other one nearby.",
     "no_beast_food": "There is nothing in the chest that the beasts eat."
   },
   "camp": {
@@ -30,7 +36,7 @@ export const WORDS = {
     "empty": "This hut is empty. The %s it is made for may come by, or bring a survivor.",
     "no_room": "There is not enough flat, empty ground here.",
     "melts": "It would melt here.",
-    "which_bed": "Which bed is mine? Click it.",
+    "which_bed": "Which bed or chest is mine? Click it.",
     "bed_taken": "Somebody else sleeps in that one.",
     "hungry": "%s is hungry and has stopped working.",
     "no_work": "I need something to do there. Next to the bed put a fletching table to hunt, a cauldron to heal, a crafting table to repair, or a hay bale to look after beasts."

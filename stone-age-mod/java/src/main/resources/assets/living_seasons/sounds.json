@@ -88,5 +88,29 @@
     "sounds": [
       "living_seasons:beast_hoot"
     ]
+  },
+  "propeller": {
+    "subtitle": "subtitles.living_seasons.propeller",
+    "sounds": [
+      "living_seasons:propeller"
+    ]
+  },
+  "rotor": {
+    "subtitle": "subtitles.living_seasons.rotor",
+    "sounds": [
+      "living_seasons:rotor"
+    ]
+  },
+  "bomb_falls": {
+    "subtitle": "subtitles.living_seasons.bomb_falls",
+    "sounds": [
+      "living_seasons:bomb_falls"
+    ]
+  },
+  "car_engine": {
+    "subtitle": "subtitles.living_seasons.car_engine",
+    "sounds": [
+      "living_seasons:car_engine"
+    ]
   }
 }

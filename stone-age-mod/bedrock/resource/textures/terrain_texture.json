@@ -1335,6 +1335,18 @@
     },
     "ls_pit_leaves": {
       "textures": "textures/blocks/ls_pit_leaves"
+    },
+    "ls_air_dark": {
+      "textures": "textures/blocks/ls_air_dark"
+    },
+    "ls_air_plan": {
+      "textures": "textures/blocks/ls_air_plan"
+    },
+    "ls_air_red": {
+      "textures": "textures/blocks/ls_air_red"
+    },
+    "ls_air_steel": {
+      "textures": "textures/blocks/ls_air_steel"
     }
   }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "WWW",
+    "KGK"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "K": "minecraft:stick",
+    "G": "#minecraft:logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:wagon_bed"
+  }
+}

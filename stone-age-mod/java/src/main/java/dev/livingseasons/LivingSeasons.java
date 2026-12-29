@@ -88,6 +88,8 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.camp.Camp.init();
 		dev.livingseasons.camp.CavePainting.init();
 		dev.livingseasons.camp.Canoe.init();
+		dev.livingseasons.air.Aircraft.init();
+		dev.livingseasons.drive.Vehicles.init();
 		dev.livingseasons.care.Wounds.init();
 		dev.livingseasons.horse.Bond.init();
 		dev.livingseasons.world.DeepWinter.init();

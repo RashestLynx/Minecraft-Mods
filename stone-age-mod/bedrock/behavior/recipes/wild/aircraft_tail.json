@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:aircraft_tail"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "  A",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:aircraft_tail",
+      "count": 1
+    }
+  }
+}

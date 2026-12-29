@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    " U ",
+    "UIU",
+    " U "
+  ],
+  "key": {
+    "U": "living_seasons:rubber",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:car_wheel"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:engine"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SPS",
+      "PBP",
+      "URU"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "U": {
+        "item": "ls:rubber"
+      },
+      "P": {
+        "item": "minecraft:piston"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:engine",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.wagon.rolls": {
+      "loop": true,
+      "bones": {
+        "front_right_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "front_left_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "back_right_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "back_left_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "all": {
+          "rotation": [
+            "v.pitch",
+            0,
+            0
+          ]
+        },
+        "shafts": {
+          "rotation": [
+            "q.property('ls:hitched') ? 0 : 14",
+            0,
+            0
+          ]
+        },
+        "rig_a": {
+          "rotation": [
+            0,
+            "v.ayaw",
+            0
+          ],
+          "position": [
+            "v.ax",
+            0,
+            "v.az"
+          ],
+          "scale": "q.property('ls:hitched') ? v.sz : 0"
+        },
+        "rein_al": {
+          "rotation": [
+            "math.asin(v.raldy / v.raln)",
+            "math.atan2(-v.raldx, -v.raldz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? v.raln / 64 : 0"
+          ],
+          "position": [
+            "v.ralx - 4",
+            "3 - v.raly",
+            "v.ralz - -20"
+          ]
+        },
+        "trace_al": {
+          "rotation": [
+            "math.asin(v.taldy / v.taln)",
+            "math.atan2(-v.taldx, -v.taldz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? v.taln / 64 : 0"
+          ]
+        },
+        "rein_ar": {
+          "rotation": [
+            "math.asin(v.rardy / v.rarn)",
+            "math.atan2(-v.rardx, -v.rardz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? v.rarn / 64 : 0"
+          ],
+          "position": [
+            "v.rarx - -4",
+            "3 - v.rary",
+            "v.rarz - -20"
+          ]
+        },
+        "trace_ar": {
+          "rotation": [
+            "math.asin(v.tardy / v.tarn)",
+            "math.atan2(-v.tardx, -v.tardz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? v.tarn / 64 : 0"
+          ]
+        },
+        "rig_b": {
+          "rotation": [
+            0,
+            "v.byaw",
+            0
+          ],
+          "position": [
+            "v.bx",
+            0,
+            "v.bz"
+          ],
+          "scale": "q.property('ls:hitched') ? v.sz : 0"
+        },
+        "rein_bl": {
+          "rotation": [
+            "math.asin(v.rbldy / v.rbln)",
+            "math.atan2(-v.rbldx, -v.rbldz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? v.rbln / 64 : 0"
+          ],
+          "position": [
+            "v.rblx - 4",
+            "3 - v.rbly",
+            "v.rblz - -20"
+          ]
+        },
+        "trace_bl": {
+          "rotation": [
+            "math.asin(v.tbldy / v.tbln)",
+            "math.atan2(-v.tbldx, -v.tbldz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? v.tbln / 64 : 0"
+          ]
+        },
+        "rein_br": {
+          "rotation": [
+            "math.asin(v.rbrdy / v.rbrn)",
+            "math.atan2(-v.rbrdx, -v.rbrdz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? 0.6 : 0",
+            "q.property('ls:hitched') ? v.rbrn / 64 : 0"
+          ],
+          "position": [
+            "v.rbrx - -4",
+            "3 - v.rbry",
+            "v.rbrz - -20"
+          ]
+        },
+        "trace_br": {
+          "rotation": [
+            "math.asin(v.tbrdy / v.tbrn)",
+            "math.atan2(-v.tbrdx, -v.tbrdz)",
+            0
+          ],
+          "scale": [
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? 1 : 0",
+            "q.property('ls:hitched') ? v.tbrn / 64 : 0"
+          ]
+        }
+      }
+    }
+  }
+}

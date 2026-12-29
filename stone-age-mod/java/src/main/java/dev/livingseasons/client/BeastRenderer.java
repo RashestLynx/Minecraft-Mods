@@ -90,6 +90,8 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 
 	public static void register() {
 		CampClient.register();
+		AircraftClient.register();
+		VehicleClient.register();
 		EntityRendererRegistry.register(dev.livingseasons.beast.Bola.TYPE, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		one(Beasts.DIRE_WOLF, "dire_wolf", BeastShapes::direWolf, 0.6F, true);
 		one(Beasts.SABERTOOTH, "sabertooth", BeastShapes::sabertooth, 0.7F, true);

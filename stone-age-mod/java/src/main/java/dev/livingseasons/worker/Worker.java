@@ -134,6 +134,10 @@ public class Worker extends PathfinderMob {
 	private @Nullable EntityReference<LivingEntity> friend;
 	/** Where it sleeps. */
 	private @Nullable BlockPos bed;
+	/** The chest somebody gave it, and whether it has put down one of its own here. */
+	private @Nullable BlockPos chest;
+	private boolean gave;
+	private long said;
 	/** When it does the next thing that takes its time. */
 	private long again;
 	private final Map<BlockPos, Long> skip = new HashMap<>();
@@ -243,6 +247,10 @@ public class Worker extends PathfinderMob {
 			tell(player, "asleep");
 			return InteractionResult.SUCCESS;
 		}
+		if (job() != Job.SURVIVOR && Camp.isChest(held)) {
+			Camp.show(player, this, true);
+			return InteractionResult.SUCCESS;
+		}
 		// Fed by hand, whatever it is doing.
 		if (job().settles() && worth(held) > 0) {
 			paid += worth(held);
@@ -252,7 +260,7 @@ public class Worker extends PathfinderMob {
 			return InteractionResult.SUCCESS;
 		}
 		if (player.isShiftKeyDown() && held.isEmpty() && job().survivor()) {
-			Camp.show(player, this);
+			Camp.show(player, this, false);
 			return InteractionResult.SUCCESS;
 		}
 		if (job() == Job.SURVIVOR) {
@@ -308,7 +316,11 @@ public class Worker extends PathfinderMob {
 	/** A survivor helps itself to the food in its chest. */
 	private boolean dines() {
 		if (!(level() instanceof ServerLevel level) || tickCount % 40 != 0) return false;
-		Container c = nearest(level, Worker::holds) instanceof BlockEntity e ? inside(level, e) : null;
+		for (BlockEntity e : chests(level)) if (dines(inside(level, e))) return true;
+		return false;
+	}
+
+	private boolean dines(@Nullable Container c) {
 		for (int i = 0; c != null && i < c.getContainerSize(); i++) {
 			int worth = worth(c.getItem(i));
 			if (worth == 0) continue;
@@ -369,6 +381,8 @@ public class Worker extends PathfinderMob {
 		if (!bag.isEmpty() && job != job()) empty();
 		hire(job, at, Math.max(paid, DAY / 2));
 		this.bed = bed;
+		chest = null;
+		gave = false;
 		again = level.getGameTime() + 100;
 		friend = null;
 		if (by instanceof Player p) p.displayClientMessage(Component.translatable("living_seasons.worker.hello." + job.name), false);
@@ -581,6 +595,7 @@ public class Worker extends PathfinderMob {
 		}
 		if (job().survivor()) roof(level);
 		if (job() == Job.SURVIVOR || job() == Job.CAPTIVE) return;
+		if (tickCount % 100 == 40) ownChest(level);
 		if (paid <= 0 && !payday() || --paid > 0 || payday()) return;
 		for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 48 * 48) p.displayClientMessage(Component.translatable(job().survivor() ? "living_seasons.camp.hungry" : "living_seasons.worker.over", getDisplayName()), false);
 	}
@@ -653,6 +668,8 @@ public class Worker extends PathfinderMob {
 		EntityReference.store(friend, out, "friend");
 		out.putLong("again", again);
 		out.storeNullable("bed", BlockPos.CODEC, bed);
+		out.storeNullable("chest", BlockPos.CODEC, chest);
+		out.putBoolean("gave", gave);
 		bag.storeAsItemList(out.list("bag", ItemStack.CODEC));
 		pocket.storeAsItemList(out.list("pay", ItemStack.CODEC));
 	}
@@ -665,6 +682,8 @@ public class Worker extends PathfinderMob {
 		friend = EntityReference.read(in, "friend");
 		again = in.getLongOr("again", 0);
 		bed = in.read("bed", BlockPos.CODEC).orElse(null);
+		chest = in.read("chest", BlockPos.CODEC).orElse(null);
+		gave = in.getBooleanOr("gave", false);
 		bag.fromItemList(in.listOrEmpty("bag", ItemStack.CODEC));
 		pocket.fromItemList(in.listOrEmpty("pay", ItemStack.CODEC));
 	}
@@ -753,8 +772,9 @@ public class Worker extends PathfinderMob {
 		if (skip.size() > 200) skip.clear();
 		tidy();
 		ServerLevel level = (ServerLevel) level();
-		BlockEntity chest = nearest(level, Worker::holds);
-		if (chest == null) return idle("no_chest");
+		List<BlockEntity> chests = chests(level);
+		if (chests.isEmpty()) return idle("no_chest");
+		BlockEntity chest = chests.getFirst();
 		return switch (job()) {
 			case FARMER -> farm(level, chest);
 			case BREEDER -> breed(level, chest);
@@ -794,13 +814,78 @@ public class Worker extends PathfinderMob {
 		return e instanceof StoveEntity && e.getType() == dev.livingfurniture.block.ModBlocks.STOVES;
 	}
 
+	/** Where there is no chest for it to work with, it puts one down. Only once in each place. */
+	private void ownChest(ServerLevel level) {
+		if (gave || !level.isLoaded(home) || !chests(level).isEmpty()) return;
+		BlockPos at = room(level);
+		if (at == null) return;
+		Direction to = Direction.getApproximateNearest(home.getX() - at.getX(), 0, home.getZ() - at.getZ());
+		level.setBlockAndUpdate(at, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, to));
+		level.playSound(null, at, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1, 1);
+		gave = true;
+		chest = at;
+		for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 24 * 24) tell(p, "chest_down");
+	}
+
+	/** Room for a chest next to its place of work, where nobody walks through a door. */
+	private @Nullable BlockPos room(ServerLevel level) {
+		for (int r = 1; r < 5; r++) for (int y : new int[]{0, 1, -1}) for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+			if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
+			BlockPos p = home.offset(x, y, z);
+			if (!level.getBlockState(p).canBeReplaced() || !level.getFluidState(p).isEmpty() || !level.getBlockState(p.above()).canBeReplaced() || !level.getFluidState(p.above()).isEmpty() || !level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) continue;
+			boolean way = false;
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				Block b = level.getBlockState(p.relative(d)).getBlock();
+				way |= b instanceof net.minecraft.world.level.block.DoorBlock || b instanceof net.minecraft.world.level.block.FenceGateBlock || b instanceof ChestBlock;
+			}
+			if (!way) return p;
+		}
+		return null;
+	}
+
+	public @Nullable BlockPos chest() {
+		return chest;
+	}
+
+	/** Whether this is something it can use as its chest. */
+	public static boolean canUse(Level level, BlockPos at) {
+		return level.getBlockEntity(at) instanceof BlockEntity e && holds(e);
+	}
+
+	/** Uses this chest from now on. */
+	public void gets(Player by, BlockPos at) {
+		if (!at.closerThan(home, 24)) {
+			tell(by, "chest_far");
+			return;
+		}
+		chest = at.immutable();
+		playSound(SoundEvents.VILLAGER_YES, 1, getVoicePitch());
+		tell(by, "chest_mine");
+	}
+
+	/** Those it may use: the one it was given first, then the nearest. */
+	private List<BlockEntity> chests(ServerLevel level) {
+		List<BlockEntity> all = around(level, Worker::holds);
+		if (chest != null && level.isLoaded(chest) && !skipped(chest) && level.getBlockEntity(chest) instanceof BlockEntity e && holds(e)) {
+			all.remove(e);
+			all.addFirst(e);
+		}
+		return all;
+	}
+
 	private @Nullable BlockEntity nearest(ServerLevel level, Predicate<BlockEntity> kind) {
+		List<BlockEntity> all = around(level, kind);
+		return all.isEmpty() ? null : all.getFirst();
+	}
+
+	private List<BlockEntity> around(ServerLevel level, Predicate<BlockEntity> kind) {
 		List<BlockEntity> all = new ArrayList<>();
 		for (int x = home.getX() - NEAR >> 4; x <= home.getX() + NEAR >> 4; x++) for (int z = home.getZ() - NEAR >> 4; z <= home.getZ() + NEAR >> 4; z++) {
 			var chunk = level.getChunkSource().getChunkNow(x, z);
 			if (chunk != null) for (BlockEntity e : chunk.getBlockEntities().values()) if (kind.test(e) && !e.isRemoved() && e.getBlockPos().closerThan(home, NEAR + 1) && !skipped(e.getBlockPos())) all.add(e);
 		}
-		return all.stream().min(Comparator.comparingDouble(e -> e.getBlockPos().distSqr(home))).orElse(null);
+		all.sort(Comparator.comparingDouble(e -> e.getBlockPos().distSqr(home)));
+		return all;
 	}
 
 	/** Both halves of a large chest, also when a cat sits on it. */
@@ -811,15 +896,27 @@ public class Worker extends PathfinderMob {
 	}
 
 	/** Puts away everything in the bag. */
-	private @Nullable Task store(ServerLevel level, BlockEntity chest) {
-		Container c = inside(level, chest);
-		if (c == null) return idle("no_chest");
+	private @Nullable Task store(ServerLevel level, BlockEntity first) {
+		// Where its own is full, the next one nearby will do.
+		for (BlockEntity e : chests(level)) if (roomIn(inside(level, e))) return put(level, e);
+		if (!note.equals("full") && level.getGameTime() > said) {
+			said = level.getGameTime() + 6000;
+			for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < 48 * 48) p.displayClientMessage(Component.translatable("living_seasons.worker.chest_full", getDisplayName()), false);
+		}
+		return idle("full");
+	}
+
+	private boolean roomIn(@Nullable Container c) {
+		if (c == null) return false;
 		boolean room = false;
 		for (ItemStack mine : bag.getItems()) for (int i = 0; i < c.getContainerSize() && !room && !mine.isEmpty(); i++) {
 			ItemStack there = c.getItem(i);
 			room = there.isEmpty() || ItemStack.isSameItemSameComponents(there, mine) && there.getCount() < there.getMaxStackSize();
 		}
-		if (!room) return idle("full");
+		return room;
+	}
+
+	private Task put(ServerLevel level, BlockEntity chest) {
 		return go(chest.getBlockPos(), () -> {
 			Container in = inside(level, chest);
 			if (in == null) return;

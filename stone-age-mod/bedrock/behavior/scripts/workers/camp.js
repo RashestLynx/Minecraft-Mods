@@ -5,8 +5,8 @@ import * as Taming from "../taming.js";
 import * as Wounds from "../wounds.js";
 import { coldAt } from "../survive.js";
 import { WORDS } from "../campwords.js";
-import { person, hire, everybody, feed, walk, jobOf, settles, beside, free as fitsIn, paidFor } from "./main.js";
-import { store, slots, count, move, lid, foodIn, empty } from "./chests.js";
+import { person, hire, everybody, feed, walk, jobOf, settles, beside, free as fitsIn, paidFor, gets } from "./main.js";
+import { store, slots, count, move, lid, foodIn, empty, isChest, thingAt } from "./chests.js";
 
 /** A camp of your own: huts, and the survivors who live and work in them. How they are paid and how they walk is in main.js. */
 const RADIUS = 2, DAY = 24000, SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -167,14 +167,27 @@ export function workAt(dim, bed) {
 const shows = new Map();
 /** A click on a bed somebody is being shown. Whether it was ours. */
 export function used({ player: p, block, isFirstEvent }) {
-  if (!shows.has(p.id) || !isBed(block)) return false;
+  if (!shows.has(p.id)) return false;
+  const { e, what } = shows.get(p.id), at = cell(block.location), dim = block.dimension, holds = !isBed(block) && !!thingAt(dim, at);
+  if (!holds && (what === "chest" || !isBed(block))) return false;
   if (isFirstEvent === false) return true;
-  const e = shows.get(p.id), at = cell(block.location), dim = block.dimension;
   later(0, () => {
     shows.delete(p.id);
-    if (e.isValid && p.isValid) showBed(p, e, dim, at);
+    if (e.isValid && p.isValid) holds ? gets(p, e, at) : showBed(p, e, dim, at);
   });
   return true;
+}
+/** The next bed or chest this player clicks is for this one. */
+export function asks(p, e, what) {
+  shows.set(p.id, { e, what });
+  p.sendMessage(what === "chest" ? WORDS.worker.which_chest : WORDS.camp.which_bed);
+}
+/** A chest put down for somebody who asked for one. */
+export function placed(p, block) {
+  const s = p && shows.get(p.id);
+  if (!s || !isChest(block.typeId)) return;
+  shows.delete(p.id);
+  if (s.e.isValid) gets(p, s.e, cell(block.location));
 }
 export function showBed(p, e, dim, at) {
   if (e.dimension.id !== dim.id || far(e.location, p.location) > 48) return;
@@ -234,7 +247,8 @@ export function touched(p, e, item) {
   if (job === "captive") return () => free(p, e);
   if (e.getProperty("ls:asleep")) return () => p.sendMessage(WORDS.worker.asleep);
   if (settles(job) && item && foodIn(item)) return () => feed(p, e, item);
-  if (sneaks && !item) return () => (shows.set(p.id, e), p.sendMessage(WORDS.camp.which_bed));
+  if (sneaks && !item) return () => asks(p, e, "bed");
+  if (settles(job) && item && isChest(item.typeId)) return () => asks(p, e, "chest");
   if (job === "survivor") return () => {
     const stay = e.getDynamicProperty("ls:friend") === p.id;
     e.setDynamicProperty("ls:friend", stay ? undefined : p.id);

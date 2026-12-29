@@ -133,6 +133,16 @@ public class Bond {
 		return h.isTamed() && h.getOwnerReference() != null && h.getOwnerReference().matches(p);
 	}
 
+	/** Whether somebody may put it before a wagon. */
+	public static boolean pulls(Player p, AbstractHorse h) {
+		return bonds(h) && owns(p, h) && !h.isBaby() && !isDown(h);
+	}
+
+	/** Whether it is on its way to somebody who whistled. */
+	public static boolean comes(AbstractHorse h) {
+		return now(h).calls != null;
+	}
+
 	public static int points(AbstractHorse h) {
 		return h.getAttachedOrElse(POINTS, 0);
 	}

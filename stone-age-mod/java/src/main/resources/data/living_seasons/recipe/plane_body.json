@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ALA",
+    "AAA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:plane_body"
+  }
+}

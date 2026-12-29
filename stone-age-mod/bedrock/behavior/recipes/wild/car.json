@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:car"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "WEW",
+      "HBC",
+      "W W"
+    ],
+    "key": {
+      "W": {
+        "item": "ls:car_wheel"
+      },
+      "E": {
+        "item": "ls:engine"
+      },
+      "H": {
+        "item": "ls:steering_wheel"
+      },
+      "B": {
+        "item": "ls:car_body"
+      },
+      "C": {
+        "item": "ls:car_seats"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:car_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:car",
+      "count": 1
+    }
+  }
+}

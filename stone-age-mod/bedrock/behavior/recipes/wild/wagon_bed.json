@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wagon_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "W W",
+      "WWW",
+      "KGK"
+    ],
+    "key": {
+      "W": {
+        "tag": "minecraft:planks"
+      },
+      "K": {
+        "item": "minecraft:stick"
+      },
+      "G": {
+        "tag": "minecraft:logs"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:stick"
+      }
+    ],
+    "result": {
+      "item": "ls:wagon_bed",
+      "count": 1
+    }
+  }
+}

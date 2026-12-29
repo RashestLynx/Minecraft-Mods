@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "AXA",
+    "AAA",
+    "S S"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "X": "minecraft:glass_pane",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:car_body"
+  }
+}

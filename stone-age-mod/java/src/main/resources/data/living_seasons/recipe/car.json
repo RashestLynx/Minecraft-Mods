@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "WEW",
+    "HBC",
+    "W W"
+  ],
+  "key": {
+    "W": "living_seasons:car_wheel",
+    "E": "living_seasons:engine",
+    "H": "living_seasons:steering_wheel",
+    "B": "living_seasons:car_body",
+    "C": "living_seasons:car_seats"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:car"
+  }
+}

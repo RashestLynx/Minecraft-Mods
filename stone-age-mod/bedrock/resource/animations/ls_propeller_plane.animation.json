@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.propeller_plane.flies": {
+      "loop": true,
+      "bones": {
+        "all": {
+          "rotation": [
+            "v.pitch",
+            0,
+            "v.roll"
+          ]
+        },
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "q.property('ls:runs') ? math.mod(q.life_time * 1700, 360) : 0"
+          ]
+        }
+      }
+    }
+  }
+}

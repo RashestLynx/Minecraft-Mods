@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:car_wheel"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      " U ",
+      "UIU",
+      " U "
+    ],
+    "key": {
+      "U": {
+        "item": "ls:rubber"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:car_wheel",
+      "count": 1
+    }
+  }
+}

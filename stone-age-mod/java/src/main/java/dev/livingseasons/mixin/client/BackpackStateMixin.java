@@ -19,5 +19,6 @@ public class BackpackStateMixin {
 		boolean worn = who instanceof Player p && !Backpack.worn(p).isEmpty();
 		s.setData(BackpackLayer.WORN, worn);
 		if (worn) s.showCape = false;
+		s.setData(dev.livingseasons.client.Harness.REINS, who.getVehicle() instanceof dev.livingseasons.drive.Cart c && c.hitched() && c.getFirstPassenger() == who);
 	}
 }

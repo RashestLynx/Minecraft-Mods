@@ -1,0 +1,114 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:vehicle_workbench",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.vehicle_workbench",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_air_steel",
+          "render_method": "alpha_test"
+        },
+        "air_dark": {
+          "texture": "ls_air_dark",
+          "render_method": "alpha_test"
+        },
+        "air_plan": {
+          "texture": "ls_air_plan",
+          "render_method": "alpha_test"
+        },
+        "air_red": {
+          "texture": "ls_air_red",
+          "render_method": "alpha_test"
+        },
+        "air_steel": {
+          "texture": "ls_air_steel",
+          "render_method": "alpha_test"
+        },
+        "rough_bark": {
+          "texture": "ls_rough_bark",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:display_name": "tile.ls:vehicle_workbench.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#969aa0",
+      "minecraft:crafting_table": {
+        "table_name": "Vehicle Workbench",
+        "crafting_tags": [
+          "crafting_table",
+          "vehicle_workbench"
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "EPR",
+    "WBW",
+    "GTC"
+  ],
+  "key": {
+    "E": "living_seasons:engine",
+    "P": "living_seasons:propeller",
+    "R": "living_seasons:bomb_rack",
+    "W": "living_seasons:aircraft_wing",
+    "B": "living_seasons:plane_body",
+    "G": "living_seasons:landing_gear",
+    "T": "living_seasons:aircraft_tail",
+    "C": "living_seasons:aircraft_controls"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:propeller_plane"
+  }
+}

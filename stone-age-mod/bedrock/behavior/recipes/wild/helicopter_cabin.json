@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:helicopter_cabin"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "XXX",
+      "XLA",
+      "AAA"
+    ],
+    "key": {
+      "X": {
+        "item": "minecraft:glass_pane"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:helicopter_cabin",
+      "count": 1
+    }
+  }
+}

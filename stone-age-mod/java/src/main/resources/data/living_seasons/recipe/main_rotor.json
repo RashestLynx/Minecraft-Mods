@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    " S ",
+    "B B"
+  ],
+  "key": {
+    "B": "living_seasons:rotor_blade",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:main_rotor"
+  }
+}

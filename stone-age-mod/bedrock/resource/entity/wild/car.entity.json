@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:car",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_car"
+      },
+      "geometry": {
+        "default": "geometry.ls.car"
+      },
+      "animations": {
+        "rolls": "animation.ls.car.rolls"
+      },
+      "scripts": {
+        "initialize": [
+          "v.way = 0;",
+          "v.pitch = 0;",
+          "v.steer = 0;",
+          "v.pace = 0;"
+        ],
+        "pre_animation": [
+          "v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));",
+          "v.way = math.mod(v.way + v.pace * q.delta_time * 4074, 360);",
+          "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 8));",
+          "v.steer = math.lerp(v.steer, q.property('ls:steer'), math.min(1, q.delta_time * 8));"
+        ],
+        "animate": [
+          "rolls"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

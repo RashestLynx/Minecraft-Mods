@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:storage_trailer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_storage_trailer"
+      },
+      "geometry": {
+        "default": "geometry.ls.storage_trailer"
+      },
+      "animations": {
+        "rolls": "animation.ls.storage_trailer.rolls"
+      },
+      "scripts": {
+        "initialize": [
+          "v.way = 0;",
+          "v.pitch = 0;",
+          "v.steer = 0;",
+          "v.pace = 0;",
+          "v.look = 0;",
+          "v.ax = 0;",
+          "v.az = 0;",
+          "v.ayaw = 0;",
+          "v.ahy = 0;",
+          "v.ahp = 0;"
+        ],
+        "pre_animation": [
+          "v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));",
+          "v.way = math.mod(v.way + v.pace * q.delta_time * 2292, 360);",
+          "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 8));",
+          "v.sz = q.property('ls:size');",
+          "v.ax = math.lerp(v.ax, q.property('ls:ax') * 16, math.min(1, q.delta_time * 10));",
+          "v.az = math.lerp(v.az, q.property('ls:az') * 16 + 1.2, math.min(1, q.delta_time * 10));",
+          "v.ayaw = math.lerp(v.ayaw, q.property('ls:ayaw') * 1, math.min(1, q.delta_time * 10));",
+          "v.ahy = math.lerp(v.ahy, q.property('ls:ahy') * 1, math.min(1, q.delta_time * 10));",
+          "v.ahp = math.lerp(v.ahp, q.property('ls:ahp') * 1, math.min(1, q.delta_time * 10));",
+          "v.dal = -8 * math.sin(30 + v.ahp) + -6 * math.cos(30 + v.ahp);",
+          "v.ralx = (v.ax + v.sz * ((5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw)));",
+          "v.raly = (24 + ((1) - 24) * v.sz);",
+          "v.ralz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (5) * math.sin(v.ayaw)));",
+          "v.raldx = (v.ax + v.sz * ((2.5 * math.cos(v.ahy) + v.dal * math.sin(v.ahy)) * math.cos(v.ayaw) + (-12 + v.dal * math.cos(v.ahy) - 2.5 * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.ralx);",
+          "v.raldy = (24 + ((4 + -8 * math.cos(30 + v.ahp) - -6 * math.sin(30 + v.ahp)) - 24) * v.sz) - (v.raly);",
+          "v.raldz = (v.az + v.sz * ((-12 + v.dal * math.cos(v.ahy) - 2.5 * math.sin(v.ahy)) * math.cos(v.ayaw) - (2.5 * math.cos(v.ahy) + v.dal * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.ralz);",
+          "v.raln = math.max(1, math.sqrt(v.raldx * v.raldx + v.raldy * v.raldy + v.raldz * v.raldz));",
+          "v.taldx = (v.ax + v.sz * ((7.5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw))) - (9);",
+          "v.taldy = (24 + ((7) - 24) * v.sz) - (12);",
+          "v.taldz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (7.5) * math.sin(v.ayaw))) - (-13);",
+          "v.taln = math.max(1, math.sqrt(v.taldx * v.taldx + v.taldy * v.taldy + v.taldz * v.taldz));",
+          "v.dar = -8 * math.sin(30 + v.ahp) + -6 * math.cos(30 + v.ahp);",
+          "v.rarx = (v.ax + v.sz * ((-5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw)));",
+          "v.rary = (24 + ((1) - 24) * v.sz);",
+          "v.rarz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (-5) * math.sin(v.ayaw)));",
+          "v.rardx = (v.ax + v.sz * ((-2.5 * math.cos(v.ahy) + v.dar * math.sin(v.ahy)) * math.cos(v.ayaw) + (-12 + v.dar * math.cos(v.ahy) - -2.5 * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.rarx);",
+          "v.rardy = (24 + ((4 + -8 * math.cos(30 + v.ahp) - -6 * math.sin(30 + v.ahp)) - 24) * v.sz) - (v.rary);",
+          "v.rardz = (v.az + v.sz * ((-12 + v.dar * math.cos(v.ahy) - -2.5 * math.sin(v.ahy)) * math.cos(v.ayaw) - (-2.5 * math.cos(v.ahy) + v.dar * math.sin(v.ahy)) * math.sin(v.ayaw))) - (v.rarz);",
+          "v.rarn = math.max(1, math.sqrt(v.rardx * v.rardx + v.rardy * v.rardy + v.rardz * v.rardz));",
+          "v.tardx = (v.ax + v.sz * ((-7.5) * math.cos(v.ayaw) + (-12) * math.sin(v.ayaw))) - (-9);",
+          "v.tardy = (24 + ((7) - 24) * v.sz) - (12);",
+          "v.tardz = (v.az + v.sz * ((-12) * math.cos(v.ayaw) - (-7.5) * math.sin(v.ayaw))) - (-13);",
+          "v.tarn = math.max(1, math.sqrt(v.tardx * v.tardx + v.tardy * v.tardy + v.tardz * v.tardz));"
+        ],
+        "animate": [
+          "rolls"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}
