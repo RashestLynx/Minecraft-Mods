@@ -171,4 +171,19 @@ public class AircraftTest {
 		check(h, b.getY() < 235 && b.getZ() > o.getZ() + 20 && !b.isRemoved(), "on and down: " + b.position());
 		h.succeed();
 	}
+
+	@GameTest(maxTicks = 80)
+	public void anEmptyPlaneStaysWhereItWasPut(GameTestHelper h) {
+		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) h.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.STONE);
+		Aircraft a = Aircraft.PLANE.create(h.getLevel(), EntitySpawnReason.COMMAND);
+		Vec3 at = h.absoluteVec(new Vec3(4, 2, 4));
+		a.snapTo(at.x, at.y, at.z, 0, 0);
+		h.getLevel().addFreshEntity(a);
+		h.runAfterDelay(60, () -> {
+			check(h, a.position().distanceTo(at) < 0.3, "it does not roll away: " + a.position().distanceTo(at));
+			check(h, Math.abs(a.getXRot()) < 2, "and stands level: " + a.getXRot());
+			a.discard();
+			h.succeed();
+		});
+	}
 }

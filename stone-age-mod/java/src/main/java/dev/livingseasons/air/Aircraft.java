@@ -211,14 +211,14 @@ public class Aircraft extends VehicleEntity {
 		else if (keys.backward()) speed = Math.max(ground ? -0.12 : power ? 0.45 : 0.3, speed - 0.02);
 		else if (ground) speed *= 0.96;
 		else if (power) speed += Mth.clamp(CRUISES - speed, -0.004, 0.01);
-		else speed = Math.max(0.3, speed - 0.004);
+		else if (manned || speed > 0) speed = Math.max(0.3, speed - 0.004);
 		if (isInWater()) speed *= 0.8;
 		float grip = (float) Mth.clamp(Math.abs(speed) / 0.3, 0, 1);
 		if (manned) turn(look, (ground ? 4.5F : 3) * grip);
 		// Without speed the wings do not carry it.
 		double lift = Mth.clamp((speed - LIFTS + 0.15) / 0.15, 0, 1);
-		float nose = !manned ? 25 : ground && (speed < LIFTS || tilt > -4) ? 0 : Mth.clamp(tilt, -50, 60);
-		if (!power && !ground) nose = Math.max(nose, 12);
+		float nose = !manned ? ground ? 0 : 25 : ground && (speed < LIFTS || tilt > -4) ? 0 : Mth.clamp(tilt, -50, 60);
+		if (!power && !ground) nose = speed > 0 ? Math.max(nose, 12) : 0;
 		tip(nose, 2.4F);
 		double p = Math.toRadians(getXRot()), y = Math.toRadians(getYRot()), flat = Math.cos(p) * speed;
 		double up = ground && getXRot() >= 0 ? -0.08 : -Math.sin(p) * speed * lift - (1 - lift) * 0.5;

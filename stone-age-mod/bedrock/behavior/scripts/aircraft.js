@@ -96,13 +96,13 @@ function plane(c, keys, look, tilt, power, manned, ground) {
   else if (back) c.speed = Math.max(ground ? -0.12 : power ? 0.45 : 0.3, c.speed - 0.02);
   else if (ground) c.speed *= 0.96;
   else if (power) c.speed += clamp(CRUISES - c.speed, -0.004, 0.01);
-  else c.speed = Math.max(0.3, c.speed - 0.004);
+  else if (manned || c.speed > 0) c.speed = Math.max(0.3, c.speed - 0.004);
   if (c.e.isInWater) c.speed *= 0.8;
   if (manned) turn(c, look, (ground ? 4.5 : 3) * clamp(Math.abs(c.speed) / 0.3, 0, 1));
   // Without speed the wings do not carry it.
   const lift = clamp((c.speed - LIFTS + 0.15) / 0.15, 0, 1);
-  let nose = !manned ? 25 : ground && (c.speed < LIFTS || tilt > -4) ? 0 : clamp(tilt, -50, 60);
-  if (!power && !ground) nose = Math.max(nose, 12);
+  let nose = !manned ? (ground ? 0 : 25) : ground && (c.speed < LIFTS || tilt > -4) ? 0 : clamp(tilt, -50, 60);
+  if (!power && !ground) nose = c.speed > 0 ? Math.max(nose, 12) : 0;
   tip(c, nose, 2.4);
   const p = c.pitch * rad, y = c.yaw * rad, flat = Math.cos(p) * c.speed;
   const up = ground && c.pitch >= 0 ? -0.08 : -Math.sin(p) * c.speed * lift - (1 - lift) * 0.5;
