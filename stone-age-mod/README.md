@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.24.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.24.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.26.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.26.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.24.0** | **1.26.0** | [Tame a dire wolf or a mammoth](#taming), and throw a **bola**. [Clothes of wolf, bear and mammoth](#fur-clothes) that are warmer than warm armor. On Bedrock a normal torch goes in your left hand too. [Campfires](#harsh-winter) take wood and burn down all year, not only in winter. The wild animals leave [footprints](#footprints) in the snow |
+| **1.24.1** | **1.26.1** | The [phone](#phone) starts on °F, and tells you on the item that using it switches to °C and back |
+| 1.24.0 | 1.26.0 | [Tame a dire wolf or a mammoth](#taming), and throw a **bola**. [Clothes of wolf, bear and mammoth](#fur-clothes) that are warmer than warm armor. On Bedrock a normal torch goes in your left hand too. [Campfires](#harsh-winter) take wood and burn down all year, not only in winter. The wild animals leave [footprints](#footprints) in the snow |
 | 1.23.0 | 1.25.2 | The [backpack](#backpack) has its own part at the top of your slots on Java, like its window on Bedrock, which now always carries its name. Fixes a click in the lower rows on Java that threw one item on the ground |
 | | 1.25.1 | Fixes a snow warning when you move fast across the land |
 | 1.22.0 | 1.25.0 | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
@@ -335,7 +336,7 @@ The fog of a blizzard stays outside: the air in a room is clear, and the whiteou
 Hold it, and the top left corner of its screen shows the season and its day, the temperature, which way the wind blows as you
 see it, and how far the season is. Below that are the exact time in the game and the date, and from the middle of fall how many
 days it is to winter, then to spring. The dial goes once around in a year. Beside a fire or a heater
-the temperature goes up. Use it to switch between °C and °F.
+the temperature goes up. It shows °F. Use it (right click, long press or the left trigger) to switch to °C and back.
 
 ```
 I G I     I = Iron Ingot     G = Glass Pane

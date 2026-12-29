@@ -11,7 +11,7 @@ import { flames, underRoof } from "./warmth.js";
  */
 export const PHONE = "ls:phone";
 const MONTH = 0xe920, MARK = "\uE92F", ARROWS = 0xe910, FULL = ["\uE918", "\uE91A", "\uE91B", "\uE91C"], EMPTY = "\uE919";
-const COLORS = ["§a", "§e", "§6", "§b"], F = "ls:fahrenheit", EVERY = 5;
+const COLORS = ["§a", "§e", "§6", "§b"], C = "ls:celsius", HINT = "§r§7Use it to switch between °F and °C", EVERY = 5;
 const people = new Map();
 
 /** Every eighth of a year, starting on the first day of spring, down in the valley, in °C. */
@@ -56,6 +56,17 @@ export function coming(clock) {
   return `§b${clock.dormant(66) ? "Thaw" : "Winter"} in ${Math.max(1, Math.round((left / 4) * 365))} d`;
 }
 
+/** What it is for, on the item itself, from the moment somebody holds it. */
+function hint(p) {
+  const worn = p.getComponent("minecraft:equippable");
+  for (const slot of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
+    const s = worn?.getEquipment(slot);
+    if (s?.typeId !== PHONE || s.getLore().includes(HINT)) continue;
+    s.setLore([HINT]);
+    worn.setEquipment(slot, s);
+  }
+}
+
 export function text(p, me) {
   const clock = now.clock, [month, day] = clock.calendar(), season = Math.floor(month / 3);
   let days = day + 1;
@@ -67,7 +78,7 @@ export function text(p, me) {
     const t = measure(p);
     me.t = me.t === undefined || Math.abs(t - me.t) > 40 ? t : me.t + (t - me.t) * 0.15;
     const c = Math.round(me.t);
-    line = `${c < 0 ? "§b" : "§f"}${p.getDynamicProperty(F) ? Math.round(me.t * 1.8 + 32) + "°F" : c + "°C"}`;
+    line = `${c < 0 ? "§b" : "§f"}${p.getDynamicProperty(C) ? c + "°C" : Math.round(me.t * 1.8 + 32) + "°F"}`;
   }
   const done = clamp(Math.ceil(days / 10.3), 1, 9);
   // The game does not tint these signs, so each season has one of its own color.
@@ -88,6 +99,7 @@ export function tick() {
       continue;
     }
     if (!me) people.set(p.id, (me = { at: -99 }));
+    hint(p);
     const says = text(p, me);
     // The game fades it out after a while, so say it again before that.
     if (says === me.says && system.currentTick - me.at < 20) continue;
@@ -98,9 +110,9 @@ export function tick() {
   for (const id of people.keys()) if (!here.some((p) => p.id === id)) people.delete(id);
 }
 
-/** Using it switches between °C and °F. */
+/** Using it switches between °F and °C. */
 export function used(player, item) {
   if (item?.typeId !== PHONE) return;
-  player.setDynamicProperty(F, player.getDynamicProperty(F) ? undefined : true);
+  player.setDynamicProperty(C, player.getDynamicProperty(C) ? undefined : true);
   player.dimension.playSound("random.click", player.location, { volume: 0.3, pitch: 1.8 });
 }

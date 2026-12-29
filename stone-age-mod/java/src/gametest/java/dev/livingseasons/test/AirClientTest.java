@@ -65,7 +65,16 @@ public class AirClientTest implements FabricClientGameTest {
 				context.takeScreenshot("phone_" + i);
 			}
 			w.getServer().runOnServer(server -> {
-				server.overworld().players().getFirst().getMainHandItem().set(Phone.FAHRENHEIT, Unit.INSTANCE);
+				// It starts on °F, and using it goes to °C, also when it still carries the mark of an older version.
+				ServerPlayer me = server.overworld().players().getFirst();
+				ItemStack phone = me.getMainHandItem();
+				if (phone.has(Phone.CELSIUS)) throw new AssertionError("a new phone shows °C");
+				phone.set(Phone.FAHRENHEIT, Unit.INSTANCE);
+				phone.use(me.level(), me, InteractionHand.MAIN_HAND);
+				if (!phone.has(Phone.CELSIUS) || phone.has(Phone.FAHRENHEIT)) throw new AssertionError("using the phone does not go to °C");
+				phone.use(me.level(), me, InteractionHand.MAIN_HAND);
+				if (phone.has(Phone.CELSIUS)) throw new AssertionError("using the phone again does not go back to °F");
+				phone.use(me.level(), me, InteractionHand.MAIN_HAND);
 				server.overworld().players().getFirst().setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Phone.PHONE));
 				server.overworld().setDayTime(18000);
 			});
@@ -89,6 +98,14 @@ public class AirClientTest implements FabricClientGameTest {
 			context.runOnClient(mc -> mc.setScreen(new InventoryScreen(mc.player)));
 			context.waitTicks(3);
 			context.takeScreenshot("phone_inventory");
+			// What it is for, when the mouse is on it.
+			double[] at = context.computeOnClient(mc -> {
+				double s = mc.getWindow().getGuiScale();
+				return new double[]{((mc.getWindow().getGuiScaledWidth() - 176) / 2 + 16) * s, ((mc.getWindow().getGuiScaledHeight() - 166) / 2 + 150) * s};
+			});
+			context.getInput().setCursorPos(at[0], at[1]);
+			context.waitTicks(5);
+			context.takeScreenshot("phone_hint");
 			context.setScreen(() -> null);
 			// Smoke.
 			w.getServer().runOnServer(server -> server.overworld().players().getFirst().setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY));

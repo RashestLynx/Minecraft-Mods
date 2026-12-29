@@ -114,7 +114,7 @@ public class PhoneScreen implements SpecialModelRenderer<PhoneScreen.Reading> {
 		Component line;
 		if (!seasons(mc.level, mc.player.blockPosition())) line = Component.translatable(mc.level.dimension() == Level.OVERWORLD ? "living_seasons.phone.warm" : "living_seasons.phone.elsewhere").withStyle(ChatFormatting.GRAY);
 		else {
-			boolean f = stack.has(Phone.FAHRENHEIT);
+			boolean f = !stack.has(Phone.CELSIUS);
 			double t = Double.isNaN(degrees) ? 0 : degrees;
 			line = Component.literal((f ? Thermometer.fahrenheit(t) : Math.round(t)) + (f ? "°F" : "°C")).withStyle(s -> s.withColor(Math.round(t) < 0 ? 0x9FE4F6 : 0xFFFFFF));
 		}
