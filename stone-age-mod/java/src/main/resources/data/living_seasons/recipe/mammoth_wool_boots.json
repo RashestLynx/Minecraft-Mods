@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "living_seasons:mammoth_wool",
+    "H": [
+      "living_seasons:hide",
+      "minecraft:leather"
+    ]
+  },
+  "pattern": [
+    "P P",
+    "H H"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:mammoth_wool_boots"
+  }
+}

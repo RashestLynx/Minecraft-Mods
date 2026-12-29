@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bola_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "FFF",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:cobblestone"
+      },
+      "F": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "ls:bola",
+      "count": 2
+    }
+  }
+}

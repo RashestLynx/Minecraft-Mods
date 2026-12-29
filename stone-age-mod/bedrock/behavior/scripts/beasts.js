@@ -4,6 +4,7 @@ import { players } from "./engine.js";
 import { holdsTorch } from "./warmth.js";
 import { coldAt } from "./survive.js";
 import * as W from "./world.js";
+import * as Taming from "./taming.js";
 
 /**
  * The animals that hunt people. What they do is in their own files; here is what those cannot see: who has a fire, how
@@ -61,7 +62,11 @@ function think(e, t) {
   let m = minds.get(e.id);
   if (!m) minds.set(e.id, (m = { howl: t + 60, rest: 0, pack: -1, dark: undefined }));
   m.seen = t;
-  if (e.hasTag("ls_wild") && !e.nameTag && (world.getDifficulty() === Difficulty.Peaceful || !(e.typeId === STALKER ? config.darkNights : config.predators))) return e.remove();
+  if (e.hasTag("ls_wild") && !e.nameTag && !e.getDynamicProperty("ls:trust") && (world.getDifficulty() === Difficulty.Peaceful || !(e.typeId === STALKER ? config.darkNights : config.predators))) return e.remove();
+  if (e.typeId === WOLF || e.typeId === MAMMOTH) {
+    Taming.think(e, t);
+    if (Taming.isTame(e) || (e.typeId === WOLF && Taming.isYoung(e))) return;
+  }
   if (e.typeId === MAMMOTH) {
     if (m.charge && t > m.charge) {
       m.charge = 0;
@@ -73,7 +78,7 @@ function think(e, t) {
   if (m.dark !== n) e.triggerEvent((m.dark = n) ? "ls:at_night" : "ls:by_day");
   const prey = e.target;
   if (e.typeId === WOLF) {
-    const pack = e.dimension.getEntities({ type: WOLF, location: at, maxDistance: PACK }).filter((w) => w.id !== e.id), size = Math.min(3, pack.length);
+    const pack = e.dimension.getEntities({ type: WOLF, location: at, maxDistance: PACK }).filter((w) => w.id !== e.id && !Taming.isTame(w)), size = Math.min(3, pack.length);
     if (m.pack !== size) e.triggerEvent(`ls:pack_${(m.pack = size)}`);
     if (!e.getProperty("ls:leader") || t < m.howl || !(prey || (n && Math.random() < 0.017))) return;
     m.howl = t + HOWL;
@@ -86,7 +91,7 @@ function think(e, t) {
   } else if (e.typeId === CAT) {
     const gap = prey ? far(prey.location, at) : 0, creep = gap > CREEPS && !e.getProperty("ls:furious");
     if (e.getProperty("ls:stalking") !== creep) e.triggerEvent(creep ? "ls:creep" : "ls:run");
-    if (!prey || t < m.rest || gap < 3 || gap > 7 || !e.isOnGround || Math.abs(prey.location.y - at.y) > 3) return;
+    if (!prey || t < m.rest || Taming.isTangled(e) || gap < 3 || gap > 7 || !e.isOnGround || Math.abs(prey.location.y - at.y) > 3) return;
     m.rest = t + 100;
     const dx = prey.location.x - at.x, dz = prey.location.z - at.z, flat = Math.hypot(dx, dz) || 1, push = Math.min(1.1, 0.25 + flat * 0.13);
     e.triggerEvent("ls:leap");
@@ -106,9 +111,17 @@ function think(e, t) {
 
 /** A hurt one minds neither fire nor light for a while. */
 export function hurt({ hurtEntity: e, damageSource }) {
+  if (e?.isValid && (e.typeId === WOLF || e.typeId === MAMMOTH)) {
+    if (Taming.isTame(e)) return;
+    Taming.hurt(e, damageSource?.damagingEntity);
+    if (e.typeId === WOLF && Taming.isYoung(e)) return;
+  }
   if (e?.typeId === MAMMOTH && damageSource?.damagingEntity) return charge(e, damageSource.damagingEntity);
   if (KINDS.has(e?.typeId) && e.isValid && damageSource?.damagingEntity) e.triggerEvent("ls:furious");
 }
+
+Taming.onCharge((e, who) => charge(e, who));
+Taming.onAngry((e) => (minds.get(e.id)?.charge ?? 0) > system.currentTick);
 
 /** The whole herd goes for whoever hurt one of them, even when that one is dead already. */
 function charge(e, who) {
@@ -120,6 +133,7 @@ function charge(e, who) {
   }
   who.dimension.playSound("ls.beast.trumpet", at, { volume: 3, pitch: 0.95 + Math.random() * 0.1 });
   for (const other of who.dimension.getEntities({ type: MAMMOTH, location: at, maxDistance: HERD })) {
+    if (Taming.isTame(other)) continue;
     let m = minds.get(other.id);
     if (!m) minds.set(other.id, (m = {}));
     m.seen = t;
@@ -145,8 +159,8 @@ function look() {
     if (p.getGameMode() === "Spectator") continue;
     // The very first night is a gentle one.
     const most = !n || first ? BY_DAY : BY_NIGHT, [x, y, z] = cell(p.location);
-    // A peaceful herd keeps no hunters away.
-    if (W.dim.getEntities({ families: ["beast"], excludeTypes: [MAMMOTH], location: p.location, maxDistance: AROUND }).length >= most) continue;
+    // A peaceful herd keeps no hunters away, nor do tame ones.
+    if (W.dim.getEntities({ families: ["beast"], excludeTypes: [MAMMOTH], excludeTags: ["ls_tame"], location: p.location, maxDistance: AROUND }).length >= most) continue;
     const top = W.dim.getTopmostBlock({ x, z })?.y ?? y;
     if (y < top - 8 && y < 60) {
       if (config.predators && Math.random() < CAVE_CHANCE) {
@@ -160,7 +174,7 @@ function look() {
     if (!at) continue;
     const kind = pick(biome(at), hungry, n);
     if (!kind) continue;
-    if (kind === MAMMOTH && (W.dim.getEntities({ type: MAMMOTH, location: p.location, maxDistance: AROUND }).length || !fits(at.x, at.y, at.z, hungry ? 18 : 26, 3))) continue;
+    if (kind === MAMMOTH && (W.dim.getEntities({ type: MAMMOTH, excludeTags: ["ls_tame"], location: p.location, maxDistance: AROUND }).length || !fits(at.x, at.y, at.z, hungry ? 18 : 26, 3))) continue;
     const many = kind === WOLF ? (first ? 2 : 2 + W.rnd(hungry ? 4 : 3)) : kind === HYENA ? (first ? 2 : 3 + W.rnd(2)) : kind === MAMMOTH ? 2 + W.rnd(2) : 1;
     bring(kind, at, Math.min(many, most));
   }
@@ -245,7 +259,7 @@ function cave(p) {
   return undefined;
 }
 
-/** Puts them there. The first wolf of a pack leads it, and the last of three mammoths is a calf. */
+/** Puts them there. The first wolf of a pack leads it. The last of three mammoths is a calf, and so is one wolf in some of the bigger packs. */
 export function bring(kind, { x, y, z }, n) {
   const wide = kind === MAMMOTH ? 6 : 3;
   const came = [];
@@ -262,6 +276,7 @@ export function bring(kind, { x, y, z }, n) {
       e.addTag("ls_wild");
       if (kind === WOLF && n > 1 && i === 0) e.triggerEvent("ls:lead");
       if (kind === MAMMOTH && i === 2) e.triggerEvent("ls:young");
+      if (kind === WOLF && i === 3 && W.rnd(2)) e.triggerEvent("ls:young");
       came.push(e);
     } catch (err) {
       break;

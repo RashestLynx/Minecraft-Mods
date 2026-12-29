@@ -104,18 +104,36 @@ function wear(player, uses) {
   worn.setEquipment(EquipmentSlot.Mainhand, tool);
 }
 
+/** Something big runs into this trunk. Whether the tree comes down. */
+export function push(player, dim, p) {
+  const log = type(dim, p);
+  if (!config.treesFall || !LOG.test(log ?? "")) return false;
+  let foot = p;
+  for (let i = 0; i < 4 && type(dim, at(foot, 0, -1, 0)) === log; i++) foot = at(foot, 0, -1, 0);
+  const logs = tree(dim, foot, log);
+  if (!logs.length) return false;
+  dim.setBlockType(foot, "minecraft:air");
+  fell(player, dim, foot, log, [foot, ...logs]);
+  return true;
+}
+
 export function cut(player, block, was) {
   const log = was.type.id;
   if (!config.treesFall || player.isSneaking || !LOG.test(log)) return;
   const dim = block.dimension, foot = { x: block.x, y: block.y, z: block.z }, logs = tree(dim, foot, log);
   if (!logs.length) return;
+  if (fell(player, dim, foot, log, logs)) wear(player, logs.length);
+}
+
+/** Takes these logs away and leaves their wood at the foot. Whether anybody has to pay for it. */
+function fell(player, dim, foot, log, logs) {
   const leaves = crown(dim, logs), creative = player.getGameMode() === "Creative";
   for (const p of logs) dim.setBlockType(p, "minecraft:air");
   const mid = { x: foot.x + 0.5, y: foot.y + 0.5, z: foot.z + 0.5 };
   if (!creative) {
     for (let n = logs.length; n > 0; n -= 64) dim.spawnItem(new ItemStack(log, Math.min(64, n)), mid);
-    wear(player, logs.length);
   }
   dim.playSound("mob.zombie.woodbreak", mid, { volume: 0.7, pitch: 0.6 });
   system.runTimeout(() => system.runJob(fall(dim, leaves)), 30);
+  return !creative;
 }

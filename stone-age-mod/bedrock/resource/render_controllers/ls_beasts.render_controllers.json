@@ -11,6 +11,47 @@
       "textures": [
         "Texture.default"
       ]
+    },
+    "controller.render.ls.dire_wolf": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "collar": "query.property('ls:tame')"
+        }
+      ]
+    },
+    "controller.render.ls.mammoth": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saddle": "query.property('ls:saddled')"
+        },
+        {
+          "chests": "query.property('ls:packed')"
+        }
+      ]
     }
   }
 }

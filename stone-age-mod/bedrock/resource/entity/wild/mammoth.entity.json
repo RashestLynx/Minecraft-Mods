@@ -15,7 +15,8 @@
       "animations": {
         "walk": "animation.ls.beast.walk",
         "look": "animation.common.look_at_target",
-        "crouch": "animation.ls.beast.crouch"
+        "crouch": "animation.ls.beast.crouch",
+        "lie": "animation.ls.beast.lie"
       },
       "scripts": {
         "animate": [
@@ -24,7 +25,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.ls.beast"
+        "controller.render.ls.mammoth"
       ],
       "spawn_egg": {
         "texture": "ls_mammoth_spawn_egg",

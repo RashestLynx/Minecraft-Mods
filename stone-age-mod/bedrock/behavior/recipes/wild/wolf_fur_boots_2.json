@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wolf_fur_boots_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:wolf_pelt"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "H H"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:wolf_pelt"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:wolf_fur_boots",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:mammoth_wool_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:mammoth_wool"
+      }
+    ],
+    "pattern": [
+      "PHP",
+      "H H",
+      "P P"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:mammoth_wool"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "result": {
+      "item": "ls:mammoth_wool_leggings",
+      "count": 1
+    }
+  }
+}

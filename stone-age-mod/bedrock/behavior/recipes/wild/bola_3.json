@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:bola_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "FFF",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:cobbled_deepslate"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "result": {
+      "item": "ls:bola",
+      "count": 2
+    }
+  }
+}

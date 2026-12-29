@@ -14,13 +14,13 @@ import * as Survive from "./survive.js";
  */
 const FIELDS = ["wheat", "carrots", "potatoes", "beetroot", "torchflower_crop", "melon_stem", "pumpkin_stem", "sweet_berry_bush"].map((n) => "minecraft:" + n);
 const SEEDS = new Set(["wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod", "carrot", "potato"].map((n) => "minecraft:" + n));
-const BUSH = "minecraft:sweet_berry_bush", LOOKED_AT = [...FIELDS, Survive.CAMPFIRE];
+const BUSH = "minecraft:sweet_berry_bush", LOOKED_AT = FIELDS;
 /** Chunks around a player that are looked over, blocks up and down, and ticks before a chunk without crops gets another look. */
 const AROUND = 4, TALL = 24, REST = 1200;
 /** Which way a stem leans to its fruit. */
 const LEAN = { 2: [0, -1], 3: [0, 1], 4: [-1, 0], 5: [1, 0] };
 const grown = new Map(), empty = new Map();
-let turn = 0, wintry = true;
+let turn = 0;
 
 const dormant = (x, y, z) => config.noWinterFarming && now.clock.dormant(y) && (W.climate(x, y, z) & 3) > 0;
 
@@ -39,10 +39,6 @@ export function tickWinter() {
     saveHeaters();
     saveRacks();
   }
-  if (!now.clock.dormant(319) && wintry) {
-    wintry = false;
-    Survive.springFires();
-  }
   const side = AROUND * 2 + 1, n = turn++ % (side * side * here.length);
   const p = here[Math.floor(n / (side * side))], y = Math.floor(p.location.y);
   if (!config.noWinterFarming || !now.clock.dormant(y + TALL)) {
@@ -50,7 +46,6 @@ export function tickWinter() {
     empty.clear();
     return;
   }
-  wintry = true;
   const i = n % (side * side), cx = (Math.floor(p.location.x) >> 4) + (i % side) - AROUND, cz = (Math.floor(p.location.z) >> 4) + Math.floor(i / side) - AROUND;
   const id = `${cx},${cz},${y >> 4}`;
   if (!awake.has(`${cx},${cz}`) || empty.get(id) > system.currentTick) return;
@@ -58,12 +53,6 @@ export function tickWinter() {
     if (empty.size > 5000) empty.clear();
     empty.set(id, system.currentTick + REST);
   }
-}
-
-/** Something was put down there: do not wait to look at it. */
-export function lookAgain(x, z) {
-  const near = `${x >> 4},${z >> 4},`;
-  for (const id of empty.keys()) if (id.startsWith(near)) empty.delete(id);
 }
 
 /** Holds back the crops in one chunk. How many there are. */
@@ -78,10 +67,6 @@ export function hold(x0, y, z0) {
     found++;
     const { x, z } = at, b = W.dim.getBlock(at);
     if (!b) continue;
-    if (b.typeId === Survive.CAMPFIRE) {
-      Survive.burn(at, b);
-      continue;
-    }
     const key = `${x},${at.y},${z}`, is = b.permutation, was = grown.get(key);
     if (!dormant(x, at.y, z)) {
       grown.delete(key);

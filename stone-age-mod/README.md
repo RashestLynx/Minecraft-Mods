@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.23.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.24.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.25.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.26.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.23.0** | **1.25.2** | The [backpack](#backpack) has its own part at the top of your slots on Java, like its window on Bedrock, which now always carries its name. Fixes a click in the lower rows on Java that threw one item on the ground |
+| **1.24.0** | **1.26.0** | [Tame a dire wolf or a mammoth](#taming), and throw a **bola**. [Clothes of wolf, bear and mammoth](#fur-clothes) that are warmer than warm armor. On Bedrock a normal torch goes in your left hand too. [Campfires](#harsh-winter) take wood and burn down all year, not only in winter. The wild animals leave [footprints](#footprints) in the snow |
+| 1.23.0 | 1.25.2 | The [backpack](#backpack) has its own part at the top of your slots on Java, like its window on Bedrock, which now always carries its name. Fixes a click in the lower rows on Java that threw one item on the ground |
 | | 1.25.1 | Fixes a snow warning when you move fast across the land |
 | 1.22.0 | 1.25.0 | Two more [animals](#dangerous-animals): cave hyenas that smell raw meat, and herds of woolly mammoths. A mammoth's tusk makes a Tusk Club |
 | 1.21.0 | 1.24.0 | [Dangerous animals](#dangerous-animals), dangerous nights, and a [backpack](#backpack) with 27 more slots |
@@ -87,7 +88,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
 | **[Winter](#winter)** | No farming, snow that kills crops, and a [harsh winter](#harsh-winter) with cold, firewood and scarce animals |
-| **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), torches that light your way in your hand |
+| **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, and a bola to catch them |
+| **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), 12 warmer [fur clothes](#fur-clothes), torches that light your way in your hand |
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
 | **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
@@ -101,7 +103,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
 | **[Smoke](#smoke)** | A campfire fills a room with smoke unless it has a chimney |
-| **[Footprints](#footprints)** | Different tracks for people, hooves, paws and chickens |
+| **[Footprints](#footprints)** | Different tracks for people, hooves, paws, mammoths and chickens |
 | **Control** | [Settings](#settings) for all of it inside the game, and [commands](#commands) |
 
 ## Install (Java)
@@ -383,10 +385,12 @@ There is none while it rains, nor in deserts, savannas, jungles and badlands. Tu
 ### Footprints
 
 Everybody who walks through snow leaves a trail: boots for people and two-legged monsters, hooves for cows, sheep, pigs,
-horses and deer, paws for wolves and cats, and three toes for chickens. They fade after a few minutes, much sooner while it
+horses and deer, paws for wolves, cats and the [wild beasts](#dangerous-animals), big round feet for mammoths, and three toes for chickens. They fade after a few minutes, much sooner while it
 snows. Turn them off with **Footprints** in the settings.
 
 ![Tracks of a player, a chicken, a wolf and a cow in the snow](docs/footprints.jpg)
+
+![Six wild animals and the trails they left: round feet for the mammoth, paws for the others](docs/beast-footprints.jpg)
 
 ### Severe storms and tornadoes
 
@@ -514,7 +518,7 @@ Winter is something to get ready for.
 
 - **The cold bites every day**, not only in blizzards. Outside, your flames burn down slowly. Under a roof they stay where they are, and only a fire fills them up. Warm armor and a torch make them last longer. When they are gone, you get hurt.
 - **[Heaters](#heaters) need coal** and warm a whole house.
-- **Campfires need wood.** Click one with a log to feed it. It holds eight. With an empty hand you see how long it will burn. One that went out needs flint and steel. Soul campfires burn for good.
+- **Campfires need wood**, and not only in winter: all year, as long as Harsh winter is on or the world is in the Stone Age. Click one with a log to feed it. It holds eight. Four planks burn as long as one log. With an empty hand you see how long it will burn. One that went out needs flint and steel. Soul campfires burn for good.
 - **Animals are scarce** and have no young. Those already around stay.
 - **Berry bushes are bare**, and being out in the cold makes you hungry sooner.
 
@@ -539,13 +543,18 @@ hunger bar that burn down first. When they are gone you lose half a heart a seco
 | Torch only | 40 seconds |
 | 1 / 2 / 3 warm pieces | 39 / 55 / 92 seconds |
 | Full warm set | 5 minutes |
-| Full warm set and a torch | for good |
+| Full set of wolf fur | 8 minutes |
+| Full set of bear fur | 25 minutes |
+| Full set of mammoth wool | for good |
+| Any full set and a torch | for good |
 
 Inside any building the cold cannot get at you. You warm up again in 15 seconds there, except in winter, when it takes a fire. Beside a campfire, fire, lava or lit furnace it
 takes 5. A torch in your hand also lights the way.
 
-On Bedrock, a normal torch only fits the main hand. Turn it into a **Hand Torch** by putting it alone in a crafting grid,
-and it goes in the other hand too.
+**A torch in your left hand** leaves the right one free for a sword or a pickaxe:
+
+- **Java:** hold the torch and press **F**.
+- **Bedrock:** hold the torch, sneak and use it. The same again, aimed at the sky, puts it away. To place a torch while you sneak, do it once more: the first one goes to your hand.
 
 ### Smoke
 
@@ -573,6 +582,27 @@ X X X    X W X        X X X      W . W
 X W X    X X X        X W X      X . X
 . . .    X X X        X W X      X . X
 ```
+
+### Fur clothes
+
+![Clothes of wolf fur, bear fur and mammoth wool](docs/fur-clothes.jpg)
+
+Warmer than any warm armor. The harder the animal is to bring down, the warmer its fur. `P` is the pelt or the wool, `H` is hide or leather.
+
+```
+Hood     Coat     Trousers   Boots
+P H P    P . P    P H P      P . P
+H . H    P H P    H . H      H . H
+. . .    H H H    P . P      . . .
+```
+
+| | Made of | From | Protects | Keeps you warm in the cold |
+|---|---|---|---|---|
+| **Wolf fur** | Wolf Pelt | Dire wolves, one each | A little more than leather | 8 minutes |
+| **Bear fur** | Bear Pelt | Cave bears, one or two each | Like iron | 25 minutes |
+| **Mammoth wool** | Mammoth Wool | Woolly mammoths, three to five each | A little more than iron | For good, even without a torch |
+
+You can mix them with each other and with warm armor. The same pelt mends them on an anvil.
 
 ## Heaters
 
@@ -760,10 +790,38 @@ The names in the game are those of the Deer Mod, so on Bedrock the animals alrea
 - **At night** more animals are out, they notice you from farther away, and wolves come in bigger numbers. Your very first night is a gentle one.
 - **In winter** they are hungry and come closer.
 - One that you hurt is furious for a few seconds and does not mind fire.
-- They leave **fangs**, hide and **game meat** to cook. A fang, plant fiber or string and a stick, one above the other, make a **Fang Dagger**, which hits fast.
+- They leave **fangs**, hide and **game meat** to cook. Wolves, bears and mammoths also leave pelts and wool for [fur clothes](#fur-clothes). A fang, plant fiber or string and a stick, one above the other, make a **Fang Dagger**, which hits fast.
 - A mammoth leaves a lot of hide and meat, and a **tusk** or two. A tusk, plant fiber or string and a stick make a **Tusk Club**: slow on Java, but it hits hard.
 
 Turn them off with **Dangerous animals** and **Dangerous nights** in the settings, in a world on [Normal](#stone-age-or-normal). None come on Peaceful.
+
+## Taming
+
+![A tame dire wolf, one that lies at its post, a pup, and a mammoth with a saddle and chests](docs/taming.jpg)
+
+It is not easy, and it takes days rather than minutes. The animal has to eat out of the same hand again and again, and hitting it once loses all of its trust.
+
+**The bola** tangles an animal's legs for 8 seconds, 3 for the big ones. It can neither run nor bite. Pick it up again after, unless it tore. Three pieces of
+cobblestone and three plant fiber or string make two:
+
+```
+S . S
+F F F
+. S .
+```
+
+| | Dire wolf | Woolly mammoth |
+|---|---|---|
+| **Which one** | A grown one, or a pup, which big packs sometimes have with them | Only a calf |
+| **First** | Get it away from its pack. Tangle a grown one with a bola before every meal | Lure it away from the herd. If a grown one sees you feed the calf, the herd charges |
+| **Food** | Raw meat | Wheat, sweet berries, apples or carrots |
+| **Meals** | 5, a leader 8, a pup 4, with a wait in between | 6, with a wait in between |
+| **Grows up** | In 2 days. Feeding it makes that faster | In 3 days. Feeding it makes that faster |
+
+- **A tame wolf** follows you, hunts what you hit and bites whoever hits you. Click it with an empty hand and it guards that place: it lies down and goes for monsters that come near, also at night while you sleep. Click it again and it follows.
+- **A tame mammoth** can be ridden once it is grown. Put a saddle on it: three hide over two plant fiber make one. It throws you off four times before it lets you. Then steer it like a horse, and **jump** to swing its tusks: that hits hard and knocks trees down.
+- **Give the mammoth a chest** and it carries 27 stacks. Sneak and use it to open them.
+- If you feed one of them for the first time and leave it for 5 minutes, it forgets you.
 
 ## Backpack
 

@@ -30,6 +30,9 @@ function person(p) {
 export const leftOf = (p) => person(p).left;
 export const isOut = (p) => person(p).out;
 
+/** How much cold one piece of fur keeps out. The harder the animal is to bring down, the warmer. */
+const FURS = [["ls:wolf_fur_", 0.235], ["ls:bear_fur_", 0.245], ["ls:mammoth_wool_", 0.25]];
+
 /** How much of the cold is kept out. A full warm set makes warmth last ten times as long; with a torch as well it never runs out. */
 export function protection(p) {
   const worn = p.getComponent("minecraft:equippable");
@@ -37,7 +40,9 @@ export function protection(p) {
   if (worn)
     for (const slot of WORN) {
       const id = worn.getEquipment(slot)?.typeId ?? "";
-      if (id.startsWith("ls:warm_")) w += 0.225;
+      const fur = FURS.find(([n]) => id.startsWith(n));
+      if (fur) w += fur[1];
+      else if (id.startsWith("ls:warm_")) w += 0.225;
       else if (id.startsWith("minecraft:leather_")) w += 0.1125;
     }
   return Math.min(1, w);

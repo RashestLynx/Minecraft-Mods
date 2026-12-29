@@ -57,4 +57,38 @@ public class WarmArmorTest {
 		if (wrong.isEmpty()) helper.succeed();
 		else helper.fail(Component.literal(wrong.toString()));
 	}
+
+	/** Clothes of wolf, bear and mammoth: how they are made, and that each keeps you warmer than the one before. */
+	@GameTest
+	public void furs(GameTestHelper helper) {
+		List<String> wrong = new ArrayList<>();
+		var level = helper.getLevel();
+		Map<String, String> drawn = Map.of("helmet", "PHPH H   ", "chestplate", "P PPHPHHH", "leggings", "PHPH HP P", "boots", "P PH H   ");
+		String[][] kinds = {{"wolf_fur", "wolf_pelt"}, {"bear_fur", "bear_pelt"}, {"mammoth_wool", "mammoth_wool"}};
+		float before = 0.9F;
+		for (String[] kind : kinds) {
+			Item of = BuiltInRegistries.ITEM.getValue(LivingSeasons.id(kind[1]));
+			Player p = helper.makeMockPlayer(GameType.SURVIVAL);
+			for (int i = 0; i < 4; i++) {
+				Item piece = BuiltInRegistries.ITEM.getValue(LivingSeasons.id(kind[0] + "_" + PIECES[i]));
+				for (Item hide : new Item[]{Items.LEATHER, BuiltInRegistries.ITEM.getValue(LivingSeasons.id("hide"))}) {
+					List<ItemStack> grid = new ArrayList<>();
+					for (char c : drawn.get(PIECES[i]).toCharArray()) grid.add(c == 'P' ? new ItemStack(of) : c == 'H' ? new ItemStack(hide) : ItemStack.EMPTY);
+					CraftingInput in = CraftingInput.of(3, 3, grid);
+					ItemStack out = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, in, level).map(r -> r.value().assemble(in, level.registryAccess())).orElse(ItemStack.EMPTY);
+					if (piece == Items.AIR || !out.is(piece)) wrong.add(kind[0] + " " + PIECES[i] + " gave " + out);
+				}
+				ItemStack worn = new ItemStack(piece);
+				if (p.getEquipmentSlotForItem(worn) != SLOTS[i]) wrong.add(piece + " is not worn there");
+				if (!worn.isValidRepairItem(new ItemStack(of))) wrong.add(piece + " cannot be mended");
+				p.setItemSlot(SLOTS[i], worn);
+			}
+			float now = WarmArmor.protection(p);
+			if (now <= before) wrong.add(kind[0] + " " + now + " is no warmer than " + before);
+			before = now;
+		}
+		if (before != 1) wrong.add("mammoth wool lets some cold in: " + before);
+		if (wrong.isEmpty()) helper.succeed();
+		else helper.fail(Component.literal(wrong.toString()));
+	}
 }

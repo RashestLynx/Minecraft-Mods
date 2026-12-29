@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:wolf_fur_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:wolf_pelt"
+      }
+    ],
+    "pattern": [
+      "PHP",
+      "H H",
+      "P P"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:wolf_pelt"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "result": {
+      "item": "ls:wolf_fur_leggings",
+      "count": 1
+    }
+  }
+}

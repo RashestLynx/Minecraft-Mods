@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hide_saddle_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:hide"
+      }
+    ],
+    "pattern": [
+      "HHH",
+      "F F"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:string"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "result": {
+      "item": "minecraft:saddle",
+      "count": 1
+    }
+  }
+}

@@ -1,10 +1,11 @@
 import { now, MONTHS } from "./clock.js";
 import { config } from "./config.js";
+import { system, BlockVolume } from "@minecraft/server";
 import * as W from "./world.js";
 import { later } from "./later.js";
 import { players } from "./engine.js";
 
-/** Getting through the winter: the cold is always there, a fire needs wood, and there is little to hunt. */
+/** Getting through the winter: the cold is always there and there is little to hunt. A campfire needs wood all year. */
 export const LEVELS = ["Off", "Easy", "Normal", "Hard"];
 /** By difficulty: seconds from warm to freezing out in the open by day with next to nothing on. */
 const LASTS = [0, 600, 300, 150];
@@ -20,7 +21,7 @@ const WILD = 0.25;
 const NEAR = 20;
 
 export const CAMPFIRE = "minecraft:campfire";
-const WOOD = /^minecraft:(stripped_)?[a-z_]+_(log|wood)$/;
+const WOOD = /^minecraft:(stripped_)?[a-z_]+_(log|wood)$/, PLANKS = /^minecraft:(?!crimson|warped)[a-z_]+_planks$/;
 const food = (...names) => new Set(names.map((n) => "minecraft:" + n));
 const GRAIN = food("wheat"), SEEDS = food("wheat_seeds", "beetroot_seeds", "melon_seeds", "pumpkin_seeds", "torchflower_seeds", "pitcher_pod");
 export const BREEDS = {
@@ -58,10 +59,34 @@ export const hurts = () => HURTS[harsh()];
 
 /** Where each fire is, what is left in it and when it was last looked at. It counts down only where the game runs. */
 let fires, dirty = false;
+/** Campfires burn down in every season, as long as winters are harsh or the ages are on. */
+const needsWood = () => harsh() > 0 || config.stoneAge;
+const oneLog = () => LOG[harsh() || 2];
+/** Fires are looked for this far around each player, a quarter of it at a time. */
+const REACH = 24, UP = 12, TURN = 25;
+
+export function tickFires() {
+  if (system.currentTick % TURN || !needsWood()) return;
+  const quarter = (system.currentTick / TURN) % 4;
+  for (const p of players()) {
+    const x = Math.floor(p.location.x) - (quarter & 1 ? 0 : REACH), z = Math.floor(p.location.z) - (quarter & 2 ? 0 : REACH), y = Math.floor(p.location.y);
+    let found;
+    try {
+      found = W.dim.getBlocks(new BlockVolume({ x, y: Math.max(-64, y - UP), z }, { x: x + REACH - 1, y: Math.min(319, y + UP), z: z + REACH - 1 }), { includeTypes: [CAMPFIRE] }, true);
+    } catch (e) {
+      continue; // not loaded
+    }
+    for (const at of found.getBlockLocationIterator()) {
+      const b = W.dim.getBlock(at);
+      if (b) burn(at, b);
+    }
+  }
+}
+
 const known = () => (fires ??= new Map(W.reminder("fires") ?? []));
 
 function fuelOf(key, lit) {
-  const f = known().get(key), left = f ? f[0] : LOG[harsh()];
+  const f = known().get(key), left = f ? f[0] : oneLog();
   return lit && left <= 0 ? EMBERS : left;
 }
 
@@ -75,8 +100,7 @@ function note(key, left) {
 }
 
 /** Looked at every few seconds, as long as it is near somebody. A soul campfire needs no wood. */
-export function burn({ x, y, z }, block) {
-  if (!harsh() || !coldAt(x, y, z)) return;
+function burn({ x, y, z }, block) {
   const key = `${x},${y},${z}`, lit = !block.permutation.getState("extinguished"), last = known().get(key)?.[1] ?? now.food, gone = now.food - last;
   const left = Math.max(0, fuelOf(key, lit) - (lit && gone < 1200 ? gone : 0));
   note(key, left);
@@ -95,29 +119,23 @@ export function saveFires() {
   W.remind("fires", [...known()]);
 }
 
-/** Winter is over everywhere: next year every fire starts afresh. */
-export function springFires() {
-  if (known().size) dirty = true;
-  fires.clear();
-  saveFires();
-}
-
 const minutes = (ticks, more = "more ") => `${Math.max(1, Math.round(ticks / 1200))} ${more}minute${Math.round(ticks / 1200) > 1 ? "s" : ""}`;
 
-/** A log on the fire, or a look at it with an empty hand. Whether the click was ours. */
+/** Wood on the fire, or a look at it with an empty hand. Whether the click was ours. */
 export function tendFire({ player, block, itemStack, isFirstEvent }) {
-  if (!harsh() || block.typeId !== CAMPFIRE || player.isSneaking || block.dimension.id !== "minecraft:overworld" || !coldAt(block.x, block.y, block.z)) return false;
-  const log = !!itemStack && WOOD.test(itemStack.typeId);
-  if (itemStack && !log) return false;
+  if (!needsWood() || block.typeId !== CAMPFIRE || player.isSneaking || block.dimension.id !== "minecraft:overworld") return false;
+  // Four planks are as good as a log.
+  const part = !itemStack ? 0 : WOOD.test(itemStack.typeId) ? 1 : PLANKS.test(itemStack.typeId) ? 0.25 : 0;
+  if (itemStack && !part) return false;
   if (isFirstEvent === false) return true;
   const at = { x: block.x, y: block.y, z: block.z }, slot = player.selectedSlotIndex, id = itemStack?.typeId;
   later(0, () => {
     const b = W.block(at.x, at.y, at.z);
     if (!player.isValid || b?.typeId !== CAMPFIRE) return;
-    const key = `${at.x},${at.y},${at.z}`, lit = !b.permutation.getState("extinguished"), one = LOG[harsh()];
+    const key = `${at.x},${at.y},${at.z}`, lit = !b.permutation.getState("extinguished"), one = oneLog() * part;
     let left = fuelOf(key, lit);
-    if (log && left + one > LOGS * one) return player.sendMessage(`No more logs fit. This fire burns for about ${minutes(left)}.`);
-    if (log) {
+    if (part && left + one > LOGS * oneLog()) return player.sendMessage(`No more logs fit. This fire burns for about ${minutes(left)}.`);
+    if (part) {
       if (!pay(player, slot, id)) return;
       note(key, (left += one));
       saveFires();

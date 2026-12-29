@@ -15,7 +15,8 @@
       "animations": {
         "walk": "animation.ls.beast.walk",
         "look": "animation.common.look_at_target",
-        "crouch": "animation.ls.beast.crouch"
+        "crouch": "animation.ls.beast.crouch",
+        "lie": "animation.ls.beast.lie"
       },
       "scripts": {
         "animate": [

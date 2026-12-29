@@ -27,17 +27,20 @@ import java.util.function.Supplier;
 /** Draws the animals that hunt. The eyes of most of them shine in the dark. */
 public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, BeastRenderer.Model> {
 	public static class State extends LivingEntityRenderState {
-		boolean stalking;
+		boolean stalking, rests, tame, saddled, packed;
 	}
 
 	public static class Model extends QuadrupedModel<State> {
 		private final ModelPart tail;
-		private final @Nullable ModelPart trunk;
+		private final @Nullable ModelPart trunk, collar, saddle, chests;
 
 		Model(ModelPart root) {
 			super(root);
 			tail = body.getChild("tail");
 			trunk = head.hasChild("trunk") ? head.getChild("trunk") : null;
+			collar = head.hasChild("collar") ? head.getChild("collar") : null;
+			saddle = body.hasChild("saddle") ? body.getChild("saddle") : null;
+			chests = body.hasChild("chests") ? body.getChild("chests") : null;
 		}
 
 		@Override
@@ -49,6 +52,16 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 				trunk.zRot += Mth.sin(s.ageInTicks * 0.04F) * 0.07F;
 			}
 			for (ModelPart leg : new ModelPart[]{leftFrontLeg, rightFrontLeg, leftHindLeg, rightHindLeg}) leg.xRot *= 0.7F;
+			if (collar != null) collar.visible = s.tame;
+			if (saddle != null) saddle.visible = s.saddled;
+			if (chests != null) chests.visible = s.packed;
+			if (s.rests) {
+				body.y += 7;
+				head.y += 6;
+				for (ModelPart leg : new ModelPart[]{leftFrontLeg, rightFrontLeg, leftHindLeg, rightHindLeg}) leg.y += 8;
+				leftFrontLeg.xRot = rightFrontLeg.xRot = -1.45F;
+				leftHindLeg.xRot = rightHindLeg.xRot = -1.3F;
+			}
 			if (!s.stalking) return;
 			body.y += 2.5F;
 			head.y += 4;
@@ -71,6 +84,7 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 	}
 
 	public static void register() {
+		EntityRendererRegistry.register(dev.livingseasons.beast.Bola.TYPE, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		one(Beasts.DIRE_WOLF, "dire_wolf", BeastShapes::direWolf, 0.6F, true);
 		one(Beasts.SABERTOOTH, "sabertooth", BeastShapes::sabertooth, 0.7F, true);
 		one(Beasts.CAVE_BEAR, "cave_bear", BeastShapes::caveBear, 0.9F, false);
@@ -94,6 +108,11 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 	public void extractRenderState(Beast b, State s, float partial) {
 		super.extractRenderState(b, s, partial);
 		s.stalking = b instanceof Sabertooth cat && cat.stalking();
+		if (!(b instanceof dev.livingseasons.beast.Companion c)) return;
+		s.rests = c.rests();
+		s.tame = c.tame();
+		s.saddled = c.isSaddled();
+		s.packed = c.packed();
 	}
 
 	@Override

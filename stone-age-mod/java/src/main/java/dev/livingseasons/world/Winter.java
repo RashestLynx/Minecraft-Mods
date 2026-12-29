@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Getting through the winter: the cold is always there, a fire needs wood, and there is little to hunt. */
+/** Getting through the winter: the cold is always there and there is little to hunt. A campfire needs wood all year. */
 public class Winter {
 	public static final String[] LEVELS = {"off", "easy", "normal", "hard"};
 	/** By difficulty: seconds from warm to freezing out in the open by day with next to nothing on. */
@@ -49,20 +49,21 @@ public class Winter {
 	public static void init() {
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			BlockPos pos = hit.getBlockPos();
-			if (player.isSpectator() || !level.getBlockState(pos).is(Blocks.CAMPFIRE) || !cold(level, pos)) return InteractionResult.PASS;
+			if (player.isSpectator() || !level.getBlockState(pos).is(Blocks.CAMPFIRE) || level.dimension() != Level.OVERWORLD || player.isSecondaryUseActive()) return InteractionResult.PASS;
 			var held = player.getItemInHand(hand);
-			boolean log = held.is(ItemTags.LOGS_THAT_BURN);
-			if (!log && !held.isEmpty()) return InteractionResult.PASS;
+			// Four planks are as good as a log.
+			boolean log = held.is(ItemTags.LOGS_THAT_BURN), wood = log || held.is(ItemTags.PLANKS) && !held.is(ItemTags.NON_FLAMMABLE_WOOD);
+			if (!wood && !held.isEmpty()) return InteractionResult.PASS;
 			// The server knows the setting. If it is off, the game goes on as it would.
-			if (!(level instanceof ServerLevel server)) return log ? InteractionResult.SUCCESS : InteractionResult.PASS;
-			if (harsh() == 0 || !(server.getBlockEntity(pos) instanceof BlockEntity fire)) return InteractionResult.PASS;
+			if (!(level instanceof ServerLevel server)) return wood ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			if (!needsWood() || !(server.getBlockEntity(pos) instanceof BlockEntity fire)) return InteractionResult.PASS;
 			boolean lit = CampfireBlock.isLitCampfire(level.getBlockState(pos));
-			int fuel = fuel(fire, lit);
-			if (log && fuel + LOG[harsh()] <= LOGS * LOG[harsh()]) {
-				fire.setAttached(FUEL, fuel += LOG[harsh()]);
+			int fuel = fuel(fire, lit), more = log ? oneLog() : oneLog() / 4;
+			if (wood && fuel + more <= LOGS * oneLog()) {
+				fire.setAttached(FUEL, fuel += more);
 				held.consume(1, player);
 				server.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1, 0.8F);
-			} else if (log) {
+			} else if (wood) {
 				tell(player, Component.translatable("living_seasons.fire.full", minutes(fuel)));
 				return InteractionResult.SUCCESS;
 			} else if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
@@ -117,14 +118,23 @@ public class Winter {
 
 	// ---------------------------------------------------------------- fires
 
+	/** Campfires burn down in every season, as long as winters are harsh or the ages are on. */
+	private static boolean needsWood() {
+		return harsh() > 0 || dev.livingseasons.age.Ages.on();
+	}
+
+	private static int oneLog() {
+		return LOG[harsh() > 0 ? harsh() : 2];
+	}
+
 	private static int fuel(BlockEntity fire, boolean lit) {
-		int left = fire.getAttachedOrElse(FUEL, LOG[harsh()]);
+		int left = fire.getAttachedOrElse(FUEL, oneLog());
 		return lit && left <= 0 ? EMBERS : left;
 	}
 
 	/** Called every tick for a campfire that burns. A soul campfire needs no wood. */
 	public static void burn(ServerLevel level, BlockPos pos, BlockState s, BlockEntity fire) {
-		if (level.getGameTime() % 20 != 0 || harsh() == 0 || !s.is(Blocks.CAMPFIRE) || !cold(level, pos)) return;
+		if (level.getGameTime() % 20 != 0 || !needsWood() || !s.is(Blocks.CAMPFIRE) || level.dimension() != Level.OVERWORLD) return;
 		int left = fuel(fire, true) - 20;
 		fire.setAttached(FUEL, Math.max(0, left));
 		if (left > 0) return;

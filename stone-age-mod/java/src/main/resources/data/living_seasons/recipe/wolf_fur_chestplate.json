@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "living_seasons:wolf_pelt",
+    "H": [
+      "living_seasons:hide",
+      "minecraft:leather"
+    ]
+  },
+  "pattern": [
+    "P P",
+    "PHP",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:wolf_fur_chestplate"
+  }
+}

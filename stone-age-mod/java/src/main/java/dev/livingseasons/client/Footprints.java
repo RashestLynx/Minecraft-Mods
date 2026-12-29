@@ -2,6 +2,8 @@ package dev.livingseasons.client;
 
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
+import dev.livingseasons.beast.Beast;
+import dev.livingseasons.beast.Mammoth;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleProvider;
@@ -28,7 +30,7 @@ public class Footprints {
 	/** Ticks a print stays, and how much sooner falling snow fills it. */
 	private static final int LASTS = 4800, SNOWFALL = 6, MOST = 1200;
 	private static final double RANGE = 40;
-	private static final int NONE = -1, BOOT = 0, HOOF = 1, PAW = 2, BIRD = 3;
+	private static final int NONE = -1, BOOT = 0, HOOF = 1, PAW = 2, BIRD = 3, ROUND = 4;
 
 	private static final class Walker {
 		Vec3 last;
@@ -57,6 +59,8 @@ public class Footprints {
 		EntityType<?> type = who.getType();
 		if (type == EntityType.CHICKEN || type == EntityType.PARROT) return BIRD;
 		if (type == EntityType.POLAR_BEAR || type == EntityType.PANDA || type == EntityType.TURTLE) return PAW;
+		if (who instanceof Mammoth) return ROUND;
+		if (who instanceof Beast) return PAW;
 		if (who instanceof Animal) return who.getBbWidth() / who.getAgeScale() >= 0.85 ? HOOF : PAW;
 		// Whatever stands upright has two feet. Spiders and slimes leave nothing.
 		return who.getBbHeight() > who.getBbWidth() * 1.5F ? BOOT : NONE;
@@ -89,7 +93,7 @@ public class Footprints {
 		private int left = LASTS;
 
 		Print(ClientLevel level, double x, double y, double z, double yaw, int kind, double size, SpriteSet sprites) {
-			super(level, x, y, z, sprites.get(kind, 3));
+			super(level, x, y, z, sprites.get(kind, 4));
 			quadSize = (float) (0.22 * size);
 			lifetime = Integer.MAX_VALUE;
 			hasPhysics = false;

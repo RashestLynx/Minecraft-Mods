@@ -1069,6 +1069,54 @@
     },
     "ls_mammoth_spawn_egg": {
       "textures": "textures/items/ls_mammoth_spawn_egg"
+    },
+    "ls_bola": {
+      "textures": "textures/items/ls_bola"
+    },
+    "ls_wolf_pelt": {
+      "textures": "textures/items/ls_wolf_pelt"
+    },
+    "ls_bear_pelt": {
+      "textures": "textures/items/ls_bear_pelt"
+    },
+    "ls_mammoth_wool": {
+      "textures": "textures/items/ls_mammoth_wool"
+    },
+    "ls_wolf_fur_helmet": {
+      "textures": "textures/items/ls_wolf_fur_helmet"
+    },
+    "ls_wolf_fur_chestplate": {
+      "textures": "textures/items/ls_wolf_fur_chestplate"
+    },
+    "ls_wolf_fur_leggings": {
+      "textures": "textures/items/ls_wolf_fur_leggings"
+    },
+    "ls_wolf_fur_boots": {
+      "textures": "textures/items/ls_wolf_fur_boots"
+    },
+    "ls_bear_fur_helmet": {
+      "textures": "textures/items/ls_bear_fur_helmet"
+    },
+    "ls_bear_fur_chestplate": {
+      "textures": "textures/items/ls_bear_fur_chestplate"
+    },
+    "ls_bear_fur_leggings": {
+      "textures": "textures/items/ls_bear_fur_leggings"
+    },
+    "ls_bear_fur_boots": {
+      "textures": "textures/items/ls_bear_fur_boots"
+    },
+    "ls_mammoth_wool_helmet": {
+      "textures": "textures/items/ls_mammoth_wool_helmet"
+    },
+    "ls_mammoth_wool_chestplate": {
+      "textures": "textures/items/ls_mammoth_wool_chestplate"
+    },
+    "ls_mammoth_wool_leggings": {
+      "textures": "textures/items/ls_mammoth_wool_leggings"
+    },
+    "ls_mammoth_wool_boots": {
+      "textures": "textures/items/ls_mammoth_wool_boots"
     }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:mammoth_wool_helmet_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:mammoth_wool"
+      }
+    ],
+    "pattern": [
+      "PHP",
+      "H H"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:mammoth_wool"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:mammoth_wool_helmet",
+      "count": 1
+    }
+  }
+}

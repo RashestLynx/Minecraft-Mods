@@ -5,12 +5,13 @@ import * as W from "./world.js";
 
 /** Everybody who walks through snow leaves a trail. It is only drawn, never saved. */
 const HOOVES = /:(cow|mooshroom|pig|sheep|horse|donkey|mule|goat|llama|trader_llama|camel|deer|reindeer)$/, BIRDS = /:(chicken|parrot)$/, PAWS = /:(wolf|cat|ocelot|fox|rabbit|polar_bear|panda|armadillo)$/;
-const BOOTS = /:(villager|villager_v2|wandering_trader|zombie|zombie_villager|zombie_villager_v2|husk|drowned|skeleton|stray|bogged|creeper|witch|pillager|vindicator|evocation_illager|iron_golem|snow_golem|piglin|enderman)$/;
+const BOOTS = /:(villager|villager_v2|wandering_trader|zombie|zombie_villager|zombie_villager_v2|husk|drowned|skeleton|stray|bogged|creeper|witch|pillager|vindicator|evocation_illager|iron_golem|snow_golem|piglin|enderman|worker)$/;
+const BIG_PAWS = /^ls:(dire_wolf|sabertooth|hyena|cave_bear|night_stalker)$/;
 /** Kind of print, how wide it is set, and how big it is. */
-const boot = [0, 0.13, 1], hoof = [1, 0.2, 1.3], paw = [2, 0.1, 0.8], bird = [3, 0.08, 0.7];
+const boot = [0, 0.13, 1], hoof = [1, 0.2, 1.3], paw = [2, 0.1, 0.8], bird = [3, 0.08, 0.7], bigPaw = [2, 0.2, 1.5], round = [4, 0.45, 1.8];
 const kinds = new Map();
 function kindOf(type) {
-  if (!kinds.has(type)) kinds.set(type, type === "minecraft:player" || BOOTS.test(type) ? boot : HOOVES.test(type) ? hoof : PAWS.test(type) ? paw : BIRDS.test(type) ? bird : undefined);
+  if (!kinds.has(type)) kinds.set(type, type === "minecraft:player" || BOOTS.test(type) ? boot : HOOVES.test(type) ? hoof : PAWS.test(type) ? paw : BIRDS.test(type) ? bird : BIG_PAWS.test(type) ? bigPaw : type === "ls:mammoth" ? round : undefined);
   return kinds.get(type);
 }
 const RANGE = 24, MOST = 16;

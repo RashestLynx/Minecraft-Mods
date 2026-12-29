@@ -23,13 +23,15 @@ import * as Guns from "./guns/main.js";
 import * as Timber from "./timber.js";
 import * as Reindeer from "./reindeer.js";
 import * as Workers from "./workers/main.js";
-import { tickWinter, tooCold, lookAgain } from "./winter.js";
+import { tickWinter, tooCold } from "./winter.js";
 import * as Survive from "./survive.js";
 import * as StoneAge from "./stoneage.js";
 import * as Phone from "./phone.js";
 import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
 import * as Beasts from "./beasts.js";
+import * as Taming from "./taming.js";
+import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
@@ -73,6 +75,9 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(StoneAge.tick);
   every(HotAir.tick);
   every(Beasts.tick);
+  every(Taming.tick);
+  every(LeftHand.tick);
+  every(Survive.tickFires);
   every(Backpack.tick);
   every(() => Smoke.tick(daylight));
   Lab.start();
@@ -120,7 +125,7 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block }) => {
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
@@ -141,6 +146,7 @@ world.beforeEvents.playerLeave.subscribe(({ player }) => Backpack.leaving(player
 world.afterEvents.entityHurt.subscribe(Beasts.hurt);
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Taming.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
@@ -164,7 +170,7 @@ world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => ate(sourc
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (Guns.atTable(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (LeftHand.used(e) || Guns.atTable(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack || !tooCold(block, itemStack.typeId)) return;
   e.cancel = true;
   later(0, () => player.isValid && player.onScreenDisplay.setActionBar("The ground is frozen. Nothing grows until spring."));
@@ -189,10 +195,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Fridge.placed(block);
   Heater.placedHeater(block);
   StoneAge.placed(player, block);
-  if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
-    Survive.forgetFire(block);
-    lookAgain(block.x, block.z);
-  }
+  if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) Survive.forgetFire(block);
   W.forgetNear(block.x, block.z, 2);
 });
 world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => Ores.blownUp(block, explodedBlockPermutation));
@@ -244,6 +247,7 @@ function walkOnIce() {
   }
 }
 
+world.afterEvents.itemUse.subscribe(LeftHand.usedInAir);
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);

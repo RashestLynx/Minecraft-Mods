@@ -117,7 +117,7 @@ public class Sabertooth extends Beast {
 		@Override
 		public boolean canUse() {
 			LivingEntity prey = getTarget();
-			if (prey == null || rest > 0 || !onGround()) return false;
+			if (prey == null || rest > 0 || !onGround() || hasEffect(Bola.TANGLED)) return false;
 			double far = distanceToSqr(prey);
 			return far > 9 && far < 49 && Math.abs(prey.getY() - getY()) < 3 && hasLineOfSight(prey);
 		}

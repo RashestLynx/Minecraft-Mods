@@ -15,6 +15,7 @@
     "CampfireBlockMixin",
     "CampfireBlockEntityMixin",
     "PathfinderMobMixin",
+    "GolemMixin",
     "CompoundContainerAccessor",
     "InventoryMixin",
     "InventoryMenuMixin"

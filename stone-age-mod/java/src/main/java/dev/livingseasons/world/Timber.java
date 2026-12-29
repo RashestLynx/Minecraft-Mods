@@ -84,11 +84,25 @@ public class Timber {
 		return logs.size() < 2 ? Set.of() : logs;
 	}
 
+	/** Something big runs into this trunk. Returns whether the tree comes down. */
+	public static boolean push(ServerLevel level, Player player, BlockPos at) {
+		Block log = level.getBlockState(at).getBlock();
+		if (!SeasonConfig.INSTANCE.treesFall) return false;
+		for (int i = 0; i < 4 && level.getBlockState(at.below()).is(log); i++) at = at.below();
+		if (tree(level, at, log).isEmpty()) return false;
+		level.destroyBlock(at, !player.hasInfiniteMaterials(), player);
+		fell(level, player, at, log, ItemStack.EMPTY);
+		return true;
+	}
+
 	private static void fell(ServerLevel level, Player player, BlockPos cut, Block log) {
+		fell(level, player, cut, log, player.getMainHandItem());
+	}
+
+	private static void fell(ServerLevel level, Player player, BlockPos cut, Block log, ItemStack tool) {
 		Set<BlockPos> logs = tree(level, cut, log);
 		if (logs.isEmpty()) return;
 		ArrayDeque<BlockPos> leaves = crown(level, logs);
-		ItemStack tool = player.getMainHandItem();
 		List<ItemStack> wood = new ArrayList<>();
 		for (BlockPos p : logs) {
 			BlockState s = level.getBlockState(p);

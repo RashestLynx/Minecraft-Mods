@@ -51,13 +51,16 @@ public class Beasts {
 	public static final EntityType<CaveBear> CAVE_BEAR = type("cave_bear", EntityType.Builder.of(CaveBear::new, MobCategory.MONSTER).sized(1.5F, 1.6F).eyeHeight(1.2F));
 	public static final EntityType<NightStalker> NIGHT_STALKER = type("night_stalker", EntityType.Builder.of(NightStalker::new, MobCategory.MONSTER).sized(0.8F, 1.3F).eyeHeight(1.2F));
 	public static final EntityType<Hyena> HYENA = type("hyena", EntityType.Builder.of(Hyena::new, MobCategory.MONSTER).sized(0.9F, 1.2F).eyeHeight(1.1F));
-	public static final EntityType<Mammoth> MAMMOTH = type("mammoth", EntityType.Builder.of(Mammoth::new, MobCategory.MONSTER).sized(2.2F, 2.7F).eyeHeight(2));
+	public static final EntityType<Mammoth> MAMMOTH = type("mammoth", EntityType.Builder.of(Mammoth::new, MobCategory.MONSTER).sized(2.2F, 2.7F).eyeHeight(2).passengerAttachments(new Vec3(0, 2.15, -0.45)));
 
 	private static final ToolMaterial TOOTH = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 160, 3, 1, 5, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/fang")));
 	public static final Item FANG = item("fang", Item::new, new Item.Properties());
 	public static final Item FANG_DAGGER = item("fang_dagger", Item::new, new Item.Properties().sword(TOOTH, 3, -1.6F));
 	private static final ToolMaterial IVORY = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 240, 3, 1, 5, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/tusk")));
 	public static final Item TUSK = item("tusk", Item::new, new Item.Properties());
+	public static final Item WOLF_PELT = item("wolf_pelt", Item::new, new Item.Properties());
+	public static final Item BEAR_PELT = item("bear_pelt", Item::new, new Item.Properties());
+	public static final Item MAMMOTH_WOOL = item("mammoth_wool", Item::new, new Item.Properties());
 	/** Slow, but nothing of the Stone Age hits harder. */
 	public static final Item TUSK_CLUB = item("tusk_club", Item::new, new Item.Properties().sword(IVORY, 7, -3.1F));
 	public static final Item GAME_MEAT = item("game_meat", Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
@@ -82,6 +85,7 @@ public class Beasts {
 	}
 
 	public static void init() {
+		Bola.init();
 		FabricDefaultAttributeRegistry.register(DIRE_WOLF, DireWolf.attributes());
 		FabricDefaultAttributeRegistry.register(SABERTOOTH, Sabertooth.attributes());
 		FabricDefaultAttributeRegistry.register(CAVE_BEAR, CaveBear.attributes());
@@ -95,10 +99,14 @@ public class Beasts {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e -> {
 			e.accept(FANG);
 			e.accept(TUSK);
+			e.accept(WOLF_PELT);
+			e.accept(BEAR_PELT);
+			e.accept(MAMMOTH_WOOL);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e -> {
 			e.accept(FANG_DAGGER);
 			e.accept(TUSK_CLUB);
+			e.accept(Bola.ITEM);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(e -> {
 			e.accept(GAME_MEAT);
@@ -121,8 +129,8 @@ public class Beasts {
 			boolean night = night(level), first = level.getGameTime() < 24000;
 			// The very first night is a gentle one.
 			int most = !night || first ? BY_DAY : BY_NIGHT;
-			// A peaceful herd keeps no hunters away.
-			List<Beast> around = level.getEntitiesOfClass(Beast.class, p.getBoundingBox().inflate(AROUND));
+			// A peaceful herd keeps no hunters away, nor do tame ones.
+			List<Beast> around = level.getEntitiesOfClass(Beast.class, p.getBoundingBox().inflate(AROUND), b -> !(b instanceof Companion c && c.tame()));
 			long herd = around.stream().filter(b -> b instanceof Mammoth).count();
 			if (around.size() - herd >= most) continue;
 			boolean below = level.getBrightness(LightLayer.SKY, p.blockPosition()) == 0 && p.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - 8;
@@ -208,7 +216,7 @@ public class Beasts {
 		return new Vec3(at.getX() + 0.5, at.getY() + (shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y)), at.getZ() + 0.5);
 	}
 
-	/** Puts them there. The first wolf of a pack leads it, and the last of three mammoths is a calf. */
+	/** Puts them there. The first wolf of a pack leads it. The last of three mammoths is a calf, and so is one wolf in some of the bigger packs. */
 	public static List<Beast> bring(ServerLevel level, EntityType<? extends Beast> kind, BlockPos at, int n) {
 		List<Beast> came = new ArrayList<>();
 		for (int i = 0; i < n; i++) {
@@ -220,6 +228,7 @@ public class Beasts {
 			b.finalizeSpawn(level, level.getCurrentDifficultyAt(here), EntitySpawnReason.NATURAL, null);
 			if (i == 0 && n > 1 && b instanceof DireWolf w) w.lead();
 			if (i == 2 && b instanceof Mammoth m) m.young();
+			if (i == 3 && b instanceof DireWolf w && level.getRandom().nextInt(2) == 0) w.young();
 			if (level.addFreshEntity(b)) came.add(b);
 		}
 		return came;

@@ -82,8 +82,23 @@ public abstract class Beast extends Monster {
 
 	/** Whom it goes for. */
 	protected void addTargets() {
-		targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-		targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::dares));
+		targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+			@Override
+			protected void alertOther(net.minecraft.world.entity.Mob other, LivingEntity who) {
+				if (helps(other)) super.alertOther(other, who);
+			}
+		}.setAlertOthers());
+		targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::hunts));
+	}
+
+	/** Whether it goes for this one without any reason. */
+	protected boolean hunts(LivingEntity who, ServerLevel level) {
+		return dares(who, level);
+	}
+
+	/** Whether another one of its kind comes to its help. */
+	protected boolean helps(net.minecraft.world.entity.Mob other) {
+		return true;
 	}
 
 	public boolean furious() {
@@ -108,6 +123,12 @@ public abstract class Beast extends Monster {
 		boolean hurt = super.hurtServer(level, source, amount);
 		if (hurt && source.getEntity() instanceof LivingEntity) fury = FURY;
 		return hurt;
+	}
+
+	/** It cannot bite with its legs tangled. */
+	@Override
+	public boolean doHurtTarget(ServerLevel level, net.minecraft.world.entity.Entity who) {
+		return !hasEffect(Bola.TANGLED) && super.doHurtTarget(level, who);
 	}
 
 	public boolean wild() {

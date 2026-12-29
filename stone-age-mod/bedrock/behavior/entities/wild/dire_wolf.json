@@ -18,6 +18,36 @@
         "ls:leader": {
           "type": "bool",
           "default": false
+        },
+        "ls:tame": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:young": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:rests": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:saddled": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:packed": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:broken": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
         }
       }
     },
@@ -183,6 +213,251 @@
         "minecraft:scale": {
           "value": 1.25
         }
+      },
+      "ls:pup": {
+        "minecraft:health": {
+          "value": 10,
+          "max": 10
+        },
+        "minecraft:attack": {
+          "damage": 1
+        },
+        "minecraft:scale": {
+          "value": 0.5
+        }
+      },
+      "ls:winning": {
+        "minecraft:tameable": {
+          "probability": 0,
+          "tame_items": [
+            "barrier"
+          ],
+          "tame_event": {
+            "event": "ls:tamed",
+            "target": "self"
+          }
+        }
+      },
+      "ls:tame": {
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:leashable": {},
+        "minecraft:type_family": {
+          "family": [
+            "dire_wolf",
+            "beast",
+            "ls_tame",
+            "mob"
+          ]
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "alert_same_type": false,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_owner",
+                "subject": "other",
+                "operator": "!=",
+                "value": true
+              }
+            }
+          ]
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "ls:game_meat"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "deermod:venison"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "beef"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "porkchop"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "mutton"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "chicken"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "rabbit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "ls:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    }
+                  ]
+                },
+                "event": "ls:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.sit"
+            }
+          ]
+        }
+      },
+      "ls:follows": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 5,
+          "speed_multiplier": 1.25,
+          "start_distance": 8,
+          "stop_distance": 3,
+          "can_teleport": true,
+          "max_distance": 60
+        }
+      },
+      "ls:waits": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 9,
+          "speed_multiplier": 0.8,
+          "interval": 100000
+        }
+      },
+      "ls:guards": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 9,
+          "speed_multiplier": 0.8,
+          "interval": 100000
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 3,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 14,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ls_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              },
+              "max_dist": 14
+            }
+          ]
+        }
+      },
+      "ls:tame_grown": {
+        "minecraft:health": {
+          "value": 40,
+          "max": 40
+        },
+        "minecraft:attack": {
+          "damage": 5
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ls_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ls_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     "components": {
@@ -263,6 +538,72 @@
       },
       "minecraft:behavior.random_look_around": {
         "priority": 8
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "ls:game_meat"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "deermod:venison"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "beef"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "porkchop"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "mutton"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "chicken"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "rabbit"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "event": "ls:nothing",
+              "target": "self"
+            },
+            "interact_text": "action.interact.feed"
+          }
+        ]
       }
     },
     "events": {
@@ -450,6 +791,141 @@
         },
         "set_property": {
           "ls:leader": true
+        }
+      },
+      "ls:nothing": {},
+      "ls:young": {
+        "add": {
+          "component_groups": [
+            "ls:pup"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:day",
+            "ls:night",
+            "ls:furious",
+            "ls:shy",
+            "ls:pack_0",
+            "ls:pack_1",
+            "ls:pack_2",
+            "ls:pack_3"
+          ]
+        },
+        "set_property": {
+          "ls:young": true
+        }
+      },
+      "ls:win": {
+        "add": {
+          "component_groups": [
+            "ls:winning"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:day",
+            "ls:night",
+            "ls:furious",
+            "ls:shy",
+            "ls:pack_0",
+            "ls:pack_1",
+            "ls:pack_2",
+            "ls:pack_3"
+          ]
+        }
+      },
+      "ls:tamed": {
+        "add": {
+          "component_groups": [
+            "ls:tame",
+            "ls:follows"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:day",
+            "ls:night",
+            "ls:furious",
+            "ls:shy",
+            "ls:pack_0",
+            "ls:pack_1",
+            "ls:pack_2",
+            "ls:pack_3"
+          ]
+        },
+        "set_property": {
+          "ls:tame": true
+        }
+      },
+      "ls:tame_young": {},
+      "ls:tame_grown": {
+        "add": {
+          "component_groups": [
+            "ls:tame_grown"
+          ]
+        }
+      },
+      "ls:grown": {
+        "remove": {
+          "component_groups": [
+            "ls:pup"
+          ]
+        },
+        "set_property": {
+          "ls:young": false
+        }
+      },
+      "ls:guard": {
+        "add": {
+          "component_groups": [
+            "ls:guards"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:follows",
+            "ls:waits"
+          ]
+        }
+      },
+      "ls:wait": {
+        "add": {
+          "component_groups": [
+            "ls:waits"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:follows",
+            "ls:guards"
+          ]
+        }
+      },
+      "ls:follow": {
+        "add": {
+          "component_groups": [
+            "ls:follows"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "ls:guards",
+            "ls:waits"
+          ]
+        },
+        "set_property": {
+          "ls:rests": false
+        }
+      },
+      "ls:lie": {
+        "set_property": {
+          "ls:rests": true
+        }
+      },
+      "ls:rise": {
+        "set_property": {
+          "ls:rests": false
         }
       }
     }

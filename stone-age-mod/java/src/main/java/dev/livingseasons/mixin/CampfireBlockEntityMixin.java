@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** In winter a campfire burns out unless somebody puts wood on it. */
+/** A campfire burns out unless somebody puts wood on it. */
 @Mixin(CampfireBlockEntity.class)
 public class CampfireBlockEntityMixin {
 	@Inject(method = "cookTick", at = @At("TAIL"))

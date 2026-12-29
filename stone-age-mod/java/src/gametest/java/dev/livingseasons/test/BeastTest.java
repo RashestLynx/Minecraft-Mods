@@ -264,9 +264,11 @@ public class BeastTest {
 		Set<Item> left = new HashSet<>();
 		for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(6))) left.add(e.getItem().getItem());
 		check(h, left.contains(Beasts.GAME_MEAT) && left.contains(dev.livingseasons.age.StoneAge.HIDE), "bears leave meat and hides, not " + left);
+		// High up, or the herds of the other tests would come to its help.
 		Mammoth m = put(h, Beasts.MAMMOTH, 3, 3);
+		m.snapTo(m.getX(), m.getY() + 60, m.getZ(), 0, 0);
 		m.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(person(h, 1, 1)), 1000);
-		check(h, h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(6)).stream().anyMatch(e -> e.getItem().is(Beasts.TUSK)), "a mammoth leaves a tusk");
+		check(h, h.getLevel().getEntitiesOfClass(ItemEntity.class, m.getBoundingBox().inflate(6)).stream().anyMatch(e -> e.getItem().is(Beasts.TUSK)), "a mammoth leaves a tusk");
 		h.succeed();
 	}
 
@@ -282,6 +284,9 @@ public class BeastTest {
 		check(h, craft(h, 3, 3, s, l, s, l, null, l, l, l, l).is(Backpack.BACKPACK), "a backpack of leather and string");
 		check(h, craft(h, 1, 3, Beasts.FANG, f, Items.STICK).is(Beasts.FANG_DAGGER), "a dagger of a fang");
 		check(h, craft(h, 1, 3, Beasts.TUSK, s, Items.STICK).is(Beasts.TUSK_CLUB), "a club of a tusk");
+		ItemStack bolas = craft(h, 3, 3, Items.COBBLESTONE, null, Items.COBBLESTONE, f, f, f, null, Items.COBBLESTONE, null);
+		check(h, bolas.is(Bola.ITEM) && bolas.getCount() == 2, "two bolas of stones and plant fiber, not " + bolas);
+		check(h, craft(h, 3, 2, d, d, d, f, null, f).is(Items.SADDLE), "a saddle of hides");
 		h.succeed();
 	}
 

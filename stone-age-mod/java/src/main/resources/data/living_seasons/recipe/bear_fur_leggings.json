@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "living_seasons:bear_pelt",
+    "H": [
+      "living_seasons:hide",
+      "minecraft:leather"
+    ]
+  },
+  "pattern": [
+    "PHP",
+    "H H",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bear_fur_leggings"
+  }
+}

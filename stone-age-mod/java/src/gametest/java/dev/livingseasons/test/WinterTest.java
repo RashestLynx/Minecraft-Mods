@@ -227,8 +227,23 @@ public class WinterTest {
 				check(UseBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, hit) == InteractionResult.PASS, "on a fire as always: " + i, "");
 			}
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_LOG, 10));
+			SeasonClock winter = SeasonClock.current;
+			SeasonClock.current = new SeasonClock(1.29, 0, 1, 0, false);
+			check(!Winter.cold(level, at), "it is summer now", "");
+			fire.setAttached(Winter.FUEL, 1200);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_PLANKS, 10));
+			check(UseBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, hit) == InteractionResult.SUCCESS && fire.getAttachedOrElse(Winter.FUEL, 0) == 4200, "a fire takes wood in summer too, and four planks are a log", fire.getAttachedOrElse(Winter.FUEL, 0));
+			fire.setAttached(Winter.FUEL, 20);
+			for (int i = 0; i < 20; i++) Winter.burn(level, at, level.getBlockState(at), fire);
+			if (level.getGameTime() % 20 == 0) check(!net.minecraft.world.level.block.CampfireBlock.isLitCampfire(level.getBlockState(at)), "and goes out when it has none left", "");
+			level.setBlockAndUpdate(at, Blocks.CAMPFIRE.defaultBlockState());
+			SeasonClock.current = winter;
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_LOG, 10));
+			boolean normal = SeasonConfig.INSTANCE.normal;
+			SeasonConfig.INSTANCE.normal = true;
 			SeasonConfig.INSTANCE.winterSurvival = 0;
 			check(UseBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, hit) == InteractionResult.PASS, "switched off: a log is only a log", "");
+			SeasonConfig.INSTANCE.normal = normal;
 			SeasonConfig.INSTANCE.winterSurvival = 2;
 
 			BlockPos stove = at.south();

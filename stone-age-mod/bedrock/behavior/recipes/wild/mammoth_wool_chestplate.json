@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:mammoth_wool_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:mammoth_wool"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PHP",
+      "HHH"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:mammoth_wool"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "result": {
+      "item": "ls:mammoth_wool_chestplate",
+      "count": 1
+    }
+  }
+}
