@@ -76,6 +76,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.Phone.init();
 		dev.livingseasons.item.Backpack.init();
 		dev.livingseasons.beast.Beasts.init();
+		dev.livingseasons.feral.Ferals.init();
 		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.worker.Workers.init();
 		dev.livingseasons.age.StoneAge.init();
@@ -112,6 +113,7 @@ public class LivingSeasons implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STARTED.register(SeasonEngine::start);
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			SeasonEngine.stop();
+			dev.livingseasons.feral.Ferals.stop();
 			SeasonConfig.leave();
 		});
 		ServerTickEvents.START_SERVER_TICK.register(server -> CatchUp.tickStarts());
@@ -129,6 +131,7 @@ public class LivingSeasons implements ModInitializer {
 			if (level.dimension() == ServerLevel.OVERWORLD) {
 				SeasonEngine.tick(level);
 				dev.livingseasons.beast.Beasts.tick(level);
+				dev.livingseasons.feral.Ferals.tick(level);
 			}
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> dev.livingseasons.item.Cozy.left(handler.player));

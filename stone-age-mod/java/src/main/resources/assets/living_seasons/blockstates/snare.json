@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "set=true": {
+      "model": "living_seasons:block/snare"
+    },
+    "set=false": {
+      "model": "living_seasons:block/snare_sprung"
+    }
+  }
+}

@@ -146,7 +146,7 @@ public class Beasts {
 		if (!config.predators && !config.darkNights || !level.getGameRules().get(GameRules.SPAWN_MOBS) || !level.getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
 		RandomSource random = level.getRandom();
 		for (ServerPlayer p : level.players()) {
-			if (p.isSpectator()) continue;
+			if (p.isSpectator() || dev.livingseasons.feral.Ferals.safe(level, p.blockPosition())) continue;
 			boolean night = night(level), first = level.getGameTime() < 24000;
 			// The very first night is a gentle one.
 			int most = !night || first ? BY_DAY : BY_NIGHT;

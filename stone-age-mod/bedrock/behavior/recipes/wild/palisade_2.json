@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:palisade_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "LFL"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:string"
+      },
+      "L": {
+        "tag": "minecraft:logs"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "result": {
+      "item": "ls:palisade",
+      "count": 4
+    }
+  }
+}

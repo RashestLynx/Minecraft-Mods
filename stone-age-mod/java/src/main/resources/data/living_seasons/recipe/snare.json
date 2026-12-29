@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ]
+  },
+  "pattern": [
+    "FSF",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:snare"
+  }
+}

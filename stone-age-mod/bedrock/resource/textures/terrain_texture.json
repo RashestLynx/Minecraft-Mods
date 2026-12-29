@@ -864,6 +864,18 @@
     },
     "ls_frost_mammoth_trophy": {
       "textures": "textures/blocks/ls_frost_mammoth_trophy"
+    },
+    "ls_rough_bark": {
+      "textures": "textures/blocks/ls_rough_bark"
+    },
+    "ls_rough_cut": {
+      "textures": "textures/blocks/ls_rough_cut"
+    },
+    "ls_rough_stone": {
+      "textures": "textures/blocks/ls_rough_stone"
+    },
+    "ls_rough_cord": {
+      "textures": "textures/blocks/ls_rough_cord"
     }
   }
 }

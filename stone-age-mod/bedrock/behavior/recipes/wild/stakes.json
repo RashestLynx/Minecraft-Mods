@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:stakes"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "S S",
+      "SFS"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:plant_fiber"
+      }
+    ],
+    "result": {
+      "item": "ls:stakes",
+      "count": 2
+    }
+  }
+}

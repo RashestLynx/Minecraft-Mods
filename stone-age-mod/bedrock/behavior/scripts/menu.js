@@ -39,6 +39,7 @@ const SWITCHES = [
   ["predators", "Dangerous animals: dire wolves, sabertooths, cave bears, hyenas and mammoths"],
   ["darkNights", "Dangerous nights: more of them after dark, and night stalkers"],
   ["seasonBosses", "Giants of the seasons: one great beast every season, with a trophy that gives a power"],
+  ["feralPeople", "Ferals in the woods: camps to conquer, and raids on your home at night"],
   ["nukesBreakLand", "Nukes break land (off: they still hurt and leave radiation)"],
 ];
 

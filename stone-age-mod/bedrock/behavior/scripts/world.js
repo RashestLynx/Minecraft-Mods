@@ -565,6 +565,7 @@ export function hearth(x0, y0, z0, x1, y1, z1) {
     const area = new BlockVolume({ x: x0, y: y0, z: z0 }, { x: x1, y: y1, z: z1 });
     if (dim.containsBlock(area, { includeTypes: HOT }, true)) return true;
     for (const p of dim.getBlocks(area, { includeTypes: CAMPFIRES }, true).getBlockLocationIterator()) if (!dim.getBlock(p).permutation.getState("extinguished")) return true;
+    for (const p of dim.getBlocks(area, { includeTypes: ["ls:bonfire"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("ls:fire") > 0) return true;
   } catch (e) {
     /* the edge of the loaded world */
   }

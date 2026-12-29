@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fire=0": {
+      "model": "living_seasons:block/bonfire"
+    },
+    "fire=1": {
+      "model": "living_seasons:block/bonfire_lit"
+    },
+    "fire=2": {
+      "model": "living_seasons:block/bonfire_lit"
+    }
+  }
+}

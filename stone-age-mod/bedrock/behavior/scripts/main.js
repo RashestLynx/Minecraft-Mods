@@ -32,6 +32,7 @@ import * as Smoke from "./smoke.js";
 import * as Beasts from "./beasts.js";
 import * as Taming from "./taming.js";
 import * as Giants from "./giants.js";
+import * as Ferals from "./ferals.js";
 import * as Cozy from "./cozy.js";
 import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
@@ -47,6 +48,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Workers.register(itemComponentRegistry);
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
+  Ferals.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -80,6 +82,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Beasts.tick);
   every(Taming.tick);
   every(Giants.tick);
+  every(Ferals.tick);
   every(Cozy.tick);
   every(LeftHand.tick);
   every(Survive.tickFires);
@@ -153,6 +156,7 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Taming.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Giants.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Ferals.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Cozy.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
@@ -211,6 +215,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
   StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   Timber.cut(player, block, brokenBlockPermutation);
   broken(block);
+  Ferals.broken(block, brokenBlockPermutation);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());

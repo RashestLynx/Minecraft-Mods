@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ],
+    "L": "#minecraft:logs"
+  },
+  "pattern": [
+    "LFL"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_seasons:palisade"
+  }
+}

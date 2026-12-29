@@ -1,0 +1,95 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:bonfire",
+      "menu_category": {
+        "category": "equipment"
+      },
+      "states": {
+        "ls:fire": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ls.bonfire",
+        "bone_visibility": {
+          "fire": "q.block_state('ls:fire') > 0"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_rough_stone",
+          "render_method": "alpha_test"
+        },
+        "rough_bark": {
+          "texture": "ls_rough_bark",
+          "render_method": "alpha_test"
+        },
+        "rough_cut": {
+          "texture": "ls_rough_cut",
+          "render_method": "alpha_test"
+        },
+        "rough_stone": {
+          "texture": "ls_rough_stone",
+          "render_method": "alpha_test"
+        },
+        "rough_cord": {
+          "texture": "ls_rough_cord",
+          "render_method": "alpha_test"
+        },
+        "fire": {
+          "texture": "ls_wildfire",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:display_name": "tile.ls:bonfire.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#5c422a",
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          6,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          8,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 6
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/blocks/ls_nothing.json",
+      "ls:bonfire": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:fire') > 0",
+        "components": {
+          "minecraft:light_emission": 15
+        }
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { players } from "./engine.js";
 import { holdsTorch } from "./warmth.js";
 import { coldAt } from "./survive.js";
 import * as W from "./world.js";
+import { safe } from "./ferals.js";
 import { preyOf } from "./prey.js";
 import * as Taming from "./taming.js";
 
@@ -184,7 +185,7 @@ function look() {
   if ((!config.predators && !config.darkNights) || world.getDifficulty() === Difficulty.Peaceful || !world.gameRules.doMobSpawning) return;
   const n = night(), first = world.getAbsoluteTime() < 24000;
   for (const p of players()) {
-    if (p.getGameMode() === "Spectator") continue;
+    if (p.getGameMode() === "Spectator" || safe(p.location)) continue;
     // The very first night is a gentle one.
     const most = !n || first ? BY_DAY : BY_NIGHT, [x, y, z] = cell(p.location);
     // A peaceful herd keeps no hunters away, nor do tame ones.

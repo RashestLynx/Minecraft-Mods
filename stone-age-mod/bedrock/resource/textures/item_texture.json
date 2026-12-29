@@ -1132,6 +1132,15 @@
     },
     "ls_frost_mammoth_spawn_egg": {
       "textures": "textures/items/ls_frost_mammoth_spawn_egg"
+    },
+    "ls_feral_brawler_spawn_egg": {
+      "textures": "textures/items/ls_feral_brawler_spawn_egg"
+    },
+    "ls_feral_archer_spawn_egg": {
+      "textures": "textures/items/ls_feral_archer_spawn_egg"
+    },
+    "ls_feral_alpha_spawn_egg": {
+      "textures": "textures/items/ls_feral_alpha_spawn_egg"
     }
   }
 }

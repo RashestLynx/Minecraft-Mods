@@ -58,6 +58,8 @@ public class SeasonConfig {
 	public boolean darkNights = true;
 	/** One giant beast every season. */
 	public boolean seasonBosses = true;
+	/** People who went mad in the woods make camp and raid homes at night. */
+	public boolean feralPeople = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */
@@ -125,7 +127,7 @@ public class SeasonConfig {
 	public static String calm() {
 		SeasonConfig c = file.copy();
 		c.winterSurvival = 0;
-		c.seasonBosses = false;
+		c.seasonBosses = c.feralPeople = false;
 		c.noWinterFarming = c.foodSpoils = c.breedingSeasons = c.roofsCollapse = c.avalanches = c.blizzards = c.floods = c.glaciers = c.dunes = c.wildfires = c.severeStorms = c.tornadoes = c.hotAir = c.smoke = c.predators = c.darkNights = false;
 		return GSON.toJson(c);
 	}
@@ -135,6 +137,7 @@ public class SeasonConfig {
 		SeasonConfig c = GSON.fromJson(json, SeasonConfig.class);
 		if (c != null && !json.contains("\"predators\"")) c.predators = c.darkNights = false;
 		if (c != null && !json.contains("\"seasonBosses\"")) c.seasonBosses = false;
+		if (c != null && !json.contains("\"feralPeople\"")) c.feralPeople = false;
 		return c;
 	}
 

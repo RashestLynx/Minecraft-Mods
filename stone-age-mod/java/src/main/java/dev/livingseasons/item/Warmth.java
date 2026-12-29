@@ -83,7 +83,7 @@ public class Warmth {
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {
 			BlockState s = level.getBlockState(q);
 			if (s.isAir()) continue;
-			if (s.is(BlockTags.FIRE) || s.getFluidState().is(FluidTags.LAVA) || CampfireBlock.isLitCampfire(s)
+			if (s.is(BlockTags.FIRE) || s.getFluidState().is(FluidTags.LAVA) || CampfireBlock.isLitCampfire(s) || dev.livingseasons.feral.BonfireBlock.burns(s)
 				|| s.getBlock() instanceof net.minecraft.world.level.block.AbstractFurnaceBlock && s.getValue(BlockStateProperties.LIT)) return true;
 		}
 		return false;

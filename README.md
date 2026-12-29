@@ -1,6 +1,6 @@
 # Stone Age Mod
 
-Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Dire wolves, sabertooths, cave bears, hyenas and mammoths roam the land, and night stalkers come out in the dark. Every season has its own giant to beat, with a trophy that gives you a power. Tame a wolf to guard your camp or a mammoth to ride. A backpack with 27 more slots, clothes of fur, heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, 30 guns with attachments, trees that fall whole, hired villagers, spears and a phone that shows the weather are included. For Java Edition (Fabric) and Bedrock Edition.
+Start in the Stone Age and climb back up to today while the seasons change the world: snow, floods, drought, glaciers, storms, tornadoes and wandering dunes. Dire wolves, sabertooths, cave bears, hyenas and mammoths roam the land, and night stalkers come out in the dark. Every season has its own giant to beat, with a trophy that gives you a power. Ferals, people who lost their minds in the woods, make camp near you and come for your home at night. Tame a wolf to guard your camp or a mammoth to ride. A backpack with 27 more slots, clothes of fur, heaters, cooking, furniture, deer, metals, a laboratory with all 118 elements, nukes, 30 guns with attachments, trees that fall whole, hired villagers, spears and a phone that shows the weather are included. For Java Edition (Fabric) and Bedrock Edition.
 
 **[Everything about it](stone-age-mod/)** · [Install on Java](stone-age-mod/README.md#install-java) · [Install on Bedrock](stone-age-mod/README.md#install-bedrock) · [Update from an older version](stone-age-mod/README.md#update-from-an-older-version) · [Keyboard and controller](stone-age-mod/README.md#controls) · [Settings](stone-age-mod/README.md#settings) · [Commands](stone-age-mod/README.md#commands)
 
@@ -10,7 +10,7 @@ Start in the Stone Age and climb back up to today while the seasons change the w
 
 | | Java | Bedrock |
 |---|---|---|
-| **Stone Age Mod** | [⬇ Java 1.25.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.27.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Stone Age Mod** | [⬇ Java 1.26.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.28.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
 
 **Java** also needs [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 1.21.11. The **Bedrock** file opens in Minecraft by itself.
 

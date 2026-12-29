@@ -202,6 +202,42 @@
             "pitch": 1
           }
         }
+      },
+      "ls:feral_brawler": {
+        "volume": 1,
+        "pitch": [
+          1.05,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.zombie_villager.hurt",
+          "death": "mob.zombie_villager.death"
+        }
+      },
+      "ls:feral_archer": {
+        "volume": 1,
+        "pitch": [
+          1.05,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.zombie_villager.hurt",
+          "death": "mob.zombie_villager.death"
+        }
+      },
+      "ls:feral_alpha": {
+        "volume": 1,
+        "pitch": [
+          1.05,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.zombie_villager.say",
+          "hurt": "mob.zombie_villager.hurt",
+          "death": "mob.zombie_villager.death"
+        }
       }
     }
   }

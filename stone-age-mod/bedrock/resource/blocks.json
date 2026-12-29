@@ -882,5 +882,17 @@
   },
   "ls:frost_mammoth_trophy": {
     "sound": "wood"
+  },
+  "ls:stakes": {
+    "sound": "wood"
+  },
+  "ls:snare": {
+    "sound": "wood"
+  },
+  "ls:palisade": {
+    "sound": "wood"
+  },
+  "ls:bonfire": {
+    "sound": "wood"
   }
 }

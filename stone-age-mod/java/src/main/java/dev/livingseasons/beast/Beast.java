@@ -159,7 +159,7 @@ public abstract class Beast extends Monster {
 		for (BlockPos p : BlockPos.betweenClosed(at.offset(-far, -3, -far), at.offset(far, 3, far))) {
 			if (!level.hasChunkAt(p)) continue;
 			BlockState s = level.getBlockState(p);
-			if (CampfireBlock.isLitCampfire(s) && (best == null || p.distSqr(at) < best.distSqr(at))) best = p.immutable();
+			if ((CampfireBlock.isLitCampfire(s) || dev.livingseasons.feral.BonfireBlock.burns(s)) && (best == null || p.distSqr(at) < best.distSqr(at))) best = p.immutable();
 		}
 		return best;
 	}

@@ -164,6 +164,10 @@
     "living_furniture:pink_armchair",
     "living_furniture:floor_lamp",
     "living_seasons:gunsmith_table",
-    "living_seasons:periodic_table"
+    "living_seasons:periodic_table",
+    "living_seasons:stakes",
+    "living_seasons:snare",
+    "living_seasons:palisade",
+    "living_seasons:bonfire"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:feral_alpha",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_feral_alpha"
+      },
+      "geometry": {
+        "default": "geometry.ls.feral"
+      },
+      "animations": {
+        "walk": "animation.ls.feral.walk",
+        "look": "animation.common.look_at_target",
+        "bow": "animation.ls.feral.bow"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "texture": "ls_feral_alpha_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}
