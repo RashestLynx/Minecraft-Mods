@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/elder_bear_spawn_egg"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hunting_horn_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:fang"
+      }
+    ],
+    "pattern": [
+      "  G",
+      " HG",
+      "F  "
+    ],
+    "key": {
+      "G": {
+        "item": "ls:fang"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      },
+      "F": {
+        "item": "ls:plant_fiber"
+      }
+    },
+    "result": {
+      "item": "ls:hunting_horn",
+      "count": 1
+    }
+  }
+}

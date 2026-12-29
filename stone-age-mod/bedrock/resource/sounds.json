@@ -134,6 +134,74 @@
             "pitch": 1
           }
         }
+      },
+      "ls:storm_wolf": {
+        "volume": 1,
+        "pitch": [
+          0.4,
+          0.45
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "ls.beast.howl",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:ember_sabertooth": {
+        "volume": 1,
+        "pitch": [
+          0.4,
+          0.5
+        ],
+        "events": {
+          "ambient": "ls.beast.roar",
+          "hurt": "mob.cat.hit",
+          "death": "ls.beast.roar",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:elder_bear": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.55
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "mob.polarbear.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "ls:frost_mammoth": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.6
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "ls.beast.trumpet",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
       }
     }
   }

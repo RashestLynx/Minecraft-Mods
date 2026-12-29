@@ -83,6 +83,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.age.Ages.init();
 		dev.livingseasons.item.WarmArmor.init();
 		dev.livingseasons.item.Warmth.init();
+		dev.livingseasons.item.Cozy.init();
 		Spoilage.init();
 		Winter.init();
 		dev.livingseasons.world.Breeding.init();
@@ -118,6 +119,10 @@ public class LivingSeasons implements ModInitializer {
 			for (var player : level.players()) {
 				dev.livingseasons.block.HeldLightBlock.follow(level, player);
 				if (player.tickCount % 20 == 1) dev.livingseasons.age.Ages.tell(player);
+				if (player.tickCount % 20 == 11) {
+					dev.livingseasons.item.Cozy.tick(level, player);
+					dev.livingseasons.beast.Giants.keep(player);
+				}
 			}
 			dev.livingseasons.lab.Nukes.tick(level);
 			dev.livingseasons.lab.Radiation.tick(level);
@@ -126,6 +131,7 @@ public class LivingSeasons implements ModInitializer {
 				dev.livingseasons.beast.Beasts.tick(level);
 			}
 		});
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> dev.livingseasons.item.Cozy.left(handler.player));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayNetworking.send(handler.player, SeasonPayload.of(SeasonClock.current));
 			ServerPlayNetworking.send(handler.player, TornadoPayload.of(Tornado.current));

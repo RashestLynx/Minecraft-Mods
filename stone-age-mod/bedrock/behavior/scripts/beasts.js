@@ -4,6 +4,7 @@ import { players } from "./engine.js";
 import { holdsTorch } from "./warmth.js";
 import { coldAt } from "./survive.js";
 import * as W from "./world.js";
+import { preyOf } from "./prey.js";
 import * as Taming from "./taming.js";
 
 /**
@@ -29,6 +30,8 @@ const dark = () => {
   return t >= 13000 && t < 23000;
 };
 export const night = () => config.darkNights && dark();
+/** From how far each notices people by day, who is safe from it, and whether it hunts deer. The same as in entities/wild. */
+const SENSES = { [WOLF]: [20, { safe: "ls_fire", deer: true }], [CAT]: [24, { deer: true }], [BEAR]: [8, {}], [HYENA]: [16, { safe: "ls_fire" }], [STALKER]: [28, { safe: "ls_lit" }] };
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const cell = ({ x, y, z }) => [Math.floor(x), Math.floor(y), Math.floor(z)];
 
@@ -54,6 +57,7 @@ export function tick() {
     }
   if (t % 40 === 0) for (const p of world.getAllPlayers()) mark(p, "ls_meat", carriesMeat(p));
   if (t % 10 === 5) for (const e of W.dim.getEntities({ families: ["beast"] })) think(e, t);
+  if (t % 2 === 0) for (const e of W.dim.getEntities({ type: CAT })) pounce(e, t);
   if (t % 200 === 0) for (const [id, m] of minds) if (t - m.seen > 200) minds.delete(id);
   if (t % EVERY === 0) look();
 }
@@ -76,7 +80,8 @@ function think(e, t) {
   }
   const at = e.location, n = night();
   if (m.dark !== n) e.triggerEvent((m.dark = n) ? "ls:at_night" : "ls:by_day");
-  const prey = e.target;
+  const [sees, how] = SENSES[e.typeId], mad = e.getProperty("ls:furious");
+  const prey = preyOf(e, mad ? Math.max(sees, 24) : e.typeId === BEAR ? (n ? 12 : sees) : n ? sees * 1.6 : sees, mad ? {} : how);
   if (e.typeId === WOLF) {
     const pack = e.dimension.getEntities({ type: WOLF, location: at, maxDistance: PACK }).filter((w) => w.id !== e.id && !Taming.isTame(w)), size = Math.min(3, pack.length);
     if (m.pack !== size) e.triggerEvent(`ls:pack_${(m.pack = size)}`);
@@ -90,13 +95,12 @@ function think(e, t) {
       }
   } else if (e.typeId === CAT) {
     const gap = prey ? far(prey.location, at) : 0, creep = gap > CREEPS && !e.getProperty("ls:furious");
-    if (e.getProperty("ls:stalking") !== creep) e.triggerEvent(creep ? "ls:creep" : "ls:run");
-    if (!prey || t < m.rest || Taming.isTangled(e) || gap < 3 || gap > 7 || !e.isOnGround || Math.abs(prey.location.y - at.y) > 3) return;
-    m.rest = t + 100;
-    const dx = prey.location.x - at.x, dz = prey.location.z - at.z, flat = Math.hypot(dx, dz) || 1, push = Math.min(1.1, 0.25 + flat * 0.13);
-    e.triggerEvent("ls:leap");
-    e.applyImpulse({ x: (dx / flat) * push, y: 0.42, z: (dz / flat) * push });
-    e.dimension.playSound("ls.beast.roar", at, { volume: 1.6, pitch: 0.95 + Math.random() * 0.1 });
+    if (e.getProperty("ls:stalking") !== creep || m.slow === undefined) {
+      m.slow = creep;
+      e.triggerEvent(creep ? "ls:creep" : "ls:run");
+      pace(e, creep ? 0.16 : undefined);
+    }
+    m.prey = prey;
   } else if (e.typeId === BEAR) {
     if (prey && !m.angry) e.dimension.playSound("mob.polarbear.warning", at, { volume: 1.5, pitch: 0.7 });
     m.angry = !!prey;
@@ -107,6 +111,28 @@ function think(e, t) {
     W.puff("minecraft:large_explosion", at.x, at.y + 0.6, at.z);
     e.remove();
   } else if (prey?.typeId === "minecraft:player" && far(prey.location, at) < 16 && t % 40 < 10) prey.playSound("mob.warden.heartbeat", { volume: 1, pitch: 1 });
+}
+
+/** Its speed for now, or its own again. */
+export function pace(e, speed) {
+  const legs = e.getComponent("minecraft:movement");
+  if (speed === undefined) legs?.resetToDefaultValue();
+  else legs?.setCurrentValue(speed);
+}
+
+/** Near enough, a sabertooth leaps. It runs past that distance in no time, so this is looked at more often. */
+function pounce(e, t) {
+  const m = minds.get(e.id), prey = m?.prey;
+  if (!prey?.isValid) return;
+  const at = e.location, gap = far(prey.location, at);
+  if (t < m.rest || Taming.isTangled(e) || gap < 3 || gap > 7 || !e.isOnGround || Math.abs(prey.location.y - at.y) > 3) return;
+  m.rest = t + 100;
+  const dx = prey.location.x - at.x, dz = prey.location.z - at.z, flat = Math.hypot(dx, dz) || 1, push = Math.min(1.1, 0.25 + flat * 0.13);
+  e.triggerEvent("ls:run");
+  pace(e);
+  m.leapt = t;
+  e.applyImpulse({ x: (dx / flat) * push, y: 0.42, z: (dz / flat) * push });
+  e.dimension.playSound("ls.beast.roar", at, { volume: 1.6, pitch: 0.95 + Math.random() * 0.1 });
 }
 
 /** A hurt one minds neither fire nor light for a while. */
@@ -143,6 +169,8 @@ function charge(e, who) {
 }
 
 export function bit({ damagingEntity, hitEntity }) {
+  // With the leap behind it, a bite does 10 instead of 6. The game takes off what the bite itself has done.
+  if (damagingEntity?.typeId === CAT && hitEntity?.isValid && system.currentTick - (minds.get(damagingEntity.id)?.leapt ?? -99) <= 20) hitEntity.applyDamage(10, { cause: "entityAttack", damagingEntity });
   if (damagingEntity?.typeId === MAMMOTH && hitEntity?.isValid) {
     const a = damagingEntity.location, b = hitEntity.location, d = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     hitEntity.applyKnockback({ x: ((b.x - a.x) / d) * 1.6, z: ((b.z - a.z) / d) * 1.6 }, 0.45);
@@ -229,7 +257,7 @@ function ground(x, z) {
   return b ? b.y + 1 : undefined;
 }
 
-function spot(p, near, wide) {
+export function spot(p, near, wide, tall = 2) {
   for (let i = 0; i < 8; i++) {
     const turn = Math.random() * Math.PI * 2, out = near + Math.random() * (wide - near), x = Math.floor(p.location.x + Math.cos(turn) * out), z = Math.floor(p.location.z + Math.sin(turn) * out);
     let y;
@@ -238,7 +266,7 @@ function spot(p, near, wide) {
     } catch (e) {
       continue;
     }
-    if (y !== undefined && Math.abs(y - p.location.y) < 24 && fits(x, y, z, near)) return { x, y, z };
+    if (y !== undefined && Math.abs(y - p.location.y) < 24 && fits(x, y, z, near, tall)) return { x, y, z };
   }
   return undefined;
 }

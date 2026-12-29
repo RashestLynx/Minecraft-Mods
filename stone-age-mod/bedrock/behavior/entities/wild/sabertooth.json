@@ -103,24 +103,6 @@
             "target": "self"
           }
         }
-      },
-      "ls:creeping": {
-        "minecraft:movement": {
-          "value": 0.16
-        }
-      },
-      "ls:leaping": {
-        "minecraft:attack": {
-          "damage": 10
-        },
-        "minecraft:timer": {
-          "looping": false,
-          "time": 1,
-          "time_down_event": {
-            "event": "ls:land",
-            "target": "self"
-          }
-        }
       }
     },
     "components": {
@@ -318,50 +300,13 @@
         ]
       },
       "ls:creep": {
-        "add": {
-          "component_groups": [
-            "ls:creeping"
-          ]
-        },
-        "remove": {
-          "component_groups": [
-            "ls:leaping"
-          ]
-        },
         "set_property": {
           "ls:stalking": true
         }
       },
       "ls:run": {
-        "remove": {
-          "component_groups": [
-            "ls:creeping"
-          ]
-        },
         "set_property": {
           "ls:stalking": false
-        }
-      },
-      "ls:leap": {
-        "add": {
-          "component_groups": [
-            "ls:leaping"
-          ]
-        },
-        "remove": {
-          "component_groups": [
-            "ls:creeping"
-          ]
-        },
-        "set_property": {
-          "ls:stalking": false
-        }
-      },
-      "ls:land": {
-        "remove": {
-          "component_groups": [
-            "ls:leaping"
-          ]
         }
       }
     }

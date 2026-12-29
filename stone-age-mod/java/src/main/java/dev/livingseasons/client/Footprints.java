@@ -59,7 +59,7 @@ public class Footprints {
 		EntityType<?> type = who.getType();
 		if (type == EntityType.CHICKEN || type == EntityType.PARROT) return BIRD;
 		if (type == EntityType.POLAR_BEAR || type == EntityType.PANDA || type == EntityType.TURTLE) return PAW;
-		if (who instanceof Mammoth) return ROUND;
+		if (who instanceof Mammoth || who instanceof dev.livingseasons.beast.Giant g && g.kind == dev.livingseasons.beast.Giant.Kind.FROST_MAMMOTH) return ROUND;
 		if (who instanceof Beast) return PAW;
 		if (who instanceof Animal) return who.getBbWidth() / who.getAgeScale() >= 0.85 ? HOOF : PAW;
 		// Whatever stands upright has two feet. Spiders and slimes leave nothing.

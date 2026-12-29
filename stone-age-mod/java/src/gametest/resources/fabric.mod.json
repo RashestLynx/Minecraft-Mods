@@ -23,7 +23,8 @@
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingdeer.test.DeerTest",
       "dev.livingseasons.test.BeastTest",
-      "dev.livingseasons.test.TamingTest"
+      "dev.livingseasons.test.TamingTest",
+      "dev.livingseasons.test.GiantTest"
     ],
     "fabric-client-gametest": [
       "dev.livingseasons.test.ScreenshotTest",
@@ -37,7 +38,8 @@
       "dev.livingseasons.test.FootprintsClientTest",
       "dev.livingdeer.test.FlightClientTest",
       "dev.livingseasons.test.BeastClientTest",
-      "dev.livingseasons.test.TamingClientTest"
+      "dev.livingseasons.test.TamingClientTest",
+      "dev.livingseasons.test.GiantClientTest"
     ]
   },
   "depends": {

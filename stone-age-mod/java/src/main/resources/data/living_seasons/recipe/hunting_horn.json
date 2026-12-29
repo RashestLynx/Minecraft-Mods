@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "living_seasons:fang",
+    "H": [
+      "living_seasons:hide",
+      "minecraft:leather"
+    ],
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ]
+  },
+  "pattern": [
+    "  G",
+    " HG",
+    "F  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hunting_horn"
+  }
+}

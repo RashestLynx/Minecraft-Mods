@@ -1117,6 +1117,21 @@
     },
     "ls_mammoth_wool_boots": {
       "textures": "textures/items/ls_mammoth_wool_boots"
+    },
+    "ls_hunting_horn": {
+      "textures": "textures/items/ls_hunting_horn"
+    },
+    "ls_storm_wolf_spawn_egg": {
+      "textures": "textures/items/ls_storm_wolf_spawn_egg"
+    },
+    "ls_ember_sabertooth_spawn_egg": {
+      "textures": "textures/items/ls_ember_sabertooth_spawn_egg"
+    },
+    "ls_elder_bear_spawn_egg": {
+      "textures": "textures/items/ls_elder_bear_spawn_egg"
+    },
+    "ls_frost_mammoth_spawn_egg": {
+      "textures": "textures/items/ls_frost_mammoth_spawn_egg"
     }
   }
 }

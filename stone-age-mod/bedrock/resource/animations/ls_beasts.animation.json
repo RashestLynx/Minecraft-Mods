@@ -134,6 +134,32 @@
         }
       }
     },
+    "animation.ls.giant.rear": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            -32,
+            0,
+            0
+          ]
+        },
+        "left_front_leg": {
+          "rotation": [
+            -50,
+            0,
+            0
+          ]
+        },
+        "right_front_leg": {
+          "rotation": [
+            -50,
+            0,
+            0
+          ]
+        }
+      }
+    },
     "animation.ls.beast.crouch": {
       "loop": true,
       "bones": {

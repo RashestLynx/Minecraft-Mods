@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:frost_mammoth",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/ls_frost_mammoth"
+      },
+      "geometry": {
+        "default": "geometry.ls.frost_mammoth"
+      },
+      "animations": {
+        "walk": "animation.ls.beast.walk",
+        "look": "animation.common.look_at_target",
+        "crouch": "animation.ls.beast.crouch",
+        "lie": "animation.ls.beast.lie",
+        "rear": "animation.ls.giant.rear"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look",
+          {
+            "rear": "query.property('ls:rears')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ],
+      "spawn_egg": {
+        "texture": "ls_frost_mammoth_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

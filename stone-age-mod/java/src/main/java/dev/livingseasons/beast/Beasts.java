@@ -36,7 +36,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 /**
@@ -52,6 +54,20 @@ public class Beasts {
 	public static final EntityType<NightStalker> NIGHT_STALKER = type("night_stalker", EntityType.Builder.of(NightStalker::new, MobCategory.MONSTER).sized(0.8F, 1.3F).eyeHeight(1.2F));
 	public static final EntityType<Hyena> HYENA = type("hyena", EntityType.Builder.of(Hyena::new, MobCategory.MONSTER).sized(0.9F, 1.2F).eyeHeight(1.1F));
 	public static final EntityType<Mammoth> MAMMOTH = type("mammoth", EntityType.Builder.of(Mammoth::new, MobCategory.MONSTER).sized(2.2F, 2.7F).eyeHeight(2).passengerAttachments(new Vec3(0, 2.15, -0.45)));
+
+	/** The giant of each season. */
+	public static final Map<Giant.Kind, EntityType<Giant>> GIANTS = new EnumMap<>(Giant.Kind.class);
+
+	static {
+		giant(Giant.Kind.STORM_WOLF, 0.9F, 1.15F);
+		giant(Giant.Kind.EMBER_SABERTOOTH, 1.1F, 1.25F);
+		giant(Giant.Kind.ELDER_BEAR, 1.5F, 1.6F);
+		giant(Giant.Kind.FROST_MAMMOTH, 2.2F, 2.7F);
+	}
+
+	private static void giant(Giant.Kind kind, float wide, float tall) {
+		GIANTS.put(kind, type(kind.getSerializedName(), EntityType.Builder.<Giant>of((t, l) -> new Giant(t, l, kind), MobCategory.MONSTER).sized(wide, tall).eyeHeight(tall * 0.8F)));
+	}
 
 	private static final ToolMaterial TOOTH = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 160, 3, 1, 5, TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/fang")));
 	public static final Item FANG = item("fang", Item::new, new Item.Properties());
@@ -92,8 +108,12 @@ public class Beasts {
 		FabricDefaultAttributeRegistry.register(NIGHT_STALKER, NightStalker.attributes());
 		FabricDefaultAttributeRegistry.register(HYENA, Hyena.attributes());
 		FabricDefaultAttributeRegistry.register(MAMMOTH, Mammoth.attributes());
+		GIANTS.forEach((k, t) -> FabricDefaultAttributeRegistry.register(t, Giant.attributes(k)));
+		Giants.init();
 		List<Item> eggs = new ArrayList<>();
-		for (EntityType<? extends Beast> t : List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH))
+		List<EntityType<? extends Beast>> all = new ArrayList<>(List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH));
+		all.addAll(GIANTS.values());
+		for (EntityType<? extends Beast> t : all)
 			eggs.add(item(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath() + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(t)));
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(e -> eggs.forEach(e::accept));
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e -> {
@@ -120,6 +140,7 @@ public class Beasts {
 	}
 
 	public static void tick(ServerLevel level) {
+		Giants.tick(level);
 		if (level.getGameTime() % EVERY != 0 || level.getDifficulty() == Difficulty.PEACEFUL) return;
 		SeasonConfig config = SeasonConfig.INSTANCE;
 		if (!config.predators && !config.darkNights || !level.getGameRules().get(GameRules.SPAWN_MOBS) || !level.getGameRules().get(GameRules.SPAWN_MONSTERS)) return;
@@ -175,12 +196,16 @@ public class Beasts {
 
 	/** Natural ground out in the open and away from any light, this far from the player and not near anybody else. */
 	private static @Nullable BlockPos spot(ServerLevel level, ServerPlayer p, RandomSource random, int near, int far) {
-		for (int i = 0; i < 8; i++) {
+		return spot(level, p, random, near, far, CAVE_BEAR, 8);
+	}
+
+	static @Nullable BlockPos spot(ServerLevel level, net.minecraft.world.entity.player.Player p, RandomSource random, int near, int far, EntityType<? extends Beast> kind, int tries) {
+		for (int i = 0; i < tries; i++) {
 			double turn = random.nextDouble() * Math.PI * 2, out = near + random.nextDouble() * (far - near);
 			int x = (int) Math.floor(p.getX() + Math.cos(turn) * out), z = (int) Math.floor(p.getZ() + Math.sin(turn) * out);
 			if (!level.hasChunkAt(new BlockPos(x, 0, z))) continue;
 			BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-			if (Math.abs(at.getY() - p.getY()) < 24 && fits(level, at, near)) return at;
+			if (Math.abs(at.getY() - p.getY()) < 24 && fits(level, at, near, kind)) return at;
 		}
 		return null;
 	}
@@ -201,13 +226,15 @@ public class Beasts {
 		return fits(level, at, near, CAVE_BEAR);
 	}
 
+	/** A giant steps over what is one block high. */
 	private static boolean fits(ServerLevel level, BlockPos at, int near, EntityType<? extends Beast> kind) {
-		double half = kind == MAMMOTH ? 1.2 : 0.7, tall = kind == MAMMOTH ? 2.8 : 1.6;
+		boolean giant = GIANTS.containsValue(kind);
+		double half = giant ? 1.7 : kind == MAMMOTH ? 1.2 : 0.7, tall = giant ? 4.3 : kind == MAMMOTH ? 2.8 : 1.6;
 		BlockState under = level.getBlockState(at.below());
 		if (!under.is(GROUND) || under.is(BlockTags.LEAVES) || !level.getFluidState(at).isEmpty() || level.getBrightness(LightLayer.BLOCK, at) > 0) return false;
 		if (level.hasNearbyAlivePlayer(at.getX(), at.getY(), at.getZ(), near * 0.9)) return false;
 		Vec3 feet = feet(level, at);
-		return level.noCollision(new AABB(feet.x - half, feet.y + 0.05, feet.z - half, feet.x + half, feet.y + tall, feet.z + half)) && Beast.campfire(level, at, 12) == null;
+		return level.noCollision(new AABB(feet.x - half, feet.y + (giant ? 1.05 : 0.05), feet.z - half, feet.x + half, feet.y + tall, feet.z + half)) && Beast.campfire(level, at, 12) == null;
 	}
 
 	/** On top of the snow that may lie here. */

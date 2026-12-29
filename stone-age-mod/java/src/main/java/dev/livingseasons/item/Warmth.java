@@ -49,6 +49,8 @@ public class Warmth {
 		float was = left(p), now = was;
 		boolean storm = SeasonEngine.inBlizzard(p), winter = Winter.harsh() > 0 && Winter.cold(level, p.blockPosition()), out = storm || winter && Winter.outside(level, p);
 		float cold = 1 - WarmArmor.protection(p);
+		if (p.hasEffect(dev.livingseasons.beast.Giants.WARMTH)) cold /= 3;
+		if (p.hasEffect(Cozy.COZY)) cold /= 2;
 		if (!out && was >= 1) return;
 		if (p.tickCount % 10 == 0 || !out && !winter) {
 			int ticks = out || winter ? 10 : 1;
@@ -75,7 +77,7 @@ public class Warmth {
 			p.hurtServer(level, level.damageSources().freeze(), 1);
 	}
 
-	private static boolean byFire(ServerLevel level, ServerPlayer p) {
+	public static boolean byFire(ServerLevel level, ServerPlayer p) {
 		if (HeaterEntity.warms(level, p.getX(), p.getY(), p.getZ(), !level.canSeeSky(BlockPos.containing(p.getEyePosition())))) return true;
 		BlockPos at = p.blockPosition();
 		for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {

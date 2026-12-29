@@ -9,7 +9,7 @@ This mod used to be called **Living Seasons**. It is the same mod, with everythi
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
 [The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
-[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
+[Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![Watch the update video](https://i.ytimg.com/vi/2lexAzcjuJM/maxresdefault.jpg)](https://www.youtube.com/watch?v=2lexAzcjuJM)
 
@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.24.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.25.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.26.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.27.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.24.1** | **1.26.1** | The [phone](#phone) starts on °F, and tells you on the item that using it switches to °C and back |
+| **1.25.0** | **1.27.0** | [Giants of the seasons](#giants-of-the-seasons): four bosses, a hunting horn that calls them, and trophies that give you a power. A [cozy home](#cozy-home) heals you and keeps the cold off. On Bedrock, sabertooths no longer stop biting after they creep up or leap, packs howl and mammoths rear up as they should |
+| 1.24.1 | 1.26.1 | The [phone](#phone) starts on °F, and tells you on the item that using it switches to °C and back |
 | 1.24.0 | 1.26.0 | [Tame a dire wolf or a mammoth](#taming), and throw a **bola**. [Clothes of wolf, bear and mammoth](#fur-clothes) that are warmer than warm armor. On Bedrock a normal torch goes in your left hand too. [Campfires](#harsh-winter) take wood and burn down all year, not only in winter. The wild animals leave [footprints](#footprints) in the snow |
 | 1.23.0 | 1.25.2 | The [backpack](#backpack) has its own part at the top of your slots on Java, like its window on Bedrock, which now always carries its name. Fixes a click in the lower rows on Java that threw one item on the ground |
 | | 1.25.1 | Fixes a snow warning when you move fast across the land |
@@ -85,6 +86,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Dunes](#dunes)** | Sand that the wind heaps up in the desert and moves along, over houses too |
 | **[Danger](#avalanches)** | [Avalanches](#avalanches), breaking [roofs](#how-to-keep-your-roof), thin ice, blizzards, wildfires |
 | **[Dangerous animals](#dangerous-animals)** | Dire wolves, sabertooths, cave bears, hyenas, herds of mammoths, and night stalkers that only come out in the dark. Their fangs and tusks make a Fang Dagger and a Tusk Club |
+| **[Giants of the seasons](#giants-of-the-seasons)** | One boss every season. Its trophy on your wall gives you a power |
+| **[Cozy home](#cozy-home)** | Rest by a fire in a furnished room: wounds heal and the cold takes longer |
 | **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
 | **[Food](#food)** | Food that spoils, food poisoning, storage on ice, [fridges and freezers](#fridge-and-freezer) |
@@ -605,6 +608,11 @@ H . H    P H P    H . H      H . H
 
 You can mix them with each other and with warm armor. The same pelt mends them on an anvil.
 
+### Cozy home
+
+Rest for 10 seconds by a burning fire, under a roof, in a room with at least **three kinds of furniture** within 6 blocks. Then you are **Cozy**: your wounds
+heal slowly and the cold takes twice as long, 2 minutes for every kind of furniture. The kinds are a seat, a table, a light, storage, a bed, a rug, a plant in a pot and a giant's trophy.
+
 ## Heaters
 
 ![A furnished room with a long heater burning](docs/furniture-room.jpg)
@@ -795,6 +803,26 @@ The names in the game are those of the Deer Mod, so on Bedrock the animals alrea
 - A mammoth leaves a lot of hide and meat, and a **tusk** or two. A tusk, plant fiber or string and a stick make a **Tusk Club**: slow on Java, but it hits hard.
 
 Turn them off with **Dangerous animals** and **Dangerous nights** in the settings, in a world on [Normal](#stone-age-or-normal). None come on Peaceful.
+
+## Giants of the seasons
+
+![The Storm Wolf, the Ember Sabertooth, the Elder Bear and the Frost Mammoth, with a pig in front of them](docs/giants.jpg)
+
+Every season has one giant, with its health at the top of your screen.
+
+| | Season | Its big blow | Its trophy gives you |
+|---|---|---|---|
+| **Storm Wolf** | Spring | Lightning on the spot where you stand. At half its health it calls two dire wolves | Wolf's Stride: you run faster |
+| **Ember Sabertooth** | Summer | A long leap that sets you on fire | Ember Hide: fire does not hurt you |
+| **Elder Bear** | Fall | Slams the ground and throws you up | Bear's Strength: you hit harder |
+| **Frost Mammoth** | Winter | A stomp that slows you down and takes your warmth | Mammoth's Warmth: the cold takes three times as long |
+
+- **It warns you.** A giant rears up for a good second before its big blow. Step away from the wolf's and the sabertooth's, and jump over the bear's and the mammoth's.
+- **Call it** with a **Hunting Horn**, made of 2 fangs, a hide or leather, and plant fiber or string. Blow it out in the open. Later in a season a giant can also come by itself, but not in the first three days of a world.
+- **Once it has fallen**, no other comes until the same season next year.
+- **It leaves its trophy** and a lot of fangs, pelts and meat. Hang the trophy on a wall and touch it to turn its power on. You have one power at a time, and it stays on until you touch the trophy again or take another one.
+
+Turn them on or off with **Giants of the seasons** in the settings, in a world on [Normal](#stone-age-or-normal).
 
 ## Taming
 
@@ -1046,6 +1074,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Harsh winter | Normal | Off, Easy, Normal or Hard. See [Harsh winter](#harsh-winter) |
 | Breeding seasons | On | Farm animals only breed in [their own months](#breeding-seasons) |
 | Dangerous animals | On | [Dire wolves, sabertooths, cave bears, hyenas and mammoths](#dangerous-animals) |
+| Giants of the seasons | On | [One great beast every season](#giants-of-the-seasons). Off at first in a world on Normal |
 | Dangerous nights | On | More animals hunt in the dark, and [night stalkers](#dangerous-animals) come out |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |

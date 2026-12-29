@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:elder_bear",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/ls_elder_bear"
+      },
+      "geometry": {
+        "default": "geometry.ls.elder_bear"
+      },
+      "animations": {
+        "walk": "animation.ls.beast.walk",
+        "look": "animation.common.look_at_target",
+        "crouch": "animation.ls.beast.crouch",
+        "lie": "animation.ls.beast.lie",
+        "rear": "animation.ls.giant.rear"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look",
+          {
+            "rear": "query.property('ls:rears')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.beast"
+      ],
+      "spawn_egg": {
+        "texture": "ls_elder_bear_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

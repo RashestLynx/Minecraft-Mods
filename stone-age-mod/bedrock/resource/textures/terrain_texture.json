@@ -852,6 +852,18 @@
     },
     "ls_pot_dark": {
       "textures": "textures/blocks/ls_pot_dark"
+    },
+    "ls_storm_wolf_trophy": {
+      "textures": "textures/blocks/ls_storm_wolf_trophy"
+    },
+    "ls_ember_sabertooth_trophy": {
+      "textures": "textures/blocks/ls_ember_sabertooth_trophy"
+    },
+    "ls_elder_bear_trophy": {
+      "textures": "textures/blocks/ls_elder_bear_trophy"
+    },
+    "ls_frost_mammoth_trophy": {
+      "textures": "textures/blocks/ls_frost_mammoth_trophy"
     }
   }
 }

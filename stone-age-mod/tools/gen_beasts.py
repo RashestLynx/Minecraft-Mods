@@ -73,6 +73,19 @@ MODELS = {
             (f'{n}_tusk_tip', f'{n}_tusk_bend', (0, 6.5, 0), (-0.65, 0, 0.3*x), [('fang', -0.5, 0, -0.5, 1, 5, 1)]))),
     ] + ears(6.6, -1, -2, 1, 5, 4, -0.2) + legs(8, 7, 5, -6.5, 8.5, (8, 8, 9))),
 }
+# The giants of the seasons: the animals people know, far bigger, each with something of its season grown into it.
+def spikes(kind, *at): return [(f'{kind}{i}', on, piv, rot, [(kind, -w/2, -h, -w/2, w, h, w)]) for i, (on, piv, rot, w, h) in enumerate(at)]
+def without(name, *gone): return [p for p in MODELS[name][2] if p[0] not in gone]
+MODELS.update({
+    'storm_wolf': (128, 128, without('dire_wolf', 'collar') + spikes('spark', ('mane', (0, -4.5, -2), (-0.5, 0, 0), 2, 6), ('mane', (0, -4.5, 2), (-0.7, 0, 0), 2, 5), ('mane', (-3.5, -4, 0), (-0.5, 0, -0.5), 1, 5), ('mane', (3.5, -4, 0), (-0.5, 0, 0.5), 1, 5),
+        ('body', (0, 0.5, 4), (-0.8, 0, 0), 2, 4), ('body', (0, 0.5, 7), (-0.9, 0, 0), 1, 3), ('head', (0, -3.5, -1), (-0.6, 0, 0), 1, 3))),
+    'ember_sabertooth': (128, 128, without('sabertooth') + spikes('flame', ('shoulders', (0, -5, -2), (-0.3, 0, 0), 2, 5), ('shoulders', (-3, -5, 1), (-0.5, 0, -0.35), 2, 4), ('shoulders', (3, -5, 1), (-0.5, 0, 0.35), 2, 4), ('shoulders', (0, -5, 3), (-0.7, 0, 0), 2, 4),
+        ('body', (0, 0.5, 5), (-0.7, 0, 0), 2, 3), ('head', (0, -3.5, -2), (-0.4, 0, 0), 2, 3))),
+    'elder_bear': (128, 128, without('cave_bear') + [('moss_back', 'body', (0, 0, 0), (0, 0, 0), [('moss', -7.5, -1, -6, 15, 4, 16)]), ('moss_head', 'head', (0, 0, 0), (0, 0, 0), [('moss', -3, -5, -5, 6, 2, 5)])]
+        + spikes('horn', ('body', (0, 0, -5), (-0.4, 0, 0), 2, 6), ('body', (0, 0, 0), (-0.6, 0, 0), 2, 5), ('body', (0, 0, 5), (-0.8, 0, 0), 2, 4))),
+    'frost_mammoth': (128, 256, without('mammoth', 'saddle', 'chests') + spikes('ice', ('shoulders', (0, -3.5, -2), (-0.3, 0, 0), 3, 9), ('shoulders', (-4, -3.5, 1), (-0.4, 0, -0.45), 2, 7), ('shoulders', (4, -3.5, 1), (-0.4, 0, 0.45), 2, 7),
+        ('body', (0, 0.5, 4), (-0.6, 0, 0), 3, 6), ('body', (-5, 0.5, 7), (-0.7, 0, -0.4), 2, 5), ('body', (5, 0.5, 7), (-0.7, 0, 0.4), 2, 5), ('head', (0, -10.5, -4), (-0.25, 0, 0), 2, 5))),
+})
 # Few colors each, as the game paints its own: the fur from dark to light, the muzzle, the nose, the eye.
 COLORS = {
     'dire_wolf': dict(fur=['#3a3a40', '#4b4a50', '#5d5b60', '#716e71', '#878382'], muzzle=['#8d8178', '#a5978a'], nose='#17161a', white='#ffffff', eye='#e0912a', foot='#35343a'),
@@ -82,11 +95,17 @@ COLORS = {
     'cave_bear': dict(fur=['#38241a', '#472e20', '#563827', '#654430', '#745139'], muzzle=['#8f6a4a', '#a67d59'], nose='#17100d', white='#eae4dc', eye='#120d0b', foot='#2c1c14'),
     'night_stalker': dict(fur=['#08080c', '#0d0d13', '#13131b', '#191923', '#20202c'], muzzle=['#15151d', '#1b1b25'], nose='#050507', white='#ff4a30', eye='#ff4a30', foot='#060609'),
 }
+COLORS.update({
+    'storm_wolf': dict(fur=['#1d2438', '#2a3450', '#394667', '#4b5a7e', '#637499'], muzzle=['#8f9dba', '#aab6cf'], nose='#10131d', white='#ffffff', eye='#7fe9ff', foot='#161c2c', grown=['#4fc4f0', '#8be6ff', '#d8f8ff']),
+    'ember_sabertooth': dict(fur=['#4a1710', '#6e2413', '#943517', '#b84c1c', '#d56a28'], muzzle=['#e8b072', '#f3c98e'], nose='#2a0d0a', white='#fff3c9', eye='#ffd23a', foot='#2b100c', mark='#2f0f0b', grown=['#ff7a1c', '#ffae2e', '#ffe37a']),
+    'elder_bear': dict(fur=['#211a14', '#2f251c', '#3f3226', '#504131', '#63523f'], muzzle=['#8a7a62', '#a39276'], nose='#0f0c09', white='#f5f0dd', eye='#e8a33a', foot='#17120e', grown=['#4f6b2a', '#66863a', '#7f9f4b']),
+    'frost_mammoth': dict(fur=['#5d7389', '#7d95aa', '#9db3c5', '#bccdda', '#dbe6ee'], muzzle=['#8398ab', '#9aafc0'], nose='#3c4d5e', white='#ffffff', eye='#58d8ff', foot='#4a5f74', grown=['#79c7f2', '#a9e1fb', '#e2f7ff']),
+})
 # On a person: the body reaches from y=0 at the neck to 12, and the back is z=2.
 WORN = (64, 32, [('pack', None, (0, 0, 0), (0, 0, 0), [('bag', -4, 1, 2.1, 8, 10, 4), ('pocket', -3, 6, 6.1, 6, 4, 1), ('roll', -5, -1.5, 2.6, 10, 3, 3), ('strap', -3.5, -0.1, -2.6, 1, 10, 5), ('strap', 2.5, -0.1, -2.6, 1, 10, 5)])])
 # Where the neck of its owner is from the seat it rides on.
 SEAT = (-6.4, 0, -1.6)
-GLOWS = ('dire_wolf', 'sabertooth', 'night_stalker', 'hyena')
+GLOWS = ('dire_wolf', 'sabertooth', 'night_stalker', 'hyena', 'storm_wolf', 'ember_sabertooth', 'elder_bear', 'frost_mammoth')
 
 def size(b): return tuple(math.ceil(v) for v in b[4:7])
 def pack(parts, tw, th):
@@ -164,9 +183,10 @@ def paint(name, uv, tw, th):
                 for i in range(fw):
                     ends = 0 if face == 'down' else fh - rnd.randrange(3)
                     for j in range(ends, fh): img.putpixel((fx + i, fy + j), (0, 0, 0, 0))
-            elif part == 'head' and face == 'north' and name == 'mammoth':
+            elif part == 'head' and face == 'north' and name.endswith('mammoth'):
                 for a, b in ((1, 2), (fw - 2, fw - 3)):
                     put(a, 6, c['white']); put(b, 6, c['eye']); put(a, 5, fur[0]); put(b, 5, fur[0])
+                    if name in GLOWS: eyes.append((fx + b, fy + 6))
             elif part == 'head' and face == 'north':
                 for i in range(1, fw - 1):
                     for j in range(fh - 3, fh): put(i, j, c['muzzle'][(i + j) % 2])
@@ -176,6 +196,14 @@ def paint(name, uv, tw, th):
                     put(a, 2, c['white']); put(b, 2, c['eye'])
                     eyes += [(fx + a, fy + 2), (fx + b, fy + 2)] if name == 'night_stalker' else [(fx + b, fy + 2)]
             if part in ('collar', 'saddle', 'roll', 'chest'): gear(part, face, fw, fh, put, rnd)
+            if part in ('spark', 'flame', 'ice', 'moss', 'horn'):
+                # What has grown on a giant: brighter towards the tip, and all but moss and horn shines.
+                kinds = ('#b9ab86', '#d6caa5', '#efe6c8') if part == 'horn' else c['grown']
+                for i in range(fw):
+                    for j in range(fh):
+                        if part == 'moss' and face not in ('up', 'down') and j >= fh - 1 - rnd.randrange(2): img.putpixel((fx + i, fy + j), (0, 0, 0, 0)); continue
+                        put(i, j, kinds[rnd.randrange(3)] if part == 'moss' else kinds[2 if face == 'up' else 0 if face == 'down' else max(0, min(2, 2 - 3*j//max(1, fh) + (rnd.random() < .2)))])
+                        if part not in ('moss', 'horn'): eyes.append((fx + i, fy + j))
             if 'mark' in c and part in ('body', 'mane') and face in ('up', 'west', 'east'):
                 for i in range(1, fw - 1, 3):
                     for j in range(1, fh - 3, 4):
@@ -462,6 +490,7 @@ EGGS = {'dire_wolf': """
 ...tt.bdeb.tt...
 ......bddb......
 ................"""}
+EGGS.update({'storm_wolf': EGGS['dire_wolf'], 'ember_sabertooth': EGGS['sabertooth'], 'elder_bear': EGGS['cave_bear'], 'frost_mammoth': EGGS['mammoth']})
 def egg(n):
     c = COLORS[n]; f, m = c['fur'], c['muzzle']
     edge = {'night_stalker': '#000003'}.get(n, f[0])
@@ -624,7 +653,42 @@ def paint_fur(f, legs):
                     img.putpixel((fx + i, fy + j), (*k, 255))
     return img
 CLOTHES = [f'{n}_{p}' for n in FURS for p in PIECES]
+HORN = """
+................
+...........oo...
+..........oceo..
+.........ocedo..
+........ocedao..
+.......obceda...
+......obcdda....
+.o...obccda.....
+oxo.obccda......
+oxxobbcda.......
+.oxxbcda........
+..oxxda.........
+...oxo..........
+....o...........
+................
+................"""
+COZY = """
+................
+.......f........
+......fg........
+.....ffgf.......
+.....fgyf.f.....
+....ffyygff.....
+....fgyywgf.....
+....fgywwyf.....
+....ffyywgf.....
+.....ffygf......
+...lLLlLLlLL....
+..LlllLlllLlL...
+...dLdddLddd....
+................
+................
+................"""
 ICONS = {
+    'hunting_horn': icon(HORN, dict(a='#8a7c5a', b='#a89a72', c='#e6dcba', d='#cbbf98', e='#fffbea', o='#684e1e', x='#4a2d14')),
     'bola': icon(BOLA, dict(a='#5c5c5c', b='#7a7a7a', c='#8f8f8f', d='#b0b0b0', g='#cfbd94', h='#8f7a55')),
     'fang': icon(FANG, {**BONE, 'g': '#b3a273', 'h': '#d8c99c', 'i': '#a08f62'}), 'fang_dagger': icon(DAGGER, BONE),
     'tusk': icon(TUSK, {**BONE, 'g': '#b3a273', 'h': '#d8c99c', 'i': '#a08f62'}), 'tusk_club': icon(CLUB, BONE),
@@ -641,12 +705,17 @@ for _n in ('game_meat', 'cooked_game_meat'):
 
 SOUNDS = ('howl', 'roar', 'whisper', 'laugh', 'trumpet')
 NAMES = {'dire_wolf': 'Dire Wolf', 'sabertooth': 'Sabertooth', 'cave_bear': 'Cave Bear', 'night_stalker': 'Night Stalker', 'hyena': 'Cave Hyena', 'mammoth': 'Woolly Mammoth'}
-ITEMS = {'bola': 'Bola', 'fang': 'Fang', 'fang_dagger': 'Fang Dagger', 'tusk': 'Tusk', 'tusk_club': 'Tusk Club', 'game_meat': 'Raw Game Meat', 'cooked_game_meat': 'Cooked Game Meat', 'backpack': 'Backpack',
+# In the order of the seasons.
+GIANTS = {'storm_wolf': 'Storm Wolf', 'ember_sabertooth': 'Ember Sabertooth', 'elder_bear': 'Elder Bear', 'frost_mammoth': 'Frost Mammoth'}
+NAMES.update(GIANTS)
+ITEMS = {'bola': 'Bola', 'hunting_horn': 'Hunting Horn', 'fang': 'Fang', 'fang_dagger': 'Fang Dagger', 'tusk': 'Tusk', 'tusk_club': 'Tusk Club', 'game_meat': 'Raw Game Meat', 'cooked_game_meat': 'Cooked Game Meat', 'backpack': 'Backpack',
     'wolf_pelt': 'Wolf Pelt', 'bear_pelt': 'Bear Pelt', 'mammoth_wool': 'Mammoth Wool', **{f'{n}_{p}': f"{f['name']} {PIECES[p][0]}" for n, f in FURS.items() for p in PIECES}}
 # item: least, most
 LOOT = {'dire_wolf': [('hide', 0, 1), ('game_meat', 1, 2), ('fang', 0, 1)], 'sabertooth': [('hide', 1, 1), ('game_meat', 1, 3), ('fang', 1, 2)],
         'cave_bear': [('hide', 1, 3), ('game_meat', 2, 4), ('fang', 0, 1)], 'night_stalker': [('minecraft:bone', 0, 2), ('fang', 1, 1)],
         'hyena': [('hide', 0, 1), ('game_meat', 1, 1), ('fang', 0, 1)], 'mammoth': [('hide', 3, 5), ('game_meat', 4, 7), ('tusk', 1, 2)]}
+LOOT.update({'storm_wolf': [('storm_wolf_trophy', 1, 1), ('fang', 3, 5), ('wolf_pelt', 3, 5), ('game_meat', 4, 6)], 'ember_sabertooth': [('ember_sabertooth_trophy', 1, 1), ('fang', 5, 8), ('hide', 4, 6), ('game_meat', 4, 6)],
+    'elder_bear': [('elder_bear_trophy', 1, 1), ('bear_pelt', 5, 8), ('fang', 2, 4), ('game_meat', 6, 9)], 'frost_mammoth': [('frost_mammoth_trophy', 1, 1), ('mammoth_wool', 8, 12), ('tusk', 3, 4), ('game_meat', 8, 12)]})
 for _f in FURS.values(): LOOT[_f['from_'][0]].append((_f['of'], *_f['from_'][1:]))
 # name: rows, {sign: (Java, Bedrock)}, what unlocks it
 FIBER, HIDE, FG, STICK = (['living_seasons:plant_fiber', 'minecraft:string'], ('ls:plant_fiber', 'minecraft:string')), (['living_seasons:hide', 'minecraft:leather'], ('ls:hide', 'minecraft:leather')), ('living_seasons:fang', ('ls:fang',)), ('minecraft:stick', ('minecraft:stick',))
@@ -654,7 +723,7 @@ TK = ('living_seasons:tusk', ('ls:tusk',))
 STONE = ('#minecraft:stone_tool_materials', ('minecraft:cobblestone', 'minecraft:cobbled_deepslate'))
 # What comes out, where that is not one of the name.
 GIVES = {'bola': ('living_seasons:bola', 'ls:bola', 2), 'hide_saddle': ('minecraft:saddle', 'minecraft:saddle', 1)}
-RECIPES = {'bola': (['S S', 'FFF', ' S '], {'S': STONE, 'F': FIBER}, 'plant_fiber'), 'hide_saddle': (['HHH', 'F F'], {'F': FIBER, 'H': HIDE}, 'hide'),
+RECIPES = {'hunting_horn': (['  G', ' HG', 'F  '], {'G': FG, 'H': HIDE, 'F': FIBER}, 'fang'), 'bola': (['S S', 'FFF', ' S '], {'S': STONE, 'F': FIBER}, 'plant_fiber'), 'hide_saddle': (['HHH', 'F F'], {'F': FIBER, 'H': HIDE}, 'hide'),
     'backpack': (['FHF', 'H H', 'HHH'], {'F': FIBER, 'H': HIDE}, 'hide'), 'fang_dagger': (['G', 'F', '/'], {'G': FG, 'F': FIBER, '/': STICK}, 'fang'), 'tusk_club': (['T', 'F', '/'], {'T': TK, 'F': FIBER, '/': STICK}, 'tusk')}
 
 RECIPES.update({f'{n}_{p}': (PIECES[p][1], {'P': (f"living_seasons:{f['of']}", (f"ls:{f['of']}",)), 'H': HIDE}, f['of']) for n, f in FURS.items() for p in PIECES})
@@ -677,7 +746,7 @@ def java_data():
             item = item if ':' in item else 'living_seasons:' + item
             f = [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': least, 'max': most}}]
             if item.endswith('game_meat'): f.append({'function': 'minecraft:furnace_smelt', 'conditions': [{'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'flags': {'is_on_fire': True}}}]})
-            f.append({'function': 'minecraft:enchanted_count_increase', 'enchantment': 'minecraft:looting', 'count': {'type': 'minecraft:uniform', 'min': 0, 'max': 1}})
+            if not item.endswith('_trophy'): f.append({'function': 'minecraft:enchanted_count_increase', 'enchantment': 'minecraft:looting', 'count': {'type': 'minecraft:uniform', 'min': 0, 'max': 1}})
             pools.append({'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item, 'functions': f}]})
         write(ls/f'loot_table/entities/{name}.json', {'type': 'minecraft:entity', 'pools': pools, 'random_sequence': f'living_seasons:entities/{name}'})
     def unlock(recipe, item, folder=''):
@@ -750,7 +819,7 @@ def bedrock_data():
             it = it if ':' in it else 'ls:' + it
             f = [{'function': 'set_count', 'count': {'min': least, 'max': most}}]
             if it.endswith('game_meat'): f.append({'function': 'furnace_smelt', 'conditions': [{'condition': 'entity_properties', 'entity': 'this', 'properties': {'on_fire': True}}]})
-            f.append({'function': 'looting_enchant', 'count': {'min': 0, 'max': 1}})
+            if not it.endswith('_trophy'): f.append({'function': 'looting_enchant', 'count': {'min': 0, 'max': 1}})
             pools.append({'rolls': 1, 'entries': [{'type': 'item', 'name': it, 'weight': 1, 'functions': f}]})
         write(BP/f'loot_tables/entities/ls_{name}.json', {'pools': pools})
     for name, (rows, key, by) in RECIPES.items():
@@ -769,9 +838,9 @@ def bedrock_data():
     lang.write_bytes((text.rstrip('\n') + '\n' + ''.join(f'{k}={v}\n' for k, v in new.items() if k not in have)).replace('\n', '\r\n').encode('utf-8'))
     bedrock_minds()
     for n in NAMES:
-        write(RP/f'entity/wild/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': f'ls:{n}', 'materials': {'default': 'entity_emissive' if n in GLOWS else 'entity_alphatest'},
-            'textures': {'default': f'textures/entity/ls_{n}'}, 'geometry': {'default': f'geometry.ls.{n}'}, 'animations': {'walk': 'animation.ls.beast.walk', 'look': 'animation.common.look_at_target', 'crouch': 'animation.ls.beast.crouch', 'lie': 'animation.ls.beast.lie'},
-            'scripts': {'animate': ['walk', 'look', {'crouch': "query.property('ls:stalking')"}] if n == 'sabertooth' else ['walk', 'look', {'lie': "query.property('ls:rests')"}] if n == 'dire_wolf' else ['walk', 'look']},
+        write(RP/f'entity/wild/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': f'ls:{n}', 'materials': {'default': 'entity_emissive' if n in GLOWS and not n.endswith('mammoth') else 'entity_emissive_alpha' if n in GLOWS else 'entity_alphatest'},
+            'textures': {'default': f'textures/entity/ls_{n}'}, 'geometry': {'default': f'geometry.ls.{n}'}, 'animations': {'walk': 'animation.ls.beast.walk', 'look': 'animation.common.look_at_target', 'crouch': 'animation.ls.beast.crouch', 'lie': 'animation.ls.beast.lie', **({'rear': 'animation.ls.giant.rear'} if n in GIANTS else {})},
+            'scripts': {'animate': ['walk', 'look', {'crouch': "query.property('ls:stalking')"}] if n == 'sabertooth' else ['walk', 'look', {'lie': "query.property('ls:rests')"}] if n == 'dire_wolf' else ['walk', 'look', {'rear': "query.property('ls:rears')"}] if n in GIANTS else ['walk', 'look']},
             'render_controllers': [f'controller.render.ls.{n}' if n in ('dire_wolf', 'mammoth') else 'controller.render.ls.beast'], 'spawn_egg': {'texture': f'ls_{n}_spawn_egg', 'texture_index': 0}}}})
     swing = lambda ph: [f'math.cos(query.modified_distance_moved * 38.17 + {ph}) * 50 * query.modified_move_speed', 0, 0]
     write(RP/'animations/ls_beasts.animation.json', {'format_version': '1.8.0', 'animations': {
@@ -781,6 +850,7 @@ def bedrock_data():
         # The game turns a rider along with what it rides, but only 85 degrees, and past 50 a fifth less. This adds what is missing.
         'animation.ls.backpack.worn': {'loop': True, 'bones': {'pack': {'rotation': [0, 'variable.missing', 0]}}},
         'animation.ls.beast.lie': {'loop': True, 'bones': {'body': {'position': [0, -7, 0]}, 'head': {'position': [0, -6, 0]}, **{f'{side}_{end}_leg': {'position': [0, -8, 0], 'rotation': [-83 if end == 'front' else -75, 0, 0]} for side in ('left', 'right') for end in ('front', 'hind')}}},
+        'animation.ls.giant.rear': {'loop': True, 'bones': {'head': {'rotation': [-32, 0, 0]}, 'left_front_leg': {'rotation': [-50, 0, 0]}, 'right_front_leg': {'rotation': [-50, 0, 0]}}},
         'animation.ls.beast.crouch': {'loop': True, 'bones': {'body': {'position': [0, -2.5, 0]}, 'head': {'position': [0, -4, 0]}}}}})
     write(RP/'render_controllers/ls_beasts.render_controllers.json', {'format_version': '1.8.0', 'render_controllers': {f'controller.render.ls.{n}': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'],
         # What people put on them is only there when they wear it.
@@ -791,7 +861,9 @@ def bedrock_data():
     merge(RP/'sounds.json', lambda d: d['entity_sounds']['entities'].update({
         'ls:dire_wolf': voice('mob.wolf.growl', 'mob.wolf.hurt', 'mob.wolf.death', 'mob.wolf.step', [0.6, 0.7]), 'ls:sabertooth': voice(None, 'mob.cat.hit', 'mob.cat.hit', 'mob.wolf.step', [0.45, 0.55]),
         'ls:cave_bear': voice('mob.polarbear.idle', 'mob.polarbear.hurt', 'mob.polarbear.death', 'mob.polarbear.step', [0.7, 0.8]), 'ls:night_stalker': voice('ls.beast.whisper', 'mob.phantom.hurt', 'mob.phantom.death', 'mob.wolf.step', [0.5, 0.65]),
-        'ls:hyena': voice('ls.beast.laugh', 'mob.wolf.hurt', 'mob.wolf.death', 'mob.wolf.step', [0.9, 1.05]), 'ls:mammoth': voice('mob.ravager.ambient', 'mob.ravager.hurt', 'ls.beast.trumpet', 'mob.ravager.step', [0.7, 0.8])}))
+        'ls:hyena': voice('ls.beast.laugh', 'mob.wolf.hurt', 'mob.wolf.death', 'mob.wolf.step', [0.9, 1.05]), 'ls:mammoth': voice('mob.ravager.ambient', 'mob.ravager.hurt', 'ls.beast.trumpet', 'mob.ravager.step', [0.7, 0.8]),
+        'ls:storm_wolf': voice('mob.wolf.growl', 'mob.wolf.hurt', 'ls.beast.howl', 'mob.wolf.step', [0.4, 0.45]), 'ls:ember_sabertooth': voice('ls.beast.roar', 'mob.cat.hit', 'ls.beast.roar', 'mob.wolf.step', [0.4, 0.5]),
+        'ls:elder_bear': voice('mob.polarbear.idle', 'mob.polarbear.hurt', 'mob.polarbear.death', 'mob.polarbear.step', [0.5, 0.55]), 'ls:frost_mammoth': voice('mob.ravager.ambient', 'mob.ravager.hurt', 'ls.beast.trumpet', 'mob.ravager.step', [0.5, 0.6])}))
 
 def companion(name, groups, events, props, extra, change, is_):
     """What the two that can be tamed have on top. scripts/taming.js decides when."""
@@ -888,11 +960,9 @@ def bedrock_minds():
             events['ls:lead'] = change(['ls:leader'], set_property={'ls:leader': True})
         if name == 'sabertooth':
             props['ls:stalking'] = {'type': 'bool', 'default': False, 'client_sync': True}
-            groups |= {'ls:creeping': {'minecraft:movement': {'value': .16}}, 'ls:leaping': {'minecraft:attack': {'damage': 10}, 'minecraft:timer': {'looping': False, 'time': 1, 'time_down_event': {'event': 'ls:land', 'target': 'self'}}}}
-            events['ls:creep'] = change(['ls:creeping'], ['ls:leaping'], set_property={'ls:stalking': True})
-            events['ls:run'] = {'remove': {'component_groups': ['ls:creeping']}, 'set_property': {'ls:stalking': False}}
-            events['ls:leap'] = change(['ls:leaping'], ['ls:creeping'], set_property={'ls:stalking': False})
-            events['ls:land'] = {'remove': {'component_groups': ['ls:leaping']}}
+            # Only how it looks. Its speed and its leap are up to beasts.js: a group that goes takes the speed or the bite along with it.
+            events['ls:creep'] = {'set_property': {'ls:stalking': True}}
+            events['ls:run'] = {'set_property': {'ls:stalking': False}}
         if name == 'cave_bear': extra['minecraft:knockback_resistance'] = {'value': .7}
         if name == 'hyena': extra['minecraft:follow_range'] = {'value': 48, 'max': 64}
         if name == 'mammoth':
@@ -927,6 +997,93 @@ def bedrock_minds():
     write(RP/'models/entity/ls_backpack.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.ls.backpack', 'texture_width': tw, 'texture_height': th, 'visible_bounds_width': 3, 'visible_bounds_height': 3, 'visible_bounds_offset': [0, 0, 0]},
         'bones': [{'name': 'pack', 'pivot': [0, 0, 0], 'cubes': [{'origin': [num(b[1] + SEAT[0]), num(SEAT[1] - b[2] - b[5]), num(b[3] + SEAT[2])], 'size': list(b[4:7]), 'uv': list(uv[(b[0], *size(b))])} for b in parts[0][4]]}]}]})
     write(RP/'entity/wild/backpack_store.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': 'ls:backpack_store', 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/blocks/lf_fridge_white'}, 'geometry': {'default': 'geometry.lf.unseen'}, 'render_controllers': ['controller.render.default']}}})
+
+# ---------------------------------------------------------------- the giants of the seasons
+def head_boxes(name):
+    """The head as it hangs on the wall: straight boxes only, which is all a block can be made of."""
+    at, out = {'head': (0, 0, 0)}, []
+    for part, parent, piv, rot, boxes in MODELS[name][2]:
+        if part != 'head' and parent not in at or part in ('trunk_tip', 'left_tusk', 'right_tusk'): continue
+        p = at[part] = (0, 0, 0) if part == 'head' else tuple(a + b for a, b in zip(at[parent], piv))
+        out += [((b[0], *size(b)), [p[i] + b[1 + i] for i in range(3)], list(b[4:7])) for b in boxes]
+    if name == 'frost_mammoth':
+        for x in (-5, 3): out += [(('fang', 2, 8, 2), [x, 4, -10], [2, 7, 2]), (('fang', 2, 7, 2), [x, 9, -15], [2, 2, 5]), (('fang', 1, 5, 1), [x + .5, 6, -16], [1, 5, 1])]
+    return out
+def trophy(name, img):
+    """A head on a board, for the wall. The board is behind it, at the south side of its block."""
+    boxes = head_boxes(name); tw, th, parts = MODELS[name]; far = pack(parts, tw, th)
+    near = pack([(None, None, None, None, [(k[0], 0, 0, 0, *k[1:]) for k in {b[0] for b in boxes}])], 64, 64)
+    sheet = Image.new('RGBA', (64, 64))
+    for (part, w, h, d), (u, v) in near.items():
+        a, b = far[(part, w, h, d)]; sheet.paste(img.crop((a, b, a + 2*(w + d), b + h + d)), (u, v))
+    picture(sheet, ASSETS/f'textures/block/{name}_trophy.png', RP/f'textures/blocks/ls_{name}_trophy.png')
+    lo, hi = [min(b[1][i] for b in boxes) for i in range(3)], [max(b[1][i] + b[2][i] for b in boxes) for i in range(3)]
+    s = min(1.5, 15/(hi[0] - lo[0]), 15/(hi[1] - lo[1]), 14.5/(hi[2] - lo[2]))
+    place = lambda p: (8 + p[0]*s, 8 - (p[1] - (lo[1] + hi[1])/2)*s, 15 - (hi[2] - p[2])*s)
+    java, cubes = [], []
+    for key, p, sz in boxes:
+        a, b = place(p), place([p[i] + sz[i] for i in range(3)]); lo_, hi_ = [round(min(q), 3) for q in zip(a, b)], [round(max(q), 3) for q in zip(a, b)]
+        f = faces(*near[key], *key[1:]); uv = {}
+        for side, face in (('north', 'north'), ('south', 'south'), ('east', 'west'), ('west', 'east'), ('up', 'up'), ('down', 'down')):
+            x, y, w, h = f[face]; r = [x, y, x + w, y + h]
+            if side == 'up': r = [r[2], r[3], r[0], r[1]]
+            if side == 'down': r = [r[2], r[1], r[0], r[3]]
+            uv[side] = r
+        java.append({'from': lo_, 'to': hi_, 'faces': {k: {'uv': [q/4 for q in r], 'texture': '#fur'} for k, r in uv.items()}})
+        cubes.append({'origin': [num(round(lo_[0] - 8, 3)), num(lo_[1]), num(round(lo_[2] - 8, 3))], 'size': [num(round(hi_[i] - lo_[i], 3)) for i in range(3)], 'uv': {k: {'uv': r[:2], 'uv_size': [r[2] - r[0], r[3] - r[1]]} for k, r in uv.items()}})
+    write(ASSETS/f'models/block/{name}_trophy.json', {'parent': 'minecraft:block/block', 'textures': {'particle': 'minecraft:block/spruce_planks', 'board': 'minecraft:block/spruce_planks', 'fur': f'living_seasons:block/{name}_trophy'},
+        'elements': [{'from': [2, 2, 15], 'to': [14, 14, 16], 'faces': {k: {'texture': '#board'} for k in ('north', 'south', 'east', 'west', 'up', 'down')}}, *java]})
+    board = {k: {'uv': [2, 2] if k in ('north', 'south') else [2, 0], 'uv_size': {'north': [12, 12], 'south': [12, 12], 'east': [1, 12], 'west': [1, 12]}.get(k, [12, 1]), 'material_instance': 'wood'} for k in ('north', 'south', 'east', 'west', 'up', 'down')}
+    # The board has a picture of 16 by 16, and its places count as in the one of 64.
+    for f in board.values(): f['uv'], f['uv_size'] = [q*4 for q in f['uv']], [q*4 for q in f['uv_size']]
+    write(RP/f'models/blocks/ls_{name}_trophy.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': f'geometry.ls.{name}_trophy', 'texture_width': 64, 'texture_height': 64, 'visible_bounds_width': 3, 'visible_bounds_height': 3, 'visible_bounds_offset': [0, .5, 0]},
+        'bones': [{'name': 'trophy', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-6, 2, 7], 'size': [12, 12, 1], 'uv': board}, *cubes]}]}]})
+
+# season, health, bite, speed, size, width and height before that, experience
+GIANT = {'storm_wolf': (0, 140, 8, .33, 2.2, .9, 1.15, 60), 'ember_sabertooth': (1, 160, 9, .32, 2, 1.1, 1.25, 60), 'elder_bear': (2, 220, 11, .27, 1.8, 1.5, 1.6, 80), 'frost_mammoth': (3, 300, 13, .24, 1.6, 2.2, 2.7, 100)}
+GIANT_WORDS = {
+    'comes.storm_wolf': 'Thunder growls. The Storm Wolf is near!', 'comes.ember_sabertooth': 'The air burns. The Ember Sabertooth is near!', 'comes.elder_bear': 'The woods go quiet. The Elder Bear is near!', 'comes.frost_mammoth': 'The ground shakes. The Frost Mammoth is near!',
+    'slain': 'The %s has fallen. No other comes until next %s', 'gone': 'Nothing answers. The %s has already fallen this %s', 'here': 'It is already out there', 'nowhere': 'The call fades away. Try it out in the open, away from fires and lights', 'off': 'The giants of the seasons are turned off', 'peaceful': 'Nothing answers. The world is at peace', 'surface': 'Blow it under the open sky',
+    'season.0': 'spring', 'season.1': 'summer', 'season.2': 'fall', 'season.3': 'winter',
+    'power.storm_wolf': "Wolf's Stride: you run faster", 'power.ember_sabertooth': 'Ember Hide: fire does not hurt you', 'power.elder_bear': "Bear's Strength: you hit harder", 'power.frost_mammoth': "Mammoth's Warmth: the cold takes three times as long",
+    'power.off': 'The power is off', 'cozy': 'Cozy! For %s minutes wounds heal and the cold takes twice as long', 'cozy.more': 'A cozier room would do you good: %s of 3 kinds of furniture'}
+def giants_data():
+    ls = DATA/'living_seasons'
+    def words(d):
+        d.update({f'living_seasons.giant.{k}': v for k, v in GIANT_WORDS.items()}); d.update({f'block.living_seasons.{n}_trophy': t + ' Trophy' for n, t in GIANTS.items()})
+        d.update({'effect.living_seasons.cozy': 'Cozy', 'effect.living_seasons.mammoth_warmth': "Mammoth's Warmth", 'living_seasons.settings.giants': 'Giants of the seasons',
+            'living_seasons.settings.giants.tip': 'Every season has one giant beast. It leaves a trophy for the wall that gives you a power, and once it has fallen no other comes until next year.'})
+    merge(ASSETS/'lang/en_us.json', words)
+    turned = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    for n in GIANTS:
+        write(ASSETS/f'blockstates/{n}_trophy.json', {'variants': {f'facing={d}': {'model': f'living_seasons:block/{n}_trophy', **({'y': y} if y else {})} for d, y in turned.items()}})
+        write(ASSETS/f'items/{n}_trophy.json', {'model': {'type': 'minecraft:model', 'model': f'living_seasons:block/{n}_trophy'}})
+        write(ls/f'loot_table/blocks/{n}_trophy.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'living_seasons:{n}_trophy'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+        box = {'origin': [-6, 1, -1], 'size': [12, 14, 9]}
+        write(BP/f'blocks/{n}_trophy.json', {'format_version': '1.21.120', 'minecraft:block': {'description': {'identifier': f'ls:{n}_trophy', 'menu_category': {'category': 'items'}, 'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:cardinal_direction'], 'y_rotation_offset': 180}}},
+            'components': {'minecraft:geometry': f'geometry.ls.{n}_trophy', 'minecraft:material_instances': {'*': {'texture': f'ls_{n}_trophy', 'render_method': 'alpha_test'}, 'wood': {'texture': 'ls_rack_wood', 'render_method': 'alpha_test'}}, 'minecraft:display_name': f'tile.ls:{n}_trophy.name',
+                'minecraft:collision_box': box, 'minecraft:selection_box': box, 'minecraft:light_dampening': 0, 'minecraft:destructible_by_mining': {'seconds_to_destroy': .8}, 'minecraft:destructible_by_explosion': False, 'minecraft:map_color': '#85613a', 'ls:trophy': {}},
+            'permutations': [{'condition': f"q.block_state('minecraft:cardinal_direction') == '{d}'", 'components': {'minecraft:transformation': {'rotation': [0, y, 0]}}} for d, y in (('north', 0), ('west', 90), ('south', 180), ('east', -90))]}})
+        season, health, bite, speed, big, w, h, xp = GIANT[n]
+        person = {'test': 'is_family', 'subject': 'other', 'value': 'player'}
+        write(BP/f'entities/wild/{n}.json', {'format_version': '1.21.100', 'minecraft:entity': {'description': {'identifier': f'ls:{n}', 'spawn_category': 'monster', 'is_spawnable': True, 'is_summonable': True, 'properties': {'ls:rears': {'type': 'bool', 'default': False, 'client_sync': True}}},
+            'components': {'minecraft:type_family': {'family': [n, 'giant', 'monster', 'mob']}, 'minecraft:health': {'value': health, 'max': health}, 'minecraft:attack': {'damage': bite}, 'minecraft:movement': {'value': speed}, 'minecraft:scale': {'value': big},
+                'minecraft:boss': {'name': GIANTS[n], 'should_darken_sky': False, 'hud_range': 48}, 'minecraft:follow_range': {'value': 48, 'max': 64}, 'minecraft:collision_box': {'width': w, 'height': h}, 'minecraft:physics': {}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': True},
+                'minecraft:nameable': {}, 'minecraft:breathable': {'total_supply': 15, 'suffocate_time': 0}, 'minecraft:movement.basic': {}, 'minecraft:jump.static': {}, 'minecraft:navigation.walk': {'can_path_over_water': True, 'avoid_damage_blocks': n != 'ember_sabertooth'},
+                'minecraft:variable_max_auto_step': {'base_value': 1.5625, 'jump_prevented_value': .5625}, 'minecraft:persistent': {}, 'minecraft:loot': {'table': f'loot_tables/entities/ls_{n}.json'},
+                'minecraft:experience_reward': {'on_death': f'query.last_hit_by_player ? {xp} : 0'}, 'minecraft:knockback_resistance': {'value': .9}, **({'minecraft:fire_immune': {}} if n == 'ember_sabertooth' else {}),
+                'minecraft:behavior.float': {'priority': 0}, 'minecraft:behavior.hurt_by_target': {'priority': 1, 'alert_same_type': False}, 'minecraft:behavior.melee_attack': {'priority': 4, 'speed_multiplier': 1.3, 'track_target': True},
+                'minecraft:behavior.nearest_attackable_target': {'priority': 2, 'must_see': True, 'must_see_forget_duration': 12, 'reselect_targets': True, 'within_radius': 32, 'entity_types': [{'filters': person, 'max_dist': 32}]},
+                'minecraft:behavior.random_stroll': {'priority': 6, 'speed_multiplier': .8}, 'minecraft:behavior.look_at_player': {'priority': 7, 'look_distance': 16}, 'minecraft:behavior.random_look_around': {'priority': 8}},
+            'events': {'ls:rear': {'set_property': {'ls:rears': True}}, 'ls:land': {'set_property': {'ls:rears': False}}}}})
+    merge(RP/'textures/terrain_texture.json', lambda d: d['texture_data'].update({f'ls_{n}_trophy': {'textures': f'textures/blocks/ls_{n}_trophy'} for n in GIANTS}))
+    merge(RP/'blocks.json', lambda d: d.update({f'ls:{n}_trophy': {'sound': 'wood'} for n in GIANTS}))
+    write(BP/'items/wild/hunting_horn.json', {'format_version': '1.21.120', 'minecraft:item': {'description': {'identifier': 'ls:hunting_horn', 'menu_category': {'category': 'equipment'}}, 'components': {'minecraft:icon': 'ls_hunting_horn', 'minecraft:display_name': {'value': 'item.ls:hunting_horn'},
+        'minecraft:max_stack_size': 1, 'minecraft:cooldown': {'category': 'ls_horn', 'duration': 10}}}})
+    lang = RP/'texts/en_US.lang'; text = lang.read_text(encoding='utf-8'); have = {l.split('=')[0] for l in text.splitlines()}
+    lang.write_bytes((text.rstrip('\n') + '\n' + ''.join(f'tile.ls:{n}_trophy.name={t} Trophy\n' for n, t in GIANTS.items() if f'tile.ls:{n}_trophy.name' not in have)).replace('\n', '\r\n').encode('utf-8'))
+    # What the script says, in the same words.
+    write(BP/'scripts/giantwords.js', '/** Written by tools/gen_beasts.py. Change the words there, not here. */\nexport const GIANTS = ' + json.dumps({f'ls:{n}': dict(name=t, season=GIANT[n][0]) for n, t in GIANTS.items()}, indent=2) + ';\nexport const WORDS = ' + json.dumps(GIANT_WORDS, indent=2) + ';\n')
 
 # ---------------------------------------------------------------- sounds
 def sounds():
@@ -985,13 +1142,14 @@ if __name__ == '__main__':
     java_shapes()
     for name, (tw, th, parts) in MODELS.items():
         img, eyes = paint(name, pack(parts, tw, th), tw, th)
+        if name in GIANTS: trophy(name, img)
         picture(img, ASSETS/f'textures/entity/{name}.png')
         if name in GLOWS:
             shine = Image.new('RGBA', (tw, th))
             for at in eyes:
-                shine.putpixel(at, img.getpixel(at))
+                shine.putpixel(at, (*img.getpixel(at)[:3], 255))
                 # Bedrock lights up what is nearly see-through.
-                img.putpixel(at, (*rgb(COLORS[name]['eye']), 3))
+                img.putpixel(at, (*img.getpixel(at)[:3], 3))
             picture(shine, ASSETS/f'textures/entity/{name}_eyes.png')
         picture(img, RP/f'textures/entity/ls_{name}.png')
         bedrock_shape(name)
@@ -1006,5 +1164,7 @@ if __name__ == '__main__':
     for n, f in FURS.items():
         for legs, layer in ((False, 'humanoid'), (True, 'humanoid_leggings')): picture(paint_fur(f, legs), ASSETS/f'textures/entity/equipment/{layer}/{n}.png', RP/f'textures/models/armor/ls_{n}_{2 if legs else 1}.png')
     picture(tangled(), ASSETS/'textures/mob_effect/tangled.png')
-    java_data(); bedrock_data()
+    for name, img in (('cozy', icon(COZY, dict(f='#e0531a', g='#f58a1f', y='#ffc93c', w='#fff3b0', l='#6b4726', L='#85613a', d='#4a2f18'))), ('mammoth_warmth', ICONS['tusk'])):
+        framed = Image.new('RGBA', (18, 18)); framed.paste(img, (1, 1)); picture(framed, ASSETS/f'textures/mob_effect/{name}.png')
+    java_data(); bedrock_data(); giants_data()
     if '--sounds' in sys.argv: sounds()

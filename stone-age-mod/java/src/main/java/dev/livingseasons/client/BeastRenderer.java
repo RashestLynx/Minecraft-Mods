@@ -3,6 +3,7 @@ package dev.livingseasons.client;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.beast.Beast;
 import dev.livingseasons.beast.Beasts;
+import dev.livingseasons.beast.Giant;
 import dev.livingseasons.beast.Sabertooth;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -27,7 +28,7 @@ import java.util.function.Supplier;
 /** Draws the animals that hunt. The eyes of most of them shine in the dark. */
 public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, BeastRenderer.Model> {
 	public static class State extends LivingEntityRenderState {
-		boolean stalking, rests, tame, saddled, packed;
+		boolean stalking, rests, rears, tame, saddled, packed;
 	}
 
 	public static class Model extends QuadrupedModel<State> {
@@ -62,6 +63,10 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 				leftFrontLeg.xRot = rightFrontLeg.xRot = -1.45F;
 				leftHindLeg.xRot = rightHindLeg.xRot = -1.3F;
 			}
+			if (s.rears) {
+				head.xRot -= 0.55F;
+				leftFrontLeg.xRot = rightFrontLeg.xRot = -0.9F;
+			}
 			if (!s.stalking) return;
 			body.y += 2.5F;
 			head.y += 4;
@@ -91,6 +96,10 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 		one(Beasts.NIGHT_STALKER, "night_stalker", BeastShapes::nightStalker, 0, true);
 		one(Beasts.HYENA, "hyena", BeastShapes::hyena, 0.6F, true);
 		one(Beasts.MAMMOTH, "mammoth", BeastShapes::mammoth, 1.4F, false);
+		one(Beasts.GIANTS.get(Giant.Kind.STORM_WOLF), "storm_wolf", BeastShapes::stormWolf, 0.6F, true);
+		one(Beasts.GIANTS.get(Giant.Kind.EMBER_SABERTOOTH), "ember_sabertooth", BeastShapes::emberSabertooth, 0.7F, true);
+		one(Beasts.GIANTS.get(Giant.Kind.ELDER_BEAR), "elder_bear", BeastShapes::elderBear, 0.9F, true);
+		one(Beasts.GIANTS.get(Giant.Kind.FROST_MAMMOTH), "frost_mammoth", BeastShapes::frostMammoth, 1.4F, true);
 	}
 
 	private static void one(EntityType<? extends Beast> type, String name, Supplier<LayerDefinition> shape, float shadow, boolean shines) {
@@ -108,6 +117,7 @@ public class BeastRenderer extends MobRenderer<Beast, BeastRenderer.State, Beast
 	public void extractRenderState(Beast b, State s, float partial) {
 		super.extractRenderState(b, s, partial);
 		s.stalking = b instanceof Sabertooth cat && cat.stalking();
+		s.rears = b instanceof Giant g && g.rears();
 		if (!(b instanceof dev.livingseasons.beast.Companion c)) return;
 		s.rests = c.rests();
 		s.tame = c.tame();

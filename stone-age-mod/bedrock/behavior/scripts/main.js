@@ -31,6 +31,8 @@ import * as HotAir from "./hotair.js";
 import * as Smoke from "./smoke.js";
 import * as Beasts from "./beasts.js";
 import * as Taming from "./taming.js";
+import * as Giants from "./giants.js";
+import * as Cozy from "./cozy.js";
 import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
 
@@ -44,6 +46,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Lab.register(blockComponentRegistry, itemComponentRegistry);
   Workers.register(itemComponentRegistry);
   StoneAge.register(blockComponentRegistry);
+  Giants.register(blockComponentRegistry);
   registerCommands(customCommandRegistry);
 });
 
@@ -76,6 +79,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(HotAir.tick);
   every(Beasts.tick);
   every(Taming.tick);
+  every(Giants.tick);
+  every(Cozy.tick);
   every(LeftHand.tick);
   every(Survive.tickFires);
   every(Backpack.tick);
@@ -147,6 +152,8 @@ world.afterEvents.entityHurt.subscribe(Beasts.hurt);
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Taming.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Giants.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Cozy.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
@@ -256,4 +263,5 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Phone.used(source, itemStack);
   Lab.used(source, itemStack);
   Backpack.used(source, itemStack);
+  Giants.used(source, itemStack);
 });

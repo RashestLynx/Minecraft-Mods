@@ -870,5 +870,17 @@
   },
   "ls:storage_pot": {
     "sound": "stone"
+  },
+  "ls:storm_wolf_trophy": {
+    "sound": "wood"
+  },
+  "ls:ember_sabertooth_trophy": {
+    "sound": "wood"
+  },
+  "ls:elder_bear_trophy": {
+    "sound": "wood"
+  },
+  "ls:frost_mammoth_trophy": {
+    "sound": "wood"
   }
 }

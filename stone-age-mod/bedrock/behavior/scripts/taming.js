@@ -238,7 +238,7 @@ export function think(e, t) {
   const post = e.getDynamicProperty("ls:post"), ridden = riderOf(e);
   if (!post || ridden) return rest(e, false);
   // The game does not say whom it is after.
-  const off = far(post, e.location), prey = e.target?.isValid ? e.target : intruder(e, post);
+  const off = far(post, e.location), prey = intruder(e, post);
   // Back to its place once nobody is left to chase, or when it went too far.
   if (off > 2.5 && (!prey || off > POST * 2)) {
     const idle = get(e, "ls:idle") + 1;

@@ -28,6 +28,12 @@ function person(p) {
 }
 
 export const leftOf = (p) => person(p).left;
+/** Takes away some of the warmth somebody has left. */
+export function chill(p, much) {
+  if (/Creative|Spectator/.test(p.getGameMode())) return;
+  const me = person(p);
+  me.left = clamp(me.left - much, 0, 1);
+}
 export const isOut = (p) => person(p).out;
 
 /** How much cold one piece of fur keeps out. The harder the animal is to bring down, the warmer. */
@@ -80,7 +86,7 @@ function outside(p) {
   }
 }
 
-function byFire(p) {
+export function byFire(p) {
   const { x, y, z } = p.location, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z);
   return Heater.warms(p.location, () => underRoof(p)) || W.hearth(a - 3, b - 1, c - 3, a + 3, b + 2, c + 3);
 }
@@ -113,7 +119,7 @@ function cold(p, me, tick) {
   const storm = inBlizzard(p), eye = eyeOf(p), winter = Survive.harsh() > 0 && Survive.coldAt(eye.x, eye.y, eye.z);
   me.out = storm || (winter && outside(p));
   if (!me.out && me.left >= 1) return show(p, me);
-  const was = me.left, chill = 1 - protection(p);
+  const was = me.left, chill = ((1 - protection(p)) * (p.getDynamicProperty("ls:cozy") ? 0.5 : 1)) / (p.getDynamicProperty("ls:power") === "ls:frost_mammoth" ? 3 : 1);
   if (tick % (EVERY * 3) === 0 || me.out !== wasOut) me.fire = byFire(p);
   if (me.fire) me.left += EVERY / (FIRE * 20);
   // In winter walls keep the cold out, but only a fire makes you warm. On easy, walls are enough.

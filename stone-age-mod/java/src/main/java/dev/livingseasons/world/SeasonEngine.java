@@ -210,7 +210,7 @@ public class SeasonEngine {
 		return since;
 	}
 
-	static double total() {
+	public static double total() {
 		return total;
 	}
 
