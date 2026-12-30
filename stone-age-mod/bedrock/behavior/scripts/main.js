@@ -43,6 +43,7 @@ import * as Taming from "./taming.js";
 import * as Horse from "./horse.js";
 import * as Giants from "./giants.js";
 import * as Ferals from "./ferals.js";
+import * as Fences from "./fences.js";
 import * as Traps from "./traps.js";
 import * as WildFruit from "./flint/wildfruit.js";
 import * as Cozy from "./cozy.js";
@@ -116,6 +117,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Horse.tick);
   every(Giants.tick);
   every(Ferals.tick);
+  every(Fences.tick);
   every(Traps.tick);
   every(WildFruit.tick);
   every(Cozy.tick);

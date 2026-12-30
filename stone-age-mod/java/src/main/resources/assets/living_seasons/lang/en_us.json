@@ -1289,5 +1289,6 @@
   "subtitles.living_seasons.suit_breath": "Breathing in a helmet",
   "block.living_seasons.launch_pad": "Launch Pad",
   "living_seasons.space.pad": "Launch pad ready. A rocket that comes back lands right on it",
-  "living_seasons.space.pad_part": "Lay these three by three, and they become a pad that rockets land on"
+  "living_seasons.space.pad_part": "Lay these three by three, and they become a pad that rockets land on",
+  "block.living_seasons.chain_link_fence": "Chain Link Fence"
 }

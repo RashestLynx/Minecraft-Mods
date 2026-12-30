@@ -1471,3 +1471,4 @@ action.hint.exit.ls:dugout_canoe=Sneak to get out
 action.hint.exit.ls:mammoth=Sneak to dismount
 action.hint.exit.ls:sabertooth=Sneak to dismount
 action.hint.exit.lf:seat=Sneak to stand up
+tile.ls:chain_link_fence.name=Chain Link Fence

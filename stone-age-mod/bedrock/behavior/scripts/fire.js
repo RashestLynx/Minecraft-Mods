@@ -6,7 +6,7 @@ import { later } from "./later.js";
 import { FROZEN, block, typeAt, perm, AIR, GRASS, DRY, BURNED, FIRE, FLOOD, PILE, SIDES, rnd } from "./world.js";
 
 /** Fire that runs through dry grass, fastest with the wind, takes nearly everything with it, and stops at water. */
-const BUILT = /planks|_wood$|fence|bookshelf|hay_block|wool|(oak|spruce|birch|jungle|acacia|cherry|mangrove|bamboo|poplar)_(stairs|slab|double_slab|door|trapdoor)$/;
+const BUILT = /planks|_wood$|(?<!chain_link_)fence|bookshelf|hay_block|wool|(oak|spruce|birch|jungle|acacia|cherry|mangrove|bamboo|poplar)_(stairs|slab|double_slab|door|trapdoor)$/;
 const thin = (t) => t === AIR || W.isPlant(t) || W.isLoose(t);
 /** How many blocks are alight, roughly. Keeps a huge fire from slowing the game to a crawl. */
 let alight = 0;

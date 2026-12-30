@@ -1455,5 +1455,8 @@
   },
   "ls:launch_pad": {
     "sound": "metal"
+  },
+  "ls:chain_link_fence": {
+    "sound": "chain"
   }
 }

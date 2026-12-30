@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:chain_link_fence",
+      "menu_category": {
+        "category": "construction",
+        "group": "minecraft:itemGroup.name.fence"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_chain_link_fence",
+      "minecraft:display_name": {
+        "value": "tile.ls:chain_link_fence.name"
+      },
+      "minecraft:block_placer": {
+        "block": "ls:chain_link_fence",
+        "replace_block_item": true
+      }
+    }
+  }
+}

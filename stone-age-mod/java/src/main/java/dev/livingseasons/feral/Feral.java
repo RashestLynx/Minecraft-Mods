@@ -128,6 +128,11 @@ public class Feral extends Monster implements RangedAttackMob {
 		return raids != null;
 	}
 
+	/** The home it raids. */
+	public @Nullable BlockPos home() {
+		return raids;
+	}
+
 	public @Nullable BlockPos camp() {
 		return camp;
 	}

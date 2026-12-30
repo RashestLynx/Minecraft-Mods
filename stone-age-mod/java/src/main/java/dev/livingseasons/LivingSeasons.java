@@ -73,6 +73,7 @@ public class LivingSeasons implements ModInitializer {
 	public void onInitialize() {
 		SeasonConfig.load();
 		ModBlocks.init();
+		dev.livingseasons.block.ChainLinkFence.init();
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.gun.Guns.init();
 		dev.livingseasons.world.Timber.init();
@@ -85,6 +86,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.item.Gps.init();
 		dev.livingseasons.beast.Beasts.init();
 		dev.livingseasons.feral.Ferals.init();
+		dev.livingseasons.feral.FenceBreaking.init();
 		dev.livingseasons.trap.AnimalTraps.init();
 		dev.livingseasons.lab.Chemistry.init();
 		dev.livingseasons.worker.Workers.init();

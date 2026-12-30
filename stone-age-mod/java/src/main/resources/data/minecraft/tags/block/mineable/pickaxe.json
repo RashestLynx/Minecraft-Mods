@@ -145,6 +145,7 @@
 		"living_seasons:solar_panel",
 		"living_seasons:power_cell",
 		"living_seasons:oxygen_tether",
-		"living_seasons:launch_pad"
+		"living_seasons:launch_pad",
+		"living_seasons:chain_link_fence"
 	]
 }

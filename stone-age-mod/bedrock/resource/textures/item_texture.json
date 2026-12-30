@@ -2719,6 +2719,9 @@
     },
     "ls_space_boots": {
       "textures": "textures/items/ls_space_boots"
+    },
+    "ls_chain_link_fence": {
+      "textures": "textures/items/ls_chain_link_fence"
     }
   }
 }

@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "north": "false",
+            "east": "false"
+          },
+          {
+            "north": "false",
+            "west": "false"
+          },
+          {
+            "south": "false",
+            "east": "false"
+          },
+          {
+            "south": "false",
+            "west": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "living_seasons:block/chain_link_fence_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/chain_link_fence_side"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/chain_link_fence_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/chain_link_fence_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "living_seasons:block/chain_link_fence_side",
+        "y": 270
+      }
+    }
+  ]
+}

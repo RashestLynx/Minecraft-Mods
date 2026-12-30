@@ -28,6 +28,7 @@ public class CampClient {
 		EntityRendererRegistry.register(Canoe.TYPE, c -> new BoatRenderer(c, CANOE));
 		EntityRendererRegistry.register(ScoutOwl.TYPE, Owl::new);
 		BlockRenderLayerMap.putBlock(CavePainting.BLOCK, ChunkSectionLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(dev.livingseasons.block.ChainLinkFence.BLOCK, ChunkSectionLayer.CUTOUT);
 	}
 
 	static class State extends LivingEntityRenderState {

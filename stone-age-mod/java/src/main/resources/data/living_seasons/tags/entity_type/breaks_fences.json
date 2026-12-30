@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:zombie_villager",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:vindicator",
+    "minecraft:pillager",
+    "minecraft:ravager",
+    "living_seasons:feral_brawler",
+    "living_seasons:feral_archer",
+    "living_seasons:feral_alpha"
+  ]
+}

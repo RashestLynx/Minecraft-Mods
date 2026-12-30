@@ -1611,6 +1611,12 @@
     },
     "ls_pad_0": {
       "textures": "textures/blocks/ls_pad_0"
+    },
+    "ls_chain_link": {
+      "textures": "textures/blocks/ls_chain_link"
+    },
+    "ls_fence_pipe": {
+      "textures": "textures/blocks/ls_fence_pipe"
     }
   }
 }
