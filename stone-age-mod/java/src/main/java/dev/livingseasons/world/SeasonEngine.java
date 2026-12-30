@@ -490,6 +490,7 @@ public class SeasonEngine {
 			dev.livingseasons.item.Almanac.tick(level, p);
 		}
 		Hail.tick(level);
+		DryWinds.tick(level);
 		Goals.tick(level);
 		for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) Spoilage.tick(p);
 		droughtLightning(level);

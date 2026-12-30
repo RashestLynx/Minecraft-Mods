@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:tumbleweed",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_tumbleweed"
+      },
+      "geometry": {
+        "default": "geometry.ls.tumbleweed"
+      },
+      "animations": {
+        "roll": "animation.ls.tumbleweed.roll"
+      },
+      "scripts": {
+        "initialize": [
+          "v.px = q.position(0);",
+          "v.pz = q.position(2);",
+          "v.goal = math.random(0, 360);",
+          "v.roll = v.goal;",
+          "v.size = q.property('ls:size');"
+        ],
+        "pre_animation": [
+          "v.size = q.property('ls:size');",
+          "t.far = math.sqrt((q.position(0) - v.px) * (q.position(0) - v.px) + (q.position(2) - v.pz) * (q.position(2) - v.pz));",
+          "v.goal = v.goal + (t.far < 4 ? t.far * 114.6 / v.size : 0);",
+          "v.px = q.position(0);",
+          "v.pz = q.position(2);",
+          "v.roll = v.roll + (v.goal - v.roll) * math.min(1, q.delta_time * 15);"
+        ],
+        "scale": "v.size",
+        "animate": [
+          "roll"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

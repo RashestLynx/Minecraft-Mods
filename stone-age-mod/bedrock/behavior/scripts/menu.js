@@ -11,6 +11,7 @@ import * as Self from "./flint/self.js";
 import * as Wilds from "./flint/wilds.js";
 import { openRift } from "./flint/deep.js";
 import * as Goals from "./goals.js";
+import * as DryWinds from "./drywinds.js";
 
 /** Settings and controls, all inside the game: type /seasons. Works without cheats for whoever runs the world. */
 const YEARS = [12, 28, 60, 120, 180, 270, 365, 540, 864, 2016, 4032, 8760, 26280];
@@ -57,6 +58,8 @@ const SWITCHES = [
   ["seasonGifts", "Seasonal gifts: flowers, rainbows, fireflies, northern lights, more fish, a richer fall harvest"],
   ["sandstorms", "Sandstorms in deserts and badlands"],
   ["hail", "Hail (beats down crops, and hurts without a helmet)"],
+  ["dustDevils", "Dust devils: little whirlwinds over bare ground on clear, hot days (they harm nothing)"],
+  ["tumbleweeds", "Tumbleweeds in deserts, badlands, savannas and fall plains"],
 ];
 
 function real(minutes) {
@@ -129,7 +132,7 @@ async function season(player) {
   Engine.setYear(stageStart(formValues[0], formValues[1] / 100));
 }
 
-const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"]];
+const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"], ["Dust devil ahead of you", "dustdevil"], ["Tumbleweeds near you", "tumbleweeds"]];
 function storm() {
   return Engine.callStorm() ? "Clouds gather: a storm is coming" : "A storm rolls in";
 }
@@ -150,8 +153,14 @@ function sandstorm() {
   Engine.setSandstorm();
   return "A sandstorm rises in the deserts";
 }
+function dustdevil(p) {
+  return !p ? "Only for players" : DryWinds.devilAhead(p) ? "The hot air begins to spin" : "It needs open ground ahead of you";
+}
+function tumbleweeds(p) {
+  return !p ? "Only for players" : DryWinds.weedsNear(p) ? "Tumbleweeds break loose upwind of you" : "They need open ground upwind of you";
+}
 /** Those that have a word to say about it. */
-const TOLD = { storm, fog, snow, hail, heatwave, sandstorm };
+const TOLD = { storm, fog, snow, hail, heatwave, sandstorm, dustdevil, tumbleweeds };
 function severe(sky, category) {
   if (!Engine.setSevere(sky === "tornado", category >= 1 ? Math.min(5, Math.floor(category)) : undefined)) return "It is too cold for a thunderstorm in winter";
   return sky === "tornado" ? "A severe thunderstorm rolls in, and a tornado will form far away in a few seconds" : "A severe thunderstorm rolls in. Four in ten bring a tornado";
@@ -162,7 +171,7 @@ async function weather(player) {
   if (canceled) return;
   if (formValues[1] > 0) Engine.setWind((formValues[1] - 1) * 90);
   const [, wet, blizzard] = SKIES[formValues[0]];
-  if (TOLD[wet]) player.sendMessage(TOLD[wet]());
+  if (TOLD[wet]) player.sendMessage(TOLD[wet](player));
   else if (typeof wet === "string") player.sendMessage(severe(wet));
   else if (wet && !blizzard) player.sendMessage(storm());
   else Engine.setStorm(wet, blizzard);
@@ -184,7 +193,7 @@ const word = (s) => s.toLowerCase().replace(/\W/g, "_");
 export function registerCommands(registry) {
   const { Any, GameDirectors } = CommandPermissionLevel, { Enum, Float } = CustomCommandParamType;
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
-  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm"]);
+  registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm", "dustdevil", "tumbleweeds"]);
   registry.registerEnum("ls:direction", COMPASS);
   registry.registerEnum("ls:play", ["stoneage", "normal"]);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
@@ -242,7 +251,7 @@ export function registerCommands(registry) {
   });
   add("seasonweather", "Change the weather", GameDirectors, [{ name: "ls:sky", type: Enum }], [{ name: "category", type: Float }], (p, sky, category) => {
     if (sky === "severe" || sky === "tornado") return severe(sky, category);
-    if (TOLD[sky]) return TOLD[sky]();
+    if (TOLD[sky]) return TOLD[sky](p);
     Engine.setStorm(sky !== "clear", sky === "blizzard");
     return sky === "clear" ? "Skies clear" : "A blizzard hits (it only bites where it is cold enough to snow)";
   });

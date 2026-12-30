@@ -251,11 +251,18 @@ public class Rocket extends VehicleEntity {
 		BlockPos known = Moon.on(level) ? home : camp, at = spot(to, known == null ? getBlockX() : known.getX(), known == null ? getBlockZ() : known.getZ());
 		phase(LANDS);
 		Vec3 there = new Vec3(at.getX() + 0.5, at.getY() + FROM, at.getZ() + 0.5);
+		var riders = java.util.List.copyOf(getPassengers());
 		Entity now = teleport(new TeleportTransition(to, there, Vec3.ZERO, getYRot(), 0, TeleportTransition.DO_NOTHING));
 		if (now instanceof Rocket r) {
 			r.home = home;
 			r.camp = camp;
 			r.alone = false;
+			// Nobody is left behind between two worlds.
+			for (Entity who : riders) {
+				if (!(who instanceof ServerPlayer p) || p.isRemoved() || !p.isAlive() || p.getVehicle() == r) continue;
+				if (p.level() != to) p.teleport(new TeleportTransition(to, there, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
+				p.startRiding(r, true, false);
+			}
 		}
 	}
 

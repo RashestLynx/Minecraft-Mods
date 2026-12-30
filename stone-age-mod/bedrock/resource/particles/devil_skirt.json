@@ -1,0 +1,59 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "ls:devil_skirt",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/ls_dust"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "v.many * 0.4"
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "1.1 + v.particle_random_2 * 1.1"
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "v.wx * v.particle_age + math.cos((v.particle_random_3 * 360 + v.turns * v.particle_age * 480 / math.sqrt(math.max(0.35, (v.tall * 0.05 * (1.2 + 1.6 * v.particle_random_2)))))) * (v.tall * 0.05 * (1.2 + 1.6 * v.particle_random_2)) + math.sin((v.sway + v.particle_age + (v.particle_age * 0.024) * 3) * 57.3) * (v.particle_age * 0.024) * v.tall * 0.13",
+          "(v.particle_age * 0.024) * v.tall",
+          "v.wz * v.particle_age + math.sin((v.particle_random_3 * 360 + v.turns * v.particle_age * 480 / math.sqrt(math.max(0.35, (v.tall * 0.05 * (1.2 + 1.6 * v.particle_random_2)))))) * (v.tall * 0.05 * (1.2 + 1.6 * v.particle_random_2)) + math.cos((v.sway * 0.8 + v.particle_age * 0.8 + (v.particle_age * 0.024) * 2.4) * 57.3) * (v.particle_age * 0.024) * v.tall * 0.13"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "v.tall * 0.064 * (0.7 + 0.6 * v.particle_random_1) * (0.7 + 0.6 * v.particle_age / v.particle_lifetime)",
+          "v.tall * 0.064 * (0.7 + 0.6 * v.particle_random_1) * (0.7 + 0.6 * v.particle_age / v.particle_lifetime)"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 128,
+          "texture_height": 32,
+          "uv": [
+            "32 * math.floor(v.particle_random_4 * 3.99)",
+            0
+          ],
+          "uv_size": [
+            32,
+            32
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.red * (0.9 + 0.14 * v.particle_random_1)",
+          "v.green * (0.9 + 0.14 * v.particle_random_1)",
+          "v.blue * (0.9 + 0.14 * v.particle_random_1)",
+          "v.power * 0.38 * math.sin(180 * v.particle_age / v.particle_lifetime)"
+        ]
+      },
+      "minecraft:particle_appearance_lighting": {}
+    }
+  }
+}

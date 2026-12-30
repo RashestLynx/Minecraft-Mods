@@ -3,6 +3,7 @@ import { now, clamp } from "./clock.js";
 import { config } from "./config.js";
 import * as W from "./world.js";
 import { players } from "./engine.js";
+import * as DryWinds from "./drywinds.js";
 
 /** Air rises over lava and fire, and takes you with it on an elytra. */
 const LOW = 30, HIGH = 64, WIDE = 3, FASTEST = 0.75, EVERY = 4, AROUND = 28, LOOKS = 12;
@@ -46,7 +47,7 @@ export function lift({ x, y, z }) {
 }
 
 function carry(p) {
-  const by = lift(p.location);
+  const by = Math.max(lift(p.location), DryWinds.lift(p.location));
   if (!by) return;
   const v = p.getVelocity(), up = Math.min(0.14 * EVERY * by, FASTEST * by - v.y);
   if (up <= 0) return;

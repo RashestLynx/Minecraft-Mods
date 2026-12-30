@@ -37,6 +37,7 @@ import * as Survive from "./survive.js";
 import * as StoneAge from "./stoneage.js";
 import * as Phone from "./phone.js";
 import * as HotAir from "./hotair.js";
+import * as DryWinds from "./drywinds.js";
 import * as Smoke from "./smoke.js";
 import * as Beasts from "./beasts.js";
 import * as Taming from "./taming.js";
@@ -138,6 +139,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Heat.tick);
   every(Grit.tick);
   every(Hail.tick);
+  every(DryWinds.tick);
   every(Gifts.tick);
   every(Goals.tick);
   every(Almanac.tick);
@@ -211,6 +213,9 @@ world.afterEvents.entityContainerClosed?.subscribe((e) => {
   Backpack.closed(e.closeSource?.entity, e.entity);
 });
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && DryWinds.loaded(entity));
+world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => DryWinds.hit(hitEntity, damagingEntity));
+world.afterEvents.projectileHitEntity.subscribe((e) => DryWinds.hit(e.getEntityHit()?.entity, e.source));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Moon.stray(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Flint.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));

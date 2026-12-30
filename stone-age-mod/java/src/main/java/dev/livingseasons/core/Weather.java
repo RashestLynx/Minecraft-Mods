@@ -275,6 +275,27 @@ public class Weather {
 		return Mth.lerp(f, hash(i * 7919 + 13), hash((i + 1) * 7919 + 13));
 	}
 
+	/** How many tumbleweeds are loose, by month: they are green in spring, dry out over the summer and break off in fall. By spring most have come to rest somewhere. */
+	private static final double[] LOOSE = {0.5, 0.25, 0.08, 0.05, 0.1, 0.25, 0.7, 1, 1, 0.85, 0.7, 0.6};
+	/** Below this a tumbleweed lies still. */
+	public static final double ROLLS = 0.3;
+
+	/** How many tumbleweeds are on their way in dry land, 0 to 1. Only the wind moves them, and rain makes them too heavy. */
+	public static double tumbleweeds(SeasonClock clock, double wind, double rain) {
+		return LOOSE[clock.month()] * Math.clamp((wind - ROLLS) / 0.35, 0, 1) * (1 - Math.clamp(rain, 0, 1));
+	}
+
+	/**
+	 * How good the weather is for dust devils, 0 to 1. The sun has to bake the ground until the air over it rises: they come from
+	 * the middle of the morning on, most of them early in the afternoon and in summer, under a clear sky. A strong wind tears them apart.
+	 */
+	public static double dustDevils(SeasonClock clock, long dayTime, double wind, double rain) {
+		if (rain > 0 || clock.sandstorm()) return 0;
+		double sun = smooth(1 - Math.abs(Math.floorMod(dayTime, 24000L) - 7000) / 3800.0);
+		double hot = Math.min(1, (0.08 + 0.92 * hump(clock.year(), 1.6, 1.2)) * (clock.heatWave() ? 1.5 : clock.chill() <= -SNAP ? 0.3 : 1));
+		return sun * hot * Math.clamp(1 - clock.cover() / 0.4, 0, 1) * Math.clamp((0.62 - wind) / 0.22, 0, 1);
+	}
+
 	/** How hard it blows, 0 to 1: windiest in November, stillest in August, stronger in bad weather, and never steady. Both sides work it out alike. */
 	public static double wind(SeasonClock clock, long time, double rain) {
 		double y = clock.year();

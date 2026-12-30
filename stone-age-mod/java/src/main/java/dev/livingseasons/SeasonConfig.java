@@ -82,6 +82,10 @@ public class SeasonConfig {
 	public boolean sandstorms = true;
 	/** Some thunderstorms bring hail. */
 	public boolean hail = true;
+	/** Small whirlwinds over bare ground on hot, clear days. They harm nothing. */
+	public boolean dustDevils = true;
+	/** Dry bushes that the wind rolls through dry land, most of them in fall. */
+	public boolean tumbleweeds = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */

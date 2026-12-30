@@ -74,6 +74,10 @@ export const DEFAULTS = {
   sandstorms: true,
   /** Three in ten thunderstorms from April to August. */
   hail: true,
+  /** Small whirlwinds over bare ground on hot, clear days. They harm nothing. */
+  dustDevils: true,
+  /** Dry bushes that the wind rolls through dry land, most of them in fall. */
+  tumbleweeds: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */

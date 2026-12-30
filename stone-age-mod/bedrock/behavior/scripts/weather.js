@@ -179,6 +179,25 @@ function wave(t) {
   return noise(i, 13, i * 7) * (1 - s) + noise(i + 1, 13, i * 7 + 7) * s;
 }
 
+/** How many tumbleweeds are loose, by month: they are green in spring, dry out over the summer and break off in fall. By spring most have come to rest somewhere. */
+const LOOSE = [0.5, 0.25, 0.08, 0.05, 0.1, 0.25, 0.7, 1, 1, 0.85, 0.7, 0.6];
+/** Below this a tumbleweed lies still. */
+export const ROLLS = 0.3;
+
+/** How many tumbleweeds are on their way in dry land, 0 to 1. Only the wind moves them, and rain makes them too heavy. */
+export const tumbleweeds = (clock, wind, rain) => LOOSE[clock.month()] * clamp((wind - ROLLS) / 0.35, 0, 1) * (1 - clamp(rain, 0, 1));
+
+/**
+ * How good the weather is for dust devils, 0 to 1. The sun has to bake the ground until the air over it rises: they come from the
+ * middle of the morning on, most of them early in the afternoon and in summer, under a clear sky. A strong wind tears them apart.
+ */
+export function dustDevils(clock, time, wind, rain) {
+  if (rain > 0 || clock.sandstorm) return 0;
+  const s = clamp(1 - Math.abs((((time % 24000) + 24000) % 24000) - 7000) / 3800, 0, 1), sun = s * s * (3 - 2 * s);
+  const hot = Math.min(1, (0.08 + 0.92 * hump(clock.year, 1.6, 1.2)) * (clock.heatWave ? 1.5 : clock.chill <= -SNAP ? 0.3 : 1));
+  return sun * hot * clamp(1 - clock.cover / 0.4, 0, 1) * clamp((0.62 - wind) / 0.22, 0, 1);
+}
+
 /** How hard it blows, 0 to 1: windiest in November, stillest in August, stronger in bad weather and ahead of it, and never steady. rain: 0 to 1. */
 export function wind(clock, time, rain) {
   const y = clock.year, front = 0.3 * clamp((clock.cover - 0.75) / 0.25, 0, 1) * (1 - rain);

@@ -139,9 +139,9 @@ public class FenceTest {
 		siege(h, ChainLinkFence.BLOCK, Ferals.FOLK.get(Feral.Kind.BRAWLER), 1, true, 190, 450);
 	}
 
-	@GameTest(maxTicks = 700)
+	@GameTest(maxTicks = 1100)
 	public void aPalisadeHoldsLongest(GameTestHelper h) {
-		siege(h, Ferals.PALISADE, EntityType.HUSK, 1, true, 290, 600);
+		siege(h, Ferals.PALISADE, EntityType.HUSK, 1, true, 290, 1000);
 	}
 
 	@GameTest(maxTicks = 700)

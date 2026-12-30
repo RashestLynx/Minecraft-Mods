@@ -112,7 +112,9 @@ public class SpaceTest {
 			bare.tickCount++;
 			suited.tickCount++;
 			bare.invulnerableTime = 0;
-			Moon.tick(m);
+			// Only these two: others are out of breath in tests that run at the same time.
+			Moon.breathe(m, bare);
+			Moon.breathe(m, suited);
 		}
 		check(h, bare.getHealth() < 20 || !bare.isAlive(), "without a suit it hurts: " + bare.getHealth());
 		check(h, suited.getHealth() == 20 && Moon.airLeft(suited) < Moon.TANK && Moon.airLeft(suited) > Moon.TANK - 30, "the tank lasts: " + suited.getHealth() + " " + Moon.airLeft(suited));
@@ -190,6 +192,7 @@ public class SpaceTest {
 			check(h, r.launch(l, p) && r.fuel() == 2, "then it goes");
 		});
 		boolean[] was = {false, false};
+		h.runAfterDelay(7900, () -> check(h, was[1], "still under way: pilot at " + p.position() + " in " + p.level().dimension().identifier() + " aboard " + p.getVehicle() + " gone " + p.getRemovalReason() + " health " + p.getHealth() + " by " + p.getLastDamageSource() + ", landed " + was[0]));
 		h.onEachTick(() -> {
 			if (!was[0] && p.level() == m && p.getVehicle() instanceof Rocket q && q.phase() == Rocket.STANDS && q.onGround()) {
 				was[0] = true;

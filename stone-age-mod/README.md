@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.35.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.36.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.38.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.39.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.35.0** | **1.38.0** | A [chain link gate and barbed wire](#fences) to craft |
+| **1.36.0** | **1.39.0** | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
+| 1.35.0 | 1.38.0 | A [chain link gate and barbed wire](#fences) to craft |
 | 1.34.0 | 1.37.0 | [Chain link fences](#fences) to craft. Zombies, illagers and [Ferals](#the-ferals) now break through any fence that is in their way. Fixed on Bedrock: they could jump over a palisade |
 | 1.33.1 | 1.36.0 | The storm command brings a storm that [builds up and fades](#storms-that-build-up), like those that come by themselves |
 | 1.33.0 | 1.35.0 | [The moon](#the-moon): a rocket you build, a launch pad, a space suit, and a moon with low gravity, no air and a black sky. A [base](#moon-base) with oxygen, solar power and airlocks. [Satellites](#satellites), which the [GPS](#gps-and-autopilot) now needs |
@@ -490,6 +491,25 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
 - **Sandstorms** rise now and then in deserts and badlands, for about four minutes. They build up over half a minute, come and go in gusts and settle again. Sand stings bare skin, slows you down and gets in your eyes,
   so put on [goggles and desert clothes](#desert-clothes). It never takes the last three hearts, and any roof keeps it off. The [dunes](#dunes) grow about ten times faster.
+
+### Dust devils and tumbleweeds
+
+![A dust devil that has picked up a tumbleweed, and tumbleweeds at a fence](docs/dust-devils.jpg)
+
+**Dust devils** are little whirlwinds, 8 to 30 blocks high. They hang from no cloud and harm nothing.
+
+- They need the sun to bake the ground, so they come on clear days from the middle of the morning until late afternoon, most of them early in the
+  afternoon and in summer. In winter there are hardly any. The tallest come in heat waves.
+- They form over bare, flat ground: sand, badlands clay, dirt and dry fields, now and then in savannas and the dry grass of August.
+- Each lasts up to a minute or so and wanders along with the wind. Strong wind, clouds, rain, a sandstorm, water or a wall ends it.
+- They whirl up dropped items and tumbleweeds, in the color of the ground they stand on. With an elytra you can circle up in one.
+
+**Tumbleweeds** are dry bushes that broke off their roots.
+
+- They roll through deserts, badlands and savannas, and over the plains from August to December. Most are loose in fall, hardly any in late spring, when the bushes are green.
+- Only the wind moves them: they hop, climb a step, and lie still when it calms down or rains. In a sandstorm they race.
+- A [fence](#fences) or a wall stops them, and there they pile up. Hit one and it falls apart, sometimes into a stick or two.
+- They burn like straw, and in a [drought](#stopping-a-fire) a burning one can set dry grass on fire.
 
 ## Summer heat
 
@@ -1575,6 +1595,8 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Seasonal gifts | On | [Something good in every season](#something-good-in-every-season) |
 | Sandstorms | On | [Sand in the air](#hail-heat-waves-and-sandstorms) in deserts and badlands |
 | Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
+| Dust devils | On | [Little whirlwinds](#dust-devils-and-tumbleweeds) over bare ground on hot days |
+| Tumbleweeds | On | [Dry bushes](#dust-devils-and-tumbleweeds) that roll with the wind |
 | Rust storms | On | They bring [rust creatures](#flintfall) |
 | Tired soil | On | The same crop again and again grows slower |
 | Eating a mix of foods | On | Gives you more hearts |
@@ -1622,7 +1644,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons skip <days>` | Move ahead this many Minecraft days |
 | `/seasons yearlength <days>` | Minecraft days in a year |
 | `/seasons speed <number>` | Speed everything up, weather included. 0 pauses the seasons |
-| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasons weather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasons weather tornado <1 to 5>` | A tornado of that category |
 | `/seasons play <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
 | `/seasons ages <on\|off>` | [The ages](#from-the-stone-age-to-today) in a world on Normal |
@@ -1653,7 +1675,7 @@ weather. The rest are shortcuts for operators.
 | `/harshwinter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
 | `/seasonview <chunks>` | How far away the land looks like the season, up to 64 |
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
-| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
+| `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
 | `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
 | `/goals` | What there is to do in a year, and what you have done |

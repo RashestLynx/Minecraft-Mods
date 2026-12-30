@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.tumbleweed.roll": {
+      "loop": true,
+      "bones": {
+        "ball": {
+          "rotation": [
+            "v.roll",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

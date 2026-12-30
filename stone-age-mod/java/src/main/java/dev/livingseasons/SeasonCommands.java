@@ -113,6 +113,8 @@ public class SeasonCommands {
 				SeasonEngine.setSandstorm();
 				return say(c, "A sandstorm rises in the deserts");
 			}))
+			.then(literal("dustdevil").executes(c -> say(c, DryWinds.devilAhead(level(c), at(c), c.getSource().getRotation().y) ? "The hot air begins to spin" : "It needs open ground ahead of you")))
+			.then(literal("tumbleweeds").executes(c -> say(c, DryWinds.weedsNear(level(c), at(c)) ? "Tumbleweeds break loose upwind of you" : "They need open ground upwind of you")))
 			.then(literal("severe").executes(c -> say(c, SeasonEngine.setSevere(level(c), false, 0) ? "A severe thunderstorm rolls in. Four in ten bring a tornado" : "It is too cold for a thunderstorm in winter")))
 			.then(literal("tornado").executes(c -> tornado(c, 0))
 				.then(argument("category", IntegerArgumentType.integer(1, 5)).executes(c -> tornado(c, IntegerArgumentType.getInteger(c, "category")))))

@@ -3,6 +3,7 @@ package dev.livingseasons.client;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.core.SeasonClock;
+import dev.livingseasons.entity.DustDevil;
 import dev.livingseasons.world.Thermals;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -33,7 +34,7 @@ public class HotAir {
 			return;
 		}
 		if (p.isFallFlying()) {
-			double lift = Thermals.lift(level, p.position());
+			double lift = Math.max(Thermals.lift(level, p.position()), DustDevil.lift(level, p.position()));
 			if (lift > 0) p.setDeltaMovement(Thermals.carry(p.getDeltaMovement(), lift));
 		}
 		var random = level.random;

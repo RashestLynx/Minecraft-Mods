@@ -188,7 +188,7 @@ public class Moon {
 	/** Whether they could breathe when it was last looked at. */
 	private static final Map<UUID, Boolean> FINE = new ConcurrentHashMap<>();
 
-	private static void breathe(ServerLevel level, ServerPlayer p) {
+	public static void breathe(ServerLevel level, ServerPlayer p) {
 		UUID id = p.getUUID();
 		if (p.hasInfiniteMaterials() || p.isSpectator() || !p.isAlive()) {
 			HOLDS.remove(id);

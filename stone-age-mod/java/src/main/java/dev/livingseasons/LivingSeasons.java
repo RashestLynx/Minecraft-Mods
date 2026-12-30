@@ -64,6 +64,8 @@ public class LivingSeasons implements ModInitializer {
 	/** One ring of a tornado, and a scrap it has picked up. Their place in it is passed where others have a speed. */
 	public static final SimpleParticleType FUNNEL = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType DEBRIS = FabricParticleTypes.simple(true);
+	/** Dust, or now and then a bit of straw, whirled up by a dust devil. Which one, how high and where is passed where others have a speed. */
+	public static final SimpleParticleType DEVIL_DUST = FabricParticleTypes.simple(true);
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(ID, path);
@@ -73,6 +75,7 @@ public class LivingSeasons implements ModInitializer {
 	public void onInitialize() {
 		SeasonConfig.load();
 		ModBlocks.init();
+		dev.livingseasons.entity.ModEntities.init();
 		dev.livingseasons.block.ChainLinkFence.init();
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.gun.Guns.init();
@@ -133,6 +136,7 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("aurora"), AURORA);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("funnel"), FUNNEL);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("debris"), DEBRIS);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("devil_dust"), DEVIL_DUST);
 		PayloadTypeRegistry.playS2C().register(TornadoPayload.TYPE, TornadoPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(dev.livingseasons.net.TopplePayload.TYPE, dev.livingseasons.net.TopplePayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(SeasonPayload.TYPE, SeasonPayload.CODEC);

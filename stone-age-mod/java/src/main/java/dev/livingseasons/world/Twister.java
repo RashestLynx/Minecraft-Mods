@@ -100,7 +100,7 @@ public class Twister {
 		if (landIsThere(level, x, z)) Scour.tick(level, t);
 		double reach = t.reach(), force = t.force();
 		double g = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-		for (Entity e : level.getEntities((Entity) null, new AABB(t.x() - reach, g - 6, t.z() - reach, t.x() + reach, g + LIFT + 10, t.z() + reach), e -> (e instanceof LivingEntity || e instanceof ItemEntity) && !e.isPassenger())) {
+		for (Entity e : level.getEntities((Entity) null, new AABB(t.x() - reach, g - 6, t.z() - reach, t.x() + reach, g + LIFT + 10, t.z() + reach), e -> (e instanceof LivingEntity || e instanceof ItemEntity || e instanceof dev.livingseasons.entity.Tumbleweed) && !e.isPassenger())) {
 			if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) continue;
 			double dx = e.getX() - t.x(), dz = e.getZ() - t.z(), r = Math.max(0.5, Math.hypot(dx, dz));
 			// A roof is shelter.
