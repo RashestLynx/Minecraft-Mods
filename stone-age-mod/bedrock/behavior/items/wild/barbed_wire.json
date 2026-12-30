@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:barbed_wire",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_barbed_wire",
+      "minecraft:display_name": {
+        "value": "tile.ls:barbed_wire.name"
+      },
+      "minecraft:block_placer": {
+        "block": "ls:barbed_wire",
+        "replace_block_item": true
+      }
+    }
+  }
+}

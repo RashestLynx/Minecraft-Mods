@@ -75,7 +75,7 @@ public final class FenceBreaking {
 	/** How long this keeps one of them busy. 0: it is no fence, or an open gate. */
 	public static int holds(BlockState s) {
 		if (s.is(Ferals.PALISADE)) return PALISADE;
-		if (s.is(BlockTags.FENCE_GATES)) return s.getValue(FenceGateBlock.OPEN) ? 0 : WOOD;
+		if (s.is(BlockTags.FENCE_GATES)) return s.getValue(FenceGateBlock.OPEN) ? 0 : s.is(ChainLinkFence.GATE) ? METAL : WOOD;
 		if (!s.is(BlockTags.FENCES)) return 0;
 		return s.is(ChainLinkFence.BLOCK) || s.is(Blocks.NETHER_BRICK_FENCE) || !s.is(BlockTags.WOODEN_FENCES) ? METAL : WOOD;
 	}

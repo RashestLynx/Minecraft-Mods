@@ -5,6 +5,7 @@ import { world, system, GameMode, MolangVariableMap } from "@minecraft/server";
  * for every one adds to the same damage. What they break drops, and with mobGriefing off they leave fences alone.
  */
 const BREAKERS = new Set([..."zombie zombie_villager zombie_villager_v2 husk drowned vindicator pillager ravager".split(" ").map((n) => "minecraft:" + n), "ls:feral_brawler", "ls:feral_archer", "ls:feral_alpha"]);
+const GATE = "ls:chain_link_fence_gate";
 /** Ticks one of them needs for wood, for metal and stone, and for a palisade. */
 export const WOOD = 100, METAL = 200, PALISADE = 300;
 /** Ticks between two looks, for how long one has to stand still first, and how long damage stays when nobody goes on. */
@@ -14,9 +15,26 @@ const EVERY = 10, STILL = 1, HEALS = 100;
 export function holds(b) {
   const id = b?.typeId ?? "";
   if (id === "ls:palisade") return PALISADE;
+  if (id === GATE) return b.permutation.getState("ls:open") ? 0 : METAL;
   if (id === "ls:chain_link_fence" || id === "minecraft:nether_brick_fence") return METAL;
   if (id.endsWith("fence_gate")) return b.permutation.getState("open_bit") ? 0 : WOOD;
   return id.endsWith("_fence") ? WOOD : 0;
+}
+
+/** The leaves of a gate swing away from whoever opens it. */
+export function register(registry) {
+  registry.registerCustomComponent("ls:gate", {
+    onPlayerInteract({ player, block }) {
+      const open = !block.permutation.getState("ls:open"), way = block.permutation.getState("minecraft:cardinal_direction");
+      let now = block.permutation.withState("ls:open", open);
+      if (open && player) {
+        const l = player.location, c = block.center(), ns = way === "north" || way === "south";
+        now = now.withState("minecraft:cardinal_direction", ns ? (l.z < c.z ? "south" : "north") : l.x < c.x ? "east" : "west");
+      }
+      block.setPermutation(now);
+      block.dimension.playSound(open ? "open.iron_trapdoor" : "close.iron_trapdoor", block.center());
+    },
+  });
 }
 
 /** Where each of them was at the last look, and the damage by place. */

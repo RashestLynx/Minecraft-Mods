@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.34.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.35.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.37.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.38.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.34.0** | **1.37.0** | [Chain link fences](#fences) to craft. Zombies, illagers and [Ferals](#the-ferals) now break through any fence that is in their way. Fixed on Bedrock: they could jump over a palisade |
+| **1.35.0** | **1.38.0** | A [chain link gate and barbed wire](#fences) to craft |
+| 1.34.0 | 1.37.0 | [Chain link fences](#fences) to craft. Zombies, illagers and [Ferals](#the-ferals) now break through any fence that is in their way. Fixed on Bedrock: they could jump over a palisade |
 | 1.33.1 | 1.36.0 | The storm command brings a storm that [builds up and fades](#storms-that-build-up), like those that come by themselves |
 | 1.33.0 | 1.35.0 | [The moon](#the-moon): a rocket you build, a launch pad, a space suit, and a moon with low gravity, no air and a black sky. A [base](#moon-base) with oxygen, solar power and airlocks. [Satellites](#satellites), which the [GPS](#gps-and-autopilot) now needs |
 | 1.32.0 | 1.34.0 | [Hyenas](#dangerous-animals) smell all the food you carry, also what is in your [backpack](#backpack): raw meat and raw fish from 40 blocks away, other food from 32 |
@@ -1205,16 +1206,28 @@ Sneak to cross stakes and snares unhurt. Turn the Ferals on or off with **Ferals
 
 ### Fences
 
-![A pen of chain link fence with cows in it, a wooden gate and an oak fence beside it](docs/chain-link-fence.jpg)
+![A pen of chain link fence with cows in it, one chain link gate shut and one open, and barbed wire on the ground and on top of the fence](docs/chain-link-fence.jpg)
 
-**Chain Link Fence:** 4 iron ingots and 2 iron nuggets make 12 (ingot, nugget, ingot, in two rows). It joins walls, gates and every other fence, posts stand only at corners and ends, and it does not burn. Take it down with a pickaxe.
+**Chain Link Fence:** joins walls, gates and every other fence, posts stand only at corners and ends, and it does not burn. Take it down with a pickaxe.
+
+`I` is an iron ingot and `N` an iron nugget.
+
+```
+Chain Link Fence (12)   Chain Link Gate   Barbed Wire (4)
+I N I                   N I N             N . N
+I N I                   N I N             . I .
+. . .                   . . .             N . N
+```
+
+- **Chain Link Gate:** opens by hand, away from you. On Java redstone opens it too.
+- **Barbed Wire:** hurts whoever walks into it twice a second, one heart each time, and all but stops them. Put it on the ground in front of a fence, or on top of one against spiders. Sneak to cross it unhurt.
 
 **Enemies break fences.** Zombies, husks, drowned, pillagers, vindicators, ravagers and Ferals go through the fence between you and them when they find no way around. You hear them at it, so there is time to do something. What they break drops.
 
 | Fence | One enemy needs |
 |---|---|
 | Wooden fences and gates | 5 seconds |
-| Chain link and nether brick | 10 seconds |
+| Chain link, its gate and nether brick | 10 seconds |
 | Palisade | 15 seconds |
 
 Two of them need half as long. If they are stopped for 5 seconds, the fence is whole again. Turn it off with `/gamerule mobGriefing false` (`mob_griefing` on Java), which also stops creepers from blowing holes.

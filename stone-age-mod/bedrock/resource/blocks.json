@@ -1458,5 +1458,11 @@
   },
   "ls:chain_link_fence": {
     "sound": "chain"
+  },
+  "ls:chain_link_fence_gate": {
+    "sound": "chain"
+  },
+  "ls:barbed_wire": {
+    "sound": "chain"
   }
 }

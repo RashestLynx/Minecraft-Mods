@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "living_seasons:block/barbed_wire"
+    },
+    "axis=z": {
+      "model": "living_seasons:block/barbed_wire",
+      "y": 90
+    }
+  }
+}

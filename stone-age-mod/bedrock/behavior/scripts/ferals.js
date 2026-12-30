@@ -11,6 +11,8 @@ import * as Traps from "./traps.js";
 
 /** People who went mad in the woods: where their camps are, who holds them, the raids, and the traps against them. How its people fight is in entities/wild. */
 const ALPHA = "ls:feral_alpha", BRAWLER = "ls:feral_brawler", ARCHER = "ls:feral_archer", FIRE = "ls:bonfire", STAKES = "ls:stakes", SNARE = "ls:snare";
+/** What pricks: how much each time, and how much it slows down. Barbed wire hurts less than stakes and holds longer. */
+const PRICKS = { [STAKES]: [3, 2], "ls:barbed_wire": [2, 4] };
 /** Ticks between two looks, and the chance of a camp and of a raid at each. The first ones come when a world is a day and two days old. */
 const EVERY = 200, DAY = 24000, SETTLES = 0.02, RAIDS = 0.05;
 /** How far apart two camps of theirs are, how far it raids, and how far around its fire a camp of yours is safe. */
@@ -313,7 +315,7 @@ const sly = (e) => Traps.sly(e);
 /** Who sneaks gets across, and those of a camp know where theirs are. */
 export function stepped(e, block) {
   if (!e?.isValid || !e.getComponent("minecraft:health") || e.matches({ families: ["inanimate"] }) || sly(e)) return;
-  if (block.typeId === STAKES) {
+  if (PRICKS[block.typeId]) {
     if (!pricked.has(e.id)) pricked.set(e.id, { e, next: 0 });
   } else if (block.typeId === SNARE && block.permutation.getState("ls:set") && !Taming.isTangled(e)) {
     block.setPermutation(block.permutation.withState("ls:set", false));
@@ -331,7 +333,7 @@ function feel() {
       seen.add(e.id);
       try {
         const b = e.isValid && e.dimension.getBlock(e.location);
-        if (b && (b.typeId === STAKES || b.typeId === SNARE)) stepped(e, b);
+        if (b && (PRICKS[b.typeId] || b.typeId === SNARE)) stepped(e, b);
         else if (b && Traps.isTrap(b.typeId)) Traps.stepped(e, b);
       } catch (err) {
         /* asleep */
@@ -345,7 +347,7 @@ function prick() {
     const e = m.e;
     let on;
     try {
-      on = e.isValid && !sly(e) && e.dimension.getBlock(e.location)?.typeId === STAKES;
+      on = e.isValid && !sly(e) && PRICKS[e.dimension.getBlock(e.location)?.typeId];
     } catch (err) {
       on = false;
     }
@@ -353,10 +355,10 @@ function prick() {
       if (t >= m.next) pricked.delete(id);
       continue;
     }
-    e.addEffect("slowness", 15, { amplifier: 2, showParticles: false });
+    e.addEffect("slowness", 15, { amplifier: on[1], showParticles: false });
     if (t < m.next) continue;
     m.next = t + 10;
-    e.applyDamage(3, { cause: "contact" });
+    e.applyDamage(on[0], { cause: "contact" });
   }
 }
 

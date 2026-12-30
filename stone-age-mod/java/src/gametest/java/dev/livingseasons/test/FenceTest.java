@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
@@ -53,6 +54,44 @@ public class FenceTest {
 		check(h, one.getCollisionShape(h.getLevel(), h.absolutePos(a), CollisionContext.empty()).max(Direction.Axis.Y) == 1.5, "nothing jumps over it");
 		check(h, one.is(BlockTags.FENCES) && one.is(BlockTags.MINEABLE_WITH_PICKAXE), "a lead can be tied to it, and a pickaxe breaks it fast");
 		h.succeed();
+	}
+
+	private static ItemStack craft(GameTestHelper h, int w, int t, ItemStack... in) {
+		return h.getLevel().getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(w, t, List.of(in)), h.getLevel()).map(r -> r.value().assemble(CraftingInput.of(w, t, List.of(in)), h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+	}
+
+	@GameTest
+	public void theGateAndTheWire(GameTestHelper h) {
+		ItemStack i = new ItemStack(Items.IRON_INGOT), n = new ItemStack(Items.IRON_NUGGET), o = ItemStack.EMPTY;
+		check(h, craft(h, 3, 2, n, i, n, n, i, n).is(ChainLinkFence.GATE.asItem()), "a gate can be made");
+		ItemStack wire = craft(h, 3, 3, n, o, n, o, i, o, n, o, n);
+		check(h, wire.is(ChainLinkFence.WIRE.asItem()) && wire.getCount() == 4, "four rolls of wire: " + wire);
+		BlockPos a = new BlockPos(3, 2, 3);
+		h.setBlock(a, ChainLinkFence.GATE.defaultBlockState().setValue(FenceGateBlock.FACING, Direction.SOUTH));
+		place(h, a.east(), ChainLinkFence.BLOCK);
+		place(h, a.south(), ChainLinkFence.BLOCK);
+		check(h, h.getBlockState(a.east()).getValue(FenceBlock.WEST) && !h.getBlockState(a.south()).getValue(FenceBlock.NORTH), "the fence joins the gate at its posts only");
+		h.useBlock(a);
+		check(h, h.getBlockState(a).getValue(FenceGateBlock.OPEN) && h.getBlockState(a).getCollisionShape(h.getLevel(), h.absolutePos(a)).isEmpty(), "it opens by hand");
+		h.useBlock(a);
+		check(h, !h.getBlockState(a).getValue(FenceGateBlock.OPEN), "and shuts");
+		BlockState w = ChainLinkFence.WIRE.defaultBlockState();
+		check(h, w.canSurvive(h.getLevel(), h.absolutePos(a.east().above())), "wire goes on top of a fence");
+		check(h, !w.canSurvive(h.getLevel(), h.absolutePos(a.above(3))), "but not in the air");
+		h.succeed();
+	}
+
+	@GameTest(maxTicks = 100)
+	public void wireHurtsAndHolds(GameTestHelper h) {
+		for (int x = 0; x < 8; x++) for (int z = 0; z < 5; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+		h.setBlock(new BlockPos(2, 2, 2), ChainLinkFence.WIRE);
+		Mob pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(2, 2, 2));
+		h.succeedWhen(() -> check(h, pig.getHealth() <= pig.getMaxHealth() - 4, "it hurts again and again"));
+	}
+
+	@GameTest(maxTicks = 700)
+	public void aChainLinkGateHoldsAsLongAsItsFence(GameTestHelper h) {
+		siege(h, ChainLinkFence.GATE, EntityType.ZOMBIE, 1, true, 190, 450);
 	}
 
 	/** Somebody behind a ring of this, and one who wants to get in. Gives the ticks until there is a hole, or -1. */

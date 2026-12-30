@@ -28,7 +28,7 @@ public class CampClient {
 		EntityRendererRegistry.register(Canoe.TYPE, c -> new BoatRenderer(c, CANOE));
 		EntityRendererRegistry.register(ScoutOwl.TYPE, Owl::new);
 		BlockRenderLayerMap.putBlock(CavePainting.BLOCK, ChunkSectionLayer.CUTOUT);
-		BlockRenderLayerMap.putBlock(dev.livingseasons.block.ChainLinkFence.BLOCK, ChunkSectionLayer.CUTOUT);
+		for (var b : new net.minecraft.world.level.block.Block[]{dev.livingseasons.block.ChainLinkFence.BLOCK, dev.livingseasons.block.ChainLinkFence.GATE, dev.livingseasons.block.ChainLinkFence.WIRE}) BlockRenderLayerMap.putBlock(b, ChunkSectionLayer.CUTOUT);
 	}
 
 	static class State extends LivingEntityRenderState {

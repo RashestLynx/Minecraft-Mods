@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,15 +15,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -79,6 +84,62 @@ public abstract class TrapBlock extends Block {
 			if (!catches(who)) return;
 			who.makeStuckInBlock(s, new Vec3(0.5, 0.8, 0.5));
 			if (level instanceof ServerLevel server) who.hurtServer(server, server.damageSources().cactus(), HURTS);
+		}
+	}
+
+	/** Rolls of barbed wire. It holds people longer than stakes, hurts less, and goes on top of a fence too. */
+	public static class Wire extends TrapBlock {
+		public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+		private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);
+		public static final float HURTS = 2;
+
+		public Wire(Properties props) {
+			super(props);
+			registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X));
+		}
+
+		@Override
+		protected MapCodec<? extends Block> codec() {
+			return simpleCodec(Wire::new);
+		}
+
+		/** Across the way somebody looks. */
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			return defaultBlockState().setValue(AXIS, c.getHorizontalDirection().getClockWise().getAxis());
+		}
+
+		@Override
+		protected boolean canSurvive(BlockState s, LevelReader level, BlockPos pos) {
+			BlockState under = level.getBlockState(pos.below());
+			return under.is(BlockTags.FENCES) || under.is(BlockTags.WALLS) || under.is(BlockTags.FENCE_GATES) || super.canSurvive(s, level, pos);
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+			return SHAPE;
+		}
+
+		@Override
+		protected VoxelShape getCollisionShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+			return Shapes.empty();
+		}
+
+		@Override
+		protected void entityInside(BlockState s, Level level, BlockPos pos, Entity who, InsideBlockEffectApplier effects, boolean whole) {
+			if (!catches(who)) return;
+			who.makeStuckInBlock(s, new Vec3(0.2, 0.6, 0.2));
+			if (level instanceof ServerLevel server) who.hurtServer(server, server.damageSources().cactus(), HURTS);
+		}
+
+		@Override
+		protected BlockState rotate(BlockState s, Rotation r) {
+			return r == Rotation.CLOCKWISE_90 || r == Rotation.COUNTERCLOCKWISE_90 ? s.cycle(AXIS) : s;
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(AXIS);
 		}
 	}
 

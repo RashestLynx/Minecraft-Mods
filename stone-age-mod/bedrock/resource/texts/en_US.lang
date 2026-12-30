@@ -1472,3 +1472,5 @@ action.hint.exit.ls:mammoth=Sneak to dismount
 action.hint.exit.ls:sabertooth=Sneak to dismount
 action.hint.exit.lf:seat=Sneak to stand up
 tile.ls:chain_link_fence.name=Chain Link Fence
+tile.ls:chain_link_fence_gate.name=Chain Link Gate
+tile.ls:barbed_wire.name=Barbed Wire

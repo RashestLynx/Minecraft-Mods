@@ -77,6 +77,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
   Ferals.register(blockComponentRegistry);
+  Fences.register(blockComponentRegistry);
   Traps.register(blockComponentRegistry);
   WildFruit.register(blockComponentRegistry);
   Extras.register(blockComponentRegistry, itemComponentRegistry);

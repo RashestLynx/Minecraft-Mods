@@ -2722,6 +2722,12 @@
     },
     "ls_chain_link_fence": {
       "textures": "textures/items/ls_chain_link_fence"
+    },
+    "ls_chain_link_fence_gate": {
+      "textures": "textures/items/ls_chain_link_fence_gate"
+    },
+    "ls_barbed_wire": {
+      "textures": "textures/items/ls_barbed_wire"
     }
   }
 }

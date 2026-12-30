@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:chain_link_fence_gate",
+      "menu_category": {
+        "category": "construction",
+        "group": "minecraft:itemGroup.name.fenceGate"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_chain_link_fence_gate",
+      "minecraft:display_name": {
+        "value": "tile.ls:chain_link_fence_gate.name"
+      },
+      "minecraft:block_placer": {
+        "block": "ls:chain_link_fence_gate",
+        "replace_block_item": true
+      }
+    }
+  }
+}

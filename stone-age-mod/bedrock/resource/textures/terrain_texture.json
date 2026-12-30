@@ -1617,6 +1617,9 @@
     },
     "ls_fence_pipe": {
       "textures": "textures/blocks/ls_fence_pipe"
+    },
+    "ls_barbed_wire": {
+      "textures": "textures/blocks/ls_barbed_wire"
     }
   }
 }

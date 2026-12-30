@@ -38,10 +38,15 @@ public class FenceClientTest implements FabricClientGameTest {
 				put(l, new BlockPos(1, 151, 4), Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(FenceGateBlock.FACING, Direction.SOUTH));
 				for (int x = 5; x <= 7; x++) put(l, new BlockPos(x, 151, 4), Blocks.OAK_FENCE.defaultBlockState());
 				put(l, new BlockPos(-7, 151, 6), f);
+				for (int k = 0; k < 2; k++) put(l, new BlockPos(k - 3, 151, 4), ChainLinkFence.GATE.defaultBlockState().setValue(FenceGateBlock.FACING, Direction.SOUTH).setValue(FenceGateBlock.OPEN, k == 1));
+				for (int x = -4; x <= 0; x++) put(l, new BlockPos(x, 153, -4), ChainLinkFence.WIRE.defaultBlockState());
+				for (int x = -5; x <= -1; x++) put(l, new BlockPos(x, 151, 6), ChainLinkFence.WIRE.defaultBlockState());
 				for (int k = 0; k < 3; k++) EntityType.COW.spawn(l, new BlockPos(k * 2 - 2, 151, 0), EntitySpawnReason.COMMAND);
 				l.setDayTime(5000);
 				p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
 				p.getInventory().setItem(0, new ItemStack(ChainLinkFence.BLOCK, 12));
+				p.getInventory().setItem(1, new ItemStack(ChainLinkFence.GATE));
+				p.getInventory().setItem(2, new ItemStack(ChainLinkFence.WIRE, 4));
 				p.getInventory().setSelectedSlot(0);
 				p.teleportTo(l, -1.5, 151, 9, Set.of(), 195, 8, true);
 			});
