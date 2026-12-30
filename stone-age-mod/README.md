@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.31.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.32.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.33.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.34.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.31.1** | **1.33.0** | Fixed on Java: the [almanac](#almanac-and-thermometer) cut off the end of its first page in years with an unusual summer or winter |
+| **1.32.0** | **1.34.0** | [Hyenas](#dangerous-animals) smell all the food you carry, also what is in your [backpack](#backpack): raw meat and raw fish from 40 blocks away, other food from 32 |
+| 1.31.1 | 1.33.0 | Fixed on Java: the [almanac](#almanac-and-thermometer) cut off the end of its first page in years with an unusual summer or winter |
 | 1.31.0 | 1.33.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
 | 1.30.0 | 1.32.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
 | 1.29.0 | 1.31.0 | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose. Fixed: Java no longer freezes near the houses of traders |
@@ -1099,7 +1100,7 @@ The names in the game are those of the Deer Mod, so on Bedrock the animals alrea
 | **Sabertooth** | Plains, savanna, snow | Creeps up without a sound, then leaps. The leap hurts most | Fire does not scare it. Look around you |
 | **Cave bear** | Forests, mountains, dark caves | Leaves you alone until you come within 8 blocks, 12 at night | Keep your distance. It is slow to start and hits very hard |
 | **Night stalker** | Anywhere, only at night | Black, with glowing eyes. Its bite makes everything go dark | It never steps into the light, and is gone by morning |
-| **Cave hyena** | Deserts, savanna, badlands, only at night | In groups of 2 to 4. Smells raw meat in your pockets from 40 blocks away | Cook your meat or put it in your backpack. Fire keeps it away |
+| **Cave hyena** | Deserts, savanna, badlands, only at night | In groups of 2 to 4. Smells food you carry, in your pockets and in your backpack: raw meat and raw fish from 40 blocks away, any other food from 32 | Carry no food, or cook your meat so it smells less far. Fire keeps it away |
 | **Woolly mammoth** | Snow, day and night | Leaves you alone until you hurt one. Then the whole herd charges and throws you far | Keep your hands off them, above all off the calf. They calm down after half a minute |
 
 - **At night** more animals are out, they notice you from farther away, and wolves come in bigger numbers. Your very first night is a gentle one.
@@ -1248,6 +1249,7 @@ Craft it from 6 hide or leather and 2 plant fiber or string:
 - **Take it off** and everything in those 27 slots stays in the backpack. Put it on again and it is all there.
 - **Give it a name** on an anvil, and that name stands above its slots.
 - What you pick up goes into the backpack when your pockets are full.
+- Food in it still smells: [hyenas](#dangerous-animals) follow it.
 - When you die it drops with everything in it, unless you keep your inventory.
 
 On Java the extra slots are in your own inventory screen, not in the screens of chests and crafting tables. In Creative, use **B** or right-click: the slot is only in the Survival inventory.

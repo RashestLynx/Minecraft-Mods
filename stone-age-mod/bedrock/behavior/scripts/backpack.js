@@ -3,6 +3,7 @@ import { later } from "./later.js";
 import * as Food from "./food.js";
 import * as Parachute from "./parachute.js";
 import { COLORS } from "./chutewords.js";
+import { smellIn } from "./smell.js";
 
 /**
  * Using a backpack puts it on. No pack can add slots to the inventory here, so what is in it opens as a window: crouch,
@@ -25,6 +26,8 @@ const out = new Map();
 const lying = new Map();
 
 const record = (id) => `ls:pack_${id}`;
+/** How what is in it smells. It is written down too, for nobody can look into one that is put away. */
+const scent = (id) => `ls:pack_smell_${id}`;
 const nameOf = (id, n) => `ls:pack_${id}_${n}`;
 const floor = ({ x, y, z }) => ({ x: Math.floor(x), y: Math.floor(y), z: Math.floor(z) });
 const inside = (e) => e.getComponent("minecraft:inventory")?.container;
@@ -53,6 +56,20 @@ const worn = (p) => {
 export const wears = (p) => !!worn(p);
 export const chuteOf = (p) => (worn(p) ? p.getDynamicProperty(CHUTE) ?? 0 : 0);
 export const setChute = (p, color) => p.setDynamicProperty(CHUTE, color || undefined);
+
+/** How the backpack on the back smells, and any other one that is a thing. */
+export const smellWorn = (p) => (worn(p) && world.getDynamicProperty(scent(worn(p)))) || 0;
+export function smellOfBag(item) {
+  const id = isBag(item.typeId) && item.getDynamicProperty(ID);
+  return (typeof id === "string" && world.getDynamicProperty(scent(id))) || 0;
+}
+/** One filled before smells were written down. It is taken out once to find out. */
+const sniffed = new Set();
+function unknown(id) {
+  if (sniffed.has(id)) return false;
+  sniffed.add(id);
+  return typeof world.getDynamicProperty(record(id)) === "number" && world.getDynamicProperty(scent(id)) === undefined;
+}
 
 /** The one on the back, as a thing again. */
 function asItem(p) {
@@ -166,6 +183,8 @@ function noBags(s) {
 /** Written down anew, and only then is the old one thrown away. */
 function save(s) {
   noBags(s);
+  const smell = smellIn(inside(s.store));
+  if (world.getDynamicProperty(scent(s.id)) !== smell) world.setDynamicProperty(scent(s.id), smell);
   const now = look(inside(s.store));
   if (now === s.saved) return true;
   const n = world.getDynamicProperty(record(s.id)), next = (typeof n === "number" ? n : 0) + 1, at = floor(s.store.location);
@@ -267,7 +286,7 @@ export function tick() {
     else if (s && s.low && !s.open) s.low = false;
     if ((t + p.name.length) % EVERY) continue;
     const things = leftLying(p);
-    if (things.length && !s) s = begin(p, id, false);
+    if (!s && (things.length || unknown(id))) s = begin(p, id, false);
     if (!s?.store?.isValid) continue;
     if (things.length) pickUp(s, things);
     if (!s.open && t > s.until) end(p.id, s);

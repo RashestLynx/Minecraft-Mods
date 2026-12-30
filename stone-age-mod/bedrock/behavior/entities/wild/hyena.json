@@ -70,6 +70,31 @@
               },
               "max_dist": 40,
               "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "ls_food"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "ls_fire"
+                  }
+                ]
+              },
+              "max_dist": 32,
+              "reevaluate_description": true
             }
           ]
         }
@@ -125,6 +150,31 @@
                 ]
               },
               "max_dist": 40,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "ls_food"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "ls_fire"
+                  }
+                ]
+              },
+              "max_dist": 32,
               "reevaluate_description": true
             }
           ]

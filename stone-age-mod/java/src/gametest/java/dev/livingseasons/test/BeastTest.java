@@ -185,7 +185,7 @@ public class BeastTest {
 	}
 
 	@GameTest
-	public void hyenasSmellRawMeat(GameTestHelper h) {
+	public void hyenasSmellFood(GameTestHelper h) {
 		floor(h);
 		ServerLevel l = h.getLevel();
 		Player p = person(h, 1, 1);
@@ -193,12 +193,32 @@ public class BeastTest {
 		y.setNoAi(true);
 		p.setPos(y.getX() + 10, y.getY(), y.getZ());
 		check(h, y.dares(p, l), "10 blocks are near enough");
-		p.setPos(y.getX() + 32, y.getY(), y.getZ());
-		check(h, !y.dares(p, l), "32 are too far");
+		p.setPos(y.getX() + 30, y.getY(), y.getZ());
+		p.getInventory().setItem(19, new ItemStack(Items.STONE));
+		check(h, !y.dares(p, l), "30 are too far");
 		p.getInventory().setItem(20, new ItemStack(Items.COOKED_BEEF));
-		check(h, !y.dares(p, l), "cooked meat does not smell");
+		check(h, y.dares(p, l), "but it smells cooked food from there");
+		p.setPos(y.getX() + 36, y.getY(), y.getZ());
+		check(h, !y.dares(p, l), "not from 36 blocks away");
 		p.getInventory().setItem(21, new ItemStack(Beasts.GAME_MEAT));
-		check(h, y.dares(p, l), "but raw meat does, from 32 blocks away");
+		check(h, y.dares(p, l), "raw meat it does smell from there");
+		p.getInventory().clearContent();
+		check(h, !y.dares(p, l), "and nothing in empty pockets");
+		p.getInventory().setItem(21, new ItemStack(Items.SALMON));
+		check(h, y.dares(p, l), "raw fish smells as strong");
+		p.getInventory().clearContent();
+		ItemStack pack = new ItemStack(Backpack.BACKPACK);
+		Backpack.wear(p, pack);
+		check(h, !y.dares(p, l), "an empty backpack does not smell");
+		pack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.STONE), new ItemStack(Items.BEEF))));
+		check(h, y.dares(p, l), "raw meat in the backpack on the back does");
+		Backpack.wear(p, ItemStack.EMPTY);
+		check(h, !y.dares(p, l), "not once it is off");
+		p.getInventory().setItem(22, pack);
+		check(h, y.dares(p, l), "it does in a backpack that is carried");
+		pack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.BREAD))));
+		check(h, Hyena.smells(p) == Hyena.SMELLS_FOOD, "bread in there smells less");
+		pack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.BEEF))));
 		p.getInventory().setItem(0, new ItemStack(Items.TORCH));
 		p.getInventory().setSelectedSlot(0);
 		check(h, !y.dares(p, l), "a torch keeps it away all the same");

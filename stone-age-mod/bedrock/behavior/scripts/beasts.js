@@ -7,6 +7,8 @@ import * as W from "./world.js";
 import { safe } from "./ferals.js";
 import { preyOf } from "./prey.js";
 import * as Taming from "./taming.js";
+import * as Backpack from "./backpack.js";
+import { FOOD, RAW, smellIn } from "./smell.js";
 
 /**
  * The animals that hunt people. What they do is in their own files; here is what those cannot see: who has a fire, how
@@ -15,8 +17,6 @@ import * as Taming from "./taming.js";
  */
 const WOLF = "ls:dire_wolf", CAT = "ls:sabertooth", BEAR = "ls:cave_bear", STALKER = "ls:night_stalker", HYENA = "ls:hyena", MAMMOTH = "ls:mammoth";
 const KINDS = new Set([WOLF, CAT, BEAR, STALKER, HYENA]);
-/** What hyenas smell in the pockets. */
-const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "deermod:venison", "ls:game_meat"]);
 const FIRE = 8, PACK = 16, HOWL = 600, CREEPS = 9, HERD = 32, ANGRY = 600;
 const EVERY = 200, BY_DAY = 3, BY_NIGHT = 8, AROUND = 80;
 const DAY_CHANCE = 0.05, NIGHT_CHANCE = 0.22, CAVE_CHANCE = 0.05;
@@ -40,11 +40,8 @@ function mark(p, tag, on) {
   if (on !== p.hasTag(tag)) on ? p.addTag(tag) : p.removeTag(tag);
 }
 
-function carriesMeat(p) {
-  const pockets = p.getComponent("minecraft:inventory")?.container;
-  for (let i = 0; i < (pockets?.size ?? 0); i++) if (MEAT.has(pockets.getItem(i)?.typeId)) return true;
-  return false;
-}
+/** How somebody smells to a hyena: what is in the pockets, in the backpack on the back and in any other backpack. */
+export const smells = (p) => Math.max(Backpack.smellWorn(p), smellIn(p.getComponent("minecraft:inventory")?.container, Backpack.smellOfBag));
 
 export function tick() {
   const t = system.currentTick;
@@ -56,7 +53,12 @@ export function tick() {
       if (t >= (foes.get(p.id) ?? 0)) foes.delete(p.id);
       mark(p, "ls_foe", foes.has(p.id));
     }
-  if (t % 40 === 0) for (const p of world.getAllPlayers()) mark(p, "ls_meat", carriesMeat(p));
+  if (t % 40 === 0)
+    for (const p of world.getAllPlayers()) {
+      const far = smells(p);
+      mark(p, "ls_food", far >= FOOD);
+      mark(p, "ls_meat", far >= RAW);
+    }
   if (t % 10 === 5) for (const e of W.dim.getEntities({ families: ["beast"] })) think(e, t);
   if (t % 2 === 0) for (const e of W.dim.getEntities({ type: CAT })) pounce(e, t);
   if (t % 200 === 0) for (const [id, m] of minds) if (t - m.seen > 200) minds.delete(id);
