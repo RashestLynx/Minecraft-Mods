@@ -358,7 +358,7 @@ public class ExtrasTest {
 				SeasonClock.current = in(m);
 				var pages = Almanac.pages(level, p);
 				int longest = pages.stream().mapToInt(c -> c.getString().length()).max().orElse(0);
-				if (pages.size() != 5 || longest > 255) check(false, "five short pages in " + SeasonClock.MONTHS[m], pages.size() + " " + longest);
+				if (pages.size() != 6 || longest > 255) check(false, "six short pages in " + SeasonClock.MONTHS[m], pages.size() + " " + longest);
 				if (m == 7) System.out.println("[almanac] " + pages.stream().map(Component::getString).toList());
 			}
 			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Almanac.ALMANAC));
@@ -386,6 +386,140 @@ public class ExtrasTest {
 			check(!easy && !early && has(p, "winter") && !has(p, "hard_winter"), "three days in the cold of a normal winter", easy + " " + early);
 		} finally {
 			SeasonConfig.INSTANCE.winterSurvival = harsh;
+			SeasonClock.current = clock;
+			level.getServer().getPlayerList().remove(p);
+		}
+		done(h);
+	}
+
+	/** How wide the game draws each letter, measured in the picture of its own font just as the game does. */
+	private static int[] letters() throws Exception {
+		int[] wide = new int[256];
+		try (var in = net.minecraft.server.MinecraftServer.class.getResourceAsStream("/assets/minecraft/textures/font/ascii.png")) {
+			var font = javax.imageio.ImageIO.read(in);
+			for (int i = 0; i < 256; i++) for (int x = 0; x < 8; x++) for (int y = 0; y < 8; y++) if (font.getRGB(i % 16 * 8 + x, i / 16 * 8 + y) >>> 24 != 0) wide[i] = x + 2;
+		}
+		wide[' '] = 4;
+		// The picture is in the order of the old DOS letters.
+		wide['°'] = wide[0xF8];
+		return wide;
+	}
+
+	/** Lines a page of a book takes: 114 pixels wide, broken between words, and bold letters are a pixel wider. Empty lines at its end do not count. */
+	private static int lines(Component page, int[] wide) {
+		int[] at = {1, 0, 0, 0}; // lines, width of this line, width of the word at its end, last line with something on it
+		page.visit((style, text) -> {
+			for (char c : text.toCharArray()) {
+				if (c >= 256 || wide[c] == 0 && c != '\n') throw new IllegalStateException("how wide is " + c + "?");
+				if (c == '\n') {
+					at[0]++;
+					at[1] = at[2] = 0;
+					continue;
+				}
+				int w = wide[c] + (style.isBold() ? 1 : 0);
+				at[1] += w;
+				at[2] = c == ' ' ? 0 : at[2] + w;
+				if (at[1] > 114) {
+					at[0]++;
+					at[1] = at[2];
+				}
+				if (c != ' ') at[3] = at[0];
+			}
+			return java.util.Optional.empty();
+		}, net.minecraft.network.chat.Style.EMPTY);
+		return at[3];
+	}
+
+	private static java.lang.reflect.Field engine(String name) throws Exception {
+		var f = SeasonEngine.class.getDeclaredField(name);
+		f.setAccessible(true);
+		return f;
+	}
+
+	/** A page of a book shows 14 lines and cuts off the rest. */
+	@GameTest
+	public void almanacFitsItsPages(GameTestHelper h) throws Exception {
+		ServerLevel level = h.getLevel();
+		SeasonClock clock = SeasonClock.current;
+		var data = (net.minecraft.world.level.storage.ServerLevelData) level.getLevelData();
+		int clear = data.getClearWeatherTime(), rainTime = data.getRainTime(), thunderTime = data.getThunderTime();
+		boolean rained = data.isRaining(), thundered = data.isThundering(), crops = SeasonConfig.INSTANCE.cropSeasons;
+		List<String> names = List.of("stormTimer", "span", "blizzard", "severe", "tornado", "hail", "thunder", "raining", "asked", "total", "year");
+		List<Object> before = new ArrayList<>();
+		for (String n : names) before.add(engine(n).get(null));
+		var tornado = dev.livingseasons.core.Tornado.current;
+		ServerPlayer p = survivor(level);
+		BlockPos at = open(h);
+		int[] wide = letters();
+		int most = 0;
+		String longest = "";
+		var said = new java.util.TreeSet<String>();
+		try {
+			p.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+			check(lines(Component.literal("The signs point to a hot, dry summer."), wide) == 2, "lines are counted as the game breaks them", wide['a']);
+			dev.livingseasons.core.Tornado.current = null;
+			engine("asked").set(null, false);
+			for (int month = 0; month < 12; month++) {
+				double year = in(month).year();
+				// Years enough to meet every mood of summer and winter.
+				for (int years = 0; years < 24; years++) {
+					engine("year").set(null, year);
+					engine("total").set(null, year + years * 4);
+					SeasonClock.current = in(month);
+					said.add(SeasonEngine.outlook(level, at).replaceAll("\\d+", "#"));
+					for (Component page : Almanac.pages(level, p)) {
+						int n = lines(page, wide);
+						if (n > most) {
+							most = n;
+							longest = page.getString();
+						}
+					}
+				}
+				// Every kind of weather there is in the sky, whether this month has it or not.
+				for (int left : new int[]{1200, 66000, 90000}) for (int kind = 0; kind < 1 << 7; kind++) for (float chill : new float[]{-9, 0, 9}) for (float rain : new float[]{0.3F, 0.6F, 1}) {
+					boolean wet = (kind & 1) != 0, a = (kind & 2) != 0, b = (kind & 4) != 0, c = (kind & 8) != 0, d = (kind & 16) != 0, e = (kind & 32) != 0, f = (kind & 64) != 0;
+					if (!wet && (rain > 0.3F || c || d || e)) continue;
+					data.setRaining(wet);
+					data.setThundering(false);
+					engine("raining").set(null, wet);
+					engine("stormTimer").set(null, left);
+					engine("span").set(null, f ? left * 4 : left + 1);
+					engine("thunder").set(null, wet && a);
+					engine("hail").set(null, wet && b ? Weather.HAIL + 100 : 0);
+					engine("severe").set(null, wet && c);
+					engine("tornado").set(null, wet && c ? 100 : -1);
+					engine("blizzard").set(null, wet && d);
+					SeasonClock.current = new SeasonClock(year, 0, 1, 0, wet && d && a, wet && c, 0, wet && e, 0, wet && b && a, !wet && a, false, wet ? rain : 0, wet || b ? 1 : 0, chill);
+					said.add(SeasonEngine.forecast(level, at).replaceAll("\\d+", "#"));
+					Component page = Almanac.pages(level, p).getFirst();
+					int n = lines(page, wide);
+					if (n > most) {
+						most = n;
+						longest = page.getString();
+					}
+				}
+			}
+			SeasonConfig.INSTANCE.cropSeasons = false;
+			for (int month = 0; month < 12; month++) {
+				SeasonClock.current = in(month);
+				for (Component page : Almanac.pages(level, p)) most = Math.max(most, lines(page, wide));
+			}
+			dev.livingseasons.core.Tornado.current = tornado;
+			String all = String.join("|", said);
+			for (String s : List.of("hot, dry summer", "cool, rainy summer", "harsh winter", "mild winter"))
+				for (String way : List.of("The signs point to a ", "It is a ")) check(all.contains(way + s), "the almanac has read: " + way + s, "");
+			for (String s : List.of("A blizzard for", "A blizzard is coming", "Snow for", "Hail! Storm", "Thunder and rain", "Light rain", "Pouring rain", "Rain for", "A heat wave, dry", "Cloudy, but dry", "Dry for",
+				": snow is coming", ": a storm is coming", "A cold snap", "A warm spell", "It smells of hail", "Watch the horizon", "for the next hour or more")) check(all.contains(s), "the almanac has read: " + s, "");
+			check(most <= 14, "every page of the almanac fits in 14 lines", most + ": " + longest);
+		} finally {
+			dev.livingseasons.core.Tornado.current = tornado;
+			SeasonConfig.INSTANCE.cropSeasons = crops;
+			for (int i = 0; i < names.size(); i++) engine(names.get(i)).set(null, before.get(i));
+			data.setClearWeatherTime(clear);
+			data.setRainTime(rainTime);
+			data.setThunderTime(thunderTime);
+			data.setRaining(rained);
+			data.setThundering(thundered);
 			SeasonClock.current = clock;
 			level.getServer().getPlayerList().remove(p);
 		}
@@ -434,5 +568,48 @@ public class ExtrasTest {
 		check((boolean) guarded.invoke(null, level, at.east()), "a path keeps them from catching beside it", "");
 		level.setBlockAndUpdate(at.below(), was);
 		done(h);
+	}
+
+	/** The game's own bolt leaves a flame around a rod, so the README asks for a rod on stone with nothing that burns within three blocks. Then wood further off is safe. */
+	@GameTest(maxTicks = 1100)
+	public void rodsOnStoneBurnNothing(GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		BlockPos roof = open(h), rod = roof.above();
+		// The game lets fire spread only near a player.
+		ServerPlayer p = survivor(level);
+		p.setGameMode(GameType.CREATIVE);
+		p.teleportTo(roof.getX() + 0.5, roof.getY() + 8, roof.getZ() + 0.5);
+		List<BlockPos> wood = new ArrayList<>();
+		// By now the other test has taken its own rod away.
+		h.runAfterDelay(5, () -> {
+			for (BlockPos b : BlockPos.betweenClosed(roof.offset(-4, 0, -4), roof.offset(4, 0, 4))) {
+				boolean edge = Math.max(Math.abs(b.getX() - roof.getX()), Math.abs(b.getZ() - roof.getZ())) == 4;
+				level.setBlockAndUpdate(b, (edge ? Blocks.SPRUCE_PLANKS : Blocks.STONE).defaultBlockState());
+				if (edge) wood.add(b.immutable());
+			}
+			level.setBlockAndUpdate(rod, Blocks.LIGHTNING_ROD.defaultBlockState());
+			// One bolt leaves a flame about three times in four, so a dozen make sure.
+			for (int i = 0; i < 12; i++) SeasonEngine.strike(level, rod.getX() + 2, rod.getZ() + 2);
+		});
+		int[] seen = new int[3];
+		for (int t = 6; t <= 1000; t++) h.runAfterDelay(t, () -> {
+			for (BlockPos b : BlockPos.betweenClosed(rod.offset(-5, -1, -5), rod.offset(5, 5, 5))) {
+				if (!level.getBlockState(b).is(net.minecraft.tags.BlockTags.FIRE)) continue;
+				if (Math.max(Math.abs(b.getX() - rod.getX()), Math.abs(b.getZ() - rod.getZ())) <= 1) seen[0]++;
+				else seen[1]++;
+			}
+			if (level.getBlockState(rod).getValue(LightningRodBlock.POWERED)) seen[2]++;
+		});
+		h.runAfterDelay(1001, () -> {
+			long left = wood.stream().filter(b -> level.getBlockState(b).is(Blocks.SPRUCE_PLANKS)).count();
+			check(seen[0] > 0, "the game's own bolt leaves a flame beside the rod", seen[0]);
+			check(seen[1] == 0, "on stone it goes no further", seen[1]);
+			check(left == wood.size(), "wood four blocks away does not burn", left + " of " + wood.size());
+			check(seen[2] > 0, "the rod gives its signal", seen[2]);
+			check(has(p, "lightning_rod"), "and the goal is reached", "");
+			for (BlockPos b : BlockPos.betweenClosed(roof.offset(-5, 0, -5), roof.offset(5, 6, 5))) level.setBlockAndUpdate(b, Blocks.AIR.defaultBlockState());
+			level.getServer().getPlayerList().remove(p);
+			done(h);
+		});
 	}
 }

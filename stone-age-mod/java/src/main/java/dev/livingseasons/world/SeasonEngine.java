@@ -755,13 +755,13 @@ public class SeasonEngine {
 		SeasonClock c = SeasonClock.current;
 		// The game lets the rain fade in and out over some seconds. This is what the sky is up to already.
 		boolean wet = level.getLevelData().isRaining();
-		boolean dry = !Seasonal.is(level.getBiome(at).value()) && !level.getBiome(at).value().hasPrecipitation(), snow = c.freezing(at.getY());
+		boolean dry = rainless(level, at), snow = c.freezing(at.getY());
 		if (dev.livingseasons.core.Tornado.current != null) return "A tornado! " + Twister.where(at) + ".";
 		if (Seasonal.sandy(level.getBiome(at)) && sand > 0 && sand < Weather.SAND + 6000) return c.sandstorm() ? "A sandstorm is blowing." : "The air is still. A sandstorm is coming.";
 		if (dry) return c.heatWave() ? "A heat wave. Stay out of the sun." : "Dry, as always.";
 		// Minutes of play, to the nearest five.
 		int soon = Math.max(5, Math.round(stormTimer / 6000F) * 5);
-		String next = soon >= 60 ? "for the next hour or more" : "for about " + soon + " more minutes", often = "\n\nAbout " + Weather.wetShare(c, mood()) + "% of this month is " + (snow ? "snow." : "rain.") + years(c);
+		String next = soon >= 60 ? "for the next hour or more" : "for about " + soon + " more minutes";
 		String now = c.blizzard() ? "A blizzard " + next + ". Stay inside." : wet ? (snow || c.flurry() ? "Snow " : c.hail() ? "Hail! Storm " : thunder || level.isThundering() ? "Thunder and rain " : c.rain() < 0.4F ? "Light rain " : c.rain() > 0.85F && span > 0 ? "Pouring rain " : "Rain ") + next + "."
 			: c.heatWave() ? "A heat wave, dry " + next + "." : c.cover() > 0.35F ? "Cloudy, but dry " + next + "." : "Dry " + next + ".";
 		if (blizzard && !c.blizzard() && stormTimer > span / 2) now += " A blizzard is coming.";
@@ -770,7 +770,18 @@ public class SeasonEngine {
 		else if (c.chill() >= Weather.SNAP && !c.heatWave()) now += " A warm spell.";
 		if (wet && hail > Weather.HAIL) now += " It smells of hail.";
 		else if (severe && tornado >= 0) now += " Watch the horizon.";
-		return now + often;
+		return now;
+	}
+
+	/** How much of this month is wet, and what the year has in store. Empty where it never rains. */
+	public static String outlook(ServerLevel level, BlockPos at) {
+		SeasonClock c = SeasonClock.current;
+		return rainless(level, at) ? "" : "About " + Weather.wetShare(c, mood()) + "% of this month is " + (c.freezing(at.getY()) ? "snow." : "rain.") + years(c);
+	}
+
+	private static boolean rainless(ServerLevel level, BlockPos at) {
+		Biome biome = level.getBiome(at).value();
+		return !Seasonal.is(biome) && !biome.hasPrecipitation();
 	}
 
 	/** What this year has in store, for summer from spring on and for winter from fall on. */
@@ -779,7 +790,7 @@ public class SeasonEngine {
 		int mood = Weather.mood(winter, yearNumber(), overworld.getSeed());
 		if (mood == 0) return "";
 		String what = winter ? mood > 0 ? "harsh winter" : "mild winter" : mood > 0 ? "hot, dry summer" : "cool, rainy summer";
-		return " " + (already ? "It is a " + what + " this year." : "The signs point to a " + what + ".");
+		return "\n\n" + (already ? "It is a " + what + " this year." : "The signs point to a " + what + ".");
 	}
 
 	public static String status(ServerLevel level, BlockPos at) {

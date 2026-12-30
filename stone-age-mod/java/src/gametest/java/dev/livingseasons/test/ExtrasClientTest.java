@@ -106,6 +106,9 @@ public class ExtrasClientTest implements FabricClientGameTest {
 			context.takeScreenshot("extras_almanac");
 			String screen = context.computeOnClient(mc -> String.valueOf(mc.screen));
 			if (!screen.contains("BookView")) throw new AssertionError("the almanac did not open: " + screen);
+			context.getInput().pressKey(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN);
+			context.waitTicks(3);
+			context.takeScreenshot("extras_almanac_outlook");
 			context.getInput().resizeWindow(1280, 720);
 			context.getInput().setCursorPos(2, 2);
 			context.runOnClient(mc -> mc.setScreen(new SeasonScreen(null)));

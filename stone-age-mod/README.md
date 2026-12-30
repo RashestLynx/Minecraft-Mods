@@ -26,7 +26,7 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.31.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.31.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Stone Age Mod, Bedrock** (1.33.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.31.0** | **1.33.0** | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
+| **1.31.1** | **1.33.0** | Fixed on Java: the [almanac](#almanac-and-thermometer) cut off the end of its first page in years with an unusual summer or winter |
+| 1.31.0 | 1.33.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
 | 1.30.0 | 1.32.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
 | 1.29.0 | 1.31.0 | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose. Fixed: Java no longer freezes near the houses of traders |
 | 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
@@ -408,7 +409,9 @@ damp in between, highest in August, and fades out in September.
 
 #### Stopping a fire
 
-- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no fire. The rod has to stand under the open sky.
+- **Lightning rods** draw dry lightning within 64 blocks, and what a rod catches starts no wildfire. The rod has to stand under the open sky.
+  Minecraft's own lightning still leaves a few flames around the rod, in both editions. So put it on stone or something else that does not burn, with
+  nothing that burns within three blocks: a rod right on a wooden roof can set the roof on fire.
 - **Firebreaks:** fire needs grass to run through. A dirt path, dug with a shovel, stops it even when it is one block wide. Over any other gap the wind
   can carry embers if it is only one block wide, so make it two.
 

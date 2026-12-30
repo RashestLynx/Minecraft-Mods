@@ -90,6 +90,9 @@ public class Almanac extends Item {
 		today.append("%d °C / %d °F\n\n".formatted(Math.round(t), Thermometer.fahrenheit(t)));
 		today.append(seasons ? coming(clock, p.getBlockY()) + "\n\n" : "This land has no winter.\n\n");
 		pages.add(today.append(SeasonEngine.forecast(level, p.blockPosition())));
+		// On a page of its own: a page shows 14 lines, and the rest is cut off.
+		String outlook = SeasonEngine.outlook(level, p.blockPosition());
+		if (!outlook.isEmpty()) pages.add(head("What to expect").append(outlook));
 		if (!seasons) return pages;
 		int month = clock.month();
 		MutableComponent now = head("In " + SeasonClock.MONTHS[month]).append("Growing well:\n");
