@@ -496,10 +496,12 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 
 ![A dust devil that has picked up a tumbleweed, and tumbleweeds at a fence](docs/dust-devils.jpg)
 
-**Dust devils** are little whirlwinds, 8 to 30 blocks high. They hang from no cloud and harm nothing.
+**Dust devils** are little whirlwinds. They hang from no cloud and harm nothing.
 
+- Most are mild, like the real ones: 5 to 10 blocks high, less than a block wide at the foot, with winds of around 45 mph.
+- About one in seventeen is big: 24 to 38 blocks high with 60 to 78 mph. It tugs at you and at animals, but hurts nobody.
 - They need the sun to bake the ground, so they come on clear days from the middle of the morning until late afternoon, most of them early in the
-  afternoon and in summer. In winter there are hardly any. The tallest come in heat waves.
+  afternoon and in summer. In winter there are hardly any. Heat waves bring more of the big ones.
 - They form over bare, flat ground: sand, badlands clay, dirt and dry fields, now and then in savannas and the dry grass of August.
 - Each lasts up to a minute or so and wanders along with the wind. Strong wind, clouds, rain, a sandstorm, water or a wall ends it.
 - They whirl up dropped items and tumbleweeds, in the color of the ground they stand on. With an elytra you can circle up in one.

@@ -90,4 +90,66 @@ public class DryWindsTest {
 		d.discard();
 		done(helper);
 	}
+
+	/** Mostly mild ones less than three feet wide, around 45 miles an hour, and rarely a big one of 60 and more. */
+	@GameTest
+	public void mostAreSmall(GameTestHelper helper) {
+		var random = net.minecraft.util.RandomSource.create(7);
+		int big = 0, slim = 0, n = 20000;
+		double mild = 0, most = 0, least = 999;
+		for (int i = 0; i < n; i++) {
+			double tall = DryWinds.size(random, false), mph = DustDevil.mph(tall);
+			if (tall >= DustDevil.BIG) {
+				big++;
+				most = Math.max(most, mph);
+				least = Math.min(least, mph);
+				continue;
+			}
+			mild += mph;
+			if (tall * 0.09 < 0.92) slim++;
+		}
+		check(Math.abs(big / (double) n - 0.06) < 0.01, "a big one is rare", big / (double) n);
+		check(slim == n - big, "all others are less than three feet wide at the foot", slim + " of " + (n - big));
+		check(Math.abs(mild / (n - big) - 45) < 1, "around 45 miles an hour", mild / (n - big));
+		check(least >= 60 && most > 75 && most < 80, "a big one has 60 to 78", least + " to " + most);
+		done(helper);
+	}
+
+	@GameTest(maxTicks = 200)
+	public void onlyABigOneTugs(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos a = field(level, 9400, 9000, Blocks.TERRACOTTA.defaultBlockState()), b = field(level, 9400, 9100, Blocks.TERRACOTTA.defaultBlockState());
+		for (BlockPos o : java.util.List.of(a, b)) for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+			level.setChunkForced((o.getX() >> 4) + x, (o.getZ() >> 4) + z, true);
+			level.getChunk((o.getX() >> 4) + x, (o.getZ() >> 4) + z);
+		}
+		var pigs = new java.util.ArrayList<net.minecraft.world.entity.animal.pig.Pig>();
+		var devils = new java.util.ArrayList<DustDevil>();
+		for (BlockPos o : java.util.List.of(a, b)) {
+			var pig = net.minecraft.world.entity.EntityType.PIG.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+			pig.removeFreeWill();
+			pig.snapTo(o.getX() + 1.5, o.getY() + 1, o.getZ() + 0.5);
+			level.addFreshEntity(pig);
+			pigs.add(pig);
+			devils.add(DryWinds.spin(level, o.getX(), o.getZ(), true).form(o == a ? 36 : 6, true));
+		}
+		double[] far = {0, 0};
+		var was = new Vec3[]{pigs.get(0).position(), pigs.get(1).position()};
+		// Once they stand, a pig next to each.
+		helper.runAfterDelay(70, () -> {
+			for (int i = 0; i < 2; i++) {
+				DustDevil d = devils.get(i);
+				pigs.get(i).snapTo(d.getX() + 1, d.getY(), d.getZ());
+				was[i] = pigs.get(i).position();
+			}
+		});
+		helper.onEachTick(() -> { if (helper.getTick() > 71) for (int i = 0; i < 2; i++) far[i] = Math.max(far[i], pigs.get(i).position().distanceTo(was[i])); });
+		helper.runAfterDelay(110, () -> {
+			check(far[0] > 0.4 && pigs.get(0).getHealth() == pigs.get(0).getMaxHealth(), "a big one pushes a pig about and does not hurt it", far[0]);
+			check(far[1] < 0.1, "a small one does not", far[1]);
+			pigs.forEach(net.minecraft.world.entity.Entity::discard);
+			devils.forEach(net.minecraft.world.entity.Entity::discard);
+			done(helper);
+		});
+	}
 }

@@ -103,13 +103,18 @@ function chances() {
 
 const COLORS = [[/red_sand$/, [0.75, 0.42, 0.18]], [/sand/, [0.85, 0.74, 0.55]], [/terracotta|clay/, [0.66, 0.4, 0.26]], [/burned/, [0.25, 0.22, 0.2]], [/gravel/, [0.55, 0.52, 0.5]]];
 
+/** From this height on it is one of the rare big ones. */
+const BIG = 24;
+/** How high it gets, in blocks. Most are mild and not even a block wide at the foot, like the real ones. A rare one is big, more often in a heat wave. */
+export const size = (heatWave) => (Math.random() < (heatWave ? 0.15 : 0.06) ? BIG + 14 * Math.random() : 4.5 + 5.5 * Math.random());
+/** Miles per hour: around 45 in most, 60 to 78 in a big one. */
+export const mph = (tall) => (tall < BIG ? 35 + 20 * clamp((tall - 4.5) / 5.5, 0, 1) : 60 + 18 * clamp((tall - BIG) / 14, 0, 1));
+
 /** One starts to spin here. asked: somebody wanted it, so it does not mind the weather or the ground. */
 export function spin(x, z, asked = false) {
   const c = W.col(x, z);
   if (c.g === W.NONE) return undefined;
-  // Most are small. The hotter it is, the higher they go.
-  const big = Math.random() * Math.random() + (now.clock.heatWave ? 0.25 : 0);
-  const d = { x: x + 0.5, y: c.g, z: z + 0.5, tall: 8 + 18 * big, asked, age: 0, life: 500 + W.rnd(1100), sway: Math.random() * 6.28, turns: W.rnd(2) ? 1 : -1, vx: 0, vz: 0, color: COLORS.find(([r]) => r.test(c.top))?.[1] ?? [0.62, 0.5, 0.35] };
+  const d = { x: x + 0.5, y: c.g, z: z + 0.5, tall: size(now.clock.heatWave), asked, age: 0, life: 500 + W.rnd(1100), sway: Math.random() * 6.28, turns: W.rnd(2) ? 1 : -1, vx: 0, vz: 0, color: COLORS.find(([r]) => r.test(c.top))?.[1] ?? [0.62, 0.5, 0.35] };
   devils.push(d);
   return d;
 }
@@ -152,7 +157,28 @@ function dust(p, d, share) {
   p.spawnParticle("ls:devil_skirt", at, m);
 }
 
-/** Dropped things and tumbleweeds go round with it. Anything heavier stays where it is. */
+/** A big one tugs at whoever stands in it. It hurts nobody, and the small ones only ruffle your hair. */
+function tug(d) {
+  const reach = radius(d, 0.3) + 1.5, push = (0.06 * power(d) * mph(d.tall)) / 60;
+  let near = [];
+  try {
+    near = W.dim.getEntities({ location: { x: d.x, y: d.y + 1, z: d.z }, maxDistance: reach + 2, excludeTypes: ["minecraft:item", WEED], excludeFamilies: ["inanimate"] });
+  } catch (e) {
+    return;
+  }
+  for (const e of near) {
+    try {
+      const dx = e.location.x - d.x, dz = e.location.z - d.z, r = Math.max(0.5, Math.hypot(dx, dz));
+      if (r > reach || e.getComponent("minecraft:riding") || !e.getComponent("minecraft:health")) continue;
+      if (e.typeId === "minecraft:player" && [GameMode.Creative, GameMode.Spectator].includes(e.getGameMode())) continue;
+      e.applyImpulse({ x: ((-dz * d.turns - dx * 0.4) / r) * push, y: 0, z: ((dx * d.turns - dz * 0.4) / r) * push });
+    } catch (err) {
+      /* it is gone, or nothing moves it */
+    }
+  }
+}
+
+/** Dropped things and tumbleweeds go round with it, the faster the stronger it is. */
 function whirl(d) {
   const reach = radius(d, 0.3) + 1.2, at = { x: d.x, y: d.y + 1, z: d.z }, strong = power(d);
   let near = [];
@@ -165,7 +191,7 @@ function whirl(d) {
     try {
       const dx = e.location.x - d.x, dz = e.location.z - d.z, r = Math.max(0.3, Math.hypot(dx, dz));
       if (r > reach) continue;
-      const round = 0.22 * strong * d.turns, into = clamp((r - reach * 0.5) * 0.2, -0.15, 0.15), v = e.getVelocity();
+      const round = ((0.22 * strong * mph(d.tall)) / 45) * d.turns, into = clamp((r - reach * 0.5) * 0.2, -0.15, 0.15), v = e.getVelocity();
       const up = e.location.y - d.y < 3.5 ? Math.min(0.2, v.y * 0.6 + 0.15 * strong) : v.y;
       e.applyImpulse({ x: d.vx + (-dz * round - dx * into) / r - v.x, y: up - v.y, z: d.vz + (dx * round - dz * into) / r - v.z });
     } catch (err) {
@@ -304,7 +330,10 @@ export function tick() {
   }
   devils = devils.filter((d) => {
     if (!wander(d)) return false;
-    if (d.age % 2 === 0 && power(d) > 0.4) whirl(d);
+    if (d.age % 2 === 0 && power(d) > 0.4) {
+      whirl(d);
+      if (d.tall >= BIG) tug(d);
+    }
     for (const p of here) {
       const far = Math.hypot(p.location.x - d.x, p.location.z - d.z);
       if (far > 120) continue;

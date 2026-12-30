@@ -13,7 +13,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -29,6 +31,8 @@ public class DustDevil extends Entity {
 	private static final EntityDataAccessor<Float> TALL = SynchedEntityData.defineId(DustDevil.class, EntityDataSerializers.FLOAT);
 	/** Ticks to rise and to fade. */
 	private static final int RISES = 60, FADES = 80;
+	/** From this height on it is one of the rare big ones. */
+	public static final double BIG = 24;
 
 	private final InterpolationHandler smooth = new InterpolationHandler(this, 3);
 	private int age, life;
@@ -70,6 +74,11 @@ public class DustDevil extends Entity {
 		return tall() * (0.045 + 0.075 * h);
 	}
 
+	/** Miles per hour: around 45 in most, 60 to 78 in a big one. */
+	public static double mph(double tall) {
+		return tall < BIG ? 35 + 20 * Math.clamp((tall - 4.5) / 5.5, 0, 1) : 60 + 18 * Math.clamp((tall - BIG) / 14, 0, 1);
+	}
+
 	/** Seen from above, half turn one way and half the other. */
 	public int turns() {
 		return (getId() & 1) == 0 ? 1 : -1;
@@ -84,7 +93,11 @@ public class DustDevil extends Entity {
 	public void tick() {
 		super.tick();
 		if (level() instanceof ServerLevel level) wander(level);
-		else smooth.interpolate();
+		else {
+			smooth.interpolate();
+			// Players move themselves, each on their own side.
+			for (Player p : level().players()) if (p.isLocalPlayer()) tug(p);
+		}
 	}
 
 	/** From here on it only fades. */
@@ -119,14 +132,24 @@ public class DustDevil extends Entity {
 		if (age % 2 == 0 && power() > 0.4) whirl(level);
 	}
 
-	/** Dropped things and tumbleweeds go round with it. Anything heavier stays where it is. */
+	/** A big one tugs at whoever stands in it. It hurts nobody, and the small ones only ruffle your hair. */
+	private void tug(LivingEntity e) {
+		if (tall() < BIG || power() < 0.4 || e.isPassenger() || e instanceof Player p && (p.isCreative() || p.isSpectator())) return;
+		double dx = e.getX() - getX(), dz = e.getZ() - getZ(), r = Math.max(0.5, Math.hypot(dx, dz)), high = e.getY() - getY();
+		if (r > radius(0.3) + 1.5 || high < -1 || high > 6) return;
+		double push = 0.05 * power() * mph(tall()) / 60;
+		e.addDeltaMovement(new Vec3((-dz * turns() - dx * 0.4) / r * push, 0, (dx * turns() - dz * 0.4) / r * push));
+	}
+
+	/** Dropped things and tumbleweeds go round with it, the faster the stronger it is. */
 	private void whirl(ServerLevel level) {
 		double reach = radius(0.3) + 1.2;
+		if (tall() >= BIG) for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(getX() - 6, getY() - 1, getZ() - 6, getX() + 6, getY() + 6, getZ() + 6), e -> !(e instanceof Player))) tug(e);
 		for (Entity e : level.getEntities(this, new AABB(getX() - reach, getY() - 1, getZ() - reach, getX() + reach, getY() + 5, getZ() + reach), e -> e instanceof ItemEntity || e instanceof Tumbleweed)) {
 			double dx = e.getX() - getX(), dz = e.getZ() - getZ(), r = Math.max(0.3, Math.hypot(dx, dz));
 			if (r > reach) continue;
 			// Round and round, halfway out, and along with it as it goes.
-			double round = 0.22 * power() * turns(), in = Math.clamp((r - reach * 0.5) * 0.2, -0.15, 0.15), high = e.getY() - getY();
+			double round = 0.22 * power() * mph(tall()) / 45 * turns(), in = Math.clamp((r - reach * 0.5) * 0.2, -0.15, 0.15), high = e.getY() - getY();
 			Vec3 v = e.getDeltaMovement();
 			e.setDeltaMovement(getX() - xo + (-dz * round - dx * in) / r, high < 3.5 ? Math.min(0.2, v.y * 0.6 + 0.13 * power()) : v.y, getZ() - zo + (dx * round - dz * in) / r);
 			e.hurtMarked = true;

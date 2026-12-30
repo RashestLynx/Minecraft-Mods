@@ -91,15 +91,18 @@ public class DryWinds {
 		}
 	}
 
+	/** How high it gets, in blocks. Most are mild and not even a block wide at the foot, like the real ones. A rare one is big, more often in a heat wave. */
+	public static double size(net.minecraft.util.RandomSource random, boolean heatWave) {
+		return random.nextDouble() < (heatWave ? 0.15 : 0.06) ? DustDevil.BIG + 14 * random.nextDouble() : 4.5 + 5.5 * random.nextDouble();
+	}
+
 	public static DustDevil spin(ServerLevel level, int x, int z, boolean asked) {
 		int y = floor(level, x, z);
 		if (y == NOWHERE) return null;
 		DustDevil d = ModEntities.DUST_DEVIL.create(level, EntitySpawnReason.EVENT);
 		if (d == null) return null;
-		// Most are small. The hotter it is, the higher they go.
-		double big = level.random.nextDouble() * level.random.nextDouble() + (SeasonClock.current.heatWave() ? 0.25 : 0);
 		d.snapTo(x + 0.5, y, z + 0.5);
-		level.addFreshEntity(d.form((float) (8 + 18 * big), asked));
+		level.addFreshEntity(d.form((float) size(level.random, SeasonClock.current.heatWave()), asked));
 		return d;
 	}
 

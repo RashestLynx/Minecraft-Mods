@@ -85,8 +85,8 @@ public class DryWindsClientTest implements FabricClientGameTest {
 			context.waitTicks(120);
 			// A dust devil by day, near and further off.
 			server(l -> {
-				must(DryWinds.spin(l, 12, 14, true) != null, "one forms");
-				DryWinds.spin(l, 34, 26, true).form(22, true);
+				must(DryWinds.spin(l, 12, 14, true).form(8, true) != null, "one forms");
+				DryWinds.spin(l, 34, 26, true).form(32, true);
 				l.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(l, 12.5, y + 0.2, 14.5, new ItemStack(Items.FEATHER)));
 				DryWinds.let(l, 13, y, 15);
 			});
