@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource;
 import java.util.List;
 
 /**
- * A tornado, shared by both sides: where it was when it formed, which way it drifts, how old it is, and its category.
+ * A tornado, shared by both sides: where it was when it formed, which way it drifts on the whole (it winds about, and hurries and dawdles), how old it is, and its category.
  * Over water it is a waterspout: water says whether it is there now, soaked counts the ticks of turning into one.
  * It forms far from everybody and passes at a distance. Whoever wants a closer look has to walk there.
  */
@@ -41,7 +41,7 @@ public record Tornado(double startX, double startZ, double driftX, double driftZ
 
 	/** Somewhere on the horizon of the first of these people, and far from the others too. Null if they are too spread out for that. */
 	public static Tornado form(List<double[]> people, int category, RandomSource random) {
-		for (int attempt = 0; attempt < 40 && !people.isEmpty(); attempt++) {
+		for (int attempt = 0; attempt < 80 && !people.isEmpty(); attempt++) {
 			double[] who = people.get(random.nextInt(people.size()));
 			double a = random.nextDouble() * Math.PI * 2, r = NEAREST + random.nextDouble() * (FURTHEST - NEAREST), side = random.nextBoolean() ? 1 : -1;
 			int life = 3600 + random.nextInt(2400);
@@ -56,16 +56,36 @@ public record Tornado(double startX, double startZ, double driftX, double driftZ
 	/** The closest it ever comes to this place. */
 	public double closest(double px, double pz) {
 		double least = Double.MAX_VALUE;
-		for (int t = 0; t <= life; t += 40) least = Math.min(least, Math.hypot(startX + driftX * t - px, startZ + driftZ * t - pz));
+		for (int t = 0; t <= life; t += 40) least = Math.min(least, Math.hypot(x(t) - px, z(t) - pz));
 		return least;
 	}
 
 	public double x() {
-		return startX + driftX * age;
+		return x(age);
 	}
 
 	public double z() {
-		return startZ + driftZ * age;
+		return z(age);
+	}
+
+	private double x(int t) {
+		return startX + driftX * along(t) - driftZ / PACE * aside(t);
+	}
+
+	private double z(int t) {
+		return startZ + driftZ * along(t) + driftX / PACE * aside(t);
+	}
+
+	/** Ticks of steady drifting it has come by then: now it hurries, now it nearly stands still. No two go alike. */
+	private double along(int t) {
+		double p = startX * 0.37 + startZ * 0.73;
+		return t + 300 * (Math.sin(t / 420.0 + p) - Math.sin(p));
+	}
+
+	/** Blocks it has strayed to the side by then. */
+	private double aside(int t) {
+		double p = startX * 0.71 - startZ * 0.29;
+		return 24 * (Math.sin(t / 520.0 + p) - Math.sin(p)) + 5 * (Math.sin(t / 170.0 + p * 2) - Math.sin(p * 2));
 	}
 
 	public Tornado older() {

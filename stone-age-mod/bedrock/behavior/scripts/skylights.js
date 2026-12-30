@@ -41,7 +41,7 @@ export function tick() {
     if (flies) fireflies(p, eye, clock);
     if (!(W.climate(Math.floor(eye.x), Math.floor(eye.y), Math.floor(eye.z)) & 3)) continue;
     if (bow && tick % BOW === 0) rainbow(p, eye, time, bow);
-    if (lights) curtains(p, eye, tick, lights);
+    if (lights) curtains(p, eye, tick, lights, clock);
   }
 }
 
@@ -55,14 +55,14 @@ function rainbow(p, eye, time, power) {
 }
 
 /** Curtains of light in the north. An eighth of the pieces has its turn at a time, so they never blink together. */
-function curtains(p, eye, tick, power) {
+function curtains(p, eye, tick, power, clock) {
   const k = near(p), turn = (tick % CURTAIN) / 5, sway = tick * 0.004;
   for (let c = 0; c < 2; c++)
     for (let i = 0; i < LONG; i++) {
       if ((i + c * 3) % (CURTAIN / 5) !== turn) continue;
       const a = (i - LONG / 2 + 0.5) * WIDE + 0.25 * Math.sin(sway * 0.3 + c * 2), far = (FAR + c * 12) * k, half = far * Math.tan(WIDE / 2) * 1.02;
       const up = (30 + c * 18 + 7 * Math.sin(i * 0.7 + sway + c * 2.4)) * k, ends = clamp(Math.min(i + 1, LONG - i) / 4, 0, 1);
-      send(p, "ls:aurora", eye, { ox: Math.sin(a) * far, oy: up + half * 3, oz: -Math.cos(a) * far, r: half, piece: i % 4, power: power * ends * (0.7 + 0.3 * Math.sin(i * 0.9 - sway * 5 + c * 3)) });
+      send(p, "ls:aurora", eye, { ox: Math.sin(a) * far, oy: up + half * 3, oz: -Math.cos(a) * far, r: half, piece: i % 4, power: power * (1 - 0.9 * clock.cover) * ends * (0.7 + 0.3 * Math.sin(i * 0.9 - sway * 5 + c * 3)) });
     }
 }
 

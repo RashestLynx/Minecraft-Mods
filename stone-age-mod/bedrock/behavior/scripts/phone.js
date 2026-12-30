@@ -22,7 +22,7 @@ const YEAR = [2, 11, 18, 24, 17, 8, -2, -10, -1];
 /** Only for reading: what freezes and what melts is up to the clock, and this always agrees with it. */
 export function outside(clock, y, snowy, time, rain) {
   const at = clock.local(y) * 2, i = Math.min(7, Math.floor(at));
-  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * Math.cos(((time - 8000) / 24000) * 2 * Math.PI) - 3 * rain + (clock.heatWave ? 8 : 0);
+  const t = YEAR[i] + (YEAR[i + 1] - YEAR[i]) * (at - i) + 4 * Math.cos(((time - 8000) / 24000) * 2 * Math.PI) - 3 * rain + clock.chill + (clock.heatWave ? 8 : 0);
   if (clock.freezing(y)) return Math.min(-1, thawed() ? t + 7 : t) - (clock.blizzard ? 8 * rain : 0);
   if (snowy) return Math.min(-2, t - 14);
   return clock.rime > 0.2 ? Math.min(0, t) : Math.max(1, t);
@@ -31,7 +31,7 @@ export function outside(clock, y, snowy, time, rain) {
 /** Where there are no seasons: deserts burn by day and are cold at night, jungles hardly change. */
 export const seasonless = (clock, dry, time) => {
   const day = Math.cos(((time - 8000) / 24000) * 2 * Math.PI);
-  return (dry ? 28 + 12 * day : 27 + 3 * day) + (clock.heatWave ? 5 : 0);
+  return (dry ? 28 + 12 * day : 27 + 3 * day) + 0.5 * clock.chill + (clock.heatWave ? 5 : 0);
 };
 
 export function holds(p) {
@@ -53,7 +53,7 @@ const measure = (p) => warmthAt(p.location, underRoof(p));
 export function warmthAt(at, roof) {
   const { x, y, z } = at, a = Math.floor(x), b = Math.floor(y), c = Math.floor(z);
   const climate = W.climate(a, b, c), time = world.getTimeOfDay();
-  let t = climate & 3 ? outside(now.clock, y, (climate & 3) === 2, time, now.storm ? 1 : 0) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
+  let t = climate & 3 ? outside(now.clock, y, (climate & 3) === 2, time, now.clock.rain) : seasonless(now.clock, (climate & W.SANDY) > 0, time);
   // Walls keep out some of the cold and some of the heat.
   if (roof) t += (12 - t) * 0.25;
   if (Heater.warms(at, () => roof)) t += 20;

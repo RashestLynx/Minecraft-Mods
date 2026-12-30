@@ -2,7 +2,7 @@ import { MolangVariableMap, system, world } from "@minecraft/server";
 import { now, clamp, noise } from "./clock.js";
 import * as W from "./world.js";
 import { col, NONE, LEAF } from "./world.js";
-import { players, pace } from "./engine.js";
+import { players, pace, pours } from "./engine.js";
 import { wind } from "./weather.js";
 import { underRoof, inBlizzard } from "./warmth.js";
 import { walk } from "./prints.js";
@@ -52,7 +52,7 @@ function overcast(p, x, y, z, cloud = "ls:overcast") {
 }
 
 export function tickAmbience() {
-  const tick = system.currentTick, clock = now.clock, here = players(), blow = wind(clock, tick, now.storm);
+  const tick = system.currentTick, clock = now.clock, here = players(), blow = wind(clock, tick, clock.rain);
   for (const p of here) {
     let v = views.get(p.id);
     if (!v) views.set(p.id, (v = { fog: undefined, roof: false, sound: 0 }));
@@ -67,13 +67,15 @@ export function tickAmbience() {
       v.sand = sandy && room !== W.DEEP;
       v.misty = misty && v.low !== undefined;
       const smoke = Smoke.levelFor(p);
-      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? whiteout(room, "sandstorm") : v.misty ? mist(v, y + 1.6, room) : "");
+      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? whiteout(room, "sandstorm") : v.misty ? mist(v, y + 1.6, room) : v.clouds > 0.5 ? "gloom" : "");
+      cover(p, v, x, y + 1.6, z, clock, room);
       if (v.sand) overcast(p, x, y + 1.6, z, "ls:dust_sky");
       // Bedrock's own weather stays clear in winter, so a blizzard brings its own grey clouds to hide the blue.
       if (v.snow && clock.blizzard && room !== W.DEEP) overcast(p, x, y + 1.6, z);
     }
     if (v.misty && tick % 2 === 0 && Math.random() < now.fog * share(p) * 1.4) bank(p, v, x, z, clock);
     if (v.snow) snow(p, x, y, z, clock);
+    else if (v.drizzle) drizzle(p, v, x, y, z, clock);
     else if (v.sand) sand(p, x, y, z, clock);
     else if (tick % 2 === 0) {
       if (Math.random() < (blow - 0.3) * 1.6) {
@@ -94,9 +96,46 @@ export function tickAmbience() {
   if (tick % 200 === 0) for (const id of views.keys()) if (!here.some((p) => p.id === id)) views.delete(id);
 }
 
+/** Darker and lighter patches in the grey, strewn over the sky. */
+const PUFFS = [[13, 9], [30, 7], [52, 5], [76, 2]].flatMap(([up, count], k) => Array.from({ length: count }, (_, i) => {
+  const odd = (n) => ((Math.sin(i * 12.9 + k * 78.2 + n * 37.7) * 43758.5) % 1), a = ((i + k * 0.37 + 0.35 * odd(1)) / count) * 2 * Math.PI, u = ((up + 7 * odd(2)) / 180) * Math.PI;
+  return [Math.cos(u) * Math.cos(a), Math.sin(u), Math.cos(u) * Math.sin(a), 0.42 + 0.14 * odd(3), odd(4) > 0 ? 0.86 : 1.1];
+}));
+/** Ticks between two of the same. Each lasts twice as long: one fades in as the last fades out. */
+const RENEW = 40;
+function cover(p, v, x, y, z, clock, room) {
+  const seasonal = (W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 3) > 0;
+  // In the game's own rain the sky is grey as it is, and a blizzard has clouds of its own.
+  const want = !seasonal || v.sand || room === W.DEEP || (now.storm && (pours() || clock.blizzard)) ? 0 : clock.cover;
+  v.clouds = clamp(want, (v.clouds ?? want) - 0.05, (v.clouds ?? want) + 0.05);
+  v.drizzle = seasonal && now.storm && !v.snow && !pours() && (W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 3) === 1;
+  if (v.clouds < 0.05) return;
+  const turn = (system.currentTick % RENEW) / 10, far = Math.min(88, (p.clientSystemInfo?.maxRenderDistance ?? 12) * 16 * 0.6);
+  // The thicker, the darker: a storm on its way is nearly slate.
+  const light = daylight() * (0.8 - 0.32 * v.clouds), power = Math.min(1, v.clouds * 1.3) * 0.93;
+  if (turn === 0) {
+    // The game's sky stays blue when it is not raining, so a box of grey goes around it, open below: a lid and four sides that fade out at the horizon.
+    const side = (o) => vars({ r: far, o, light, power });
+    spawn(p, "ls:gloom_top", x, y, z, side(0));
+    for (const o of [far, -far]) spawn(p, "ls:gloom_x", x, y, z, side(o)), spawn(p, "ls:gloom_z", x, y, z, side(o));
+  }
+  PUFFS.forEach(([dx, dy, dz, size, shade], i) => {
+    if (i % (RENEW / 10) === turn) spawn(p, "ls:clouds", x, y, z, vars({ ox: dx * far * 0.9, oy: dy * far * 0.9, oz: dz * far * 0.9, r: far * size, light: light * shade, power: power * 0.3 }));
+  });
+}
+
+/** Light rain. Where it would hit a roof there is none. */
+function drizzle(p, v, x, y, z, clock) {
+  for (let i = W.some(7 * share(p) * (0.4 + 1.6 * clock.rain)); i > 0; i--) {
+    const px = x + rand(13), pz = z + rand(13), py = y + 5 + Math.random() * 6, g = col(Math.floor(px), Math.floor(pz)).g;
+    if (g !== NONE && g <= py) spawn(p, "ls:drizzle", px, py, pz, vars({ wx: clock.windX * 1.5, wy: -15, wz: clock.windZ * 1.5 }));
+  }
+  if (system.currentTick % 24 === 0) p.playSound("ambient.weather.rain", { volume: (v.roof ? 0.04 : 0.12) * (1 + clock.rain), pitch: 1.1 });
+}
+
 function snow(p, x, y, z, clock) {
   const heavy = clock.blizzard, v = heavy ? 11 : 1.6, down = heavy ? 4 : 2.6;
-  for (let i = W.some((heavy ? 7 : 5) * share(p)); i > 0; i--) {
+  for (let i = W.some((heavy ? 7 : 2 + 5 * clock.rain) * share(p)); i > 0; i--) {
     // Upwind of where they are looking, so it drifts through the view.
     const life = heavy ? 1.1 : 3.2, px = x + rand(heavy ? 13 : 15) - (clock.windX * v * life) / 2, pz = z + rand(heavy ? 13 : 15) - (clock.windZ * v * life) / 2;
     const py = y + (heavy ? -1 + Math.random() * 9 : 2 + Math.random() * 9), g = col(Math.floor(px), Math.floor(pz)).g;

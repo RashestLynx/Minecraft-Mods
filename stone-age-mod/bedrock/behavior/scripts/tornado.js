@@ -29,18 +29,28 @@ export const roll = () => 1 + rnd(5);
 /** Four in ten severe thunderstorms bring one. */
 export const strikes = () => Math.random() < 0.4;
 
-const xOf = (t) => t.x + t.dx * t.age, zOf = (t) => t.z + t.dz * t.age;
+/** Ticks of steady drifting it has come by then: now it hurries, now it nearly stands still. No two go alike. */
+function along(t, age) {
+  const p = t.x * 0.37 + t.z * 0.73;
+  return age + 300 * (Math.sin(age / 420 + p) - Math.sin(p));
+}
+/** Blocks it has strayed to the side by then. */
+function aside(t, age) {
+  const p = t.x * 0.71 - t.z * 0.29;
+  return 24 * (Math.sin(age / 520 + p) - Math.sin(p)) + 5 * (Math.sin(age / 170 + p * 2) - Math.sin(p * 2));
+}
+export const xOf = (t, age = t.age) => t.x + t.dx * along(t, age) - (t.dz / PACE) * aside(t, age), zOf = (t, age = t.age) => t.z + t.dz * along(t, age) + (t.dx / PACE) * aside(t, age);
 
 /** The closest it ever comes to this place. */
 export function closest(t, x, z) {
   let least = Infinity;
-  for (let i = 0; i <= t.life; i += 40) least = Math.min(least, Math.hypot(t.x + t.dx * i - x, t.z + t.dz * i - z));
+  for (let i = 0; i <= t.life; i += 40) least = Math.min(least, Math.hypot(xOf(t, i) - x, zOf(t, i) - z));
   return least;
 }
 
 /** Somewhere on the horizon of one of these people, and far from the others too. Nothing if they are too spread out for that. */
 export function place(people) {
-  for (let i = 0; i < 40 && people.length; i++) {
+  for (let i = 0; i < 80 && people.length; i++) {
     const who = people[rnd(people.length)], a = Math.random() * Math.PI * 2, r = NEAREST + Math.random() * (FURTHEST - NEAREST), side = rnd(2) ? 1 : -1, life = 3600 + rnd(2400);
     // Across their view: closest halfway through its life.
     const dx = -Math.sin(a) * PACE * side, dz = Math.cos(a) * PACE * side;

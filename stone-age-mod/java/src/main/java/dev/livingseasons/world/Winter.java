@@ -105,6 +105,8 @@ public class Winter {
 		if (p.isInWater()) by *= 5;
 		if (level.isDarkOutside()) by *= 1.5F;
 		if (level.isRaining()) by *= 1.3F;
+		// A cold snap bites, a mild day is kind.
+		by *= Math.clamp(1 - 0.05F * SeasonClock.current.chill(), 0.7F, 1.6F);
 		return dev.flintfall.Wilds.thawed ? by / 2 : by;
 	}
 

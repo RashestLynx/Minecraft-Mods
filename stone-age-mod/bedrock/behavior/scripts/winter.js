@@ -49,7 +49,6 @@ export function tickWinter() {
     empty.clear();
     return;
   }
-  if (winter) wintry = true;
   const i = n % (side * side), cx = (Math.floor(p.location.x) >> 4) + (i % side) - AROUND, cz = (Math.floor(p.location.z) >> 4) + Math.floor(i / side) - AROUND;
   const id = `${cx},${cz},${y >> 4}`;
   if (!awake.has(`${cx},${cz}`) || empty.get(id) > system.currentTick) return;

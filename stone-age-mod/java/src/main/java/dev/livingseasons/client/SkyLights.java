@@ -57,8 +57,8 @@ public abstract class SkyLights extends SingleQuadParticle {
 		boolean here = SeasonConfig.INSTANCE.seasonGifts && level.dimension() == Level.OVERWORLD && Seasonal.is(level.getBiome(at).value());
 		float rain = level.getRainLevel(1);
 		long time = Math.floorMod(level.getDayTime(), 24000L);
-		if (rain > 0.9F) wet = level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.RAIN;
-		else if (wet && rain < 0.6F) {
+		if (rain > 0.3F) wet = level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.RAIN;
+		else if (wet && rain < 0.12F) {
 			wet = false;
 			left = LASTS;
 		}
@@ -147,7 +147,7 @@ public abstract class SkyLights extends SingleQuadParticle {
 			dx /= flat;
 			dz /= flat;
 			quadSize = (float) (far * 0.9);
-			setAlpha(rainbow * (1 - Ambience.veil()));
+			setAlpha(rainbow * (1 - Ambience.haze()));
 			extractRotatedQuad(state, new Quaternionf().rotationY((float) Math.atan2(-dx, -dz)), (float) (dx * far), (float) (-far * Math.min(0.35, 0.4 * Math.sin(a))), (float) (dz * far), partial);
 		}
 

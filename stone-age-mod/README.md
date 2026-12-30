@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.29.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.30.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.31.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.32.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.29.0** | **1.31.0** | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose. Fixed: Java no longer freezes near the houses of traders |
+| **1.30.0** | **1.32.0** | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
+| 1.29.0 | 1.31.0 | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose. Fixed: Java no longer freezes near the houses of traders |
 | 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
 | 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
 | 1.26.0 | 1.28.0 | [The Ferals](#the-ferals): camps of people who lost their minds in the woods, raids on your home at night, and stakes, snares and palisades to stop them |
@@ -343,7 +344,7 @@ down, takes more with it, and buries what is at the bottom. Trees hold the snow 
 
 ## Weather and wind
 
-The year has twelve stages, one for each month, and each has its own weather. Every spell of it is random, rolled from what suits the month.
+The year has twelve stages, one for each month, and each has its own weather. Every spell of it is random, rolled from what suits the month. The last column is how much of an ordinary month is wet.
 
 | Stage | Month | Weather | Wet |
 |---|---|---|---|
@@ -361,6 +362,16 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 | **Late Winter** | February | Fewer storms, but a late blizzard is possible | 20% |
 
 Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
+
+### Storms that build up
+
+- **Before a storm** the clouds gather for up to three minutes, the wind turns and picks up. That is your sign to get inside.
+- **It starts as a drizzle**, gets harder, and lets up again before it stops. Some storms never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
+- **Cloudy days** stay dry. They are most common in November and rare in August.
+- **Cold snaps and warm spells** last a day or more, about one day in ten each. The thermometer and the phone show them. A cold snap in spring or fall brings [frost](#light-frost) at night, and in winter you freeze faster. On warm days you stay warm longer.
+
+**No two years are alike.** One winter in four is harsh: colder, with more snow and more blizzards. One in four is mild. One summer in four is hot and
+dry, and one is cool with twice the rain in June and July. August stays dry every year. The [almanac](#almanac-and-thermometer) tells you the signs a season ahead.
 
 The fog of a blizzard stays outside: the air in a room is clear, and the whiteout starts beyond the walls.
 
@@ -439,7 +450,7 @@ snows. Turn them off with **Footprints** in the settings.
 Half of all thunderstorms are **severe**: strong wind and lightning all around. In winter it is too cold for them.
 
 Four in ten severe storms bring a **tornado**.
-It forms far away, at least 140 blocks from everybody, and drifts past at a distance, so look for it on the horizon. Go up
+It forms far away, at least 140 blocks from everybody, and winds past at a distance, now faster and now slower, so you never quite know where it goes next. Look for it on the horizon. Go up
 to it and it throws you, along with animals, monsters and items out in the open, and tears leaves off the trees. A roof is
 shelter, and it never breaks buildings.
 
@@ -464,7 +475,7 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 
 - **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
-- **Heat waves** are three in ten of the dry spells in July and August. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
+- **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
 - **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
 
 ## Summer heat

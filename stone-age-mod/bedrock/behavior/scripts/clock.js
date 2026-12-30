@@ -16,7 +16,7 @@ export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 const ramp = (x, from, to) => clamp((x - from) / (to - from), 0, 1);
 
 export class Clock {
-  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false } = {}) {
+  constructor(year, windX = 1, windZ = 0, blizzard = false, severe = false, flurry = false, rime = 0, { hail = false, heatWave = false, sandstorm = false, rain = 0, cover = 0, chill = 0 } = {}) {
     this.year = wrap(year);
     this.windX = windX;
     this.windZ = windZ;
@@ -31,6 +31,12 @@ export class Clock {
     this.heatWave = heatWave;
     /** The deserts have weather of their own. */
     this.sandstorm = sandstorm;
+    /** How hard it rains or snows, 0 when it is dry to 1. */
+    this.rain = rain;
+    /** How much of the sky is clouded over, 0 to 1. */
+    this.cover = cover;
+    /** How many °C warmer than usual these days are, below 0 for colder. */
+    this.chill = chill;
   }
 
   /** How hot the days are: 0 = not too hot for anybody, 1 = August, 2 = a heat wave. */

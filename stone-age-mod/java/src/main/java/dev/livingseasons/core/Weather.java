@@ -39,6 +39,89 @@ public class Weather {
 		new Climate(200, 600, 800, 2400, 0, 0.35, 0), // February: fewer storms, some of them late blizzards
 	};
 
+	/** What a year can be like. Winter: 1 = harsh, -1 = mild. Summer: 1 = dry and hot, -1 = cool and rainy. Two years in four are out of the ordinary, each season for itself. */
+	public static int mood(boolean winter, long yearNumber, long seed) {
+		double h = hash(yearNumber * 86028121 + seed * 31 + (winter ? 3 : 1));
+		return h < 0.25 ? -1 : h >= 0.75 ? 1 : 0;
+	}
+
+	/** The mood of the season there is now. Spring and fall have none. */
+	public static int mood(SeasonClock clock, long yearNumber, long seed) {
+		int season = clock.month() / 3;
+		return season == 1 || season == 3 ? mood(season == 3, yearNumber, seed) : 0;
+	}
+
+	/** The same month in a year like this. August stays dry whatever the year. */
+	private static Climate climate(SeasonClock clock, int mood) {
+		Climate c = climate(clock);
+		if (mood == 0 || c.wetMax == 0) return c;
+		boolean winter = clock.month() >= 9;
+		double wet = winter ? mood > 0 ? 1.3 : 0.8 : mood > 0 ? 0.7 : 1.5, dry = winter ? mood > 0 ? 0.7 : 1.4 : mood > 0 ? 1.5 : 0.55;
+		return new Climate((int) (c.wetMin * wet), (int) (c.wetMax * wet), (int) (c.dryMin * dry), (int) (c.dryMax * dry), c.thunder, Math.min(0.85, c.blizzard * (mood > 0 ? 1.5 : 0.4)), c.shower);
+	}
+
+	/** Ticks the clouds gather before a storm, and ticks they take to clear after it. */
+	public static final int BUILD = 3600, CLEARING = 900;
+	/** The lightest rain there is. */
+	private static final float DRIZZLE = 0.25F;
+
+	/** Ticks before the end of a dry spell at which its clouds begin to gather. */
+	public static int build(int span) {
+		return span > 0 ? Math.min(BUILD, span / 2) : BUILD;
+	}
+
+	private static double smooth(double f) {
+		f = Math.clamp(f, 0, 1);
+		return f * f * (3 - 2 * f);
+	}
+
+	/** How hard a storm rains at its worst: every one is different, but thunderstorms pour and blizzards do their worst. */
+	public static float peak(Spell spell, RandomSource random) {
+		return !spell.wet ? 0 : spell.blizzard ? 1 : spell.thunder ? 0.8F + 0.2F * random.nextFloat() : 0.4F + 0.6F * random.nextFloat();
+	}
+
+	/** How hard it rains with this many ticks left of a storm: a drizzle at first, then ever harder, and a drizzle again at the end. Without a span, all of it at once. */
+	public static float strength(int span, int left, float peak) {
+		if (span <= 0) return 1;
+		double at = 1 - left / (double) span;
+		return (float) (DRIZZLE + (peak - DRIZZLE) * smooth(Math.min(at / 0.35, (1 - at) / 0.3)));
+	}
+
+	/** Thunder and the whiteout of a blizzard come with the worst of a storm only. */
+	public static boolean raging(int span, float strength, float peak) {
+		return span <= 0 || strength > DRIZZLE + (peak - DRIZZLE) * 0.5F;
+	}
+
+	/** How often a day is cloudy although it stays dry. */
+	private static final double[] CLOUDY = {0.45, 0.4, 0.3, 0.2, 0.15, 0.05, 0.25, 0.4, 0.55, 0.5, 0.4, 0.4};
+
+	private static double clouds(SeasonClock clock, long day, long seed) {
+		double h = hash(day * 49979687 + seed + 23), often = CLOUDY[clock.month()];
+		return h < often ? 0.45 + 0.3 * h / often : 0;
+	}
+
+	/** How cloudy a dry day is, 0 to 1. It changes around midnight. */
+	public static float cloudy(SeasonClock clock, long dayTime, long seed) {
+		long day = Math.floorDiv(dayTime + 6000, 24000L);
+		return (float) Mth.lerp(smooth((Math.floorMod(dayTime + 6000, 24000L) - 20000) / 4000.0), clouds(clock, day, seed), clouds(clock, day + 1, seed));
+	}
+
+	/** How overcast it is while a dry spell comes to its end, or a storm has just gone. */
+	public static float gathering(int span, int left, boolean stormComing) {
+		double before = stormComing ? smooth(1 - left / (double) build(span)) : 0, after = span > 0 ? smooth(1 - (span - left) / (double) Math.min(CLEARING, span / 2)) : 0;
+		return (float) Math.max(before, after);
+	}
+
+	/** How many °C warmer or colder than usual it is these days: mostly a little, and now and then a real cold snap or warm spell of a day or more. mood: of this season. */
+	public static float chill(SeasonClock clock, int mood, long dayTime, long seed) {
+		double d = wave(dayTime / 48000.0 + 1000 + seed % 9973) * 2 - 1, t = 2.5 * d + Math.signum(d) * Math.max(0, Math.abs(d) - 0.45) / 0.55 * 8;
+		double at = clock.year() - Math.floor(clock.year()), in = Math.clamp(Math.min(at, 1 - at) / 0.15, 0, 1);
+		return (float) (t + in * (clock.month() >= 9 ? mood > 0 ? -6 : mood < 0 ? 4 : 0 : 3 * mood));
+	}
+
+	/** From this many °C on, it is a cold snap or a warm spell. */
+	public static final float SNAP = 5;
+
 	private static Climate climate(SeasonClock clock) {
 		return CLIMATE[parched(clock) ? AUGUST : clock.month()];
 	}
@@ -58,7 +141,12 @@ public class Weather {
 	 * With the time of day given, and not -1, dry spells in July last until some afternoon.
 	 */
 	public static Spell next(SeasonClock clock, boolean wetNow, boolean fresh, boolean blizzards, long time, RandomSource random) {
-		Climate c = climate(clock);
+		return next(clock, wetNow, fresh, blizzards, time, 0, random);
+	}
+
+	/** mood: what this year is like, see {@link #mood}. */
+	public static Spell next(SeasonClock clock, boolean wetNow, boolean fresh, boolean blizzards, long time, int mood, RandomSource random) {
+		Climate c = climate(clock, mood);
 		boolean cold = clock.freezing(66), wet = c.wetMax > 0 && (fresh ? random.nextDouble() < c.share() : !wetNow);
 		int min = wet ? c.wetMin : c.dryMin, max = wet ? c.wetMax : c.dryMax;
 		int length = (min + random.nextInt(max - min + 1)) * DAY / 1000;
@@ -72,7 +160,12 @@ public class Weather {
 
 	/** Three in ten dry spells in July and August are a heat wave. */
 	public static boolean heatWave(SeasonClock clock, Spell spell, RandomSource random) {
-		return !spell.wet && hotMonths(clock) && random.nextInt(10) < 3;
+		return heatWave(clock, spell, 0, random);
+	}
+
+	/** Five in ten in a dry summer, one in ten in a rainy one. */
+	public static boolean heatWave(SeasonClock clock, Spell spell, int mood, RandomSource random) {
+		return !spell.wet && hotMonths(clock) && random.nextInt(10) < 3 + 2 * mood;
 	}
 
 	public static boolean hotMonths(SeasonClock clock) {
@@ -103,7 +196,11 @@ public class Weather {
 
 	/** Out of a hundred: how much of this month it rains or snows. */
 	public static int wetShare(SeasonClock clock) {
-		return (int) Math.round(climate(clock).share() * 100);
+		return wetShare(clock, 0);
+	}
+
+	public static int wetShare(SeasonClock clock, int mood) {
+		return (int) Math.round(climate(clock, mood).share() * 100);
 	}
 
 	/** Every other thunderstorm is a severe one. */
@@ -125,7 +222,9 @@ public class Weather {
 	}
 
 	public static boolean frostyNight(SeasonClock clock, long morning, long seed) {
-		return hash(morning * 130363 + seed + 7) < frostChance(clock);
+		double chance = frostChance(clock);
+		// A cold snap brings frost for certain, a warm spell none.
+		return clock.chill() > -SNAP ? clock.chill() < SNAP && hash(morning * 130363 + seed + 7) < chance : chance > 0;
 	}
 
 	/** How white the grass is at this time of day, 0 to 1: it comes late at night, and the sun has melted it well before noon. */
@@ -172,6 +271,8 @@ public class Weather {
 		double y = clock.year();
 		double season = 0.4 + 0.22 * hump(y, 2.8, 0.7) + 0.06 * hump(y, 0.1, 0.6) - 0.16 * hump(y, 1.7, 0.8);
 		double calm = wave(time / 5000.0), gust = wave(time / 90.0);
-		return Math.clamp(season * (0.35 + 1.1 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2) + (gust - 0.5) * 0.35, 0, 1);
+		// It picks up ahead of a storm.
+		double front = 0.3 * Math.clamp((clock.cover() - 0.75) / 0.25, 0, 1) * (1 - Math.clamp(rain, 0, 1));
+		return Math.clamp(front + season * (0.35 + 1.1 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2) + (gust - 0.5) * 0.35, 0, 1);
 	}
 }

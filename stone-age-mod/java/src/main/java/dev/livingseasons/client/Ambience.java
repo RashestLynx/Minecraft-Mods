@@ -34,10 +34,25 @@ public class Ambience {
 	/** How high the low land around the camera lies. Fog fills it to a few blocks above. */
 	private static int low;
 	private static float waterAhead;
+	/** 0..1, how much the clouds of a dry day hide the blue, eased. When it rains the game makes the sky grey itself. */
+	private static float clouds;
+	/** How hard it rains or snows here, eased. */
+	private static float rain;
+	private static ClientLevel rainsIn;
 	private static final int FOG_DEPTH = 9, FOG_EDGE = 12;
 
-	/** How much of the sky is hidden, by either. */
+	/** How much of the sky is hidden, by any of them. */
 	public static float veil() {
+		return Math.max(haze(), cloudy());
+	}
+
+	/** The part the clouds hide: nearly all of it well before they are at their thickest. */
+	private static float cloudy() {
+		return Math.min(1, clouds * 1.3F) * 0.92F;
+	}
+
+	/** The same without the clouds. */
+	public static float haze() {
 		return Math.max(Math.max(blizzard, sand), fog * 0.8F);
 	}
 
@@ -45,6 +60,11 @@ public class Ambience {
 	public static int grey(int c) {
 		float bright = Math.clamp(Math.max(ARGB.redFloat(c), Math.max(ARGB.greenFloat(c), ARGB.blueFloat(c))) * 1.35F, 0.06F, 1);
 		if (sand > blizzard) return ARGB.srgbLerp(veil(), c, ARGB.colorFromFloat(1, 0.80F * bright, 0.66F * bright, 0.44F * bright));
+		if (cloudy() > haze()) {
+			// The thicker, the darker: a storm on its way is nearly slate.
+			float dark = 0.62F - 0.27F * clouds;
+			return ARGB.srgbLerp(veil(), c, ARGB.colorFromFloat(1, dark * bright, (dark + 0.025F) * bright, (dark + 0.06F) * bright));
+		}
 		float pale = blizzard > fog ? 0 : 0.1F;
 		return ARGB.srgbLerp(veil(), c, ARGB.colorFromFloat(1, (0.70F + pale) * bright, (0.72F + pale) * bright, (0.74F + pale) * bright));
 	}
@@ -85,6 +105,15 @@ public class Ambience {
 		SeasonClock clock = SeasonClock.current;
 		Vec3 eye = mc.gameRenderer.getMainCamera().position();
 		BlockPos at = BlockPos.containing(eye);
+		if (level.dimension() == Level.OVERWORLD) {
+			// The game only knows rain or no rain. This is how hard.
+			boolean fresh = rainsIn != level;
+			rainsIn = level;
+			rain = fresh ? clock.rain() : Mth.approach(rain, clock.rain(), 0.008F);
+			level.setRainLevel(rain);
+			float want = clock.cover() * (1 - 0.75F * rain);
+			clouds = fresh ? want : Mth.approach(clouds, want, 0.004F);
+		} else clouds = 0;
 		snowing = level.getRainLevel(1) > 0.2F && level.getBiome(at).value().getPrecipitationAt(at, level.getSeaLevel()) == Biome.Precipitation.SNOW;
 		boolean here = level.dimension() == Level.OVERWORLD && clock.blizzard() && snowing;
 		Footprints.tick(level, eye);
