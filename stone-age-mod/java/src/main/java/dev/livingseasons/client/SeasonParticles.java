@@ -295,4 +295,36 @@ public class SeasonParticles {
 			return (type, level, x, y, z, xd, yd, zd, random) -> new Powder(level, x, y, z, xd, yd, zd, sprites);
 		}
 	}
+
+	/** A grain of the moon. Without air nothing slows it down or keeps it up: it flies in a bow, slowly, and lies still again. */
+	public static class MoonDust extends SingleQuadParticle {
+		MoonDust(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, sprites.get(level.random));
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
+			quadSize = 0.02F + random.nextFloat() * 0.035F;
+			setSize(0.02F, 0.02F);
+			lifetime = 60;
+			gravity = 0.33F;
+			friction = 1;
+			float w = (level.getBlockState(net.minecraft.core.BlockPos.containing(x, y - 0.3, z)).is(dev.livingseasons.space.Moon.DARK_DUST) ? 0.45F : 0.72F) + random.nextFloat() * 0.2F;
+			setColor(w, w, w * 0.98F);
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			if (onGround) remove();
+		}
+
+		@Override
+		protected Layer getLayer() {
+			return Layer.OPAQUE;
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new MoonDust(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
 }

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket_hull"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "TAT",
+      "A A",
+      "TAT"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_ingot"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:titanium_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:rocket_hull",
+      "count": 1
+    }
+  }
+}

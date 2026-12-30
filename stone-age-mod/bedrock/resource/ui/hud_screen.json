@@ -2472,5 +2472,38 @@
         }
       }
     ]
+  },
+  "ls_visor": {
+    "type": "image",
+    "texture": "textures/ui/ls_space_visor",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 0,
+    "keep_ratio": false,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '\ue940') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "ls_visor@hud.ls_visor": {}
+          }
+        ]
+      }
+    ]
   }
 }

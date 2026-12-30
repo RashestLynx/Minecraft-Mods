@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "living_seasons:block/oxygenator"
+    },
+    "lit=true": {
+      "model": "living_seasons:block/oxygenator_lit"
+    }
+  }
+}

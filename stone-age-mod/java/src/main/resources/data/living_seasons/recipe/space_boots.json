@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "U U"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "U": "living_seasons:rubber"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:space_boots"
+  }
+}

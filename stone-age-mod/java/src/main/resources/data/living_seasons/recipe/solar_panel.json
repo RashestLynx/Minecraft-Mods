@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "III",
+    "RSR"
+  ],
+  "key": {
+    "I": "living_seasons:silicon",
+    "X": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:solar_panel"
+  }
+}

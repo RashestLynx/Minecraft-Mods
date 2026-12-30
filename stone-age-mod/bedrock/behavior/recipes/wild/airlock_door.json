@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:airlock_door"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "AAA",
+      "ARA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:airlock_door",
+      "count": 4
+    }
+  }
+}

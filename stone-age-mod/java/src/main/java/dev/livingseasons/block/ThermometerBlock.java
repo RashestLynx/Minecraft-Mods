@@ -48,6 +48,7 @@ public class ThermometerBlock extends HorizontalDirectionalBlock {
 	public static double measure(ServerLevel level, BlockPos p) {
 		Biome biome = level.getBiome(p).value();
 		double t;
+		if (dev.livingseasons.space.Moon.on(level)) return dev.livingseasons.space.Moon.temperature(level, p);
 		boolean roof = !level.canSeeSky(p);
 		if (level.dimension() != Level.OVERWORLD) t = level.dimension() == Level.NETHER ? 60 : level.dimension() == Level.END ? -20 : 32;
 		else if (!Seasonal.is(biome)) {

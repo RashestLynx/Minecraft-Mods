@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TGT",
+    "AAA"
+  ],
+  "key": {
+    "T": "living_seasons:titanium_ingot",
+    "G": "minecraft:glass_pane",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket_nose"
+  }
+}

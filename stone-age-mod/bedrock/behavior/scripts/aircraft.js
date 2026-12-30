@@ -5,6 +5,7 @@ import { BOMBS, detonate } from "./lab/nukes.js";
 import * as Gps from "./gps.js";
 import { line } from "./phone.js";
 import { WORDS } from "./flightwords.js";
+import * as Moon from "./moon.js";
 
 /** A plane that goes where its pilot looks, and a helicopter that also stands still in the air. A bomb fits under either. */
 const PLANE = "ls:propeller_plane", HELICOPTER = "ls:helicopter", BOMB = "ls:falling_bomb", FAMILY = "ls_aircraft";
@@ -134,6 +135,7 @@ export function flownBy(p) {
 
 /** Switches it on. */
 export function autopilot(c, p, n) {
+  if (Moon.satellites() < 4) return Gps.say(p, "weak", Moon.satellites());
   if (c.fuel <= 0 && !creative(p)) return say(c, p, "fuel");
   if (c.e.typeId === PLANE && onGround(c.e) && !runway(c)) return Gps.say(p, "runway");
   if (covered(c.e)) return Gps.say(p, "roof");
@@ -235,7 +237,7 @@ function wet(e, l) {
 }
 
 function fly(c, pilot) {
-  const { e } = c, l = e.location, ground = onGround(e), power = !!pilot && (c.fuel > 0 || creative(pilot));
+  const { e } = c, l = e.location, ground = onGround(e), power = !!pilot && !Moon.on(e) && (c.fuel > 0 || creative(pilot));
   c.went = c.was ? { x: l.x - c.was.x, y: l.y - c.was.y, z: l.z - c.was.z } : { x: 0, y: 0, z: 0 };
   if (c.was && hit(c, ground)) return crash(e);
   c.was = l;

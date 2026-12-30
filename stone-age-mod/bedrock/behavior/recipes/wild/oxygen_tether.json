@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:oxygen_tether"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "R",
+      "C",
+      "S"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:oxygen_tether",
+      "count": 8
+    }
+  }
+}

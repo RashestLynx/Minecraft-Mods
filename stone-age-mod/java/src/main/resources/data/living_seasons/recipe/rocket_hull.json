@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "TAT",
+    "A A",
+    "TAT"
+  ],
+  "key": {
+    "T": "living_seasons:titanium_ingot",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket_hull"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ls.moon_sky": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "q.property('ls:seen')"
+        },
+        {
+          "earth0": "q.property('ls:seen') && q.property('ls:phase') == 0"
+        },
+        {
+          "earth1": "q.property('ls:seen') && q.property('ls:phase') == 1"
+        },
+        {
+          "earth2": "q.property('ls:seen') && q.property('ls:phase') == 2"
+        },
+        {
+          "earth3": "q.property('ls:seen') && q.property('ls:phase') == 3"
+        },
+        {
+          "earth4": "q.property('ls:seen') && q.property('ls:phase') == 4"
+        },
+        {
+          "earth5": "q.property('ls:seen') && q.property('ls:phase') == 5"
+        },
+        {
+          "earth6": "q.property('ls:seen') && q.property('ls:phase') == 6"
+        },
+        {
+          "earth7": "q.property('ls:seen') && q.property('ls:phase') == 7"
+        }
+      ]
+    }
+  }
+}

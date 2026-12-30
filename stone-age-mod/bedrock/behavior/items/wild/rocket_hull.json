@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:rocket_hull",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_rocket_hull",
+      "minecraft:display_name": {
+        "value": "item.ls:rocket_hull"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

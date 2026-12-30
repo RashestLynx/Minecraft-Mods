@@ -1,0 +1,21 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "HNH",
+    "TCT",
+    "FEF"
+  ],
+  "key": {
+    "H": "living_seasons:rocket_hull",
+    "N": "living_seasons:rocket_nose",
+    "T": "living_seasons:rocket_tank",
+    "C": "living_seasons:aircraft_controls",
+    "F": "living_seasons:rocket_fins",
+    "E": "living_seasons:rocket_engine"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket"
+  }
+}

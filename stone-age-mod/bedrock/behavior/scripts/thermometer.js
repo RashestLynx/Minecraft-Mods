@@ -1,5 +1,6 @@
 import * as W from "./world.js";
 import { warmthAt } from "./phone.js";
+import { temperature } from "./moon.js";
 
 /** Hangs on a wall. The red in it climbs and sinks with the seasons, the hour and the fires nearby; whoever touches it reads the degrees. */
 export const THERMOMETER = "ls:thermometer";
@@ -9,6 +10,7 @@ const BEHIND = { north: [0, 1], south: [0, -1], west: [1, 0], east: [-1, 0] };
 /** In °C. */
 export function measure(block) {
   const { x, y, z } = block.location, d = block.dimension.id;
+  if (d === "ls:moon") return temperature(block.dimension, block.location);
   if (d !== "minecraft:overworld") return d.endsWith("nether") ? 60 : -20;
   const at = { x: x + 0.5, y, z: z + 0.5 }, roof = W.roofOver({ x, y: y + 1, z });
   return warmthAt(at, roof);

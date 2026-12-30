@@ -211,6 +211,20 @@
       "sounds": [
         "sounds/aircraft/car_engine"
       ]
+    },
+    "ls.rocket": {
+      "category": "neutral",
+      "min_distance": 48,
+      "max_distance": 200,
+      "sounds": [
+        "sounds/aircraft/rocket"
+      ]
+    },
+    "ls.suit_breath": {
+      "category": "player",
+      "sounds": [
+        "sounds/aircraft/suit_breath"
+      ]
     }
   }
 }

@@ -4,6 +4,7 @@ import * as W from "./world.js";
 import * as Horse from "./horse.js";
 import { hands, clamp, wrap, rad, creative, ray, pay, onGround, CAN, TANK } from "./aircraft.js";
 import * as Gps from "./gps.js";
+import * as Moon from "./moon.js";
 import { line } from "./phone.js";
 import { WORDS } from "./drivewords.js";
 
@@ -103,7 +104,7 @@ function roll(c, vx, vz) {
 // ---------------------------------------------------------------- the car
 
 function car(c) {
-  const { e } = c, p = driverOf(e), power = !!p && (c.fuel > 0 || creative(p)), keys = p ? hands.of(p) : { ahead: 0, side: 0 }, t = system.currentTick;
+  const { e } = c, p = driverOf(e), power = !!p && !Moon.on(e) && (c.fuel > 0 || creative(p)), keys = p ? hands.of(p) : { ahead: 0, side: 0 }, t = system.currentTick;
   // Its trunk opens only where nobody could get in instead, so for somebody who sneaks up to it the seats are out.
   if (t % 2 === 0) {
     const seats = e.getComponent("minecraft:rideable"), sneaks = !seats?.getRiders().length && e.dimension.getPlayers({ location: e.location, maxDistance: 7 }).some((q) => q.isSneaking);

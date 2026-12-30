@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 8,
+    "id": "living_seasons:oxygen_tether"
+  }
+}

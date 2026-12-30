@@ -3,6 +3,7 @@ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { WORDS } from "./gpswords.js";
 import * as Aircraft from "./aircraft.js";
 import { line } from "./phone.js";
+import { satellites } from "./moon.js";
 
 /** Keeps places, and shows the way to one of them: in the hand, in a car, and to the autopilot of an aircraft. */
 export const GPS = "ls:gps";
@@ -36,6 +37,7 @@ const spot = (v) => (/^-?\d+$/.test(String(v).trim()) ? Math.max(-FAR, Math.min(
 
 /** What somebody chose. */
 export function told(p, what, which, name, x, z) {
+  if (!satellites() && (what === "pin" || what === "go" || what === "fly")) return say(p, "no_signal");
   const s = pins(p), n = s.all[which], c = Aircraft.flownBy(p);
   if (what === "pin" || what === "add") {
     if (s.all.length >= MOST) return say(p, "full");
@@ -88,6 +90,7 @@ const points = (p, n) => `${arrow(way(gone(p, n).dx, gone(p, n).dz), p.getRotati
 export function guide(p) {
   const n = target(p);
   if (!n) return "";
+  if (!satellites()) return `§7${text("no_signal")}§r`;
   return n.w === p.dimension.id ? `§a${points(p, n)} ${n.n} ${comma(far(p, n))}§r` : `§7${text("elsewhere", n.n)}§r`;
 }
 /** The same for the dials of a vehicle. */
@@ -105,7 +108,7 @@ export function tick() {
     if (!p.isValid) continue;
     const n = target(p), on = n && p.getComponent("minecraft:riding")?.entityRidingOn;
     if (!n || Aircraft.isCraft(on)) continue;
-    if (n.w === p.dimension.id && far(p, n) < NEAR) {
+    if (satellites() && n.w === p.dimension.id && far(p, n) < NEAR) {
       say(p, "here", n.n);
       arrived(p);
     } else if (on?.typeId !== "ls:car" && !hushed(p) && holds(p)) line(p, guide(p));

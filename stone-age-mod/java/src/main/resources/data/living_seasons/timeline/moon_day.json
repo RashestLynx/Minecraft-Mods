@@ -1,0 +1,129 @@
+{
+  "period_ticks": 192000,
+  "tracks": {
+    "minecraft:visual/sun_angle": {
+      "keyframes": [
+        {
+          "ticks": 18000,
+          "value": 360.0
+        },
+        {
+          "ticks": 18000,
+          "value": 0.0
+        }
+      ]
+    },
+    "minecraft:visual/star_angle": {
+      "keyframes": [
+        {
+          "ticks": 18000,
+          "value": 360.0
+        },
+        {
+          "ticks": 18000,
+          "value": 0.0
+        }
+      ]
+    },
+    "minecraft:visual/moon_phase": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "new_moon"
+        },
+        {
+          "ticks": 24000,
+          "value": "waxing_crescent"
+        },
+        {
+          "ticks": 48000,
+          "value": "first_quarter"
+        },
+        {
+          "ticks": 72000,
+          "value": "waxing_gibbous"
+        },
+        {
+          "ticks": 96000,
+          "value": "full_moon"
+        },
+        {
+          "ticks": 120000,
+          "value": "waning_gibbous"
+        },
+        {
+          "ticks": 144000,
+          "value": "third_quarter"
+        },
+        {
+          "ticks": 168000,
+          "value": "waning_crescent"
+        }
+      ]
+    },
+    "minecraft:visual/sky_light_factor": {
+      "keyframes": [
+        {
+          "ticks": 64500,
+          "value": 1.0
+        },
+        {
+          "ticks": 67500,
+          "value": 0.16
+        },
+        {
+          "ticks": 160500,
+          "value": 0.16
+        },
+        {
+          "ticks": 163500,
+          "value": 1.0
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_light_color": {
+      "keyframes": [
+        {
+          "ticks": 64500,
+          "value": "#ffffff"
+        },
+        {
+          "ticks": 67500,
+          "value": "#8fa0d8"
+        },
+        {
+          "ticks": 160500,
+          "value": "#8fa0d8"
+        },
+        {
+          "ticks": 163500,
+          "value": "#ffffff"
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:gameplay/sky_light_level": {
+      "keyframes": [
+        {
+          "ticks": 64500,
+          "value": 1.0
+        },
+        {
+          "ticks": 67500,
+          "value": 0.27
+        },
+        {
+          "ticks": 160500,
+          "value": 0.27
+        },
+        {
+          "ticks": 163500,
+          "value": 1.0
+        }
+      ],
+      "modifier": "multiply"
+    }
+  }
+}

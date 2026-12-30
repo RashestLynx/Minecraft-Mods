@@ -24,6 +24,7 @@ public class GpsTest {
 	public void placesAreKept(GameTestHelper h) {
 		ServerPlayer p = h.makeMockServerPlayerInLevel();
 		p.setGameMode(GameType.SURVIVAL);
+		dev.livingseasons.space.Moon.satellites(h.getLevel().getServer(), 4);
 		tell(p, Gps.Told.PIN, 0, "  Home ", 0, 0);
 		tell(p, Gps.Told.ADD, 0, "", 5000, -70);
 		check(h, Gps.pins(p).all().size() == 2 && Gps.pins(p).all().get(0).name().equals("Home") && Gps.pins(p).all().get(0).x() == p.getBlockX() && Gps.pins(p).all().get(1).z() == -70, "two places: " + Gps.pins(p));

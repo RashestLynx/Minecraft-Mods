@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket_engine"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "TET",
+      "SCS",
+      "T T"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_ingot"
+      },
+      "E": {
+        "item": "ls:engine"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:titanium_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:rocket_engine",
+      "count": 1
+    }
+  }
+}

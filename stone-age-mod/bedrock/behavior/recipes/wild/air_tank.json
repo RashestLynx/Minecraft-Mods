@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:air_tank"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " R ",
+      "AGA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "R": {
+        "item": "ls:rubber"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:air_tank",
+      "count": 1
+    }
+  }
+}

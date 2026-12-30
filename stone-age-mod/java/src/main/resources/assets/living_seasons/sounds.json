@@ -112,5 +112,17 @@
     "sounds": [
       "living_seasons:car_engine"
     ]
+  },
+  "rocket": {
+    "subtitle": "subtitles.living_seasons.rocket",
+    "sounds": [
+      "living_seasons:rocket"
+    ]
+  },
+  "suit_breath": {
+    "subtitle": "subtitles.living_seasons.suit_breath",
+    "sounds": [
+      "living_seasons:suit_breath"
+    ]
   }
 }

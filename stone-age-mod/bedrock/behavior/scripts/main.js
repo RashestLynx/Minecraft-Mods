@@ -59,10 +59,14 @@ import * as Aircraft from "./aircraft.js";
 import * as Gps from "./gps.js";
 import * as Drive from "./drive.js";
 import * as Herds from "./herds.js";
+import * as Moon from "./moon.js";
+import * as Base from "./base.js";
+import * as Rocket from "./rocket.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry, dimensionRegistry }) => {
+  Moon.register(dimensionRegistry);
   Fire.registerFire(blockComponentRegistry);
   Fridge.register(blockComponentRegistry);
   Heater.register(blockComponentRegistry);
@@ -125,6 +129,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Aircraft.tick);
   every(Drive.tick);
   every(Gps.tick);
+  every(Rocket.tick);
+  every(Moon.tick);
   every(Herds.tick);
   every(Heat.tick);
   every(Grit.tick);
@@ -187,7 +193,7 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block, beforeItem
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Aircraft.touched(e) || Drive.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Aircraft.touched(e) || Rocket.touched(e) || Drive.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
@@ -202,6 +208,7 @@ world.afterEvents.entityContainerClosed?.subscribe((e) => {
   Backpack.closed(e.closeSource?.entity, e.entity);
 });
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Fridge.loaded(entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Moon.stray(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Flint.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Workers.loaded(entity));
 world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Backpack.loaded(entity));
@@ -226,6 +233,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Extras.struck({ damagingEntity, hitEntity });
   Aircraft.struck({ damagingEntity, hitEntity });
   Drive.struck({ damagingEntity, hitEntity });
+  Rocket.struck({ damagingEntity, hitEntity });
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
@@ -243,7 +251,7 @@ world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(sour
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
-  if (Camp.used(e) || DeepWinter.used(e) || LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
+  if (Moon.used(e) || Camp.used(e) || DeepWinter.used(e) || LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack) return;
   if (!tooCold(block, itemStack.typeId)) {
     const word = e.isFirstEvent === false ? undefined : Crops.advice(block, itemStack.typeId);
@@ -274,13 +282,14 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   Heater.placedHeater(block);
   StoneAge.placed(player, block);
   Camp.placed(player, block);
+  Base.placed(block);
   if (block.typeId === Survive.CAMPFIRE && overworld(block.dimension)) {
     Survive.forgetFire(block);
     lookAgain(block.x, block.z);
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => (Ores.blownUp(block, explodedBlockPermutation), Flint.broken(block)));
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => (Base.broken(block, explodedBlockPermutation), Ores.blownUp(block, explodedBlockPermutation), Flint.broken(block)));
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
@@ -289,6 +298,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
   Flint.broken(block, player, brokenBlockPermutation, itemStackBeforeBreak);
   Ferals.broken(block, brokenBlockPermutation);
   Traps.broken(block, brokenBlockPermutation);
+  Base.broken(block, brokenBlockPermutation);
   Fridge.broken(player, block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());
@@ -318,11 +328,12 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => Almanac.used(source, itemStack.typeId));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => Heat.swallowed(source, itemStack.typeId));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity.typeId === "minecraft:player" && Goals.died(deadEntity), { entityTypes: ["minecraft:player"] });
-world.afterEvents.playerLeave.subscribe(({ playerId }) => (Goals.left(playerId), Gps.left(playerId), Wounds.left(playerId)));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => (Goals.left(playerId), Gps.left(playerId), Moon.left(playerId), Wounds.left(playerId)));
 
 world.beforeEvents.entityHurt.subscribe((e) => {
   Flint.hurt(e);
   Horse.hurt(e);
+  if (e.damageSource.cause === "fall" && Rocket.safe(e.hurtEntity)) e.cancel = true;
   if (e.damageSource.cause === "fall" && overworld(e.hurtEntity.dimension) && Leaves.cushions(e.hurtEntity)) e.cancel = true;
 });
 
@@ -355,6 +366,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Flint.usedItem(source, itemStack);
   Extras.usedItem(source, itemStack);
   Aircraft.usedItem(source, itemStack);
+  Rocket.usedItem(source, itemStack);
   Drive.usedItem(source, itemStack);
   Horse.usedItem(source, itemStack);
   if (itemStack?.typeId.startsWith("ls:")) Wounds.used(source, itemStack);

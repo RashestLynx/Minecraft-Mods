@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket_tank"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "TST",
+      "S S",
+      "TST"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_ingot"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:titanium_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:rocket_tank",
+      "count": 1
+    }
+  }
+}

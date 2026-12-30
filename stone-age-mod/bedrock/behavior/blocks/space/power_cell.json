@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:power_cell",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.power_cell",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_sp_dark",
+          "render_method": "opaque"
+        },
+        "sp_dark": {
+          "texture": "ls_sp_dark",
+          "render_method": "opaque"
+        },
+        "sp_cell": {
+          "texture": "ls_sp_cell",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:power_cell.name",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.625
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#d0d4da",
+      "minecraft:light_dampening": 0,
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

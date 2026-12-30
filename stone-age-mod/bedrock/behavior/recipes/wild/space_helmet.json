@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:space_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "PXP",
+      "UOU"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "X": {
+        "item": "minecraft:glass_pane"
+      },
+      "U": {
+        "item": "ls:rubber"
+      },
+      "O": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:space_helmet",
+      "count": 1
+    }
+  }
+}

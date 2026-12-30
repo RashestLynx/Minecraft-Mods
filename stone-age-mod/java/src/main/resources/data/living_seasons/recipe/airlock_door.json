@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ARA",
+    "AAA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:airlock_door"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SXS",
+    "CRC",
+    "SBS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "X": "minecraft:glass_pane",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "B": "living_seasons:battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:oxygenator"
+  }
+}

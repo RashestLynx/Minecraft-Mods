@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PXP",
+    "UOU"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "X": "minecraft:glass_pane",
+    "U": "living_seasons:rubber",
+    "O": "minecraft:gold_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:space_helmet"
+  }
+}

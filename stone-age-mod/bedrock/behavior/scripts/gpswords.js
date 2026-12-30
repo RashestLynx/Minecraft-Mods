@@ -28,5 +28,7 @@ export const WORDS = {
   "roof": "Something is above it. Fly it out into the open first",
   "seat": "Sit in a plane or a helicopter as the pilot first",
   "auto": "AUTO",
+  "no_signal": "No signal. There is no satellite in orbit yet: launch one with a rocket",
+  "weak": "Autopilot needs four satellites in orbit. There are %s",
   "tip": "Use it to pin places and be guided to them"
 };

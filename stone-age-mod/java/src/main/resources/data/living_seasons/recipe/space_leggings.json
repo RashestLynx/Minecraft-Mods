@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PUP",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "U": "living_seasons:rubber"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:space_leggings"
+  }
+}

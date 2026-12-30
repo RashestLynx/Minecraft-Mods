@@ -35,6 +35,7 @@ public class Footprints {
 	private static final class Walker {
 		Vec3 last;
 		boolean left;
+		int air;
 		long seen;
 
 		Walker(Vec3 at) {
@@ -50,9 +51,14 @@ public class Footprints {
 		BlockPos p = BlockPos.containing(x, y + 0.05, z);
 		BlockState s = level.getBlockState(p);
 		if (s.getBlock() instanceof SnowLayerBlock) return p.getY() + s.getValue(SnowLayerBlock.LAYERS) / 8.0;
+		if (moon(s)) return level.getBlockState(p.above()).isAir() ? p.getY() + 1 : Double.NaN;
 		// A print looks from just below itself, so from inside the block it is on.
 		if (s.is(Blocks.SNOW_BLOCK)) return level.getBlockState(p.above()).isAir() ? p.getY() + 1 : Double.NaN;
-		return s.isAir() && level.getBlockState(p.below()).is(Blocks.SNOW_BLOCK) ? p.getY() : Double.NaN;
+		return s.isAir() && (level.getBlockState(p.below()).is(Blocks.SNOW_BLOCK) || moon(level.getBlockState(p.below()))) ? p.getY() : Double.NaN;
+	}
+
+	private static boolean moon(BlockState s) {
+		return s.is(dev.livingseasons.space.Moon.DUST) || s.is(dev.livingseasons.space.Moon.DARK_DUST);
 	}
 
 	private static int kind(LivingEntity who) {
@@ -67,25 +73,46 @@ public class Footprints {
 	}
 
 	public static void tick(ClientLevel level, Vec3 eye) {
-		if (!SeasonConfig.INSTANCE.footprints) return;
+		boolean moon = dev.livingseasons.space.Moon.on(level);
+		if (!SeasonConfig.INSTANCE.footprints && !moon) return;
 		long now = level.getGameTime();
 		for (Entity e : level.entitiesForRendering()) {
+			if (moon && e instanceof LivingEntity flies && !flies.onGround()) {
+				Walker w = WALKERS.get(flies.getId());
+				if (w != null) w.air++;
+			}
 			if (!(e instanceof LivingEntity who) || !who.onGround() || who.isInvisible() || who.isSpectator() || who.distanceToSqr(eye) > RANGE * RANGE) continue;
 			Vec3 at = who.position();
 			Walker w = WALKERS.computeIfAbsent(who.getId(), id -> new Walker(at));
 			w.seen = now;
 			double dx = at.x - w.last.x, dz = at.z - w.last.z, gone = Math.sqrt(dx * dx + dz * dz), wide = who.getBbWidth();
+			// Coming down from a jump throws it up all around.
+			if (moon && w.air > 5) dust(level, at.x, at.y, at.z, 0, 0, 30 + Math.min(40, w.air), wide);
+			w.air = 0;
 			if (gone > 6) w.last = at;
 			else if (gone >= 0.35 + wide * 0.5) {
 				w.last = at;
 				w.left = !w.left;
 				double side = (w.left ? 1 : -1) * wide * 0.22, x = at.x + dz / gone * side, z = at.z - dx / gone * side, y = top(level, x, at.y, z);
 				if (Double.isNaN(y)) continue;
+				if (moon) dust(level, x, y, z, dx / gone, dz / gone, 14 + (who.isSprinting() ? 10 : 0), wide * 0.5);
+				if (!SeasonConfig.INSTANCE.footprints) continue;
 				int kind = kind(who);
 				if (kind != NONE) level.addParticle(LivingSeasons.FOOTPRINT, x, y + 0.015, z, Math.atan2(-dx, dz), kind, Mth.clamp(wide / 0.6, 0.7, 1.8));
 			}
 		}
 		if (now % 100 == 0) WALKERS.values().removeIf(w -> now - w.seen > 200);
+	}
+
+	/** Feet push it ahead of them. */
+	private static void dust(ClientLevel level, double x, double y, double z, double dx, double dz, int many, double wide) {
+		if (!moon(level.getBlockState(BlockPos.containing(x, y - 0.3, z)))) return;
+		var r = level.random;
+		for (int i = 0; i < many; i++) {
+			double fast = 0.02 + 0.05 * r.nextDouble(), turn = r.nextDouble() * Math.PI * 2, out = dx == 0 && dz == 0 ? 0.07 : 0.03;
+			level.addParticle(LivingSeasons.MOON_DUST, x + Math.cos(turn) * wide * 0.5, y + 0.06, z + Math.sin(turn) * wide * 0.5,
+				dx * fast + Math.cos(turn) * out * r.nextDouble(), 0.05 + 0.07 * r.nextDouble(), dz * fast + Math.sin(turn) * out * r.nextDouble());
+		}
 	}
 
 	public static class Print extends SingleQuadParticle {
@@ -97,6 +124,8 @@ public class Footprints {
 			quadSize = (float) (0.22 * size);
 			lifetime = Integer.MAX_VALUE;
 			hasPhysics = false;
+			// Pressed dust is darker, not blue.
+			if (dev.livingseasons.space.Moon.on(level)) setColor(0.5F, 0.46F, 0.38F);
 			xo = x;
 			yo = y;
 			zo = z;
@@ -108,7 +137,8 @@ public class Footprints {
 
 		@Override
 		public void tick() {
-			left -= Ambience.snowing ? SNOWFALL : 1;
+			// No wind and no rain ever wipes away a step on the moon.
+			if (!dev.livingseasons.space.Moon.on(level)) left -= Ambience.snowing ? SNOWFALL : 1;
 			// Gone with the snow it is in, or under the snow that fell on it.
 			boolean gone = left <= 0 || age++ % 10 == 0 && !(Math.abs(top(level, x, y - 0.1, z) + 0.015 - y) < 0.01);
 			if (gone) {

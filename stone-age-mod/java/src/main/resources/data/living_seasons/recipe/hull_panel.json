@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "A A",
+    "AAA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 16,
+    "id": "living_seasons:hull_panel"
+  }
+}

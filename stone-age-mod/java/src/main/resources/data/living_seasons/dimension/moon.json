@@ -1,0 +1,11 @@
+{
+  "type": "living_seasons:moon",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "living_seasons:moon",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "living_seasons:moon"
+    }
+  }
+}

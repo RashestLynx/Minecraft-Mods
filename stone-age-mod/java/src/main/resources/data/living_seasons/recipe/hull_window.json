@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    "GGG",
+    "AGA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "count": 8,
+    "id": "living_seasons:hull_window"
+  }
+}

@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "name": "Stone Age Mod tests",
   "environment": "*",
+  "mixins": ["living_seasons_test.mixins.json"],
   "entrypoints": {
     "fabric-gametest": [
       "dev.livingseasons.test.ConfigTest",
@@ -38,6 +39,7 @@
       "dev.livingseasons.test.GpsTest",
       "dev.livingseasons.test.ParachuteTest",
       "dev.livingseasons.test.VehicleTest",
+      "dev.livingseasons.test.SpaceTest",
       "dev.flintfall.GardenTest"
     ],
     "fabric-client-gametest": [
@@ -65,6 +67,8 @@
       "dev.livingseasons.test.AircraftClientTest",
       "dev.livingseasons.test.GpsClientTest",
       "dev.livingseasons.test.VehicleClientTest",
+      "dev.livingseasons.test.MoonDustClientTest",
+      "dev.livingseasons.test.SpaceClientTest",
       "dev.livingseasons.test.DesertClientTest",
       "dev.flintfall.GardenClientTest"
     ]

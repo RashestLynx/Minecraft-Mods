@@ -113,6 +113,10 @@ public class Gps extends Item {
 
 	/** Somebody chose something. */
 	public static void told(Player p, Told t) {
+		if (!signal(p) && (t.what == Told.PIN || t.what == Told.GO || t.what == Told.FLY)) {
+			say(p, "no_signal");
+			return;
+		}
 		Pins was = pins(p);
 		List<Pin> all = new ArrayList<>(was.all);
 		int to = was.to;
@@ -176,10 +180,16 @@ public class Gps extends Item {
 		return ARROWS[Math.floorMod(Math.round(Mth.wrapDegrees(way - look) / 45), 8)];
 	}
 
+	/** Without a satellite above it knows nothing. */
+	public static boolean signal(Player p) {
+		return p.level().getServer() == null || dev.livingseasons.space.Moon.satellites(p.level().getServer()) > 0;
+	}
+
 	/** An arrow, the name and how far it is. Empty if nobody is guided. */
 	public static MutableComponent guide(Player p) {
 		Pin n = pins(p).target();
 		if (n == null) return Component.empty();
+		if (!signal(p)) return word("no_signal").copy().withStyle(ChatFormatting.GRAY);
 		if (!n.in(p.level())) return word("elsewhere", n.name).copy().withStyle(ChatFormatting.GRAY);
 		return Component.literal(arrow(way(n.x + 0.5 - p.getX(), n.z + 0.5 - p.getZ()), p.getYRot()) + " " + n.name + " " + String.format(java.util.Locale.ROOT, "%,d", Math.round(n.far(p)))).withStyle(ChatFormatting.GREEN);
 	}
@@ -194,7 +204,7 @@ public class Gps extends Item {
 		Pin n = pins(p).target();
 		if (n == null) return;
 		if (p.getVehicle() instanceof Aircraft) return;
-		if (n.in(p.level()) && n.far(p) < NEAR) {
+		if (signal(p) && n.in(p.level()) && n.far(p) < NEAR) {
 			say(p, "here", n.name);
 			arrived(p);
 		} else if (!(p.getVehicle() instanceof Car c && c.getControllingPassenger() == p) && (p.getMainHandItem().is(GPS) || p.getOffhandItem().is(GPS))) p.displayClientMessage(guide(p), true);

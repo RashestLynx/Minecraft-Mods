@@ -58,6 +58,7 @@ public class GpsClientTest implements FabricClientGameTest {
 			c.getInput().resizeWindow(1280, 720);
 			c.waitTicks(200);
 			int[] o = w.getServer().computeOnServer(s -> {
+				dev.livingseasons.space.Moon.satellites(s, 4);
 				ServerLevel l = s.overworld();
 				ServerPlayer p = l.players().getFirst();
 				p.setGameMode(GameType.SURVIVAL);

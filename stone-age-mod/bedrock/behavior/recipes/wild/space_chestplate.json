@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:space_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "P P",
+      "PBP",
+      "UAU"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "U": {
+        "item": "ls:rubber"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:space_chestplate",
+      "count": 1
+    }
+  }
+}

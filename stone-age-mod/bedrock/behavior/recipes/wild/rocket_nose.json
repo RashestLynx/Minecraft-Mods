@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket_nose"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      " T ",
+      "TGT",
+      "AAA"
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:rocket_nose",
+      "count": 1
+    }
+  }
+}

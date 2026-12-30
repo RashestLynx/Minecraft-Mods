@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "HNH",
+      "TCT",
+      "FEF"
+    ],
+    "key": {
+      "H": {
+        "item": "ls:rocket_hull"
+      },
+      "N": {
+        "item": "ls:rocket_nose"
+      },
+      "T": {
+        "item": "ls:rocket_tank"
+      },
+      "C": {
+        "item": "ls:aircraft_controls"
+      },
+      "F": {
+        "item": "ls:rocket_fins"
+      },
+      "E": {
+        "item": "ls:rocket_engine"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rocket_fins"
+      }
+    ],
+    "result": {
+      "item": "ls:rocket",
+      "count": 1
+    }
+  }
+}

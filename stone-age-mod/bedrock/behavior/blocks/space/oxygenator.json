@@ -1,0 +1,91 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:oxygenator",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ls:lit": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.oxygenator",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_sp_dark",
+          "render_method": "opaque"
+        },
+        "sp_dark": {
+          "texture": "ls_sp_dark",
+          "render_method": "opaque"
+        },
+        "sp_hull": {
+          "texture": "ls_sp_hull",
+          "render_method": "opaque"
+        },
+        "sp_off": {
+          "texture": "ls_sp_off",
+          "render_method": "opaque"
+        },
+        "sp_steel": {
+          "texture": "ls_sp_steel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:oxygenator.name",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.625
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#d0d4da",
+      "minecraft:light_dampening": 0,
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:lit') == true",
+        "components": {
+          "minecraft:geometry": "geometry.ls.oxygenator_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_sp_dark",
+              "render_method": "opaque"
+            },
+            "sp_dark": {
+              "texture": "ls_sp_dark",
+              "render_method": "opaque"
+            },
+            "sp_hull": {
+              "texture": "ls_sp_hull",
+              "render_method": "opaque"
+            },
+            "sp_on": {
+              "texture": "ls_sp_on",
+              "render_method": "opaque"
+            },
+            "sp_steel": {
+              "texture": "ls_sp_steel",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 9
+        }
+      }
+    ]
+  }
+}

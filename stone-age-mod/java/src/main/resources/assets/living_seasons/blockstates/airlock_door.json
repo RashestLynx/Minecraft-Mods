@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "living_seasons:block/airlock_door"
+    },
+    "open=true": {
+      "model": "living_seasons:block/airlock_door_open"
+    }
+  }
+}

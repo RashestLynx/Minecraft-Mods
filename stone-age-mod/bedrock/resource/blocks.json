@@ -1407,5 +1407,53 @@
   },
   "ls:refinery": {
     "sound": "metal"
+  },
+  "ls:moon_dust": {
+    "sound": "sand"
+  },
+  "ls:dark_moon_dust": {
+    "sound": "sand"
+  },
+  "ls:moon_rock": {
+    "sound": "stone"
+  },
+  "ls:moon_ice": {
+    "sound": "glass"
+  },
+  "ls:moon_titanium_ore": {
+    "sound": "stone"
+  },
+  "ls:moon_iron_ore": {
+    "sound": "stone"
+  },
+  "ls:moon_aluminum_ore": {
+    "sound": "stone"
+  },
+  "ls:moon_silicon_ore": {
+    "sound": "stone"
+  },
+  "ls:hull_panel": {
+    "sound": "metal"
+  },
+  "ls:hull_window": {
+    "sound": "glass"
+  },
+  "ls:airlock_door": {
+    "sound": "metal"
+  },
+  "ls:oxygenator": {
+    "sound": "metal"
+  },
+  "ls:solar_panel": {
+    "sound": "metal"
+  },
+  "ls:power_cell": {
+    "sound": "metal"
+  },
+  "ls:oxygen_tether": {
+    "sound": "metal"
+  },
+  "ls:launch_pad": {
+    "sound": "metal"
   }
 }

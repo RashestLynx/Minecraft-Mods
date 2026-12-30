@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PBP",
+    "UAU"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "B": "living_seasons:battery",
+    "U": "living_seasons:rubber",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:space_chestplate"
+  }
+}

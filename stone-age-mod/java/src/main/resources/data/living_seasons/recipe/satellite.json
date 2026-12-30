@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "PBP",
+    " D "
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "C": "minecraft:compass",
+    "P": "living_seasons:solar_panel",
+    "B": "living_seasons:battery",
+    "D": "minecraft:copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:satellite"
+  }
+}

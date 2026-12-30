@@ -103,6 +103,9 @@ public class VehicleBench extends HorizontalDirectionalBlock {
 		made.add(Aircraft.HELICOPTER_ITEM);
 		made.add(Vehicles.CAR_ITEM);
 		made.addAll(dev.livingseasons.drive.Fuel.MACHINES);
+		made.addAll(dev.livingseasons.space.Moon.PARTS);
+		made.add(dev.livingseasons.space.Rocket.ROCKET_ITEM);
+		made.add(dev.livingseasons.space.Moon.SATELLITE);
 		for (var item : made) for (var r : level.recipeAccess().getRecipes()) if (r.value() instanceof Plan p && p.result.is(item)) {
 			MutableComponent line = Component.empty().append(item.getName(p.result).copy().withStyle(ChatFormatting.AQUA)).append(": ");
 			for (int y = 0; y < p.pattern.height(); y++) {

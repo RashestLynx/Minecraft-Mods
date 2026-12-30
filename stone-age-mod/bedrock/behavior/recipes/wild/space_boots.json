@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:space_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "P P",
+      "U U"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "U": {
+        "item": "ls:rubber"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:space_boots",
+      "count": 1
+    }
+  }
+}

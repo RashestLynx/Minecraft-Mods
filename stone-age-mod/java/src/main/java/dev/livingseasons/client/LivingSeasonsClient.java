@@ -42,6 +42,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		BeastRenderer.register();
 		BackpackLayer.register();
 		ParachuteClient.register();
+		SpaceClient.register();
 		dev.livingseasons.item.Gps.open = () -> Minecraft.getInstance().setScreen(new GpsScreen());
 		dev.livingseasons.lab.PeriodicTableBlock.open = () -> Minecraft.getInstance().setScreen(new PeriodicTableScreen());
 		FrostModel.register();
@@ -54,6 +55,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		particles.register(LivingSeasons.MIST, SeasonParticles.Mist::provider);
 		particles.register(LivingSeasons.FOOTPRINT, Footprints.Print::provider);
 		particles.register(LivingSeasons.SNOW_POWDER, SeasonParticles.Powder::provider);
+		particles.register(LivingSeasons.MOON_DUST, SeasonParticles.MoonDust::provider);
 
 		particles.register(LivingSeasons.HOT_AIR, SeasonParticles.HotAir::provider);
 		particles.register(LivingSeasons.ROOM_SMOKE, SeasonParticles.RoomSmoke::provider);

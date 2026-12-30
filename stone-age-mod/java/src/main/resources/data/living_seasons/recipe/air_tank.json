@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "AGA",
+    "AAA"
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "R": "living_seasons:rubber",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:air_tank"
+  }
+}

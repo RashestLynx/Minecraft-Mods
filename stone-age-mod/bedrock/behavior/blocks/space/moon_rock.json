@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:moon_rock",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_moon_rock",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:moon_rock.name",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.5
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#9d9c99",
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

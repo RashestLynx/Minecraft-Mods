@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:power_cell"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SRS",
+      "BBB",
+      "SRS"
+    ],
+    "key": {
+      "B": {
+        "item": "ls:battery"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:power_cell",
+      "count": 1
+    }
+  }
+}

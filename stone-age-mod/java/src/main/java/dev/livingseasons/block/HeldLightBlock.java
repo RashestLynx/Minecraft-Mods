@@ -40,7 +40,7 @@ public class HeldLightBlock extends Block {
 	public static void follow(ServerLevel level, ServerPlayer p) {
 		Map<BlockPos, Integer> lights = new HashMap<>();
 		if (!p.isSpectator()) {
-			if (WarmArmor.holdsTorch(p)) lights.put(BlockPos.containing(p.getEyePosition()), 14);
+			if (WarmArmor.holdsTorch(p) && !dev.livingseasons.space.Moon.on(level)) lights.put(BlockPos.containing(p.getEyePosition()), 14);
 			Flashlight.shine(p, at -> free(level.getBlockState(at)), lights);
 		}
 		if (lights.isEmpty()) {

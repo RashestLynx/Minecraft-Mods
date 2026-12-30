@@ -56,7 +56,7 @@ public class Car extends Rolling {
 	}
 
 	private boolean powered() {
-		return percent() > 0 || driver() != null && driver().isCreative();
+		return !dev.livingseasons.space.Moon.on(level()) && (percent() > 0 || driver() != null && driver().isCreative());
 	}
 
 	@Override
@@ -129,7 +129,8 @@ public class Car extends Rolling {
 		else if (Fuel.isFuel(s) && !s.is(Fuel.GASOLINE)) say(p, "wrong");
 		else if (!s.is(Fuel.GASOLINE)) {
 			if (!p.startRiding(this)) return InteractionResult.PASS;
-			if (driver() == p) say(p, powered() ? "car" : "fuel");
+			if (driver() == p) if (dev.livingseasons.space.Moon.on(level())) dev.livingseasons.space.Moon.say(p, "noair");
+			else say(p, powered() ? "car" : "fuel");
 		} else if (fuel > Aircraft.TANK - Fuel.CAN / 2) say(p, "full");
 		else {
 			fill(fuel + Fuel.CAN);

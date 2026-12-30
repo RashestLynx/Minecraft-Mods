@@ -1,0 +1,16 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    "TST"
+  ],
+  "key": {
+    "T": "living_seasons:titanium_ingot",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket_fins"
+  }
+}

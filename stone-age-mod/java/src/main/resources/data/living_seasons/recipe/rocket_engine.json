@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "TET",
+    "SCS",
+    "T T"
+  ],
+  "key": {
+    "T": "living_seasons:titanium_ingot",
+    "E": "living_seasons:engine",
+    "S": "living_seasons:steel_ingot",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket_engine"
+  }
+}

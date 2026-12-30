@@ -161,8 +161,9 @@ public class Aircraft extends VehicleEntity {
 		return bomb == 2 ? Nukes.HYDROGEN : Nukes.NUKE;
 	}
 
+	/** Neither wings nor engines work where there is no air. */
 	private boolean powered() {
-		return percent() > 0 || getControllingPassenger() instanceof Player p && p.isCreative();
+		return !dev.livingseasons.space.Moon.on(level()) && (percent() > 0 || getControllingPassenger() instanceof Player p && p.isCreative());
 	}
 
 	// ---------------------------------------------------------------- flying
@@ -269,6 +270,7 @@ public class Aircraft extends VehicleEntity {
 	/** Switches it on. */
 	public void autopilot(Player p, dev.livingseasons.item.Gps.Pin to) {
 		if (!powered()) say(p, "fuel");
+		else if (dev.livingseasons.space.Moon.satellites(p.level().getServer()) < 4) tell(p, "weak", dev.livingseasons.space.Moon.satellites(p.level().getServer()));
 		else if (isPlane() && onGround() && !runway()) tell(p, "runway");
 		else if (covered()) tell(p, "roof");
 		else {

@@ -1530,6 +1530,87 @@
     },
     "ls_oil_black": {
       "textures": "textures/blocks/ls_oil_black"
+    },
+    "ls_moon_dust": {
+      "textures": "textures/blocks/ls_moon_dust"
+    },
+    "ls_dark_moon_dust": {
+      "textures": "textures/blocks/ls_dark_moon_dust"
+    },
+    "ls_moon_rock": {
+      "textures": "textures/blocks/ls_moon_rock"
+    },
+    "ls_moon_ice": {
+      "textures": "textures/blocks/ls_moon_ice"
+    },
+    "ls_moon_titanium_ore": {
+      "textures": "textures/blocks/ls_moon_titanium_ore"
+    },
+    "ls_moon_iron_ore": {
+      "textures": "textures/blocks/ls_moon_iron_ore"
+    },
+    "ls_moon_aluminum_ore": {
+      "textures": "textures/blocks/ls_moon_aluminum_ore"
+    },
+    "ls_moon_silicon_ore": {
+      "textures": "textures/blocks/ls_moon_silicon_ore"
+    },
+    "ls_sp_hull": {
+      "textures": "textures/blocks/ls_sp_hull"
+    },
+    "ls_sp_steel": {
+      "textures": "textures/blocks/ls_sp_steel"
+    },
+    "ls_sp_dark": {
+      "textures": "textures/blocks/ls_sp_dark"
+    },
+    "ls_sp_door": {
+      "textures": "textures/blocks/ls_sp_door"
+    },
+    "ls_sp_cell": {
+      "textures": "textures/blocks/ls_sp_cell"
+    },
+    "ls_hull_window": {
+      "textures": "textures/blocks/ls_hull_window"
+    },
+    "ls_sp_solar": {
+      "textures": "textures/blocks/ls_sp_solar"
+    },
+    "ls_sp_on": {
+      "textures": "textures/blocks/ls_sp_on"
+    },
+    "ls_sp_off": {
+      "textures": "textures/blocks/ls_sp_off"
+    },
+    "ls_pad_1": {
+      "textures": "textures/blocks/ls_pad_1"
+    },
+    "ls_pad_2": {
+      "textures": "textures/blocks/ls_pad_2"
+    },
+    "ls_pad_3": {
+      "textures": "textures/blocks/ls_pad_3"
+    },
+    "ls_pad_4": {
+      "textures": "textures/blocks/ls_pad_4"
+    },
+    "ls_pad_5": {
+      "textures": "textures/blocks/ls_pad_5"
+    },
+    "ls_pad_6": {
+      "textures": "textures/blocks/ls_pad_6"
+    },
+    "ls_pad_7": {
+      "textures": "textures/blocks/ls_pad_7"
+    },
+    "ls_pad_8": {
+      "textures": "textures/blocks/ls_pad_8"
+    },
+    "ls_pad_9": {
+      "textures": "textures/blocks/ls_pad_9"
+    },
+    "ls_pad_0": {
+      "textures": "textures/blocks/ls_pad_0"
     }
   }
 }

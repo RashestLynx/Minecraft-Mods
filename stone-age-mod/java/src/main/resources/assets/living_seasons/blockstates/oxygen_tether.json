@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "living_seasons:block/oxygen_tether"
+    },
+    "lit=true": {
+      "model": "living_seasons:block/oxygen_tether_lit"
+    }
+  }
+}

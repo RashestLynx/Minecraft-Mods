@@ -5,6 +5,8 @@
 		"living_seasons:snowy_grass",
 		"flintfall:cob",
 		"flintfall:cob_stairs",
-		"flintfall:cob_slab"
+		"flintfall:cob_slab",
+		"living_seasons:moon_dust",
+		"living_seasons:dark_moon_dust"
 	]
 }

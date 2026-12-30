@@ -2680,6 +2680,45 @@
     },
     "ls_straw_hat": {
       "textures": "textures/items/ls_straw_hat"
+    },
+    "ls_rocket_nose": {
+      "textures": "textures/items/ls_rocket_nose"
+    },
+    "ls_rocket_hull": {
+      "textures": "textures/items/ls_rocket_hull"
+    },
+    "ls_rocket_tank": {
+      "textures": "textures/items/ls_rocket_tank"
+    },
+    "ls_rocket_engine": {
+      "textures": "textures/items/ls_rocket_engine"
+    },
+    "ls_rocket_fins": {
+      "textures": "textures/items/ls_rocket_fins"
+    },
+    "ls_rocket": {
+      "textures": "textures/items/ls_rocket"
+    },
+    "ls_rocket_fuel": {
+      "textures": "textures/items/ls_rocket_fuel"
+    },
+    "ls_air_tank": {
+      "textures": "textures/items/ls_air_tank"
+    },
+    "ls_satellite": {
+      "textures": "textures/items/ls_satellite"
+    },
+    "ls_space_helmet": {
+      "textures": "textures/items/ls_space_helmet"
+    },
+    "ls_space_chestplate": {
+      "textures": "textures/items/ls_space_chestplate"
+    },
+    "ls_space_leggings": {
+      "textures": "textures/items/ls_space_leggings"
+    },
+    "ls_space_boots": {
+      "textures": "textures/items/ls_space_boots"
     }
   }
 }

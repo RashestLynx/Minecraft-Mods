@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.32.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.33.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.34.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.35.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.32.0** | **1.34.0** | [Hyenas](#dangerous-animals) smell all the food you carry, also what is in your [backpack](#backpack): raw meat and raw fish from 40 blocks away, other food from 32 |
+| **1.33.0** | **1.35.0** | [The moon](#the-moon): a rocket you build, a launch pad, a space suit, and a moon with low gravity, no air and a black sky. A [base](#moon-base) with oxygen, solar power and airlocks. [Satellites](#satellites), which the [GPS](#gps-and-autopilot) now needs |
+| 1.32.0 | 1.34.0 | [Hyenas](#dangerous-animals) smell all the food you carry, also what is in your [backpack](#backpack): raw meat and raw fish from 40 blocks away, other food from 32 |
 | 1.31.1 | 1.33.0 | Fixed on Java: the [almanac](#almanac-and-thermometer) cut off the end of its first page in years with an unusual summer or winter |
 | 1.31.0 | 1.33.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
 | 1.30.0 | 1.32.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
@@ -114,6 +115,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
 | **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
 | **[Vehicles](#vehicles)** | Planes, helicopters and cars that you build out of their parts. Hang a nuke under one and drop it. A [GPS](#gps-and-autopilot) shows the way, and its autopilot flies you there |
+| **[The moon](#the-moon)** | A rocket, a space suit, satellites and a base with oxygen on a moon like the real one |
 | **[Wagons and trailers](#wagons-and-trailers)** | A wagon for two horses and a storage trailer, with harness and reins, and wild herds to tame |
 | **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
 | **[Taming](#taming)** | A dire wolf that hunts with you and guards your camp, a mammoth that carries you and your chests, a sabertooth to ride, and a bola to catch them |
@@ -1044,6 +1046,8 @@ Craft a **GPS** on a crafting table:
 | Redstone | Compass | Redstone |
 | Iron ingot | Battery | Iron ingot |
 
+It needs [satellites](#satellites) in orbit: one to pin places and guide you, four for the autopilot.
+
 - **Pin places.** Use it to open its screen. Pin the spot where you are and give it a name, or type in X and Z. It keeps 50 places, and you keep them when you die.
 - **Be guided.** Choose **Guide me** next to a place. An arrow and the distance show on your screen while you hold the GPS, and all the time in a car, a plane or a helicopter.
 - **Autopilot.** Sit in a plane or a helicopter as the pilot, open the GPS and choose **Autopilot** next to a place. It takes off, flies over hills and mountains. It uses fuel as always, so check the gauge before a long trip.
@@ -1051,6 +1055,52 @@ Craft a **GPS** on a crafting table:
 - **Take over** at any time: press any flying key. The arrow stays.
 
 It only guides you to places in the dimension you are in.
+
+## The moon
+
+![The rocket on the moon, a base with tethers, the room inside and somebody in a space suit](docs/moon.jpg)
+
+Build a rocket, put on a space suit and fly to the moon. Everything is craftable, in survival, on Java and Bedrock.
+
+### Rocket
+
+Make the parts at the [vehicle workbench](#vehicles), then put them together there: a nose, 2 hulls, 2 tanks, 2 fins, an engine and aircraft controls. They take titanium, steel and aluminum.
+
+1. **Launch pad.** Put nine **launch pad** blocks down three by three. They join into one pad with an H in the middle. The rocket stands in its middle, and comes back to it on its own. Without a pad it lands on dry, flat ground near where it left.
+2. **Rocket fuel.** Use a can of jet fuel on a running [oxygenator](#moon-base). A flight takes two cans, and the rocket holds four, enough to go there and back.
+3. **Suit up.** Wear all four parts of the **space suit** and carry a **suit air tank**.
+4. **Lift off.** Get in, under open sky, and jump. It counts down from ten, climbs until the sky ends, and lands on the moon. Two can ride. Jump again on the moon to fly home.
+
+### Satellites
+
+The [GPS](#gps-and-autopilot) needs **satellites**. Make them at the vehicle workbench and use them on the rocket, up to four at once. It lets them go on its way up. **One** makes the GPS work, **four** the autopilot.
+To launch without getting in, sneak and use an empty hand on a loaded rocket. It comes back down by itself.
+
+### What it is like up there
+
+- **A sixth of the weight.** You jump much higher and fall slowly.
+- **No air.** Without a suit you can hold your breath for 15 seconds. A tank lasts 20 minutes, and a line on your screen counts down. With the helmet on you look out through its visor.
+- **No fire and no plants** outside of a room with air. Animals need air too.
+- **A black sky** with stars by day, and the Earth in it, which has phases like the moon has here.
+- **Up to 120 °C in the sun, -150 °C in the dark.**
+- **Dust.** Every step kicks some up, and a landing even more. It flies in little arcs and falls again. **Footprints stay**, as there is no wind and no rain to wipe them away.
+- **Craters** big and small, dark seas of dust, **titanium, iron, aluminum and silicon ore**, and **moon ice** at the bottom of deep craters and in the rock.
+
+### Moon base
+
+| | |
+|---|---|
+| **Hull panel, hull window** | Walls that keep the air in. Other full blocks do too |
+| **Airlock door** | Opens for you. While it is open the air gets out |
+| **Oxygenator** | Melts moon ice, or ice, into oxygen and fills the closed room it stands in. One block of ice lasts about ten minutes, less in a big room. Use an air tank on it to fill it up |
+| **Solar panel** | Power while the sun shines on it. One is enough for two oxygenators |
+| **Power cell** | Keeps power for the night |
+| **Oxygen tether** | Plant them up to 8 blocks apart. Near one you breathe the air of the base |
+
+Panels, cells and tethers work within 8 blocks of the oxygenator or of each other. Use anything with an empty hand to see how it is doing.
+On the moon an oxygenator also makes rocket fuel out of an empty can and two blocks of ice, so you never get stuck there.
+
+On Java a day on the moon is eight times as long as on Earth. On Bedrock it is as long as here, and the helmet's visor also shows when you look at yourself from behind.
 
 ## Wagons and trailers
 

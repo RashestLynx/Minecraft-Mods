@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:moon_sky",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_moon_sky"
+      },
+      "geometry": {
+        "default": "geometry.ls.moon_sky"
+      },
+      "animations": {
+        "turns": "animation.ls.moon_sky.turns"
+      },
+      "scripts": {
+        "animate": [
+          "turns"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.moon_sky"
+      ]
+    }
+  }
+}

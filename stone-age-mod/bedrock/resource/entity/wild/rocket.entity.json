@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:rocket",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_rocket"
+      },
+      "geometry": {
+        "default": "geometry.ls.rocket"
+      },
+      "animations": {
+        "burns": "animation.ls.rocket.burns"
+      },
+      "scripts": {
+        "animate": [
+          "burns"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ls.rocket"
+      ]
+    }
+  }
+}

@@ -131,6 +131,20 @@
 		"living_seasons:bear_trap",
 		"living_seasons:vehicle_workbench",
 		"living_seasons:oil_pump",
-		"living_seasons:refinery"
+		"living_seasons:refinery",
+		"living_seasons:moon_rock",
+		"living_seasons:moon_ice",
+		"living_seasons:moon_titanium_ore",
+		"living_seasons:moon_iron_ore",
+		"living_seasons:moon_aluminum_ore",
+		"living_seasons:moon_silicon_ore",
+		"living_seasons:hull_panel",
+		"living_seasons:hull_window",
+		"living_seasons:airlock_door",
+		"living_seasons:oxygenator",
+		"living_seasons:solar_panel",
+		"living_seasons:power_cell",
+		"living_seasons:oxygen_tether",
+		"living_seasons:launch_pad"
 	]
 }
