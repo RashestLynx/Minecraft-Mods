@@ -143,6 +143,8 @@ export function turn(b, sets) {
   if (to !== f) b.setPermutation(b.permutation.withState(FRUIT, to));
 }
 function leaf(b) {
+  // It may have fallen a moment ago.
+  if (b.permutation.getState(FRUIT) === undefined) return;
   if (Math.random() < 1 / 3) turn(b, Math.random() < 1 / 3);
   if (b.permutation.getState("flintfall:persistent") || Math.random() < 0.5) return;
   const { x, y, z, dimension } = b;

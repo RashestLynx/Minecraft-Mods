@@ -38,15 +38,16 @@ public class SeasonEngine {
 
 	/** The rest of the weather. On its own, because a record can be saved with sixteen things in it and no more. */
 	/** span: how long this spell of weather is in all, 0 if somebody chose it. peak: how hard it gets. */
-	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder) {
-		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false);
+	private record Sky(boolean heatWave, int hail, int sand, int span, float peak, boolean thunder, boolean coming) {
+		static final Sky CALM = new Sky(false, 0, 0, 0, 1, false, false);
 		static final com.mojang.serialization.MapCodec<Sky> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Codec.BOOL.optionalFieldOf("heat_wave", false).forGetter(Sky::heatWave),
 			Codec.INT.optionalFieldOf("hail", 0).forGetter(Sky::hail),
 			Codec.INT.optionalFieldOf("sand", 0).forGetter(Sky::sand),
 			Codec.INT.optionalFieldOf("span", 0).forGetter(Sky::span),
 			Codec.FLOAT.optionalFieldOf("peak", 1F).forGetter(Sky::peak),
-			Codec.BOOL.optionalFieldOf("thunder", false).forGetter(Sky::thunder)).apply(i, Sky::new));
+			Codec.BOOL.optionalFieldOf("thunder", false).forGetter(Sky::thunder),
+			Codec.BOOL.optionalFieldOf("coming", false).forGetter(Sky::coming)).apply(i, Sky::new));
 	}
 
 	private record Save(double year, double speed, double wind, int storm, boolean blizzard, double total, long wall, boolean asked, boolean severe, int tornado, double food, int look, double since, boolean flurry, Sky sky) {
@@ -98,6 +99,7 @@ public class SeasonEngine {
 	private static long quiet;
 	/** How long this spell of weather is in all, or 0: somebody chose it, so it is the same all through. peak: how hard it rains at its worst. thunder: this storm has some. */
 	private static int span;
+	private static boolean coming;
 	private static float peak = 1;
 	private static boolean thunder;
 	static final String[] COMPASS = {"east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"};
@@ -141,6 +143,7 @@ public class SeasonEngine {
 		span = s.sky.span;
 		peak = s.sky.peak;
 		thunder = s.sky.thunder;
+		coming = s.sky.coming;
 		Twister.clear();
 		food = s.food;
 		Spoilage.now = (long) food;
@@ -181,7 +184,7 @@ public class SeasonEngine {
 		float rain = overworld.getLevelData().isRaining() ? Math.max(strength(), hails ? 0.85F : 0) : 0;
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard && Weather.raging(span, strength(), peak), severe, fog, flurry && raining, rime,
 			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()));
-		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, food, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder)));
+		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, food, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder, coming)));
 	}
 
 	/** How hard this storm rains by now. */
@@ -191,7 +194,7 @@ public class SeasonEngine {
 
 	/** Will it rain when this dry spell is over? */
 	private static boolean stormComing() {
-		return !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current);
+		return coming || !asked && !raining && stormTimer > 0 && !Weather.parched(SeasonClock.current);
 	}
 
 	private static float coverNow(float rain) {
@@ -259,6 +262,7 @@ public class SeasonEngine {
 	private static void settleDown() {
 		heatWave = false;
 		thunder = false;
+		coming = false;
 		span = 0;
 		peak = 1;
 		hail = sand = 0;
@@ -328,6 +332,22 @@ public class SeasonEngine {
 		// A little longer than ours, so that the game does not change it first.
 		level.setWeatherParameters(snow ? 0 : 12200, snow ? 12200 : 0, snow, false);
 		sync();
+	}
+
+	/** Ticks the clouds gather before a storm somebody asked for, and ticks it lasts. */
+	private static final int BREWS = 600, LASTS = 6000;
+
+	/** A storm the way they come by themselves: clouds, a drizzle, the worst of it, and a drizzle again. True if the sky was dry. */
+	public static boolean callStorm(ServerLevel level) {
+		boolean dry = !level.getLevelData().isRaining() && level.getGameRules().get(GameRules.ADVANCE_WEATHER);
+		setStorm(level, !dry, false);
+		if (!dry) return false;
+		asked = false;
+		coming = true;
+		span = BREWS * 2;
+		stormTimer = BREWS;
+		sync();
+		return true;
 	}
 
 	/** Snow. When it does not freeze that is a shower, which only early spring and late fall have. False when it is too warm. */
@@ -502,7 +522,7 @@ public class SeasonEngine {
 			asked = true;
 			severe = false;
 			flurry = false;
-			heatWave = thunder = false;
+			heatWave = thunder = coming = false;
 			hail = span = 0;
 			tornado = -1;
 			if (!wet && blizzard) {
@@ -519,6 +539,14 @@ public class SeasonEngine {
 				level.setWeatherParameters(0, stormTimer + 200, true, !level.getLevelData().isThundering());
 				sync();
 			}
+			return;
+		}
+		if (coming) {
+			settleDown();
+			asked = raining = true;
+			span = stormTimer = LASTS;
+			level.setWeatherParameters(0, LASTS + 200, true, false);
+			sync();
 			return;
 		}
 		Weather.Spell spell = Weather.next(clock, wet, fresh, SeasonConfig.INSTANCE.blizzards, speed > 1 ? -1 : level.getDayTime(), mood(), level.random);

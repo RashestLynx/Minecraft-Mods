@@ -106,6 +106,20 @@ public class StormTest {
 			check(SeasonClock.current.rain() == 1, "rain somebody asks for is there at once", SeasonClock.current.rain());
 			SeasonEngine.setStorm(level, false, false);
 			check(SeasonClock.current.rain() == 0 && SeasonClock.current.cover() == 0, "and so is a clear sky", SeasonClock.current.cover());
+			// The command brings one the way they come by themselves.
+			boolean called = SeasonEngine.callStorm(level) && !level.getLevelData().isRaining() && SeasonClock.current.cover() < 0.05F;
+			float[] rain = new float[6001];
+			float dark = 0;
+			for (int i = 0; i < 6600; i++) {
+				weather.invoke(null, level);
+				publish.invoke(null);
+				if (i < 595) {
+					called &= SeasonClock.current.rain() == 0;
+					dark = SeasonClock.current.cover();
+				} else if (i >= 600) rain[i - 600] = level.getLevelData().isRaining() ? SeasonClock.current.rain() : 0;
+			}
+			check(called && dark > 0.95F, "before a storm somebody calls the clouds gather", dark);
+			check(rain[20] > 0 && rain[20] < 0.3F && rain[3000] > 0.95F && rain[5950] > 0 && rain[5950] < 0.35F, "then it drizzles, pours and lets up again", rain[20] + ", " + rain[3000] + ", " + rain[5950]);
 		} finally {
 			locked.setBoolean(null, fixed);
 			SeasonEngine.setYear(year);

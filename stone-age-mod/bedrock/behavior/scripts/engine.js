@@ -108,7 +108,7 @@ function publish() {
 /** How hard this storm rains by now, and whether it is at its worst. */
 const strength = () => Weather.strength(state.span, state.storm, state.peak), raging = () => Weather.raging(state.span, strength(), state.peak);
 /** Will it rain when this dry spell is over? */
-const stormComing = () => !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock);
+const stormComing = () => state.coming || !state.asked && !state.wet && state.storm > 0 && !Weather.parched(now.clock);
 /** Counts up on the first day of spring. */
 const yearNumber = () => Math.round((state.total - state.year) / 4 + 0.05);
 /** What this winter or summer is like. */
@@ -162,7 +162,7 @@ export function skip(days) {
 }
 
 /** No heat wave, no hail and no sandstorm, until the weather brings another. */
-const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1 };
+const SETTLED = { heatWave: false, hail: 0, sand: 0, span: 0, peak: 1, coming: false };
 
 function jumped() {
   state.storm = 0;
@@ -203,6 +203,18 @@ export function setStorm(wet, blizzard, thunder = false) {
   Object.assign(state, { wet, blizzard: wet && blizzard && config.blizzards, thunder, severe: false, flurry: false, tornado: -1, ...SETTLED, storm: 12000, asked: true, fog: 0, quiet: Weather.morning(world.getAbsoluteTime()) });
   sky();
   publish();
+}
+
+/** Ticks the clouds gather before a storm somebody asked for, and ticks it lasts. */
+const BREWS = 600, LASTS = 6000;
+/** A storm the way they come by themselves: clouds, a drizzle, the worst of it, and a drizzle again. True if the sky was dry. */
+export function callStorm() {
+  const dry = !state.wet && world.gameRules.doWeatherCycle;
+  setStorm(!dry, false);
+  if (!dry) return false;
+  Object.assign(state, { asked: false, coming: true, span: BREWS * 2, storm: BREWS });
+  publish();
+  return true;
 }
 
 /** Snow. When it does not freeze that is a shower, which only early spring and late fall have. False when it is too warm. */
@@ -332,6 +344,11 @@ function weather() {
     // The wind turns before the storm comes.
     if (!windLocked && state.storm === Weather.build(state.span) && stormComing()) windTarget = state.wind + (Math.random() - 0.5) * 150;
     return;
+  }
+  if (state.coming) {
+    Object.assign(state, { ...SETTLED, wet: true, asked: true, span: LASTS, storm: LASTS });
+    publish();
+    return sky();
   }
   const spell = Weather.next(clock, state.wet, fresh, config.blizzards, state.speed > 1 ? undefined : world.getAbsoluteTime(), mood());
   const severe = spell.thunder && config.severeStorms && Weather.severe();

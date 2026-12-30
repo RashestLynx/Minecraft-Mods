@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.33.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.33.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.35.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.36.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.33.0** | **1.35.0** | [The moon](#the-moon): a rocket you build, a launch pad, a space suit, and a moon with low gravity, no air and a black sky. A [base](#moon-base) with oxygen, solar power and airlocks. [Satellites](#satellites), which the [GPS](#gps-and-autopilot) now needs |
+| **1.33.1** | **1.36.0** | The storm command brings a storm that [builds up and fades](#storms-that-build-up), like those that come by themselves |
+| 1.33.0 | 1.35.0 | [The moon](#the-moon): a rocket you build, a launch pad, a space suit, and a moon with low gravity, no air and a black sky. A [base](#moon-base) with oxygen, solar power and airlocks. [Satellites](#satellites), which the [GPS](#gps-and-autopilot) now needs |
 | 1.32.0 | 1.34.0 | [Hyenas](#dangerous-animals) smell all the food you carry, also what is in your [backpack](#backpack): raw meat and raw fish from 40 blocks away, other food from 32 |
 | 1.31.1 | 1.33.0 | Fixed on Java: the [almanac](#almanac-and-thermometer) cut off the end of its first page in years with an unusual summer or winter |
 | 1.31.0 | 1.33.0 | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
@@ -373,6 +374,7 @@ Wind blows all year, in gusts, and changes direction with the weather. It carrie
 
 - **Before a storm** the clouds gather for up to three minutes, the wind turns and picks up. That is your sign to get inside.
 - **It starts as a drizzle**, gets harder, and lets up again before it stops. Some storms never get past light rain, others pour. Thunder, and the whiteout of a blizzard, come only with the worst of it.
+- **See one now:** `/seasons weather storm`, on Bedrock `/seasonweather storm`. The clouds gather for half a minute, and the storm lasts five.
 - **Cloudy days** stay dry. They are most common in November and rare in August.
 - **Cold snaps and warm spells** last a day or more, about one day in ten each. The thermometer and the phone show them. A cold snap in spring or fall brings [frost](#light-frost) at night, and in winter you freeze faster. On warm days you stay warm longer.
 

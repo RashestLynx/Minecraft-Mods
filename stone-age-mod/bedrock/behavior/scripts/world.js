@@ -186,7 +186,9 @@ function below(x, y, z, more) {
 /** The first of these kinds of snow under here, no further down than `far`. */
 export function snowBelow(x, y, z, far, kinds) {
   try {
-    return dim.getBlockBelow({ x, y, z }, { ...ANYTHING, includeTypes: kinds, maxDistance: far });
+    const b = dim.getBlockBelow({ x, y, z }, { ...ANYTHING, includeTypes: kinds, maxDistance: far });
+    // Land that is not awake any more still has blocks, but none that can be read.
+    return b?.typeId && b;
   } catch (e) {
     return undefined;
   }

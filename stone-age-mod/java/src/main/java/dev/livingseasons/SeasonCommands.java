@@ -101,10 +101,7 @@ public class SeasonCommands {
 				SeasonEngine.setStorm(level(c), false, false);
 				return say(c, "Skies clear");
 			}))
-			.then(literal("storm").executes(c -> {
-				SeasonEngine.setStorm(level(c), true, false);
-				return say(c, "A storm rolls in");
-			}))
+			.then(literal("storm").executes(c -> say(c, SeasonEngine.callStorm(level(c)) ? "Clouds gather: a storm is coming" : "A storm rolls in")))
 			.then(literal("snow").executes(c -> say(c, SeasonEngine.setSnow(level(c)) ? "Snow starts to fall" : "It is too warm for snow")))
 			.then(literal("fog").executes(c -> {
 				SeasonEngine.setFog(level(c));

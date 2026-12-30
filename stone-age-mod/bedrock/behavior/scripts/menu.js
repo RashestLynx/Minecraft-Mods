@@ -130,6 +130,9 @@ async function season(player) {
 }
 
 const SKIES = [["Clear", false, false], ["Rain, or snow in winter", true, false], ["Snow shower (March and November)", "snow"], ["Blizzard (only in winter)", true, true], ["Fog", "fog"], ["Severe thunderstorm (4 in 10 bring a tornado)", "severe"], ["Severe thunderstorm with a tornado", "tornado"], ["Hail (not in winter)", "hail"], ["Heat wave (July and August)", "heatwave"], ["Sandstorm in the deserts", "sandstorm"]];
+function storm() {
+  return Engine.callStorm() ? "Clouds gather: a storm is coming" : "A storm rolls in";
+}
 function fog() {
   Engine.setFog();
   return "Fog gathers in the low land";
@@ -148,7 +151,7 @@ function sandstorm() {
   return "A sandstorm rises in the deserts";
 }
 /** Those that have a word to say about it. */
-const TOLD = { fog, snow, hail, heatwave, sandstorm };
+const TOLD = { storm, fog, snow, hail, heatwave, sandstorm };
 function severe(sky, category) {
   if (!Engine.setSevere(sky === "tornado", category >= 1 ? Math.min(5, Math.floor(category)) : undefined)) return "It is too cold for a thunderstorm in winter";
   return sky === "tornado" ? "A severe thunderstorm rolls in, and a tornado will form far away in a few seconds" : "A severe thunderstorm rolls in. Four in ten bring a tornado";
@@ -161,6 +164,7 @@ async function weather(player) {
   const [, wet, blizzard] = SKIES[formValues[0]];
   if (TOLD[wet]) player.sendMessage(TOLD[wet]());
   else if (typeof wet === "string") player.sendMessage(severe(wet));
+  else if (wet && !blizzard) player.sendMessage(storm());
   else Engine.setStorm(wet, blizzard);
 }
 
@@ -240,7 +244,7 @@ export function registerCommands(registry) {
     if (sky === "severe" || sky === "tornado") return severe(sky, category);
     if (TOLD[sky]) return TOLD[sky]();
     Engine.setStorm(sky !== "clear", sky === "blizzard");
-    return sky === "clear" ? "Skies clear" : sky === "storm" ? "A storm rolls in" : "A blizzard hits (it only bites where it is cold enough to snow)";
+    return sky === "clear" ? "Skies clear" : "A blizzard hits (it only bites where it is cold enough to snow)";
   });
   add("seasonwind", "Where the wind blows", GameDirectors, [{ name: "ls:direction", type: Enum }], [], (p, way) => {
     Engine.setWind(COMPASS.indexOf(way) * 90);
