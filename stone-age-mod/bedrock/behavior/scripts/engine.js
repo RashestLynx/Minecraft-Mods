@@ -93,7 +93,7 @@ const perTick = () => (state.speed / (config.daysPerYear * 24000)) * 4;
 function publish() {
   const a = (state.wind * Math.PI) / 180;
   const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = state.wet ? Math.max(strength(), hail ? 0.85 : 0) : 0, time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
-  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, rain });
+  now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain });
   now.clock.cover = state.wet ? 1 : state.asked || !alive ? 0 : Math.max(state.heatWave ? 0 : Weather.cloudy(now.clock, time, state.seed), Weather.gathering(state.span, state.storm, stormComing()));
   // No cold snap in the middle of a heat wave.
   now.clock.chill = alive ? Math.max(state.heatWave ? 0 : -99, Weather.chill(now.clock, mood(), time, state.seed)) : 0;

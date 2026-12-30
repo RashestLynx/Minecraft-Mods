@@ -65,6 +65,7 @@
       "dev.livingseasons.test.AircraftClientTest",
       "dev.livingseasons.test.GpsClientTest",
       "dev.livingseasons.test.VehicleClientTest",
+      "dev.livingseasons.test.DesertClientTest",
       "dev.flintfall.GardenClientTest"
     ]
   },

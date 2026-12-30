@@ -105,6 +105,10 @@ export function next(clock, wetNow, fresh, blizzards, time, mood = 0) {
 
 /** How long hail and a sandstorm last, in ticks. */
 export const HAIL = 1600, SAND = 5000;
+/** Ticks a sandstorm takes to rise, and to settle again. */
+const RISE = 700, SETTLE = 1000;
+/** How thick the sand flies with this many ticks left of a sandstorm: it rises, comes and goes in gusts, and settles. */
+export const dust = (left, time) => (left <= 0 || left > SAND ? 0 : smooth(Math.min((SAND - left) / RISE, left / SETTLE)) * (0.5 + 0.5 * wave(time / 260)));
 
 export const hotMonths = (clock) => clock.month() === JULY || clock.month() === AUGUST;
 

@@ -203,6 +203,17 @@ public class ExtrasTest {
 			SeasonClock.current = in(2);
 			check(!Heat.inSun(level, p), "none of it in May", "");
 
+			for (EquipmentSlot slot : ARMOR) p.setItemSlot(slot, ItemStack.EMPTY);
+			float none = Heat.burden(p);
+			dress(p, "flintfall:linen_");
+			float linen = Heat.burden(p);
+			p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(dev.livingseasons.item.WarmArmor.STRAW_HAT));
+			float hat = Heat.burden(p);
+			dress(p, "living_seasons:desert_");
+			float desert = Heat.burden(p);
+			check(none == 1 && Math.abs(linen - 0.2F) < 0.01 && Math.abs(hat - 0.1F) < 0.01 && Math.abs(desert - 0.4F) < 0.01, "linen keeps you fresh five times as long, with a straw hat ten times, and a tank top and shorts help too", linen + " " + hat + " " + desert);
+			for (EquipmentSlot slot : ARMOR) p.setItemSlot(slot, ItemStack.EMPTY);
+
 			SeasonClock.current = sky(4, true, false, false);
 			level.setRainLevel(1);
 			p.setHealth(20);
@@ -262,6 +273,75 @@ public class ExtrasTest {
 			}
 			done(h);
 		});
+	}
+
+	private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+	private static void dress(net.minecraft.world.entity.LivingEntity p, String set) {
+		String[] pieces = {"helmet", "chestplate", "leggings", "boots"};
+		for (int i = 0; i < 4; i++) p.setItemSlot(ARMOR[i], new ItemStack(BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(set + pieces[i]))));
+	}
+
+	/** Half hearts lost in four minutes of the worst sandstorm. */
+	private static float sandstorm(ServerLevel level, net.minecraft.server.level.ServerPlayer p) {
+		p.setHealth(20);
+		p.removeAllEffects();
+		for (int i = 1; i <= 480; i++) {
+			p.tickCount = i * 10;
+			p.invulnerableTime = 0;
+			dev.livingseasons.item.Grit.tick(level, p);
+		}
+		return 20 - p.getHealth();
+	}
+
+	@GameTest(maxTicks = 200)
+	public void sandAndGoggles(GameTestHelper h) {
+		float most = 0, least = 1;
+		boolean smooth = true;
+		for (int left = Weather.SAND; left > 0; left--) {
+			float now = Weather.dust(left, 90000 - left), next = Weather.dust(left - 1, 90001 - left);
+			if (Math.abs(now - next) > 0.02) smooth = false;
+			if (left < Weather.SAND - 700 && left > 1000) {
+				most = Math.max(most, now);
+				least = Math.min(least, now);
+			}
+		}
+		check(smooth && Weather.dust(Weather.SAND, 0) == 0 && Weather.dust(0, 0) == 0 && Weather.dust(Weather.SAND + 5, 0) == 0 && most > 0.85 && least < 0.65 && least >= 0.45, "a sandstorm rises, blows in gusts and settles", least + " to " + most);
+		ServerLevel level = h.getLevel();
+		BlockPos at = h.absolutePos(new BlockPos(4, 2, 4));
+		level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack(), "fillbiome %d %d %d %d %d %d desert".formatted(at.getX() - 4, at.getY() - 4, at.getZ() - 4, at.getX() + 4, at.getY() + 12, at.getZ() + 4));
+		SeasonClock clock = SeasonClock.current;
+		var p = survivor(level);
+		try {
+			p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+			p.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+			// The tests run in a box with a lid, so this one is on top of it.
+			int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ());
+			BlockPos roof = new BlockPos(at.getX(), top + 3, at.getZ());
+			p.setPos(at.getX() + 0.5, top, at.getZ() + 0.5);
+			SeasonClock.current = sky(2, false, false, true);
+			float naked = sandstorm(level, p);
+			boolean slow = p.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
+			check(naked >= 10 && p.getHealth() >= 6 && slow, "sand stings bare skin and slows you down, but never kills", naked + " " + slow);
+			dress(p, "minecraft:iron_");
+			float iron = sandstorm(level, p);
+			dress(p, "living_seasons:desert_");
+			float desert = sandstorm(level, p);
+			check(iron > 0 && desert == 0 && !p.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "no sand gets through desert clothes", iron + " " + desert);
+			check(dev.livingseasons.item.Grit.goggles(p), "sand goggles are goggles", "");
+			for (EquipmentSlot slot : ARMOR) p.setItemSlot(slot, ItemStack.EMPTY);
+			level.setBlockAndUpdate(roof, Blocks.GLASS.defaultBlockState());
+			check(sandstorm(level, p) == 0, "a glass roof keeps it off", "");
+			level.setBlockAndUpdate(roof, Blocks.AIR.defaultBlockState());
+			SeasonClock.current = in(2);
+			check(sandstorm(level, p) == 0, "none of it on a clear day", "");
+			for (String r : List.of("living_seasons:desert_helmet", "living_seasons:desert_chestplate", "living_seasons:desert_leggings", "living_seasons:desert_boots", "living_seasons:straw_hat", "flintfall:linen_helmet", "flintfall:linen_chestplate", "flintfall:linen_leggings", "flintfall:linen_boots"))
+				check(level.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, net.minecraft.resources.Identifier.parse(r))).isPresent(), "there is a recipe for " + r, "");
+		} finally {
+			SeasonClock.current = clock;
+			level.getServer().getPlayerList().remove(p);
+		}
+		done(h);
 	}
 
 	@GameTest

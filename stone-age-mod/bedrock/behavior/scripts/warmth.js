@@ -39,7 +39,7 @@ export function chill(p, much) {
 export const isOut = (p) => person(p).out;
 
 /** How much cold one piece of fur keeps out. The harder the animal is to bring down, the warmer. */
-const FURS = [["ls:wolf_fur_", 0.235], ["ls:bear_fur_", 0.245], ["ls:mammoth_wool_", 0.25], ["flintfall:wool_", 0.2], ["flintfall:fur_", 0.235], ["flintfall:linen_", 0.08], ["flintfall:wicker_", 0.03], ["flintfall:thread_cloak", 0.25]];
+const FURS = [["ls:wolf_fur_", 0.235], ["ls:bear_fur_", 0.245], ["ls:mammoth_wool_", 0.25], ["flintfall:wool_", 0.2], ["flintfall:fur_", 0.235], ["flintfall:linen_", 0.08], ["ls:desert_", 0.02], ["flintfall:wicker_", 0.03], ["flintfall:thread_cloak", 0.25]];
 
 /** How much of the cold is kept out. A full warm set makes warmth last ten times as long; with a torch as well it never runs out. */
 export function protection(p) {

@@ -31,11 +31,14 @@ public class AtmosphericFogMixin {
 		smoke(fog);
 		float s = Ambience.sand;
 		if (s > 0) {
-			float far = Math.max(34, Ambience.room + 20);
-			fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, 64), 2 + Ambience.room);
-			fog.environmentalEnd = Mth.lerp(s, Math.min(fog.environmentalEnd, 256), far);
-			fog.skyEnd = Mth.lerp(s, fog.skyEnd, far);
-			fog.cloudEnd = Mth.lerp(s, fog.cloudEnd, far);
+			// With sand in your eyes you hardly see where you step. Behind goggles you see much farther.
+			float far = Math.max(14 + 44 * Ambience.goggles, Ambience.room + 20);
+			// Half of the sand hides much more than half of the view.
+			float now = far * (float) Math.pow(Math.max(1, 256 / far), Math.pow(1 - s, 1.5));
+			fog.environmentalStart = Mth.lerp(s, Math.min(fog.environmentalStart, now * 0.3F), 2 * Ambience.goggles + Ambience.room);
+			fog.environmentalEnd = Math.min(fog.environmentalEnd, now);
+			fog.skyEnd = Math.min(fog.skyEnd, now);
+			fog.cloudEnd = Math.min(fog.cloudEnd, now);
 		}
 		if (dev.flintfall.FlintfallClient.storm()) {
 			fog.environmentalStart = Math.min(fog.environmentalStart, 2);

@@ -26,7 +26,9 @@ const DRINKS = { "minecraft:potion": 1, "minecraft:honey_bottle": 1, "minecraft:
 /** Whatever comes in a jug, too. */
 const JUG = /^flintfall:\w+_jug$/;
 /** What is as warm as wool, and what is as light as leather. */
-const THICK = /^(ls:(warm_|wolf_fur_|bear_fur_|mammoth_wool_)|flintfall:(wool_|fur_|thread_cloak))/, LIGHT = /^(minecraft:leather_|flintfall:(linen_|wicker_))/;
+const THICK = /^(ls:(warm_|wolf_fur_|bear_fur_|mammoth_wool_)|flintfall:(wool_|fur_|thread_cloak))/, LIGHT = /^(minecraft:leather_|flintfall:wicker_)/;
+/** What is made for the heat, and how much of the sun one piece keeps off. */
+const COOL = [["ls:straw_hat", 0.3], ["flintfall:linen_", 0.2], ["ls:desert_", 0.15]];
 const people = new Map();
 
 function person(p) {
@@ -51,16 +53,18 @@ export function inSun(p) {
   return !(W.climate(Math.floor(x), Math.floor(y), Math.floor(z)) & 2);
 }
 
-/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. */
+/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. Linen and a straw hat make it go slower. */
 export function burden(p) {
   const worn = p.getComponent("minecraft:equippable");
   let w = 1;
   for (const slot of WORN) {
     const id = worn?.getEquipment(slot)?.typeId;
     if (!id || id === "minecraft:elytra") continue;
-    w += THICK.test(id) ? 0.5 : LIGHT.test(id) ? 0.05 : 0.25;
+    const cool = COOL.find(([n]) => id.startsWith(n));
+    if (cool) w -= cool[1];
+    else w += THICK.test(id) ? 0.5 : LIGHT.test(id) ? 0.05 : 0.25;
   }
-  return w;
+  return Math.max(0.1, w);
 }
 
 export function tick() {

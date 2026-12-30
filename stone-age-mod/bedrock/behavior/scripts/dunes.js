@@ -334,11 +334,11 @@ export function awake(near) {
 
 export function tick(until) {
   if (!work.length) return;
-  // A sandstorm does ten times the work of an ordinary wind.
+  // A sandstorm does ten times the work of an ordinary wind, more in its gusts.
   if (now.clock.sandstorm && config.dunes)
     for (const c of work) {
       if (Date.now() >= until) break;
-      if (last(c.id) >= 0 && Math.random() < (9 * LIFTS_PER_DAY * 256) / 24000) blow(c.x + rnd(16), c.z + rnd(16), true);
+      if (last(c.id) >= 0 && Math.random() < (12 * now.clock.dust * LIFTS_PER_DAY * 256) / 24000) blow(c.x + rnd(16), c.z + rnd(16), true);
     }
   const days = config.daysPerYear / 4, each = 1 / (days * LIFTS_PER_DAY * 256);
   // A few looks at every chunk in turn: they all have to move on together, or sand would heap up between them.

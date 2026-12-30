@@ -965,11 +965,11 @@
   "living_seasons.settings.crops": "Crop seasons",
   "living_seasons.settings.crops.tip": "Every crop has its own months, such as wheat in summer and pumpkins in fall. In the others it grows four times slower.",
   "living_seasons.settings.heat": "Summer heat",
-  "living_seasons.settings.heat.tip": "The sun wears you out in August and in heat waves. Shade, water, a drink and light clothes help. It never kills you.",
+  "living_seasons.settings.heat.tip": "The sun wears you out in August and in heat waves. Shade, water, a drink, linen clothes and a straw hat help. It never kills you.",
   "living_seasons.settings.gifts": "Seasonal gifts",
   "living_seasons.settings.gifts.tip": "Spring flowers, rainbows, summer fireflies and more fish, a richer fall harvest, mushrooms, northern lights and ice fishing.",
   "living_seasons.settings.sandstorms": "Sandstorms",
-  "living_seasons.settings.sandstorms.tip": "Now and then the wind fills deserts and badlands with sand and builds up the dunes.",
+  "living_seasons.settings.sandstorms.tip": "Now and then the wind fills deserts and badlands with sand and builds up the dunes. Sand stings bare skin and gets in your eyes: wear goggles and desert clothes. It never kills you.",
   "living_seasons.settings.hail": "Hail",
   "living_seasons.settings.hail.tip": "Three in ten thunderstorms from April to August bring hail. It beats down crops, and hurts without a helmet or a roof.",
   "item.living_seasons.hunter_hut": "Hunter's Hut",
@@ -1203,5 +1203,11 @@
   "living_seasons.gps.auto": "AUTO",
   "living_seasons.gps.tip": "Use it to pin places and be guided to them",
   "living_seasons.gps.new_name": "Type the new name at the top first",
-  "living_seasons.gps.roof": "Something is above it. Fly it out into the open first"
+  "living_seasons.gps.roof": "Something is above it. Fly it out into the open first",
+  "item.living_seasons.desert_helmet": "Goggles and Mask",
+  "item.living_seasons.desert_chestplate": "White Tank Top",
+  "item.living_seasons.desert_leggings": "Desert Shorts",
+  "item.living_seasons.desert_boots": "Desert Boots",
+  "item.living_seasons.straw_hat": "Straw Hat",
+  "living_seasons.grit": "Sand stings and gets in your eyes! Goggles and desert clothes keep it out"
 }

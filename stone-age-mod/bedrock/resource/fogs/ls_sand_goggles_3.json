@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "ls:sand_goggles_3"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 10.4,
+        "fog_end": 58,
+        "fog_color": "#C9A871",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 10.4,
+        "fog_end": 58,
+        "fog_color": "#C9A871",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

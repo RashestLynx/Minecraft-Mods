@@ -2,6 +2,8 @@ package dev.livingseasons.item;
 
 import dev.livingseasons.LivingSeasons;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -22,6 +24,8 @@ public class WarmArmor {
 	public static final TagKey<Item> WARM = TagKey.create(Registries.ITEM, LivingSeasons.id("warm_armor"));
 	public static final TagKey<Item> HAND_WARMERS = TagKey.create(Registries.ITEM, LivingSeasons.id("hand_warmers"));
 	private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+	private static final ArmorType[] PIECES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
+	public static Item STRAW_HAT;
 	private static final List<Item> ALL = new ArrayList<>();
 	/** How much cold one piece of fur keeps out. */
 	private static final Map<Item, Float> FURS = new HashMap<>();
@@ -36,6 +40,14 @@ public class WarmArmor {
 		fur("wolf_fur", 0.235F, 8, 1, 4, 3, 1);
 		fur("bear_fur", 0.245F, 15, 2, 6, 5, 2);
 		fur("mammoth_wool", 0.25F, 20, 3, 7, 6, 3);
+		// Against the sand and the sun. A tank top and shorts are cooler than nothing at all.
+		fur("desert", 0.02F, 12, 1, 2, 2, 1);
+		for (ArmorType t : PIECES) Heat.cool(BuiltInRegistries.ITEM.getValue(LivingSeasons.id("desert_" + t.getName())), 0.15F);
+		// Seen on the head as the thing it is, with its brim, so it has no layer of its own.
+		STRAW_HAT = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("straw_hat")), Item::new, new Item.Properties().durability(80).repairable(Items.WHEAT)
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()));
+		Heat.cool(STRAW_HAT, 0.3F);
+		ALL.add(STRAW_HAT);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e -> ALL.forEach(e::accept));
 	}
 
@@ -43,7 +55,7 @@ public class WarmArmor {
 	private static void set(String name, ArmorMaterial m) {
 		var asset = ResourceKey.create(EquipmentAssets.ROOT_ID, LivingSeasons.id("warm_" + m.assetId().identifier().getPath()));
 		ArmorMaterial warm = new ArmorMaterial(m.durability(), m.defense(), m.enchantmentValue(), m.equipSound(), m.toughness(), m.knockbackResistance(), m.repairIngredient(), asset);
-		for (ArmorType type : new ArmorType[]{ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS}) {
+		for (ArmorType type : PIECES) {
 			Item.Properties p = new Item.Properties().humanoidArmor(warm, type);
 			if (m == ArmorMaterials.NETHERITE) p.fireResistant();
 			ALL.add(Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id("warm_" + name + "_" + type.getName())), Item::new, p));
@@ -54,7 +66,7 @@ public class WarmArmor {
 	private static void fur(String name, float warm, int lasts, int head, int chest, int legs, int feet) {
 		TagKey<Item> repairs = TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/" + name));
 		ArmorMaterial m = new ArmorMaterial(lasts, Map.of(ArmorType.HELMET, head, ArmorType.CHESTPLATE, chest, ArmorType.LEGGINGS, legs, ArmorType.BOOTS, feet), 12, SoundEvents.ARMOR_EQUIP_LEATHER, 0, 0, repairs, ResourceKey.create(EquipmentAssets.ROOT_ID, LivingSeasons.id(name)));
-		for (ArmorType type : new ArmorType[]{ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS}) {
+		for (ArmorType type : PIECES) {
 			Item i = Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id(name + "_" + type.getName())), Item::new, new Item.Properties().humanoidArmor(m, type));
 			ALL.add(i);
 			FURS.put(i, warm);

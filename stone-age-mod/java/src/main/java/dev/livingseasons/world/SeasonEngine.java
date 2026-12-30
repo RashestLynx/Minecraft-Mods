@@ -180,7 +180,7 @@ public class SeasonEngine {
 		boolean hails = hail > 0 && hail <= Weather.HAIL && raining;
 		float rain = overworld.getLevelData().isRaining() ? Math.max(strength(), hails ? 0.85F : 0) : 0;
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard && Weather.raging(span, strength(), peak), severe, fog, flurry && raining, rime,
-			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow());
+			hails, heatWave, sand > 0 && sand <= Weather.SAND, rain, coverNow(rain), chillNow(), Weather.dust(sand, overworld.getGameTime()));
 		overworld.setAttached(SAVE, new Save(year, speed, wind, stormTimer, blizzard, total, wall, asked, severe, tornado, food, LOOK, since, flurry, new Sky(heatWave, hail, sand, span, peak, thunder)));
 	}
 
@@ -466,6 +466,7 @@ public class SeasonEngine {
 		for (ServerPlayer p : level.players()) {
 			dev.livingseasons.item.Warmth.tick(level, p);
 			dev.livingseasons.item.Heat.tick(level, p);
+			dev.livingseasons.item.Grit.tick(level, p);
 			dev.livingseasons.item.Almanac.tick(level, p);
 		}
 		Hail.tick(level);

@@ -26,6 +26,7 @@ import * as Workers from "./workers/main.js";
 import { tickWinter, tooCold, lookAgain, fed } from "./winter.js";
 import * as Crops from "./crops.js";
 import * as Heat from "./heat.js";
+import * as Grit from "./grit.js";
 import * as Hail from "./hail.js";
 import * as Rods from "./rods.js";
 import * as Gifts from "./gifts.js";
@@ -126,6 +127,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Gps.tick);
   every(Herds.tick);
   every(Heat.tick);
+  every(Grit.tick);
   every(Hail.tick);
   every(Gifts.tick);
   every(Goals.tick);

@@ -1,3 +1,4 @@
+import { goggles } from "./grit.js";
 import { MolangVariableMap, system, world } from "@minecraft/server";
 import { now, clamp, noise } from "./clock.js";
 import * as W from "./world.js";
@@ -65,11 +66,14 @@ export function tickAmbience() {
       if (misty && tick % 20 === 0) survey(v, ex, ez);
       const room = (v.snow && clock.blizzard) || misty || sandy ? W.room(ex, ey, ez) : 0;
       v.sand = sandy && room !== W.DEEP;
+      // One of five steps, and not back and forth between two of them.
+      if (!v.thick || Math.abs(clock.dust * 5 - v.thick + 0.5) > 0.7) v.thick = clamp(Math.ceil(clock.dust * 5), 1, 5);
       v.misty = misty && v.low !== undefined;
       const smoke = Smoke.levelFor(p);
-      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? whiteout(room, "sandstorm") : v.misty ? mist(v, y + 1.6, room) : v.clouds > 0.5 ? "gloom" : "");
+      fog(p, v, smoke ? `smoke_${smoke}` : room === W.DEEP ? "" : v.snow ? (clock.blizzard ? whiteout(room) : "snowfall") : v.sand ? (room ? whiteout(room, "sandstorm") : `sand${goggles(p) ? "_goggles" : ""}_${v.thick}`) : v.misty ? mist(v, y + 1.6, room) : v.clouds > 0.5 ? "gloom" : "");
       cover(p, v, x, y + 1.6, z, clock, room);
-      if (v.sand) overcast(p, x, y + 1.6, z, "ls:dust_sky");
+      // Thick enough, and it hides the sky.
+      if (v.sand && v.thick > 2) overcast(p, x, y + 1.6, z, "ls:dust_sky");
       // Bedrock's own weather stays clear in winter, so a blizzard brings its own grey clouds to hide the blue.
       if (v.snow && clock.blizzard && room !== W.DEEP) overcast(p, x, y + 1.6, z);
     }
@@ -147,7 +151,7 @@ function snow(p, x, y, z, clock) {
 /** Streaks of sand, low and fast. */
 function sand(p, x, y, z, clock) {
   const v = 13;
-  for (let i = W.some(6 * share(p)); i > 0; i--) {
+  for (let i = W.some(8 * clock.dust * share(p)); i > 0; i--) {
     const px = x + rand(13) - clock.windX * v * 0.5, pz = z + rand(13) - clock.windZ * v * 0.5, py = y - 0.5 + Math.random() * 7, g = col(Math.floor(px), Math.floor(pz)).g;
     if (g !== NONE && g <= py) spawn(p, "ls:sandstorm", px, py, pz, vars({ wx: clock.windX * v, wy: -0.8, wz: clock.windZ * v }));
   }

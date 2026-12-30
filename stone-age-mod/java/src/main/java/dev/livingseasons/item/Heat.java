@@ -17,10 +17,14 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * The other side of {@link Warmth}: in August, and in a heat wave, the sun wears people out by day. Shade, water, something
@@ -35,6 +39,8 @@ public class Heat {
 	private static final int[] HURTS = {80, 80, 40};
 	/** It never takes the last three hearts. */
 	private static final float SPARES = 6;
+	/** How much cooler one piece of clothing keeps you that is made for the heat. */
+	private static final Map<Item, Float> COOL = new HashMap<>();
 	private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
 	public static final AttachmentType<Float> LEFT = AttachmentRegistry.create(LivingSeasons.id("coolness"),
@@ -62,16 +68,25 @@ public class Heat {
 		return level.canSeeSky(eye) && level.getBiome(eye).value().getBaseTemperature() >= 0.3F;
 	}
 
-	/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. */
+	/** by: how much of the sun one piece keeps off, 0 to 1. */
+	public static void cool(Item i, float by) {
+		COOL.put(i, by);
+	}
+
+	/** How much faster it goes with what somebody is wearing: metal is heavy, leather light, and wool the worst. Linen and a straw hat make it go slower. */
 	public static float burden(LivingEntity e) {
 		float w = 1;
 		for (EquipmentSlot slot : WORN) {
 			ItemStack s = e.getItemBySlot(slot);
 			if (s.isEmpty() || s.is(Items.ELYTRA)) continue;
+			if (COOL.containsKey(s.getItem())) {
+				w -= COOL.get(s.getItem());
+				continue;
+			}
 			float fur = WarmArmor.fur(s);
 			w += s.is(WarmArmor.WARM) || fur >= 0.15F ? 0.5F : fur > 0 || s.is(ItemTags.FREEZE_IMMUNE_WEARABLES) ? 0.05F : 0.25F;
 		}
-		return w;
+		return Math.max(0.1F, w);
 	}
 
 	public static void tick(ServerLevel level, ServerPlayer p) {

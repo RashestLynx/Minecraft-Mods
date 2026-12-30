@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "pattern": [
+      "HCH",
+      "GCG",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "flintfall:linen"
+      },
+      "H": {
+        "item": "ls:hide"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      }
+    },
+    "result": {
+      "item": "ls:desert_helmet",
+      "count": 1
+    }
+  }
+}

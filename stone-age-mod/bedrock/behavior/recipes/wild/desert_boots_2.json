@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_boots_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "pattern": [
+      "L L",
+      "H H"
+    ],
+    "key": {
+      "L": {
+        "item": "flintfall:linen"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:desert_boots",
+      "count": 1
+    }
+  }
+}

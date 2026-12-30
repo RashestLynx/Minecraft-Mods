@@ -155,6 +155,15 @@ public class Weather {
 		return new Spell(wet, wet && !cold && !flurry && random.nextDouble() < c.thunder, wet && cold && blizzards && random.nextDouble() < c.blizzard, flurry, length);
 	}
 
+	/** Ticks a sandstorm takes to rise, and to settle again. */
+	private static final double RISE = 700, SETTLE = 1000;
+
+	/** How thick the sand flies with this many ticks left of a sandstorm: it rises, comes and goes in gusts, and settles. */
+	public static float dust(int left, long time) {
+		if (left <= 0 || left > SAND) return 0;
+		return (float) (smooth(Math.min((SAND - left) / RISE, left / SETTLE)) * (0.5 + 0.5 * wave(time / 260.0)));
+	}
+
 	/** How long hail and a sandstorm last, in ticks. */
 	public static final int HAIL = 1600, SAND = 5000;
 

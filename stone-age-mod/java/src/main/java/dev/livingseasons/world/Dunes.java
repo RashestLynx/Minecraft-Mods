@@ -410,10 +410,10 @@ public class Dunes {
 			for (Field f : fields.values()) if (!f.desert.isEmpty()) work.add(f);
 		}
 		if (work.isEmpty()) return;
-		// A sandstorm does ten times the work of an ordinary wind.
+		// A sandstorm does ten times the work of an ordinary wind, more in its gusts.
 		if (SeasonClock.current.sandstorm() && SeasonConfig.INSTANCE.dunes) for (Field f : work) {
 			if (System.nanoTime() > until) break;
-			if (level.random.nextDouble() < 9 * LIFTS_PER_DAY * 256 / 24000 && f.chunk.hasAttached(BLOWN)) blow(level, SeasonClock.current, f.chunk.getPos().getMinBlockX() + level.random.nextInt(16), f.chunk.getPos().getMinBlockZ() + level.random.nextInt(16), true);
+			if (level.random.nextDouble() < 12 * SeasonClock.current.dust() * LIFTS_PER_DAY * 256 / 24000 && f.chunk.hasAttached(BLOWN)) blow(level, SeasonClock.current, f.chunk.getPos().getMinBlockX() + level.random.nextInt(16), f.chunk.getPos().getMinBlockZ() + level.random.nextInt(16), true);
 		}
 		double total = SeasonEngine.total(), days = SeasonConfig.INSTANCE.daysPerYear / 4, each = 1 / (days * LIFTS_PER_DAY * 256);
 		int start = level.random.nextInt(work.size()), idle = 0;

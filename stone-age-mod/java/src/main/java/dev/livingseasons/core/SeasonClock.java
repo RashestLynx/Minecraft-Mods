@@ -10,12 +10,16 @@ package dev.livingseasons.core;
  * flurry: it is snowing although it does not freeze, a snow shower in early spring or late fall.
  * rime: how white the grass is after a frosty night, 0 to 1.
  * rain: how hard it rains or snows, 0 when it is dry to 1. cover: how much of the sky is clouded over, 0 to 1. chill: how many °C warmer than usual these days are, below 0 for colder.
- * hail: it is hailing where it rains. heatWave: a few days hotter than the rest. sandstorm: the deserts are full of flying sand.
+ * hail: it is hailing where it rains. heatWave: a few days hotter than the rest. sandstorm: the deserts are full of flying sand. dust: how thick it is, 0 to 1.
  */
-public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill) {
+public record SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill, float dust) {
 	/** Is the ground frozen at this height? The edge is a clean line that comes down from the peaks in winter and goes back up in spring, all gone by a tenth of it. */
 	public boolean frosty(double y) {
 		return year < 1 ? year < 0.02 + 0.06 * Math.clamp((y - 66) / 110.0, 0, 1) : localYear(y) >= 2.9;
+	}
+
+	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm, float rain, float cover, float chill) {
+		this(year, yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, sandstorm ? 1 : 0);
 	}
 
 	public SeasonClock(double year, double yearPerTick, float windX, float windZ, boolean blizzard, boolean severe, float fog, boolean flurry, float rime, boolean hail, boolean heatWave, boolean sandstorm) {
@@ -199,7 +203,7 @@ public record SeasonClock(double year, double yearPerTick, float windX, float wi
 	}
 
 	public SeasonClock advance(double ticks) {
-		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill);
+		return new SeasonClock(wrap(year + yearPerTick * ticks), yearPerTick, windX, windZ, blizzard, severe, fog, flurry, rime, hail, heatWave, sandstorm, rain, cover, chill, dust);
 	}
 
 	/** Cheap deterministic noise, used so colours and drops look patchy rather than uniform. */

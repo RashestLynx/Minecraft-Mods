@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.30.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.31.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.32.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.33.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.30.0** | **1.32.0** | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
+| **1.31.0** | **1.33.0** | [Sandstorms](#hail-heat-waves-and-sandstorms) that build up, blow in gusts and sting. [Goggles with a mask, a tank top, shorts and a straw hat](#desert-clothes), and linen that keeps you [cool in summer](#summer-heat) |
+| 1.30.0 | 1.32.0 | [Weather that changes the way real weather does](#storms-that-build-up). Storms gather, start as a drizzle, pour and fade. Cloudy days, cold snaps and warm spells. Harsh and mild winters, dry and rainy summers. [Tornadoes](#severe-storms-and-tornadoes) that curve, hurry and slow down. Fixed on Bedrock: crops grew in winter although farming was switched off |
 | 1.29.0 | 1.31.0 | [Animal traps](#animal-traps) to craft: a rabbit snare, a deadfall, a covered pit and a bear trap, with bait that brings the animals. [Fruit on every tree, wild berries, banana trees and new vegetables](#fruit-berries-and-vegetables). [Planes, helicopters and cars](#vehicles) built from parts, with a nuke to drop, and [gasoline and jet fuel](#fuel) you make from oil. A [GPS](#gps-and-autopilot) that keeps your places, guides you there and flies for you. A [parachute](#parachute) in any color. [Wagons and storage trailers](#wagons-and-trailers) with a harness and reins, and wild herds of horses and donkeys. Workers put what they bring in into a chest you choose. Fixed: Java no longer freezes near the houses of traders |
 | 1.28.0 | 1.30.0 | [A camp of your own](#your-own-camp) with survivors who live and work in huts for food. [Wounds and medicine](#wounds-and-medicine). [Holes in the ice and houses of snow](#deep-winter). [Horses that bond with you](#horses) in four levels. A [sabertooth to ride](#taming), a [scout owl, a dugout canoe and cave paintings](#owl-canoe-and-cave-paintings). [Trees tip over](#falling-trees), crush whoever stands in the way, and break into their blocks where they land |
 | 1.27.0 | 1.29.0 | [All of Flintfall](#flintfall): chipping, casting, smithing, windmills, cellars, ruins, rust storms and two bosses, with a handbook. [Crop seasons](#crop-seasons), [summer heat](#summer-heat), [hail, heat waves and sandstorms](#hail-heat-waves-and-sandstorms), an [almanac and a thermometer for the wall](#almanac-and-thermometer), [something good in every season](#something-good-in-every-season) and [goals](#goals). The settings on Java scroll |
@@ -97,7 +98,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Cozy home](#cozy-home)** | Rest by a fire in a furnished room: wounds heal and the cold takes longer |
 | **[Backpack](#backpack)** | Wear it on your back for 27 more slots. Take it off, and your things stay in it. Put a [parachute](#parachute) on it, dyed any color |
 | **[Weather](#weather-and-wind)** | Weather that suits each month, wind you can see, [foggy mornings](#foggy-mornings), [severe storms, tornadoes and waterspouts](#severe-storms-and-tornadoes) |
-| **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks and light clothes help |
+| **[Summer heat](#summer-heat)** | August wears you out in the sun. Shade, water, drinks, linen clothes and a straw hat help |
+| **[Desert clothes](#desert-clothes)** | Goggles and clothes for sandstorms that sting, slow you down and get in your eyes |
 | **[Crop seasons](#crop-seasons)** | Potatoes in spring, wheat in summer, pumpkins in fall |
 | **[Fruit, berries and vegetables](#fruit-berries-and-vegetables)** | Ten kinds of trees that bear fruit to pick, six kinds of berry bushes, banana trees, tomatoes, corn and more, each in its own biomes |
 | **[Good things](#something-good-in-every-season)** | Flowers, rainbows, fireflies, a rich harvest, northern lights, ice fishing |
@@ -476,7 +478,8 @@ Seas and lakes fill up again after it has passed. Land with anything built on it
 - **Hail** comes with three in ten thunderstorms from April to August. It beats down crops, and it hurts anybody outside without a helmet, but
   never takes the last two hearts. Any roof keeps it off, glass too.
 - **Heat waves** are three in ten of the dry spells in July and August, more in a dry summer and fewer in a rainy one. It is 8 °C hotter, the [sun](#summer-heat) wears you out twice as fast, and dry lightning strikes twice as often.
-- **Sandstorms** rise now and then in deserts and badlands, for about four minutes. You see no further than a few blocks, and the [dunes](#dunes) grow ten times faster.
+- **Sandstorms** rise now and then in deserts and badlands, for about four minutes. They build up over half a minute, come and go in gusts and settle again. Sand stings bare skin, slows you down and gets in your eyes,
+  so put on [goggles and desert clothes](#desert-clothes). It never takes the last three hearts, and any roof keeps it off. The [dunes](#dunes) grow about ten times faster.
 
 ## Summer heat
 
@@ -484,9 +487,29 @@ In August, and in any heat wave, the sun wears you out by day. A row of sweat dr
 in August and four in a heat wave.
 
 - Metal armor, warm armor and furs make it go faster, leather hardly does. So does sprinting.
+- **Linen clothes** keep you cool: in all four pieces you last five times as long. Swap the hood for a **Straw Hat** and it is ten times. The tank top and shorts of the [desert clothes](#desert-clothes) help too: two and a half times.
 - Shade brings you back in a minute, and water in a few seconds. Any drink helps at once, and a slice of melon half as much.
 - When the sweat drops are gone you are weak and hungry, and you lose half a heart every four seconds, or every two in a heat wave. It never takes the last three hearts.
 - Cold land stays cool. Deserts and jungles get hot too.
+
+### Desert clothes
+
+![A tank top and shorts with goggles and a mask, a straw hat with linen clothes, and linen clothes with a hood. Below, the same sandstorm without goggles and with them](docs/desert-clothes.jpg)
+
+`L` is linen, which you make from flax, `H` is hide or leather, `C` a copper ingot, `G` glass, `S` string and `W` wheat.
+
+```
+Goggles and Mask   White Tank Top   Desert Shorts   Desert Boots   Straw Hat
+H C H              S . S            L H L           L . L          . W .
+G C G              L L L            L . L           H . H          W W W
+L L L              L L L            . . .           . . .          . . .
+```
+
+- **The goggles** let you see about three times as far in a sandstorm. Without them the worst gusts leave you about 14 blocks.
+- **The whole desert set** keeps all of the sand off your skin. Any other clothes or armor keep out half of it.
+- **The Straw Hat** is the best thing against the sun, but it is no armor.
+
+Linen mends the desert clothes on an anvil, and wheat mends the hat.
 
 ## Crop seasons
 

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:desert_chestplate_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "flintfall:linen"
+      }
+    ],
+    "pattern": [
+      "L L",
+      "LHL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "flintfall:linen"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:desert_chestplate",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "textures": {
+    "hat": "living_seasons:item/straw_hat_worn",
+    "particle": "living_seasons:item/straw_hat_worn"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#hat"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ],
+          "texture": "#hat"
+        }
+      }
+    },
+    {
+      "from": [
+        3.3,
+        11,
+        3.3
+      ],
+      "to": [
+        12.7,
+        15.2,
+        12.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.0
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.0
+          ],
+          "texture": "#hat"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            5.0,
+            13.0,
+            7.5
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            5.0,
+            13.0,
+            7.5
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            5.0,
+            13.0,
+            7.5
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            5.0,
+            13.0,
+            7.5
+          ],
+          "texture": "#hat"
+        }
+      }
+    }
+  ],
+  "display": {
+    "head": {
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    }
+  }
+}
