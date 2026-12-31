@@ -17,7 +17,11 @@ WORDS = {'fuel': 'It needs jet fuel. A refinery makes it out of crude oil', 'wro
     'bench': 'Made at this workbench (the finished vehicles last, from their parts):', 'hud': 'Height %s   Speed %s   Fuel %s%%', 'hud_low': 'Height %s   Speed %s   Fuel %s%%   %s: too low, climb to %s', 'hud_bomb': 'Height %s   Speed %s   Fuel %s%%   %s: hit to drop'}
 
 # As people and animals are drawn: ahead is -z, the ground is y=24.
-def BOMBS(y): return [(n, None, (0, y, 0), (0, 0, 0), [(n, -4, 0, -8, 8, 8, 13), (n + '_nose', -3, 1, -10, 6, 6, 2), (n + '_tail', -2.5, 1.5, 5, 5, 5, 4), (n + '_fin', -5, 3.5, 6, 10, 1, 4), (n + '_fin_up', -.5, -1, 6, 1, 10, 4)]) for n in ('bomb', 'hbomb')]
+# What fits under them: how wide, high and long. The number of a bomb is its place in here, from 1.
+LOADS = {'bomb': (8, 8, 13), 'hbomb': (8, 8, 13), 'mini': (6, 6, 8), 'neutron': (8, 8, 13), 'giant': (10, 9, 20)}
+def BOMBS(y):
+    def one(n, w, h, l): return (n, None, (0, y, 0), (0, 0, 0), [(n, -w/2, 0, -8, w, h, l), (n + '_nose', 1 - w/2, 1, -10, w - 2, h - 2, 2), (n + '_tail', 1.5 - w/2, 1.5, l - 8, w - 3, h - 3, 4), (n + '_fin', -w/2 - 1, h/2 - .5, l - 7, w + 2, 1, 4), (n + '_fin_up', -.5, -1 if h < 9 else 0, l - 7, 1, h + 2 if h < 9 else h + 1, 4)])
+    return [one(n, *v) for n, v in LOADS.items()]
 def wheel(n, x, y, z, s): return (n, None, (x, y, z), (0, 0, 0), [('wheel', -1, -s/2, -s/2, 2, s, s)])
 PLANE = (256, 256, [
     ('hull', None, (0, 0, 0), (0, 0, 0), [('hull', -6, 2, -22, 12, 12, 36), ('tail', -4, 3, 14, 8, 8, 18), ('engine', -5, 3, -28, 10, 10, 6), ('screen', -5, -4, -17, 10, 6, 1), ('rest', -4, -1, 13, 8, 3, 1), ('fin', -1, -9, 25, 2, 12, 7), ('stabilizer', -14, 4, 26, 28, 1, 7)]),
@@ -31,17 +35,20 @@ HELI = (256, 256, [
     ('rotor', None, (0, -21, 0), (0, 0, 0), [('hub', -2, -1.5, -2, 4, 2, 4), ('rblade', -36, -1, -1.5, 72, 1, 3), ('rblade_across', -1.5, -1, -36, 3, 1, 72)]),
     ('tail_rotor', None, (2, -12, 36), (0, 0, 0), [('trotor', -1, -8, -1, 1, 16, 2), ('trotor_across', -1, -1, -8, 1, 2, 16)]),
     ('skids', None, (0, 0, 0), (0, 0, 0), [('skid_bar', s*10 - 1, 22.5, -17, 2, 1.5, 30) for s in (-1, 1)] + [('skid_leg', s*9 - .5, 13, z, 1, 10, 2) for s in (-1, 1) for z in (-11, 3)]), *BOMBS(14)])
-MODELS = {'propeller_plane': PLANE, 'helicopter': HELI, 'falling_bomb': (64, 64, BOMBS(8))}
+MODELS = {'propeller_plane': PLANE, 'helicopter': HELI, 'falling_bomb': (128, 128, BOMBS(8))}
 
 CREAM, RED, STEEL, DARK, WOOD, OLIVE, TIRE = (222, 212, 184), (178, 52, 40), (128, 130, 134), (58, 60, 66), (140, 98, 56), (92, 104, 66), (38, 38, 42)
 def color(part, side, i, j, fw, fh, rnd):
     """One pixel of a side of a part, seen from outside."""
     rim = i in (0, fw - 1) or j in (0, fh - 1); rivet = (i + j) % 4 == 0
-    if part.startswith(('bomb', 'hbomb')):
-        big = part[0] == 'h'; base = (150, 44, 40) if big else (84, 96, 72)
-        if 'nose' in part: return (214, 178, 52)
-        if 'fin' in part or 'tail' in part: return DARK
-        return (222, 184, 54) if side not in ('north', 'south') and (j if side in ('up', 'down') else i) in (4, 5) else G.rgb('#8fe04a') if side in ('east', 'west') and i in (8, 9) and j in (3, 4) else base
+    if part.split('_')[0] in LOADS:
+        kind = part.split('_')[0]; base, band = {'bomb': ((84, 96, 72), (222, 184, 54)), 'hbomb': ((150, 44, 40), (222, 184, 54)), 'mini': ((84, 96, 72), (178, 52, 40)), 'neutron': ((150, 154, 160), (74, 150, 220)), 'giant': ((58, 60, 66), (222, 184, 54))}[kind]
+        if 'nose' in part: return band if kind in ('mini', 'neutron') else (214, 178, 52)
+        if 'fin' in part or 'tail' in part: return RED if kind == 'giant' else DARK
+        along = j if side in ('up', 'down') else i
+        if side in ('north', 'south'): return base
+        if along in (4, 5) or kind == 'giant' and along in (14, 15): return band
+        return G.rgb('#8fe04a') if side in ('east', 'west') and along in ((6, 7) if kind == 'mini' else (8, 9)) and j in ((2, 3) if kind == 'mini' else (3, 4)) else base
     if part == 'wheel': return STEEL if side in ('east', 'west') and not rim else TIRE
     if part in ('strut', 'skid', 'mast', 'hub', 'spinner', 'skid_bar', 'skid_leg'): return RED if part == 'spinner' else DARK
     if part.startswith('blade'): return (222, 184, 54) if min(i if fw > fh else j, (fw - 1 - i) if fw > fh else (fh - 1 - j)) < 2 and max(fw, fh) > 20 else WOOD
@@ -204,13 +211,13 @@ def bedrock():
     for n, turns in {'propeller_plane': {'propeller': spin('z', 1700)}, 'helicopter': {'rotor': spin('y', 1300), 'tail_rotor': spin('x', 1900)}}.items():
         merge(RP/f'models/entity/ls_{n}.geo.json', lambda d: put_root(d))
         write(RP/f'animations/ls_{n}.animation.json', {'format_version': '1.8.0', 'animations': {f'animation.ls.{n}.flies': {'loop': True, 'bones': {'all': {'rotation': ['v.pitch', 0, 'v.roll']}, **turns}}}})
-    see = [{'*': True}, {'bomb': "q.property('ls:bomb') == 1"}, {'hbomb': "q.property('ls:bomb') == 2"}]
+    see = [{'*': True}, *({n: f"q.property('ls:bomb') == {i}"} for i, n in enumerate(LOADS, 1))]
     write(RP/'render_controllers/ls_aircraft.render_controllers.json', {'format_version': '1.8.0', 'render_controllers': {'controller.render.ls.aircraft': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'], 'part_visibility': see}}})
     for n in MODELS:
         flies = n != 'falling_bomb'
         write(RP/f'entity/wild/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': f'ls:{n}', 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': f'textures/entity/ls_{n}'}, 'geometry': {'default': f'geometry.ls.{n}'},
             **({'animations': {'flies': f'animation.ls.{n}.flies'}, 'scripts': {'initialize': ['v.pitch = 0;', 'v.roll = 0;'], 'pre_animation': ["v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 9));", "v.roll = math.lerp(v.roll, q.property('ls:roll'), math.min(1, q.delta_time * 9));"], 'animate': ['flies']}} if flies else {}), 'render_controllers': ['controller.render.ls.aircraft']}}})
-        props = {'ls:bomb': {'type': 'int', 'range': [0, 2], 'default': 0, 'client_sync': True}, **({'ls:runs': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:pitch': {'type': 'float', 'range': [-90.0, 90.0], 'default': 0.0, 'client_sync': True}, 'ls:roll': {'type': 'float', 'range': [-60.0, 60.0], 'default': 0.0, 'client_sync': True}} if flies else {})}
+        props = {'ls:bomb': {'type': 'int', 'range': [0, len(LOADS)], 'default': 0, 'client_sync': True}, **({'ls:runs': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:pitch': {'type': 'float', 'range': [-90.0, 90.0], 'default': 0.0, 'client_sync': True}, 'ls:roll': {'type': 'float', 'range': [-60.0, 60.0], 'default': 0.0, 'client_sync': True}} if flies else {})}
         seats = {'propeller_plane': [[0, .25, .62], [0, .25, -.3]], 'helicopter': [[0, .28, .45], [0, .28, -.15]]}.get(n)
         parts = {'minecraft:type_family': {'family': ['inanimate', 'ls_aircraft' if flies else 'ls_bomb']}, 'minecraft:health': {'value': 20, 'max': 20}, 'minecraft:collision_box': {'width': 1.8 if flies else .6, 'height': 1.5 if n == 'propeller_plane' else 2.2 if flies else .6},
             'minecraft:physics': {'has_gravity': False}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:persistent': {}, 'minecraft:breathable': {'breathes_water': True}, 'minecraft:fire_immune': {}, 'minecraft:knockback_resistance': {'value': 1},

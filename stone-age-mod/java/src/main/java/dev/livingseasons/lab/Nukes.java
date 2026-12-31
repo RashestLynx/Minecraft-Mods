@@ -56,7 +56,7 @@ public class Nukes {
 			Codec.BOOL.fieldOf("breaks").forGetter(Blast::breaks)).apply(i, Blast::new));
 	}
 
-	private static final AttachmentType<List<Blast>> BLASTS = AttachmentRegistry.createPersistent(LivingSeasons.id("blasts"), Blast.CODEC.listOf());
+	public static final AttachmentType<List<Blast>> BLASTS = AttachmentRegistry.createPersistent(LivingSeasons.id("blasts"), Blast.CODEC.listOf());
 	/** Every column within reach of a blast this wide, the closest first. */
 	private static final Map<Integer, List<int[]>> COLUMNS = new HashMap<>();
 

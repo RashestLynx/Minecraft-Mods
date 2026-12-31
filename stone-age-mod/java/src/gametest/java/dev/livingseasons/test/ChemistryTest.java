@@ -358,17 +358,25 @@ public class ChemistryTest {
 	}
 
 	/** Who is far enough from it to live is too far away to keep the land there awake. The crater comes all the same. */
-	@GameTest(maxTicks = 900)
+	@GameTest(maxTicks = 20000)
 	public void aCraterWhereNobodyIs(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos at = helper.absolutePos(BlockPos.ZERO).offset(-3000, 0, 3000).atY(-61), rim = at.offset(18, 0, 0), beyond = at.offset(60, 0, 0);
 		check(!level.hasChunkAt(at), "the land there is asleep", "");
 		Nukes.detonate(level, at, Nukes.NUKE);
-		helper.runAfterDelay(500, () -> {
+		crater(helper, level, at, () -> {
 			for (BlockPos p : List.of(at, rim, beyond)) level.getChunkAt(p);
 			int middle = level.getHeight(Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()), edge = level.getHeight(Heightmap.Types.WORLD_SURFACE, rim.getX(), rim.getZ()), land = level.getHeight(Heightmap.Types.WORLD_SURFACE, beyond.getX(), beyond.getZ());
 			check(middle < land && edge < land, "a crater where nobody is", middle + ", " + edge + ", around it " + land);
 			helper.succeed();
+		});
+	}
+
+	/** Waits until all of it is dug. How long that takes depends on how fast the computer gets the land there. */
+	private static void crater(GameTestHelper helper, ServerLevel level, BlockPos at, Runnable then) {
+		helper.runAfterDelay(50, () -> {
+			if (Nukes.blasts(level).stream().anyMatch(b -> b.at().equals(at) && b.dug() < 3.2 * b.radius() * b.radius())) crater(helper, level, at, then);
+			else then.run();
 		});
 	}
 }

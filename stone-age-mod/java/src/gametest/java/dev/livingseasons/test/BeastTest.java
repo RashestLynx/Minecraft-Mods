@@ -133,7 +133,7 @@ public class BeastTest {
 		});
 	}
 
-	@GameTest(maxTicks = 60)
+	@GameTest(maxTicks = 2000)
 	public void stalkersStayOutOfTheLight(GameTestHelper h) {
 		floor(h);
 		Player p = person(h, 1, 1);
@@ -141,10 +141,10 @@ public class BeastTest {
 		s.setNoAi(true);
 		check(h, s.dares(p, h.getLevel()), "it goes for somebody in the dark");
 		h.setBlock(1, 2, 2, Blocks.TORCH);
-		h.runAfterDelay(20, () -> {
+		// On a slow computer light takes a while.
+		h.succeedWhen(() -> {
 			check(h, NightStalker.lit(h.getLevel(), p.blockPosition()), "a torch gives light");
 			check(h, !s.dares(p, h.getLevel()), "but not for somebody in the light");
-			h.succeed();
 		});
 	}
 

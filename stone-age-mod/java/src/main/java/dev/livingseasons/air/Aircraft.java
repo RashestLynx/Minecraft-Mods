@@ -3,7 +3,6 @@ package dev.livingseasons.air;
 import dev.livingseasons.drive.Fuel;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.lab.Chemistry;
-import dev.livingseasons.lab.Nukes;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -122,7 +121,7 @@ public class Aircraft extends VehicleEntity {
 		return getType() == PLANE;
 	}
 
-	/** 0 for none, 1 for a nuke, 2 for a hydrogen bomb. */
+	/** 0 for none, otherwise its place in LOADS, from 1. */
 	public int bomb() {
 		return entityData.get(BOMB);
 	}
@@ -153,12 +152,15 @@ public class Aircraft extends VehicleEntity {
 		return went;
 	}
 
-	private static Block block(int bomb) {
-		return bomb == 2 ? Chemistry.HYDROGEN_BOMB : Chemistry.NUKE;
+	/** Every nuke fits under it. tools/gen_aircraft.py draws them in this order. */
+	static final java.util.List<Block> LOADS = java.util.List.of(Chemistry.NUKE, Chemistry.HYDROGEN_BOMB, Chemistry.MINI_NUKE, Chemistry.NEUTRON_BOMB, Chemistry.GIANT_NUKE);
+
+	static dev.livingseasons.lab.NukeBlock block(int bomb) {
+		return (dev.livingseasons.lab.NukeBlock) LOADS.get(Mth.clamp(bomb, 1, LOADS.size()) - 1);
 	}
 
 	private static int radius(int bomb) {
-		return bomb == 2 ? Nukes.HYDROGEN : Nukes.NUKE;
+		return block(bomb).radius;
 	}
 
 	/** Neither wings nor engines work where there is no air. */
@@ -443,7 +445,7 @@ public class Aircraft extends VehicleEntity {
 		}
 		sure = 0;
 		hang(0);
-		FallingBomb.drop((ServerLevel) level(), position().add(0, -0.2, 0), went, getYRot(), b == 2);
+		FallingBomb.drop((ServerLevel) level(), position().add(0, -0.2, 0), went, getYRot(), b);
 		level().playSound(null, this, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.NEUTRAL, 1, 0.8F);
 		say(p, "away");
 	}
@@ -467,7 +469,7 @@ public class Aircraft extends VehicleEntity {
 	@Override
 	public InteractionResult interact(Player p, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		int load = s.is(Chemistry.NUKE.asItem()) ? 1 : s.is(Chemistry.HYDROGEN_BOMB.asItem()) ? 2 : 0;
+		int load = s.getItem() instanceof net.minecraft.world.item.BlockItem i ? LOADS.indexOf(i.getBlock()) + 1 : 0;
 		boolean can = Fuel.isFuel(s);
 		boolean off = p.isSecondaryUseActive() && s.isEmpty() && bomb() != 0;
 		if (load == 0 && !can && !off) {
@@ -584,7 +586,7 @@ public class Aircraft extends VehicleEntity {
 
 	@Override
 	protected void readAdditionalSaveData(ValueInput in) {
-		hang(Mth.clamp(in.getIntOr("bomb", 0), 0, 2));
+		hang(Mth.clamp(in.getIntOr("bomb", 0), 0, LOADS.size()));
 		fill(in.getIntOr("fuel", 0));
 	}
 

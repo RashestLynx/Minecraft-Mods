@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.livingseasons.pad.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyClicks",
+    "PadMouse",
+    "PadFrameMixin",
+    "PadMoveMixin",
+    "ScreenPlace"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

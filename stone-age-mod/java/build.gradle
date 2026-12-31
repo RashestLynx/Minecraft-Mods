@@ -12,6 +12,15 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
+// The controller is a mod of its own, in its own file: build/libs/stone-age-controller-*.jar
+sourceSets {
+	controller {
+		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+		runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+	}
+}
+loom.mods { create('living_seasons_controller') { sourceSet sourceSets.controller } }
+
 fabricApi {
 	configureTests {
 		createSourceSet = true
@@ -23,6 +32,28 @@ processResources {
 	inputs.property 'version', project.version
 	filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
+def controllerVersion = "${project.controller_version}+mc${project.minecraft_version}"
+tasks.named('processControllerResources') {
+	inputs.property 'version', controllerVersion
+	filesMatching('fabric.mod.json') { expand 'version': controllerVersion }
+}
+def controllerJar = tasks.register('controllerJar', Jar) {
+	from sourceSets.controller.output
+	archiveBaseName = 'stone-age-controller'
+	archiveVersion = controllerVersion
+	archiveClassifier = 'dev'
+	destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+def remapControllerJar = tasks.register('remapControllerJar', net.fabricmc.loom.task.RemapJarTask) {
+	inputFile = controllerJar.flatMap { it.archiveFile }
+	archiveBaseName = 'stone-age-controller'
+	archiveVersion = controllerVersion
+	addNestedDependencies = false
+	classpath.from sourceSets.main.output
+}
+assemble.dependsOn remapControllerJar
+dependencies { gametestImplementation sourceSets.controller.output }
+
 java { sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
 

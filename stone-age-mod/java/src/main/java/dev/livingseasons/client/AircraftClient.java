@@ -63,21 +63,19 @@ class AircraftClient {
 	}
 
 	static class Shape extends EntityModel<State> {
-		private final ModelPart bomb, big;
+		private final ModelPart[] bombs;
 		private final ModelPart[] turns;
 
 		Shape(ModelPart root) {
 			super(root);
-			bomb = root.getChild("bomb");
-			big = root.getChild("hbomb");
+			bombs = java.util.stream.Stream.of("bomb", "hbomb", "mini", "neutron", "giant").map(root::getChild).toArray(ModelPart[]::new);
 			turns = new ModelPart[] {root.hasChild("propeller") ? root.getChild("propeller") : null, root.hasChild("rotor") ? root.getChild("rotor") : null, root.hasChild("tail_rotor") ? root.getChild("tail_rotor") : null};
 		}
 
 		@Override
 		public void setupAnim(State s) {
 			super.setupAnim(s);
-			bomb.visible = s.bomb == 1;
-			big.visible = s.bomb == 2;
+			for (int i = 0; i < bombs.length; i++) bombs[i].visible = s.bomb == i + 1;
 			if (turns[0] != null) turns[0].zRot = s.spin * 1.5F;
 			if (turns[1] != null) turns[1].yRot = s.spin * 1.1F;
 			if (turns[2] != null) turns[2].xRot = s.spin * 1.7F;
@@ -111,7 +109,7 @@ class AircraftClient {
 				s.bomb = a.bomb();
 				float hurt = a.getHurtTime() - partial;
 				s.shakes = hurt > 0 ? Mth.sin(hurt) * hurt * Math.max(0, a.getDamage() - partial) / 10 * a.getHurtDir() : 0;
-			} else s.bomb = e instanceof FallingBomb b && b.hydrogen() ? 2 : 1;
+			} else s.bomb = e instanceof FallingBomb b ? b.kind() : 1;
 		}
 
 		@Override

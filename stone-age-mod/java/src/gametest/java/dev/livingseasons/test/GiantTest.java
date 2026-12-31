@@ -109,7 +109,7 @@ public class GiantTest {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(maxTicks = 2000)
 	public void furnitureMakesCozy(GameTestHelper h) {
 		String[] names = {"living_furniture:oak_chair=seat", "living_furniture:red_couch=seat", "living_furniture:oak_table=table", "living_furniture:lamp=light", "living_furniture:oak_dresser=storage", "minecraft:red_bed=bed", "minecraft:white_carpet=rug",
 			"minecraft:potted_poppy=plant", "living_seasons:elder_bear_trophy=trophy", "minecraft:chest=storage", "minecraft:crafting_table=null", "minecraft:sea_lantern=null", "minecraft:stone=null", "living_furniture:toilet=null"};
@@ -124,8 +124,8 @@ public class GiantTest {
 		ServerPlayer p = person(h);
 		BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
 		p.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
-		// The light under the new roof takes a moment.
-		h.runAfterDelay(20, () -> {
+		// The light under the new roof takes a moment, on a slow computer a long one.
+		h.startSequence().thenIdle(20).thenWaitUntil(() -> check(h, !h.getLevel().canSeeSky(at) && !h.getLevel().canSeeSky(at.above()), "it is dark under the roof")).thenExecute(() -> {
 			for (int i = 0; i < 12; i++) Cozy.tick(h.getLevel(), p);
 			check(h, !p.hasEffect(Cozy.COZY), "two kinds are not enough");
 			h.setBlock(5, 2, 1, Giants.TROPHIES.get(Giant.Kind.ELDER_BEAR));

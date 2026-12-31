@@ -4,6 +4,7 @@ import dev.livingseasons.air.Aircraft;
 import dev.livingseasons.air.VehicleBench;
 import dev.livingseasons.air.FallingBomb;
 import dev.livingseasons.lab.Chemistry;
+import dev.livingseasons.lab.Nukes;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
@@ -151,6 +153,14 @@ public class AircraftTest {
 		p.setShiftKeyDown(true);
 		a.interact(p, InteractionHand.MAIN_HAND);
 		check(h, a.bomb() == 0 && p.getInventory().contains(new ItemStack(Chemistry.NUKE)), "it comes off again");
+		p.setShiftKeyDown(false);
+		Block[] all = {Chemistry.NUKE, Chemistry.HYDROGEN_BOMB, Chemistry.MINI_NUKE, Chemistry.NEUTRON_BOMB, Chemistry.GIANT_NUKE};
+		for (int i = 0; i < all.length; i++) {
+			a.hang(0);
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(all[i]));
+			a.interact(p, InteractionHand.MAIN_HAND);
+			check(h, a.bomb() == i + 1 && p.getMainHandItem().isEmpty(), "every nuke fits: " + all[i] + " " + a.bomb());
+		}
 		h.runAfterDelay(20, () -> {
 			check(h, a.onGround() && !a.isRemoved(), "it stands");
 			a.hang(2);
@@ -169,6 +179,27 @@ public class AircraftTest {
 		b.setDeltaMovement(0, 0, 1);
 		for (int i = 0; i < 30; i++) b.tick();
 		check(h, b.getY() < 235 && b.getZ() > o.getZ() + 20 && !b.isRemoved(), "on and down: " + b.position());
+		h.succeed();
+	}
+
+	/** Far away from the other tests. */
+	@GameTest
+	public void everyBombIsWhatItWas(GameTestHelper h) {
+		var l = h.getLevel();
+		int[] wide = {Nukes.NUKE, Nukes.HYDROGEN, Nukes.MINI, Nukes.NUKE, Nukes.GIANT};
+		for (int i = 0; i < 5; i++) {
+			BlockPos o = h.absolutePos(BlockPos.ZERO).offset(6000, 0, 6000 + i * 600).atY(200);
+			l.getChunk(o);
+			l.setBlock(o, Blocks.STONE.defaultBlockState(), 2);
+			FallingBomb b = FallingBomb.TYPE.create(l, EntitySpawnReason.COMMAND);
+			b.snapTo(o.getX() + 0.5, 210, o.getZ() + 0.5, 0, 0);
+			b.is(i + 1);
+			for (int t = 0; t < 100 && !b.isRemoved(); t++) b.tick();
+			int r = wide[i];
+			boolean breaks = i != 3;
+			check(h, b.isRemoved() && Nukes.blasts(l).stream().anyMatch(x -> x.at().closerThan(o, 3) && x.radius() == r && x.breaks() == breaks), "bomb " + (i + 1) + " goes off as itself: " + Nukes.blasts(l).stream().filter(x -> x.at().closerThan(o, 9)).toList());
+			l.setAttached(Nukes.BLASTS, Nukes.blasts(l).stream().filter(x -> !x.at().closerThan(o, 9)).toList());
+		}
 		h.succeed();
 	}
 

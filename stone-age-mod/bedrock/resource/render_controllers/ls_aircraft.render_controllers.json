@@ -20,6 +20,15 @@
         },
         {
           "hbomb": "q.property('ls:bomb') == 2"
+        },
+        {
+          "mini": "q.property('ls:bomb') == 3"
+        },
+        {
+          "neutron": "q.property('ls:bomb') == 4"
+        },
+        {
+          "giant": "q.property('ls:bomb') == 5"
         }
       ]
     }

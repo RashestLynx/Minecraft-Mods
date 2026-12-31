@@ -78,6 +78,7 @@
       "dev.livingseasons.test.RoverClientTest",
       "dev.livingseasons.test.WindClientTest",
       "dev.livingseasons.test.AirDialClientTest",
+      "dev.livingseasons.test.PadClientTest",
       "dev.livingseasons.test.ArmsClientTest",
       "dev.livingfurniture.test.PatioPictures",
       "dev.livingseasons.test.SpaceClientTest",

@@ -69,6 +69,22 @@ public class AircraftClientTest implements FabricClientGameTest {
 			context.runOnClient(mc -> mc.options.hideGui = true);
 			context.waitTicks(5);
 			context.takeScreenshot("aircraft");
+			// Every nuke under both, from the side.
+			for (int i = 1; i <= 5; i++) {
+				int bomb = i;
+				w.getServer().runOnServer(server -> {
+					ServerLevel l = server.overworld();
+					java.util.List<net.minecraft.world.entity.Entity> gone = new java.util.ArrayList<>();
+					l.getAllEntities().forEach(gone::add);
+					for (var e : gone) if (e instanceof Aircraft) e.discard();
+					l.setBlockAndUpdate(new BlockPos(0, Y, 3), Blocks.AIR.defaultBlockState());
+					put(l, Aircraft.PLANE, 3.5, 5, bomb, 90);
+					put(l, Aircraft.HELICOPTER, -3.5, 5, bomb, 90);
+					l.players().getFirst().teleportTo(l, 0.5, Y, -0.5, Set.of(), 0, 10, true);
+				});
+				context.waitTicks(30);
+				context.takeScreenshot("rack_" + i);
+			}
 			w.getServer().runOnServer(server -> {
 				ServerLevel l = server.overworld();
 				java.util.List<net.minecraft.world.entity.Entity> gone = new java.util.ArrayList<>();

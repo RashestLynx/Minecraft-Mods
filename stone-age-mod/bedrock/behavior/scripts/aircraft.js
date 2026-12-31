@@ -17,7 +17,7 @@ export const TANK = 144000;
 export const CAN = TANK / 2;
 /** Ticks in which the second hit has to come, how often one has to hit one to take it down, and how a bomb falls. */
 const SURE = 60, HITS = 3, PULL = 0.045, DRAG = 0.99;
-const LOAD = [undefined, "ls:nuke", "ls:hydrogen_bomb"];
+const LOAD = [undefined, "ls:nuke", "ls:hydrogen_bomb", "ls:mini_nuke", "ls:neutron_bomb", "ls:giant_nuke"];
 
 /** What the pilot presses, and where they look. */
 export const hands = {
@@ -345,10 +345,10 @@ function falls(id, o) {
   if (at) {
     const b = at.block, d = Math.hypot(b.x + 0.5 - l.x, b.y + 0.5 - l.y, b.z + 0.5 - l.z);
     if (d < far + 1.2) {
-      const [, r] = BOMBS[LOAD[e.getProperty("ls:bomb")] ?? LOAD[1]];
+      const [, r, spares] = BOMBS[LOAD[e.getProperty("ls:bomb")] ?? LOAD[1]];
       bombs.delete(id);
       e.remove();
-      return detonate(dim, { x: b.x, y: b.y + 1, z: b.z }, r);
+      return detonate(dim, { x: b.x, y: b.y + 1, z: b.z }, r, !spares);
     }
   }
   if (l.y < dim.heightRange.min - 20) return e.remove();

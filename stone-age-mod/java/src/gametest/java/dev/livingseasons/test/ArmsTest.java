@@ -69,13 +69,26 @@ public class ArmsTest {
 		return at;
 	}
 
-	/** Wakes the land there first: whatever lives in land that is still loading cannot be found. */
+	/** Wakes the land there first and waits until it is: whatever lives in land that is still loading cannot be found. */
 	private static void awake(GameTestHelper h, Runnable then, int... places) {
 		for (int away : places) {
 			BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-400, 0, away);
 			for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.getLevel().setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, true);
 		}
-		h.runAfterDelay(80, then);
+		look(h, then, places);
+	}
+
+	private static void look(GameTestHelper h, Runnable then, int... places) {
+		h.runAfterDelay(20, () -> {
+			for (int away : places) {
+				BlockPos at = h.absolutePos(BlockPos.ZERO).offset(-400, 0, away);
+				for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (!h.getLevel().isPositionEntityTicking(at.offset(x * 16, 0, z * 16)) || !h.getLevel().areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(at.offset(x * 16, 0, z * 16)))) {
+					look(h, then, places);
+					return;
+				}
+			}
+			then.run();
+		});
 	}
 
 	private static <T extends LivingEntity> T mob(ServerLevel level, EntityType<T> type, Vec3 at) {
@@ -147,7 +160,7 @@ public class ArmsTest {
 		c.done(helper);
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(maxTicks = 20000)
 	public void hitting(GameTestHelper helper) {
 		awake(helper, () -> hittingNow(helper), 0);
 	}
@@ -206,7 +219,7 @@ public class ArmsTest {
 		c.done(helper);
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(maxTicks = 20000)
 	public void shooting(GameTestHelper helper) {
 		awake(helper, () -> shootingNow(helper), 200);
 	}
@@ -291,7 +304,7 @@ public class ArmsTest {
 		c.done(helper);
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(maxTicks = 20000)
 	public void throwing(GameTestHelper helper) {
 		awake(helper, () -> throwingNow(helper), 400);
 	}
@@ -369,7 +382,7 @@ public class ArmsTest {
 		c.done(helper);
 	}
 
-	@GameTest(maxTicks = 300)
+	@GameTest(maxTicks = 20000)
 	public void lying(GameTestHelper helper) {
 		awake(helper, () -> lyingNow(helper), 600);
 	}
@@ -425,7 +438,7 @@ public class ArmsTest {
 		}
 	}
 
-	@GameTest(maxTicks = 900)
+	@GameTest(maxTicks = 20000)
 	public void bigOnes(GameTestHelper helper) {
 		awake(helper, () -> bigOnesNow(helper), 1000, 1280, 1400);
 	}

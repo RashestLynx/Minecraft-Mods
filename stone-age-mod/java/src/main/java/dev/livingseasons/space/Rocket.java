@@ -263,6 +263,8 @@ public class Rocket extends VehicleEntity {
 				if (p.level() != to) p.teleport(new TeleportTransition(to, there, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
 				p.startRiding(r, true, false);
 			}
+			// They arrived beside their seat, maybe in the next chunk. The land has to wake around the seat, or the rocket hangs in the sky.
+			for (Entity who : r.getPassengers()) if (who instanceof ServerPlayer p) to.getChunkSource().move(p);
 		}
 	}
 

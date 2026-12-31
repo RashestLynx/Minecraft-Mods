@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "living_seasons_controller",
+  "version": "${version}",
+  "name": "Stone Age Mod: Controller",
+  "description": "An add-on for the Stone Age Mod: play with an Xbox, PlayStation or Switch controller, with the buttons where Minecraft has them on a console.",
+  "authors": [
+    "Stone Age Mod contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/living_seasons_controller/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.livingseasons.pad.PadClient"
+    ]
+  },
+  "mixins": [
+    "living_seasons_controller.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "living_seasons": ">=1.38.0"
+  }
+}

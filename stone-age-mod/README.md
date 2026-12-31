@@ -26,9 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.37.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.38.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.40.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Controller add-on, Java** (1.0.0) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
+| **Stone Age Mod, Bedrock** (1.41.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.37.0** | **1.40.0** | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
+| **1.38.0** | **1.41.0** | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
+| 1.37.0 | 1.40.0 | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
 | 1.36.0 | 1.39.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 1.35.0 | 1.38.0 | A [chain link gate and barbed wire](#fences) to craft |
 | 1.34.0 | 1.37.0 | [Chain link fences](#fences) to craft. Zombies, illagers and [Ferals](#the-ferals) now break through any fence that is in their way. Fixed on Bedrock: they could jump over a palisade |
@@ -242,8 +244,33 @@ On Java you can change the reload, backpack, handbook and whistle keys under Opt
 
 An empty gun reloads by itself.
 
-**Java** has no controller support of its own. You need a separate mod for it, such as [Controlify](https://modrinth.com/mod/controlify). Shooting is
-its button for use, and aiming its button for sneak. Reload, the backpack and the whistle are keys of this mod, so add them to Controlify's radial menu.
+**Java** has no controller support in Minecraft itself. The [controller add-on](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar) brings it: put it into your `mods` folder next to the Stone Age Mod, then plug in or pair the controller and press a button. The mod works the same without it. The buttons lie where you know them from Minecraft on a console:
+
+| | Xbox | PlayStation | Switch |
+|---|---|---|---|
+| **Walk, look** | Left stick, right stick | The same | The same |
+| **Jump, fly up** (twice in creative: fly) | A | Cross | A |
+| **Sneak** (press once, again to stop), aim a gun, get off | B | Circle | B |
+| **Sprint, gallop** | Press the left stick | The same | The same |
+| **Hit, dig** | RT | R2 | ZR |
+| **Use, place, shoot** | LT | L2 | ZL |
+| **Item to the left, to the right** | LB, RB | L1, R1 | L, R |
+| **Swap hands.** With a gun in your hand: reload | X | Square | Y |
+| **Inventory** | Y | Triangle | X |
+| **Pick the block you look at** | Press the right stick | The same | The same |
+| **Change the view, chat** | D-pad up, D-pad right | The same | The same |
+| **Drop an item** | D-pad down | The same | The same |
+| **Whistle for your horse, pat it while you ride** | D-pad left | The same | The same |
+| **Handbook** | View | Create | - |
+| **Pause** | Menu | Options | + |
+
+**It knows your controller.** With a PS5 or PS4 controller you see Cross, Circle, Square and Triangle, with a Switch controller A on the right and B below it, and with an Xbox controller the colored letters. Programs like Steam or DS4Windows can make a PlayStation controller look like an Xbox one to the game; then choose yours with **Buttons** under Options, Controls, Controller...
+
+**In menus** the left stick moves the pointer and the D-pad jumps to the next button or slot. A (Cross) takes or selects, X (Square, Y on a Switch controller) takes half, Y (Triangle, X on a Switch controller) moves the whole stack, B (Circle) closes. LB, RB and the right stick scroll. Press the left stick for letters to type with.
+
+**Other buttons:** Options, Controls, **Controller...** Click what you want to change, then press the new button. The backpack, the list of players and the advancements have no button at first; you can give them one there. Camera speed is there too.
+
+If you have Controlify or another controller mod, the add-on leaves the controller to it.
 
 ## Stone Age or Normal
 
@@ -1084,7 +1111,7 @@ there first, then put them together there. Sneak and use the workbench on Java, 
 - **Car:** forward drives, back brakes, and it turns where you look. Four can ride. Sneak and use it to open the trunk.
 - **A few blows** take any of them apart so that you can carry it.
 
-**Dropping a [nuke](#nukes).** Use a nuke or a hydrogen bomb on a plane or a helicopter and it hangs under it. Sneak and use an empty hand to take it off again.
+**Dropping a [nuke](#nukes).** Use any of the five nukes on a plane or a helicopter and it hangs under it. The game tells you how high to climb before you drop it; a Giant Nuke needs the most. Sneak and use an empty hand to take it off again.
 The line above your hotbar shows how high you have to be. In the air, hit once to get ready and once more to drop it. Then get out of there.
 
 ### Fuel

@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** A bomb on its way down. It keeps the pace of what dropped it, and goes off at the first thing it hits. */
 public class FallingBomb extends Entity {
-	private static final EntityDataAccessor<Boolean> HYDROGEN = SynchedEntityData.defineId(FallingBomb.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(FallingBomb.class, EntityDataSerializers.INT);
 	private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, LivingSeasons.id("falling_bomb"));
 	public static final EntityType<FallingBomb> TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
 		EntityType.Builder.<FallingBomb>of(FallingBomb::new, MobCategory.MISC).noLootTable().sized(0.6F, 0.6F).fireImmune().clientTrackingRange(16).updateInterval(1).build(KEY));
@@ -43,18 +43,23 @@ public class FallingBomb extends Entity {
 	static void init() {
 	}
 
-	public static void drop(ServerLevel level, Vec3 at, Vec3 pace, float yaw, boolean hydrogen) {
+	public static void drop(ServerLevel level, Vec3 at, Vec3 pace, float yaw, int kind) {
 		FallingBomb b = TYPE.create(level, EntitySpawnReason.TRIGGERED);
 		if (b == null) return;
 		b.snapTo(at.x, at.y, at.z, yaw, 0);
 		b.setDeltaMovement(pace);
-		b.entityData.set(HYDROGEN, hydrogen);
+		b.is(kind);
 		level.addFreshEntity(b);
 		level.playSound(null, b, WHISTLES, SoundSource.NEUTRAL, 5, 1);
 	}
 
-	public boolean hydrogen() {
-		return entityData.get(HYDROGEN);
+	public void is(int kind) {
+		entityData.set(KIND, kind);
+	}
+
+	/** Which bomb it is: its place in Aircraft.LOADS, from 1. */
+	public int kind() {
+		return entityData.get(KIND);
 	}
 
 	@Override
@@ -66,7 +71,7 @@ public class FallingBomb extends Entity {
 			BlockHitResult hit = server.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
 			if (hit.getType() != HitResult.Type.MISS) {
 				discard();
-				Nukes.detonate(server, BlockPos.containing(hit.getLocation().subtract(v.normalize().scale(0.1))), hydrogen() ? Nukes.HYDROGEN : Nukes.NUKE);
+				Nukes.detonate(server, BlockPos.containing(hit.getLocation().subtract(v.normalize().scale(0.1))), Aircraft.block(kind()).radius, Aircraft.block(kind()).breaks);
 				return;
 			}
 			if (getY() < server.getMinY() - 20) discard();
@@ -83,16 +88,16 @@ public class FallingBomb extends Entity {
 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder b) {
-		b.define(HYDROGEN, false);
+		b.define(KIND, 1);
 	}
 
 	@Override
 	protected void addAdditionalSaveData(ValueOutput out) {
-		out.putBoolean("hydrogen", hydrogen());
+		out.putInt("kind", kind());
 	}
 
 	@Override
 	protected void readAdditionalSaveData(ValueInput in) {
-		entityData.set(HYDROGEN, in.getBooleanOr("hydrogen", false));
+		entityData.set(KIND, in.getIntOr("kind", in.getBooleanOr("hydrogen", false) ? 2 : 1));
 	}
 }
