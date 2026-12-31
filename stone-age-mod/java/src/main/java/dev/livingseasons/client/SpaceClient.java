@@ -13,9 +13,11 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -28,13 +30,14 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
 /** How the rocket looks and sounds, the dial of the air tank, and the silence of the moon. */
 public class SpaceClient {
 	private static final ModelLayerLocation ROCKET = new ModelLayerLocation(LivingSeasons.id("rocket"), "main");
-	private static final Identifier SKIN = LivingSeasons.id("textures/entity/rocket.png");
+	private static final Identifier SKIN = LivingSeasons.id("textures/entity/rocket.png"), DIAL = LivingSeasons.id("textures/gui/air_dial.png"), FIGURES = LivingSeasons.id("textures/gui/air_figures.png");
 
 	static void register() {
 		EntityModelLayerRegistry.registerModelLayer(ROCKET, RocketShapes::rocket);
@@ -43,14 +46,29 @@ public class SpaceClient {
 		ClientEntityEvents.ENTITY_LOAD.register((e, level) -> {
 			if (e instanceof Rocket r) Minecraft.getInstance().getSoundManager().queueTickingSound(new Roar(r));
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, LivingSeasons.id("air_tank"), (g, delta) -> {
-			Minecraft mc = Minecraft.getInstance();
-			if (mc.player == null || mc.player.isSpectator() || mc.player.hasInfiniteMaterials() || !Moon.on(mc.level)) return;
-			int left = Moon.airLeft(mc.player), x = g.guiWidth() / 2 + 96, y = g.guiHeight() - 19;
-			boolean low = left < Moon.TANK / 8;
-			g.renderItem(new ItemStack(Moon.AIR_TANK), x, y);
-			if (!low || mc.player.tickCount % 20 < 12) g.drawString(mc.font, String.format("%d:%02d", left / 60, left % 60), x + 18, y + 4, low ? 0xFFFF5050 : 0xFF9BE8FF);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, LivingSeasons.id("air_dial"), (g, delta) -> {
+			Player p = Minecraft.getInstance().player;
+			if (p == null || p.isSpectator() || !p.getItemBySlot(EquipmentSlot.HEAD).is(Moon.CLOTHES.getFirst())) return;
+			if (p.getInventory().contains(s -> s.is(Moon.AIR_TANK)) || Moon.on(p.level()) && !p.hasInfiniteMaterials()) dial(g, Moon.airLeft(p));
 		});
+	}
+
+	/** The dial on the left edge of the visor and the time under it. It is drawn in the 320 by 180 dots of the visor and stretched with it. */
+	private static void dial(GuiGraphics g, int left) {
+		int level = Math.min(20, Mth.positiveCeilDiv(left * 20, Moon.TANK)), color = level > 7 ? 0 : level > 3 ? 1 : 2, m = Math.min(99, left / 60), s = left % 60;
+		g.pose().pushMatrix();
+		g.pose().scale(g.guiWidth() / 320F, g.guiHeight() / 180F);
+		g.blit(RenderPipelines.GUI_TEXTURED, DIAL, 4, 36, level * 36, 0, 36, 124, 756, 124);
+		if (m > 9) figure(g, 30, m / 10, color);
+		figure(g, 34, m % 10, color);
+		figure(g, 37, 10, color);
+		figure(g, 40, s / 10, color);
+		figure(g, 44, s % 10, color);
+		g.pose().popMatrix();
+	}
+
+	private static void figure(GuiGraphics g, int x, int n, int color) {
+		g.blit(RenderPipelines.GUI_TEXTURED, FIGURES, x, 147, n * 4, color * 6, 4, 6, 44, 18);
 	}
 
 	/** Nothing carries sound out there, only the suit itself. */

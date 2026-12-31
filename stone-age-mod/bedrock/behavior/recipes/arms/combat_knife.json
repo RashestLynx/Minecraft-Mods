@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:combat_knife"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      "S",
+      "S",
+      "L"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:combat_knife",
+      "count": 1
+    }
+  }
+}

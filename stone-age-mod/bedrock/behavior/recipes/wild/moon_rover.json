@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:moon_rover"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "WCW",
+      "SPE",
+      "WAW"
+    ],
+    "key": {
+      "W": {
+        "item": "ls:rover_wheel"
+      },
+      "C": {
+        "item": "ls:aircraft_controls"
+      },
+      "S": {
+        "item": "ls:solar_panel"
+      },
+      "P": {
+        "item": "ls:power_cell"
+      },
+      "E": {
+        "item": "ls:car_seats"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rover_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:moon_rover",
+      "count": 1
+    }
+  }
+}

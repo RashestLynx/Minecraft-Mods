@@ -101,7 +101,26 @@ public class Footprints {
 				if (kind != NONE) level.addParticle(LivingSeasons.FOOTPRINT, x, y + 0.015, z, Math.atan2(-dx, dz), kind, Mth.clamp(wide / 0.6, 0.7, 1.8));
 			}
 		}
+		if (dev.livingseasons.space.Moon.on(level)) for (var e : level.entitiesForRendering()) if (e instanceof dev.livingseasons.drive.Rover r) wheels(level, r);
 		if (now % 100 == 0) WALKERS.values().removeIf(w -> now - w.seen > 200);
+	}
+
+	/** The back wheels of a rover throw up a tail of dust each. */
+	private static void wheels(ClientLevel level, dev.livingseasons.drive.Rover r) {
+		double gx = r.getX() - r.xo, gz = r.getZ() - r.zo, fast = Math.hypot(gx, gz);
+		if (fast < 0.12 || fast > 3) return;
+		double yaw = Math.toRadians(r.getYRot()), ax = -Math.sin(yaw), az = Math.cos(yaw);
+		var rnd = level.random;
+		for (int s = -1; s <= 1; s += 2) {
+			double x = r.getX() - ax - az * 0.85 * s, z = r.getZ() - az + ax * 0.85 * s;
+			if (!moon(level.getBlockState(BlockPos.containing(x, r.getY() - 0.3, z)))) continue;
+			// Without air it hangs nowhere: every grain flies its own high arc, half as fast as the rover.
+			for (int i = 0; i < 4 + (int) (fast * 14); i++) {
+				double goes = 0.2 + 0.4 * rnd.nextDouble();
+				level.addParticle(LivingSeasons.MOON_DUST, x + rnd.nextGaussian() * 0.12, r.getY() + 0.1, z + rnd.nextGaussian() * 0.12,
+					gx * goes + rnd.nextGaussian() * 0.035, fast * (0.12 + 0.33 * rnd.nextDouble()), gz * goes + rnd.nextGaussian() * 0.035);
+			}
+		}
 	}
 
 	/** Feet push it ahead of them. */

@@ -164,6 +164,8 @@ public class Glacier {
 
 	/** Signs of somebody living here that the look over the land may have missed. */
 	private static boolean busy(ServerLevel level, int x, int g, int z) {
+		// Never over somebody's head, not even while it makes up for lost time.
+		for (var p : level.players()) if (Math.abs(p.getX() - x - 0.5) < 3 && Math.abs(p.getZ() - z - 0.5) < 3 && p.getY() > g - 4 && p.getY() < g + THICKEST) return true;
 		if (SnowPhysics.warm(level, x, g, z)) return true;
 		for (BlockPos p : BlockPos.betweenClosed(x - 4, g - 3, z - 4, x + 4, g + 3, z + 4)) {
 			if (!level.hasChunkAt(p)) continue;

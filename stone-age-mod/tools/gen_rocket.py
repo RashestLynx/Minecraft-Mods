@@ -449,6 +449,52 @@ def java():
         'subtitles.living_seasons.rocket': 'Rocket roars', 'subtitles.living_seasons.suit_breath': 'Breathing in a helmet'}))
     merge(ASSETS/'sounds.json', lambda d: d.update({n: {'subtitle': f'subtitles.living_seasons.{n}', 'sounds': [f'living_seasons:{n}']} for n in ('rocket', 'suit_breath')}))
 
+# The dial of the air tank, on the left edge of the visor. All of it is measured in the 320 by 180 dots of the visor, and stretched with it.
+LEVELS, DIAL = 20, (4, 36, 36, 124)
+DIGIT, FIGURES = (4, 6), {'0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001', '5': '111100111001111', '6': '111100111101111', '7': '111001001001001', '8': '111101111101111', '9': '111101111001111', ':': '000010000010000'}
+# Where the figures of 12:34 stand. The colon is the third.
+TIME_X, TIME_Y = (30, 34, 37, 40, 44), 147
+AIR_COLORS = [(84, 214, 250), (250, 200, 60), (250, 66, 58)]
+
+def gauge(visor_):
+    """Two pictures for both games: the dial at each of its levels side by side, and the figures in the three colors."""
+    edge = lambda y: next(x for x in range(160) if visor_.getpixel((x, y))[3] < 255)
+    left, top_, w, h = DIAL; dials = Image.new('RGBA', (w*(LEVELS + 1), h), (0, 0, 0, 0)); tank = Image.open(RP/'textures/items/ls_air_tank.png').convert('RGBA'); top, bottom, rim = 38, 138, (96, 104, 120, 255)
+    for n in range(LEVELS + 1):
+        o = Image.new('RGBA', (320, 180), (0, 0, 0, 0)); c = AIR_COLORS[0 if n > 7 else 1 if n > 3 else 2]; bright, dim = tuple(min(255, i + 70) for i in c), tuple(int(i*.62) for i in c)
+        for y in range(top - 2, bottom + 1):
+            e = edge(y) + 2
+            for x in range(8): o.putpixel((e + x, y), rim if x == 0 or y in (top - 2, bottom) else (58, 64, 78, 255) if x == 7 else (16, 19, 27, 235))
+        for i in range(LEVELS):
+            for k in range(4):
+                y = bottom - 2 - i*5 - k; e = edge(y) + 4
+                for x in range(4): o.putpixel((e + x, y), (*(bright if x == 0 else dim if x == 3 else c), 255) if i < n else (36, 42, 55, 255))
+        for i in (5, 10, 15):
+            y = bottom - 1 - i*5
+            for x in range(3): o.putpixel((edge(y) + 10 + x, y), (150, 160, 176, 255))
+        o.alpha_composite(tank, (TIME_X[0] - 17, bottom + 3)); dials.paste(o.crop((left, top_, left + w, top_ + h)), (n*w, 0))
+    dw, dh = DIGIT; figures = Image.new('RGBA', (dw*len(FIGURES), dh*3), (0, 0, 0, 0))
+    for r, c in enumerate(AIR_COLORS):
+        for q, dots in enumerate(FIGURES.values()):
+            for off, ink in ((1, (10, 12, 18, 255)), (0, (*c, 255))):
+                for i, dot in enumerate(dots):
+                    if dot == '1': figures.putpixel((q*dw + i % 3 + off, r*dh + i//3 + off), ink)
+    for img, n in ((dials, 'air_dial'), (figures, 'air_figures')): picture(img, ASSETS/f'textures/gui/{n}.png'); picture(img, RP/f'textures/ui/ls_{n}.png')
+
+def air_gauge():
+    """On Bedrock more blank signs in the same title say what to show: E950 and on the level, E966 and on the color, E970, E980, E990 and E9A0 and on the four figures. See scripts/moon.js."""
+    def part(at, uv, size, *signs):
+        x, y = at; has = ["(not ((#hud_title_text_string - '%s') = #hud_title_text_string))" % chr(s) for s in signs]; name = has[0]
+        for i in has[1:]: name = f'({name} and {i})'
+        return {'type': 'image', 'texture': 'textures/ui/ls_air_dial' if size == DIAL[2:] else 'textures/ui/ls_air_figures', 'uv': list(uv), 'uv_size': list(size), 'size': [f'{size[0]/3.2:.4f}%', f'{size[1]/1.8:.4f}%'], 'offset': [f'{x/3.2:.4f}%', f'{y/1.8:.4f}%'], 'anchor_from': 'top_left', 'anchor_to': 'top_left', 'keep_ratio': False, 'layer': 1,
+                'bindings': [{'binding_name': '#hud_title_text_string'}, {'binding_type': 'view', 'source_property_name': name, 'target_property_name': '#visible'}]}
+    all_ = [{f'dial_{n}': part(DIAL[:2], (n*DIAL[2], 0), DIAL[2:], 0xE950 + n)} for n in range(LEVELS + 1)]
+    for c in range(3):
+        for k, x in enumerate(TIME_X):
+            for n in ([10] if k == 2 else range(10)):
+                all_.append({f'figure_{c}_{k}_{n}': part((x, TIME_Y), (n*DIGIT[0], c*DIGIT[1]), DIGIT, 0xE966 + c, *([] if k == 2 else [0xE970 + 16*(k - (k > 2)) + n]))})
+    return {'type': 'panel', 'size': ['100%', '100%'], 'layer': 1, 'controls': all_}
+
 def visor():
     """What one sees with the helmet on: its padded rim, and a little of the gold on the glass."""
     w, h = 320, 180; img = Image.new('RGBA', (w, h), (0, 0, 0, 0)); rnd = random.Random(5)
@@ -470,10 +516,12 @@ def visor():
                 q = (int((x + y)/2) % 11 == 0) or (int((x - y)/2) % 11 == 0); n = rnd.randint(-4, 4); c = tuple(max(0, i - (26 if q else 0) + n) for i in c)
             img.putpixel((x, y), (*c, 255))
     picture(img, ASSETS/'textures/misc/space_visor.png'); picture(img, RP/'textures/ui/ls_space_visor.png')
+    gauge(img)
     def hud(d):
         # A title of one blank sign puts it on. Unlike the line above the hotbar nothing else is written there all the time.
         d['ls_visor'] = {'type': 'image', 'texture': 'textures/ui/ls_space_visor', 'size': ['100%', '100%'], 'layer': 0, 'keep_ratio': False, 'bindings': [{'binding_name': '#hud_title_text_string'}, {'binding_type': 'view', 'source_property_name': "(not ((#hud_title_text_string - '\ue940') = #hud_title_text_string))", 'target_property_name': '#visible'}]}
-        d['root_panel'] = {'modifications': [{'array_name': 'controls', 'operation': 'insert_front', 'value': [{'ls_visor@hud.ls_visor': {}}]}]}
+        d['ls_air'] = air_gauge()
+        d['root_panel'] = {'modifications': [{'array_name': 'controls', 'operation': 'insert_front', 'value': [{'ls_visor@hud.ls_visor': {}}, {'ls_air@hud.ls_air': {}}]}]}
     p = RP/'ui/hud_screen.json'; d = json.loads(p.read_text(encoding='utf-8')); hud(d); p.write_text(json.dumps(d, indent=2, ensure_ascii=True) + '\n', encoding='utf-8', newline='\n')
 
 def moon_sky():
@@ -513,6 +561,13 @@ def moon_dust():
         'minecraft:particle_appearance_billboard': {'size': ['0.02 + v.particle_random_1 * 0.035']*2, 'facing_camera_mode': 'rotate_xyz', 'uv': {'texture_width': 4, 'texture_height': 4, 'uv': [0, 0], 'uv_size': [4, 4]}},
         'minecraft:particle_appearance_tinting': {'color': ['variable.shade + v.particle_random_4 * 0.2']*3 + [1]}, 'minecraft:particle_appearance_lighting': {}}}}
     write(RP/'particles/moon_dust.json', grain)
+    # What the wheels of a rover throw up flies higher, and half as fast ahead as the rover (variable.fast).
+    up, go = '(0.12 + v.particle_random_1 * 0.33)', '(0.2 + v.particle_random_2 * 0.4)'
+    c = grain['particle_effect']['components']
+    grain['particle_effect']['description']['identifier'] = 'ls:rover_dust'
+    c['minecraft:emitter_shape_box']['direction'] = [f'variable.dx * {go} + (v.particle_random_3 - 0.5) * 0.08', up, f'variable.dz * {go} + (v.particle_random_4 - 0.5) * 0.08']
+    c['minecraft:particle_initial_speed'] = f'variable.fast * math.sqrt({up} * {up} + {go} * {go})'
+    write(RP/'particles/rover_dust.json', grain)
     # A grain is a plain little square, like the bits that fly off a block.
     write(ASSETS/'particles/moon_dust.json', {'textures': ['living_seasons:moon_dust']})
     for p in (RP/'textures/particle/ls_grain.png', ASSETS/'textures/particle/moon_dust.png'): Image.new('RGBA', (4, 4), (255, 255, 255, 255)).save(p)

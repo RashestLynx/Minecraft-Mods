@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SGS",
+    " G "
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:launcher_rocket"
+  }
+}

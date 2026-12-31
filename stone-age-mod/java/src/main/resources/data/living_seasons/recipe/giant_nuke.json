@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WHW",
+    "H H",
+    "WHW"
+  ],
+  "key": {
+    "W": "living_seasons:tungsten_steel_block",
+    "H": "living_seasons:hydrogen_bomb"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:giant_nuke"
+  }
+}

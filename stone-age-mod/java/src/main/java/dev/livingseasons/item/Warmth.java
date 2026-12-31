@@ -96,6 +96,7 @@ public class Warmth {
 	/** Something that burns, and warms whoever stands next to it. */
 	public static boolean hot(BlockState s) {
 		return !s.isAir() && (s.is(BlockTags.FIRE) || s.getFluidState().is(FluidTags.LAVA) || CampfireBlock.isLitCampfire(s) || dev.livingseasons.feral.BonfireBlock.burns(s) || dev.flintfall.Flintfall.burns(s)
+				|| s.getBlock() instanceof dev.livingfurniture.block.FirePitBlock && s.getValue(BlockStateProperties.LIT)
 				|| s.getBlock() instanceof net.minecraft.world.level.block.AbstractFurnaceBlock && s.getValue(BlockStateProperties.LIT));
 	}
 }

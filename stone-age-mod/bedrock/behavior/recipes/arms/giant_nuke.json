@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:giant_nuke"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:tungsten_steel_block"
+      }
+    ],
+    "pattern": [
+      "WHW",
+      "H H",
+      "WHW"
+    ],
+    "key": {
+      "W": {
+        "item": "ls:tungsten_steel_block"
+      },
+      "H": {
+        "item": "ls:hydrogen_bomb"
+      }
+    },
+    "result": {
+      "item": "ls:giant_nuke",
+      "count": 1
+    }
+  }
+}

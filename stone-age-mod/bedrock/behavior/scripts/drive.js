@@ -5,16 +5,21 @@ import * as Horse from "./horse.js";
 import { hands, clamp, wrap, rad, creative, ray, pay, onGround, CAN, TANK } from "./aircraft.js";
 import * as Gps from "./gps.js";
 import * as Moon from "./moon.js";
+import * as Base from "./base.js";
+import { shine } from "./flashlight.js";
 import { line } from "./phone.js";
 import { WORDS } from "./drivewords.js";
 
 /**
- * A car that turns towards where its driver looks, a wagon that two horses pull, with room for four, and a storage
+ * A car that turns towards where its driver looks, one for the moon that the sun charges, a wagon that two horses pull, with room for four, and a storage
  * trailer behind one horse, donkey or mule. Rubber for the tires runs out of trees.
  */
-const CAR = "ls:car", WAGON = "ls:wagon", TRAILER = "ls:storage_trailer", KINDS = [CAR, WAGON, TRAILER], TAP = "ls:tree_tap";
+const CAR = "ls:car", ROVER = "ls:moon_rover", WAGON = "ls:wagon", TRAILER = "ls:storage_trailer", KINDS = [CAR, ROVER, WAGON, TRAILER], TAP = "ls:tree_tap";
 /** Blocks a tick, and how much of that the car gains and loses in one. */
 export const FAST = 0.9, GAINS = 0.012, BRAKES = 0.035, BACK = 0.2;
+/** The rover: what its battery holds, what a tick of driving takes of it, and what the sun and a base nearby give. */
+export const BATTERY = 24000, FASTEST = 0.6, USES = 2, SUN = 1, BASE = 4;
+const isCar = (e) => e.typeId === CAR || e.typeId === ROVER, tankOf = (e) => (e.typeId === ROVER ? BATTERY : TANK), fastOf = (e) => (e.typeId === ROVER ? FASTEST : FAST);
 /** How far ahead of the wheels the animals go, how far apart, where the harness tears, and from where they are hitched. */
 const POLE = { [WAGON]: 3.4, [TRAILER]: 2.7 }, APART = 2.02, TEARS = 9, NEAR = 10;
 const HITS = 3;
@@ -50,7 +55,7 @@ const all = new Map();
 function of(e) {
   let c = all.get(e.id);
   if (!c) {
-    c = { e, speed: 0, turns: 0, yaw: e.getRotation().y, fuel: e.getDynamicProperty("ls:fuel") ?? 0, team: JSON.parse(e.getDynamicProperty("ls:team") ?? "[]"), quiet: 0, hits: 0, last: -99, lost: 0, pitch: 0, heads: 0, pace: 0 };
+    c = { e, speed: 0, turns: 0, yaw: e.getRotation().y, fuel: e.getDynamicProperty("ls:fuel") ?? 0, team: JSON.parse(e.getDynamicProperty("ls:team") ?? "[]"), quiet: 0, phase: Math.floor(Math.random() * 20), hits: 0, last: -99, lost: 0, pitch: 0, heads: 0, pace: 0 };
     all.set(e.id, c);
   }
   c.e = e;
@@ -59,7 +64,7 @@ function of(e) {
 const saveTeam = (c) => c.e.setDynamicProperty("ls:team", JSON.stringify(c.team));
 export const teamOf = (e) => of(e).team;
 export const stateOf = (e) => of(e);
-const percent = (c) => Math.ceil((c.fuel * 100) / TANK);
+const percent = (c) => Math.ceil((c.fuel * 100) / tankOf(c.e));
 function say(c, p, key, ...with_) {
   p.onScreenDisplay.setActionBar(text(key, ...with_));
   c.quiet = system.currentTick + 50;
@@ -87,11 +92,17 @@ function climb(e, vx, vz) {
   return clamp(high * 0.4, 0.2, 0.3) + 0.08;
 }
 
+/** On the moon it comes off every bump, and floats down again: we give back most of what the game takes. */
+function floats(c, up, now) {
+  if (up === undefined && !onGround(c.e)) c.e.applyImpulse({ x: 0, y: 0.0668 - Math.max(0, now.y - 0.13), z: 0 });
+}
+
 /** Moves it by a tick. The game pulls it down, and we lift it over steps. */
 function roll(c, vx, vz) {
   const { e } = c, now = e.getVelocity(), up = climb(e, vx, vz), l = e.location, left = keeps(e);
   // Standing still it needs no push at all, so that nothing trembles.
   if (vx || vz || Math.hypot(now.x, now.z) > 0.002) e.applyImpulse({ x: vx - now.x * left, y: up === undefined ? 0 : up - now.y, z: vz - now.z * left });
+  if (e.typeId === ROVER && Moon.on(e)) floats(c, up, now);
   if (Math.abs(wrap(e.getRotation().y - c.yaw)) > 0.05) e.setRotation({ x: 0, y: c.yaw });
   const w = c.was ?? l, a = ahead(c.yaw), went = (l.x - w.x) * a.x + (l.z - w.z) * a.z, dy = l.y - w.y;
   c.was = l;
@@ -103,8 +114,32 @@ function roll(c, vx, vz) {
 
 // ---------------------------------------------------------------- the car
 
+/** What fills the rover's battery where it stands. */
+export function charges(e) {
+  const l = e.location, dim = e.dimension, moon = Moon.on(e), time = world.getTimeOfDay();
+  if (Base.lineAt(dim, l) || Base.airAt(dim, { x: l.x, y: l.y + 1, z: l.z })) return BASE;
+  if ((dim.getTopmostBlock({ x: l.x, z: l.z })?.y ?? 999) > l.y + 0.5 || time > 12000) return 0;
+  return moon || (dim.id === "minecraft:overworld" && dim.getWeather() === "Clear") ? SUN : 0;
+}
+
+function rover(c, p, t) {
+  const { e } = c;
+  if (t % 20 === c.phase) {
+    c.by = charges(e);
+    if (c.by && c.fuel < BATTERY) {
+      c.fuel = Math.min(BATTERY, c.fuel + c.by * 20);
+      if (!p) e.setDynamicProperty("ls:fuel", c.fuel);
+    }
+  }
+  if (!p || c.fuel <= 0) return;
+  const a = ahead(c.yaw), { x, y, z } = e.location;
+  if (t % 2 === 0) for (const far of [3, 9]) shine(e.dimension, { x: x + a.x * far, y: y + 1.2, z: z + a.z * far }, far === 3);
+  if (t % 3 === 0 && Moon.on(e) && Math.abs(c.gone ?? 0) > 0.12 && e.isOnGround) for (const s of [-1, 1]) Moon.dust(e.dimension, { x: x - a.x * 1.1 - a.z * 0.85 * s, y, z: z - a.z * 1.1 + a.x * 0.85 * s }, 10 + 24 * Math.abs(c.gone), a.x * Math.sign(c.gone), a.z * Math.sign(c.gone), 0.12, Math.abs(c.gone) * 20);
+}
+
 function car(c) {
-  const { e } = c, p = driverOf(e), power = !!p && !Moon.on(e) && (c.fuel > 0 || creative(p)), keys = p ? hands.of(p) : { ahead: 0, side: 0 }, t = system.currentTick;
+  const { e } = c, p = driverOf(e), isRover = e.typeId === ROVER, most_ = fastOf(e), power = !!p && (isRover || !Moon.on(e)) && (c.fuel > 0 || creative(p)), keys = p ? hands.of(p) : { ahead: 0, side: 0 }, t = system.currentTick;
+  if (isRover) rover(c, p, t);
   // Its trunk opens only where nobody could get in instead, so for somebody who sneaks up to it the seats are out.
   if (t % 2 === 0) {
     const seats = e.getComponent("minecraft:rideable"), sneaks = !seats?.getRiders().length && e.dimension.getPlayers({ location: e.location, maxDistance: 7 }).some((q) => q.isSneaking);
@@ -115,14 +150,14 @@ function car(c) {
   if (c.speed && Math.abs(c.gone ?? 0) < Math.abs(c.speed) * 0.4) {
     if (++c.stuck > 3) c.speed *= 0.4;
   } else c.stuck = 0;
-  if (power && keys.ahead > 0.1) c.speed += c.speed < 0 ? BRAKES : GAINS * (1.3 - c.speed / FAST);
+  if (power && keys.ahead > 0.1) c.speed += c.speed < 0 ? BRAKES : GAINS * (1.3 - c.speed / most_);
   else if (keys.ahead < -0.1) c.speed = c.speed > 0.03 ? Math.max(0, c.speed - BRAKES) : power ? Math.max(-BACK, c.speed - 0.01) : c.speed * 0.9;
   else c.speed *= 0.975;
-  c.speed = clamp(c.speed, -BACK, FAST);
+  c.speed = clamp(c.speed, -BACK, most_);
   if (e.isInWater) c.speed *= 0.85;
   if (Math.abs(c.speed) < 0.004) c.speed = 0;
   // Standing it does not turn, and at full speed the bends are wide.
-  const look = p ? (keys.look ?? p.getRotation()).y : c.yaw, most = clamp(Math.abs(c.speed) / 0.25, 0, 1) * (6 - (2.5 * Math.abs(c.speed)) / FAST);
+  const look = p ? (keys.look ?? p.getRotation()).y : c.yaw, most = clamp(Math.abs(c.speed) / 0.25, 0, 1) * (6 - (2.5 * Math.abs(c.speed)) / most_);
   c.turns = c.speed ? c.turns + (clamp(wrap(look - c.yaw) * 0.16, -most, most) - c.turns) * 0.3 : 0;
   c.yaw = wrap(c.yaw + c.turns);
   const a = ahead(c.yaw);
@@ -130,10 +165,10 @@ function car(c) {
   set(e, "ls:steer", c.speed ? clamp((c.turns / Math.max(0.05, Math.abs(c.speed))) * 6, -32, 32) : 0);
   if (!p) return;
   const fast = Math.abs(c.gone);
-  if (power && !creative(p) && fast > 0.01) c.fuel = Math.max(0, c.fuel - 1);
+  if (power && !creative(p) && fast > 0.01) c.fuel = Math.max(0, c.fuel - (isRover ? USES : 1));
   if (t % 40 === 0) e.setDynamicProperty("ls:fuel", c.fuel);
-  if (power && t % 12 === 0) e.dimension.playSound("ls.car_engine", e.location, { volume: 0.6, pitch: 0.75 + Math.min(1, fast) * 0.75 });
-  if (t % 5 === 0 && t > c.quiet && !Gps.hushed(p)) line(p, text("hud", Math.round(fast * 20), percent(c)) + Gps.dial(p));
+  if (power && t % 12 === 0) e.dimension.playSound("ls.car_engine", e.location, { volume: isRover ? 0.12 : 0.6, pitch: (isRover ? 1.4 : 0.75) + Math.min(1, fast) * 0.75 });
+  if (t % 5 === 0 && t > c.quiet && !Gps.hushed(p)) line(p, (isRover ? text("rover_hud", Math.round(fast * 20), percent(c)) + (c.by === BASE ? WORDS.at_base : c.by ? WORDS.in_sun : "") : text("hud", Math.round(fast * 20), percent(c))) + Gps.dial(p));
   if (fast > 0.35 && t % 2 === 0) runsOver(c, p, a, fast);
 }
 
@@ -312,12 +347,12 @@ export function touched({ player: p, target: e, itemStack: s }) {
   if (!isOurs(e)) return false;
   const kind = e.typeId, can = kind === CAR && !p.isSneaking && Oil.isFuel(s?.typeId);
   // Sneaking opens the trunk of a car, and hitches or unhitches what is pulled.
-  if (p.isSneaking && kind === CAR) return false;
+  if (p.isSneaking && isCar(e)) return false;
   if (!can && !p.isSneaking) {
     if (kind !== TRAILER) system.run(() => {
       if (!e.isValid || !p.isValid || driverOf(e)?.id !== p.id) return;
       const c = of(e);
-      say(c, p, kind === CAR ? (c.fuel > 0 || creative(p) ? "car" : "fuel") : c.team.length < 2 ? "no_horse" : "wagon");
+      say(c, p, kind === ROVER ? (c.fuel > 0 || creative(p) ? "rover" : "flat") : kind === CAR ? (c.fuel > 0 || creative(p) ? "car" : "fuel") : c.team.length < 2 ? "no_horse" : "wagon");
     });
     return false;
   }
@@ -372,7 +407,7 @@ export function usedItem(p, item) {
   const to = { x: b.x + 0.5, y: b.y + 1, z: b.z + 0.5 }, e = dim.spawnEntity(item.typeId, to);
   e.setRotation({ x: 0, y: p.getRotation().y });
   of(e).yaw = p.getRotation().y;
-  dim.playSound(item.typeId === CAR ? "random.anvil_land" : "dig.wood", to, { volume: 0.5, pitch: 1.2 });
+  dim.playSound(item.typeId === CAR || item.typeId === ROVER ? "random.anvil_land" : "dig.wood", to, { volume: 0.5, pitch: 1.2 });
   pay(p, item.typeId);
 }
 
@@ -382,7 +417,7 @@ export function struck({ damagingEntity: p, hitEntity: e }) {
   const c = of(e), t = system.currentTick;
   c.hits = t - c.last > 60 ? 1 : c.hits + 1;
   c.last = t;
-  e.dimension.playSound(e.typeId === CAR ? "hit.metal" : "hit.wood", e.location);
+  e.dimension.playSound(isCar(e) ? "hit.metal" : "hit.wood", e.location);
   if (!creative(p) && c.hits < HITS) return;
   const at = e.location, dim = e.dimension, bag = e.getComponent("minecraft:inventory")?.container;
   for (let i = 0; i < (bag?.size ?? 0); i++) {
@@ -399,7 +434,7 @@ export function tick() {
   if (system.currentTick % 20 === 0) for (const p of world.getAllPlayers()) for (const type of KINDS) for (const e of p.dimension.getEntities({ type, location: p.location, maxDistance: 96 })) of(e);
   for (const [id, c] of all) {
     if (!c.e.isValid) all.delete(id);
-    else if (c.e.typeId === CAR) car(c);
+    else if (isCar(c.e)) car(c);
     else cart(c);
   }
 }

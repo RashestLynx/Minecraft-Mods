@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:bag_army_backpack",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/arms/army_backpack"
+      },
+      "geometry": {
+        "default": "geometry.ls.bag_army_backpack"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

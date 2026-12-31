@@ -104,6 +104,7 @@ public class SeasonScreen extends Screen {
 		rows.addChild(rule(toggle("hail", config.hail, wide, (c, on) -> c.hail = on)));
 		rows.addChild(rule(toggle("dustDevils", config.dustDevils, wide, (c, on) -> c.dustDevils = on)));
 		rows.addChild(rule(toggle("tumbleweeds", config.tumbleweeds, wide, (c, on) -> c.tumbleweeds = on)));
+		rows.addChild(rule(toggle("windPushes", config.windPushes, wide, (c, on) -> c.windPushes = on)));
 		rows.addChild(rule(CycleButton.<Integer>builder(v -> Component.translatable("living_seasons.settings.winter." + Winter.LEVELS[v]), Winter.harsh()).withValues(0, 1, 2, 3)
 			.withTooltip(v -> Tooltip.create(Component.translatable("living_seasons.settings.winter.tip")))
 			.create(0, 0, wide, 20, Component.translatable("living_seasons.settings.winter"), (button, value) -> change(c -> c.winterSurvival = value))));

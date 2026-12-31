@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ls:sticky_bomb"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:hand_grenade"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "ls:hand_grenade"
+      },
+      {
+        "item": "minecraft:slime_ball"
+      }
+    ],
+    "result": {
+      "item": "ls:sticky_bomb",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/chainsaw"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        0.868,
+        -1.042,
+        0
+      ],
+      "scale": [
+        1.228,
+        1.228,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0.12,
+        -1.32,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1
+      ]
+    },
+    "ground": {
+      "translation": [
+        -0.08,
+        2.12,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        1.326,
+        -5.663
+      ],
+      "scale": [
+        1.377,
+        1.377,
+        1.377
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0,
+        1.326,
+        -5.663
+      ],
+      "scale": [
+        1.377,
+        1.377,
+        1.377
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -1,
+        2.855,
+        -5.181
+      ],
+      "scale": [
+        1.092,
+        1.092,
+        1.092
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        -1,
+        2.855,
+        -5.181
+      ],
+      "scale": [
+        1.092,
+        1.092,
+        1.092
+      ]
+    }
+  }
+}

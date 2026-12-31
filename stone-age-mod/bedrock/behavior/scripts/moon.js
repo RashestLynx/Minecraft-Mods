@@ -4,6 +4,7 @@ import * as Base from "./base.js";
 import * as Rocket from "./rocket.js";
 import { text } from "./base.js";
 import { tell } from "./flint/store.js";
+import { busy } from "./titles.js";
 
 /**
  * The moon as it is: a sixth of the weight, no air and so no fire and no plants, a black sky, boiling in the sun and freezing in the dark.
@@ -51,7 +52,6 @@ function* tanks(p) {
 /** Seconds of air in all tanks somebody carries. */
 export const airLeft = (p) => [...tanks(p)].reduce((n, [, , d]) => n + TANK - d.damage, 0);
 export const ready = (p) => creative(p) || (suited(p) && airLeft(p) > 0);
-const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** {breath, fine, x, z, sky}. */
 const people = new Map();
@@ -59,7 +59,7 @@ const of = (p) => people.get(p.id) ?? (people.set(p.id, { breath: BREATH, fine: 
 
 /** Once a second: where the air comes from, if from anywhere. */
 function second(p, me) {
-  const dim = p.dimension, inside = Base.airAt(dim, p.getHeadLocation()), wears = suited(p), from = inside ?? (wears ? Base.lineAt(dim, p.location) : undefined), ship = Rocket.isRocket(p.getComponent("minecraft:riding")?.entityRidingOn);
+  const dim = p.dimension, inside = Base.airAt(dim, p.getHeadLocation()), wears = suited(p), from = inside ?? (wears ? Base.lineAt(dim, p.location) : undefined), on_ = p.getComponent("minecraft:riding")?.entityRidingOn, ship = Rocket.isRocket(on_);
   me.inside = !!inside;
   if (from) {
     Base.breathed(from, 20);
@@ -70,16 +70,17 @@ function second(p, me) {
   }
   if (from || ship) return true;
   if (!wears) return void tell(p, "§c" + text("vacuum"));
+  // The rover has air of its own to plug a suit into.
+  if (on_?.typeId === "ls:moon_rover" && on_.getDynamicProperty("ls:fuel") > 0) return true;
   for (const [i, s, d] of tanks(p)) {
     if (d.damage >= TANK) continue;
     d.damage++;
     bag(p).setItem(i, s);
-    const left = airLeft(p), low = left <= TANK / 8;
-    if (low && left % 10 === 0) {
+    const left = airLeft(p);
+    if (left <= TANK / 8 && left % 10 === 0) {
       tell(p, "§c" + text("low", Math.max(1, Math.floor((left * 100) / TANK))));
-      me.quiet = system.currentTick + 50;
       p.playSound("note.pling", { volume: 0.7, pitch: 1.8 });
-    } else if (system.currentTick > (me.quiet ?? 0) && left % 2 === 0 && !me.reads) tell(p, `${low ? "§c" : "§b"}Air ${clock(left)}`);
+    }
     if (left % 4 === 0) p.playSound("ls.suit_breath", { volume: 0.5 });
     return true;
   }
@@ -128,16 +129,17 @@ function sky(p, t) {
 }
 
 const DUSTY = /^ls:(dark_)?moon_dust$/;
-/** Throws up dust: without air it flies in a bow and falls again. Feet push it ahead of them. */
-export function dust(dim, at, many, dx = 0, dz = 0, wide = 0.15) {
+/** Throws up dust: without air it flies in a bow and falls again. Feet push it ahead of them, and wheels (fast, in blocks a second) throw it high. */
+export function dust(dim, at, many, dx = 0, dz = 0, wide = 0.15, fast = 0) {
   const v = new MolangVariableMap(), under = dim.getBlock({ x: at.x, y: at.y - 0.3, z: at.z })?.typeId;
   if (!DUSTY.test(under ?? "")) return;
   v.setFloat("variable.many", many);
   v.setFloat("variable.dx", dx);
   v.setFloat("variable.dz", dz);
   v.setFloat("variable.wide", wide);
+  v.setFloat("variable.fast", fast);
   v.setFloat("variable.shade", under === "ls:dark_moon_dust" ? 0.45 : 0.72);
-  dim.spawnParticle("ls:moon_dust", { ...at, y: at.y + 0.06 }, v);
+  dim.spawnParticle(fast ? "ls:rover_dust" : "ls:moon_dust", { ...at, y: at.y + 0.06 }, v);
 }
 function steps(p) {
   const me = of(p);
@@ -166,14 +168,26 @@ function steps(p) {
 }
 
 const VISOR = "\uE940", visors = new Map();
+const sign = (n) => String.fromCharCode(n);
+/** The dial on the left edge of the visor, said in more blank signs: its level, its color and the four figures of the time. */
+export function dial(left) {
+  const level = Math.min(20, Math.ceil((left * 20) / TANK)), color = left > TANK * 0.35 ? 0 : left > TANK * 0.15 ? 1 : 2, m = Math.min(99, Math.floor(left / 60)), s = left % 60;
+  return sign(0xe950 + level) + sign(0xe966 + color) + (m > 9 ? sign(0xe970 + Math.floor(m / 10)) : "") + sign(0xe980 + (m % 10)) + sign(0xe990 + Math.floor(s / 10)) + sign(0xe9a0 + (s % 10));
+}
 /** With the helmet on one looks out through its visor, anywhere. Our ui/hud_screen.json draws it for a title of that sign. */
 function visor(p, t) {
-  const on = p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Head)?.typeId === WORN[0][1], was = visors.get(p.id);
+  if (busy.get(p.id) > t) return;
+  const wears = p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Head)?.typeId === WORN[0][1], was = visors.get(p.id);
+  let says = " ";
+  if (wears) {
+    const [first] = tanks(p);
+    says = VISOR + (first || (on(p) && !creative(p)) ? dial(airLeft(p)) : "");
+  }
   // Said again now and then, as other titles take its place.
-  if (on ? was !== undefined && t - was < 160 : was === undefined) return;
-  if (on) visors.set(p.id, t);
+  if (wears ? was?.says === says && t - was.t < 160 : !was) return;
+  if (wears) visors.set(p.id, { says, t });
   else visors.delete(p.id);
-  p.onScreenDisplay.setTitle(on ? VISOR : " ", { fadeInDuration: 0, stayDuration: 2, fadeOutDuration: 0 });
+  p.onScreenDisplay.setTitle(says, { fadeInDuration: 0, stayDuration: 2, fadeOutDuration: 0 });
 }
 
 /** Back home everything is as it was. */
@@ -224,6 +238,7 @@ export function left(id) {
   if (me?.sky?.isValid) me.sky.remove();
   people.delete(id);
   visors.delete(id);
+  busy.delete(id);
 }
 /** One that was left behind when the game closed. */
 export function stray(e) {
@@ -232,7 +247,7 @@ export function stray(e) {
 
 // ---------------------------------------------------------------- no fire, no plants
 
-const BURNS = /^(minecraft:(torch|soul_torch|copper_torch|campfire|soul_campfire|lantern|soul_lantern|(\w+_)?candle|flint_and_steel|fire_charge|fireball)|ls:.*torch.*)$/, FURNACE = /^minecraft:(lit_)?(furnace|blast_furnace|smoker)$/;
+const BURNS = /^(minecraft:(torch|soul_torch|copper_torch|campfire|soul_campfire|lantern|soul_lantern|(\w+_)?candle|flint_and_steel|fire_charge|fireball)|ls:.*torch.*|lf:fire_pit)$/, FURNACE = /^minecraft:(lit_)?(furnace|blast_furnace|smoker)$/;
 const GROWS = /seeds$|sapling$|propagule$|azalea$|_pips$|^minecraft:(carrot|potato|beetroot|sweet_berries|sugar_cane|bamboo|cactus|cocoa_beans|\w*mushroom|\w*tulip|dandelion|poppy)$/;
 export function used({ player: p, block, blockFace, itemStack: s }) {
   if (block.dimension.id !== MOON) return false;

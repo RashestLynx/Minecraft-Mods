@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:war_hammer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:tungsten_steel_ingot"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "WPW",
+      " P "
+    ],
+    "key": {
+      "W": {
+        "item": "ls:tungsten_steel_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "ls:war_hammer",
+      "count": 1
+    }
+  }
+}

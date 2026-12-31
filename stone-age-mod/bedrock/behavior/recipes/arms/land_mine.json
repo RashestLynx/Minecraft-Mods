@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:land_mine"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:stone_pressure_plate"
+      }
+    ],
+    "pattern": [
+      " P ",
+      "SGS"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:stone_pressure_plate"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "G": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "result": {
+      "item": "ls:land_mine",
+      "count": 2
+    }
+  }
+}

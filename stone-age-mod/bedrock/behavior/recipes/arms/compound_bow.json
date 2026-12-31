@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:compound_bow"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:duralumin_ingot"
+      }
+    ],
+    "pattern": [
+      " DT",
+      "D T",
+      " DT"
+    ],
+    "key": {
+      "D": {
+        "item": "ls:duralumin_ingot"
+      },
+      "T": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "ls:compound_bow",
+      "count": 1
+    }
+  }
+}

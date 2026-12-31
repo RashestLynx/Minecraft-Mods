@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LTL",
+    "L L",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "T": "minecraft:string"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:book_bag"
+  }
+}

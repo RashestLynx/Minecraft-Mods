@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:smoke_grenade"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      " S ",
+      "CDC",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "C": {
+        "item": "minecraft:coal"
+      },
+      "D": {
+        "item": "minecraft:gray_dye"
+      }
+    },
+    "result": {
+      "item": "ls:smoke_grenade",
+      "count": 2
+    }
+  }
+}

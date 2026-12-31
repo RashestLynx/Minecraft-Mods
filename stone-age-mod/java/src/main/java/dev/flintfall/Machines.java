@@ -70,7 +70,7 @@ public final class Machines {
     }
     public static float wind(Level l, BlockPos p, BlockState s) {
         if (!l.canSeeSky(p.relative(s.getValue(FACING)))) return 0;
-        float w = .5f + Math.clamp((p.getY() - 64) / 100f, 0, .7f) + (l.isThundering() ? .5f : l.isRaining() ? .25f : 0);
+        float w = Math.clamp((p.getY() - 64) / 100f, 0, .7f) + (l.dimension() != Level.OVERWORLD ? .5f : .2f + .85f * (float) dev.livingseasons.core.Weather.breeze(dev.livingseasons.core.SeasonClock.current, l.getGameTime(), l.getRainLevel(1)));
         return w * s.getValue(SAILS) / 4;
     }
 

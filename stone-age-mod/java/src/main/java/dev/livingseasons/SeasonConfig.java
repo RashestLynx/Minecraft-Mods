@@ -86,6 +86,8 @@ public class SeasonConfig {
 	public boolean dustDevils = true;
 	/** Dry bushes that the wind rolls through dry land, most of them in fall. */
 	public boolean tumbleweeds = true;
+	/** Strong gusts push whoever walks, flies or sails, and carry arrows and dropped things off. */
+	public boolean windPushes = true;
 	/** How many chunks away the land has seasons. Only land the game shows (its render distance) can have them. */
 	public int seasonDistance = 32;
 	/** Average number of dry-lightning strikes near each player during a summer drought. 0 disables them. */

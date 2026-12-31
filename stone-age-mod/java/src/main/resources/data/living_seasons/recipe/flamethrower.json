@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    " tS",
+    "FSB",
+    " g "
+  ],
+  "key": {
+    "t": "living_seasons:trigger_group",
+    "S": "living_seasons:steel_ingot",
+    "F": "living_seasons:gas_tank",
+    "B": "minecraft:blaze_rod",
+    "g": "living_seasons:grip"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:flamethrower"
+  }
+}

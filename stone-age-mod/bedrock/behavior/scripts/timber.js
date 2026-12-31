@@ -236,6 +236,9 @@ export function push(player, dim, p) {
   return true;
 }
 
+/** Whether this cut brings a whole tree down by itself. */
+export const falls = (block, was) => config.treesFall && LOG.test(was.type.id) && tree(block.dimension, { x: block.x, y: block.y, z: block.z }, was.type.id).length > 0;
+
 export function cut(player, block, was) {
   const log = was.type.id;
   if (!config.treesFall || player.isSneaking || !LOG.test(log)) return;

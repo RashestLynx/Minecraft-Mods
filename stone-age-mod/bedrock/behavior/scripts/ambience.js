@@ -4,7 +4,8 @@ import { now, clamp, noise } from "./clock.js";
 import * as W from "./world.js";
 import { col, NONE, LEAF } from "./world.js";
 import { players, pace, pours } from "./engine.js";
-import { wind } from "./weather.js";
+import { wind, gust } from "./weather.js";
+import { shelter } from "./gusts.js";
 import { underRoof, inBlizzard } from "./warmth.js";
 import { walk } from "./prints.js";
 import * as Smoke from "./smoke.js";
@@ -82,7 +83,8 @@ export function tickAmbience() {
     else if (v.drizzle) drizzle(p, v, x, y, z, clock);
     else if (v.sand) sand(p, x, y, z, clock);
     else if (tick % 2 === 0) {
-      if (Math.random() < (blow - 0.3) * 1.6) {
+      for (let n = 1 + Math.round(3 * gust(tick)); n > 0; n--) {
+        if (Math.random() >= (blow - 0.3) * 1.6) continue;
         const wx = x + rand(16) - clock.windX * 8, wy = y + 1.6 + rand(4) + 1, wz = z + rand(16) - clock.windZ * 8;
         if (col(Math.floor(wx), Math.floor(wz)).g < wy) spawn(p, "ls:wind_line", wx, wy, wz, vars({ wx: clock.windX, wz: clock.windZ, speed: 4 + blow * 10 }));
       }
@@ -91,8 +93,8 @@ export function tickAmbience() {
     if (clock.rime > 0) rime(p, v, x, z, clock);
     if (clock.year > 1.9 || clock.year < 0.1) leaves(p, x, z, clock, blow);
     if (tick >= v.sound) {
-      v.sound = tick + 100;
-      const loud = clamp(((v.sand ? 1 : blow) - 0.25) / 0.75, 0, 1) * (v.roof ? 0.25 : 1);
+      v.sound = tick + 40;
+      const loud = 0.6 * clamp(((v.sand ? 1 : blow) - 0.25) / 0.75, 0, 1) * (v.roof ? 0.25 : 1 - 0.6 * shelter({ x, y: y + 1.6, z }));
       if (loud > 0.03) p.playSound("ls.wind", { volume: loud, pitch: 0.6 + blow * 0.4 });
     }
   }

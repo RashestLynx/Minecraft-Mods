@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SP ",
+    "CSS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "P": "minecraft:piston",
+    "C": "minecraft:coal"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:chainsaw"
+  }
+}

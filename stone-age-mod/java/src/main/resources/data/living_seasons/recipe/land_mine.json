@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SGS"
+  ],
+  "key": {
+    "P": "minecraft:stone_pressure_plate",
+    "S": "living_seasons:steel_ingot",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "count": 2,
+    "id": "living_seasons:land_mine"
+  }
+}

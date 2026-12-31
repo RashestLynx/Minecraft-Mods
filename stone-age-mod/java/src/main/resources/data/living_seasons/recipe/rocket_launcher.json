@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "hhr",
+    " tg"
+  ],
+  "key": {
+    "h": "living_seasons:heavy_barrel",
+    "r": "living_seasons:receiver",
+    "t": "living_seasons:trigger_group",
+    "g": "living_seasons:grip"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rocket_launcher"
+  }
+}

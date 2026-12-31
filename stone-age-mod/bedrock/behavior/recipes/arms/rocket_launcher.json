@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rocket_launcher"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:heavy_barrel"
+      }
+    ],
+    "pattern": [
+      "hhr",
+      " tg"
+    ],
+    "key": {
+      "h": {
+        "item": "ls:heavy_barrel"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      },
+      "g": {
+        "item": "ls:grip"
+      }
+    },
+    "result": {
+      "item": "ls:rocket_launcher",
+      "count": 1
+    }
+  }
+}

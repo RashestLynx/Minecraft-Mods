@@ -27,17 +27,20 @@ public class NukeBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	/** Counting down. */
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
-	public final boolean hydrogen;
+	/** How wide its crater is, and whether there is one. */
+	public final int radius;
+	public final boolean breaks;
 
-	public NukeBlock(Properties props, boolean hydrogen) {
+	public NukeBlock(Properties props, int radius, boolean breaks) {
 		super(props);
-		this.hydrogen = hydrogen;
+		this.radius = radius;
+		this.breaks = breaks;
 		registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
 	}
 
 	@Override
 	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return simpleCodec(p -> new NukeBlock(p, hydrogen));
+		return simpleCodec(p -> new NukeBlock(p, radius, breaks));
 	}
 
 	@Override

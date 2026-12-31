@@ -56,11 +56,22 @@ function beam(p) {
   return lights;
 }
 
+/** Lamps that belong to nobody, such as those of a rover: they burn until the tick given here. */
+const lamps = new Map();
+export function shine(dim, loc, bright) {
+  const c = cell(loc), k = key(dim, c), b = at(dim, c);
+  if (b && (b.typeId === AIR || shining.has(k))) lamps.set(k, { dim, c, type: bright ? BRIGHT : DIM, until: system.currentTick + 4 });
+}
+
 /** Every second tick. */
 export function tick() {
   if (system.currentTick % 2) return;
   const want = new Map();
   for (const p of world.getPlayers()) if (p.getGameMode() !== "Spectator" && isOn(p)) for (const [k, l] of beam(p)) if (want.get(k)?.type !== BRIGHT) want.set(k, l);
+  for (const [k, l] of lamps) {
+    if (l.until < system.currentTick) lamps.delete(k);
+    else if (want.get(k)?.type !== BRIGHT) want.set(k, l);
+  }
   let changed = false;
   for (const [k, l] of want) {
     if (shining.get(k)?.type === l.type) continue;

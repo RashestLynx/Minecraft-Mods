@@ -141,6 +141,11 @@ public class Timber {
 			|| s.is(Blocks.PALE_MOSS_CARPET) || s.is(Blocks.MOSS_CARPET) || s.is(Blocks.PALE_HANGING_MOSS) || s.is(Blocks.BAMBOO) || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("living_seasons") && !s.hasBlockEntity();
 	}
 
+	/** Whether this cut brings a whole tree down by itself. */
+	public static boolean falls(ServerLevel level, BlockPos cut, Block log) {
+		return SeasonConfig.INSTANCE.treesFall && !tree(level, cut, log).isEmpty();
+	}
+
 	/** Every log above a cut, or nothing if it is not cut through yet or is part of a building. */
 	static Set<BlockPos> tree(ServerLevel level, BlockPos cut, Block log) {
 		Set<BlockPos> logs = new LinkedHashSet<>();

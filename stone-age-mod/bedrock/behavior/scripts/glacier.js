@@ -117,7 +117,8 @@ export function visit(clock, x, z, steps, climate) {
 /** Signs of somebody living here that the look over the land may have missed. */
 function busy(x, y, z) {
   if (W.warm(x, z) || W.lived(x, y, z)) return true;
-  if (now.replay) return false;
+  // Never over somebody's head, not even while it makes up for lost time.
+  if (now.replay) return W.dim.getPlayers().some(({ location: l }) => Math.abs(l.x - x - 0.5) < 3 && Math.abs(l.z - z - 0.5) < 3 && l.y > y - 4 && l.y < y + THICKEST);
   try {
     return W.dim.getEntities({ location: { x: x + 0.5, y, z: z + 0.5 }, maxDistance: 2.5 }).length > 0;
   } catch (e) {

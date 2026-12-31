@@ -2728,6 +2728,144 @@
     },
     "ls_barbed_wire": {
       "textures": "textures/items/ls_barbed_wire"
+    },
+    "ls_moon_rover": {
+      "textures": "textures/items/ls_moon_rover"
+    },
+    "ls_rover_wheel": {
+      "textures": "textures/items/ls_rover_wheel"
+    },
+    "ls_combat_knife": {
+      "textures": "textures/items/arms/combat_knife"
+    },
+    "ls_machete": {
+      "textures": "textures/items/arms/machete"
+    },
+    "ls_katana": {
+      "textures": "textures/items/arms/katana"
+    },
+    "ls_battle_axe": {
+      "textures": "textures/items/arms/battle_axe"
+    },
+    "ls_war_hammer": {
+      "textures": "textures/items/arms/war_hammer"
+    },
+    "ls_spiked_bat": {
+      "textures": "textures/items/arms/spiked_bat"
+    },
+    "ls_throwing_knife": {
+      "textures": "textures/items/arms/throwing_knife"
+    },
+    "ls_compound_bow": {
+      "textures": "textures/items/arms/compound_bow"
+    },
+    "ls_rocket_launcher": {
+      "textures": "textures/items/arms/rocket_launcher"
+    },
+    "ls_grenade_launcher": {
+      "textures": "textures/items/arms/grenade_launcher"
+    },
+    "ls_flamethrower": {
+      "textures": "textures/items/arms/flamethrower"
+    },
+    "ls_chainsaw": {
+      "textures": "textures/items/arms/chainsaw"
+    },
+    "ls_dynamite": {
+      "textures": "textures/items/arms/dynamite"
+    },
+    "ls_hand_grenade": {
+      "textures": "textures/items/arms/hand_grenade"
+    },
+    "ls_smoke_grenade": {
+      "textures": "textures/items/arms/smoke_grenade"
+    },
+    "ls_flashbang": {
+      "textures": "textures/items/arms/flashbang"
+    },
+    "ls_fire_bottle": {
+      "textures": "textures/items/arms/fire_bottle"
+    },
+    "ls_sticky_bomb": {
+      "textures": "textures/items/arms/sticky_bomb"
+    },
+    "ls_nuclear_missile": {
+      "textures": "textures/items/arms/nuclear_missile"
+    },
+    "ls_launcher_rocket": {
+      "textures": "textures/items/arms/launcher_rocket"
+    },
+    "ls_detonator": {
+      "textures": "textures/items/arms/detonator"
+    },
+    "ls_book_bag": {
+      "textures": "textures/items/arms/book_bag"
+    },
+    "ls_big_book_bag": {
+      "textures": "textures/items/arms/big_book_bag"
+    },
+    "ls_hiking_backpack": {
+      "textures": "textures/items/arms/hiking_backpack"
+    },
+    "ls_army_backpack": {
+      "textures": "textures/items/arms/army_backpack"
+    },
+    "lf_white_parasol": {
+      "textures": "textures/items/lf_white_parasol"
+    },
+    "lf_light_gray_parasol": {
+      "textures": "textures/items/lf_light_gray_parasol"
+    },
+    "lf_gray_parasol": {
+      "textures": "textures/items/lf_gray_parasol"
+    },
+    "lf_black_parasol": {
+      "textures": "textures/items/lf_black_parasol"
+    },
+    "lf_brown_parasol": {
+      "textures": "textures/items/lf_brown_parasol"
+    },
+    "lf_red_parasol": {
+      "textures": "textures/items/lf_red_parasol"
+    },
+    "lf_orange_parasol": {
+      "textures": "textures/items/lf_orange_parasol"
+    },
+    "lf_yellow_parasol": {
+      "textures": "textures/items/lf_yellow_parasol"
+    },
+    "lf_lime_parasol": {
+      "textures": "textures/items/lf_lime_parasol"
+    },
+    "lf_green_parasol": {
+      "textures": "textures/items/lf_green_parasol"
+    },
+    "lf_cyan_parasol": {
+      "textures": "textures/items/lf_cyan_parasol"
+    },
+    "lf_light_blue_parasol": {
+      "textures": "textures/items/lf_light_blue_parasol"
+    },
+    "lf_blue_parasol": {
+      "textures": "textures/items/lf_blue_parasol"
+    },
+    "lf_purple_parasol": {
+      "textures": "textures/items/lf_purple_parasol"
+    },
+    "lf_magenta_parasol": {
+      "textures": "textures/items/lf_magenta_parasol"
+    },
+    "lf_pink_parasol": {
+      "textures": "textures/items/lf_pink_parasol"
+    },
+    "lf_barbecue_ribs": {
+      "textures": "textures/items/lf_barbecue_ribs"
+    },
+    "lf_kebab": {
+      "textures": "textures/items/lf_kebab"
+    },
+    "lf_grilled_salmon": {
+      "textures": "textures/items/lf_grilled_salmon"
     }
   }
 }

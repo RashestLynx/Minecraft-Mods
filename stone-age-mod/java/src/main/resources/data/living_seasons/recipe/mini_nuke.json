@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "DUD",
+    "SDS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "D": "living_seasons:dynamite",
+    "U": "living_seasons:uranium_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:mini_nuke"
+  }
+}

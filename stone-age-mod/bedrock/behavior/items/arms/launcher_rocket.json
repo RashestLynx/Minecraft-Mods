@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:launcher_rocket",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_launcher_rocket",
+      "minecraft:display_name": {
+        "value": "item.ls:launcher_rocket"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

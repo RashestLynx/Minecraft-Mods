@@ -354,9 +354,14 @@ def main():
     ANIMS['animation.ff.face'] = {'loop': True, 'bones': {'body': {'rotation': ['-q.camera_rotation(0)', '180+q.camera_rotation(1)-q.body_y_rotation', 0]}}}
     spears, spear = flies(); looks(); stores(); g = grid(); turning = works(); land(); info = ruins()
     # An item lying or standing somewhere: the helper holds it, and its numbers say how it is turned and how big it is.
-    ghost('show', {'size': part(.05, 4, 1), 'flat': whole(2)}, {'minecraft:equippable': {'slots': []}})
+    ghost('show', {'size': part(.05, 4, 1), 'flat': whole(3)}, {'minecraft:equippable': {'slots': []}})
     write(RP/'entity/flint/show.entity.json', client('show', {'default': 'textures/entity/flint/look_stone'}, 'geometry.ff.show', {'pose': 'animation.ff.show'}, ['pose'], 'controller.render.ff_unseen', attach=True))
-    ANIMS['animation.ff.show'] = {'loop': True, 'bones': {'hold': {'scale': prop('size'), 'rotation': [f"{prop('flat')}==1?90:0", 0, 0]}}}
+    ANIMS['animation.ff.show'] = {'loop': True, 'bones': {'hold': {'scale': prop('size'), 'rotation': [f"{prop('flat')}==1?90:({prop('flat')}==2?-77:({prop('flat')}==3?-45:0))", f"{prop('flat')}==2?-18:({prop('flat')}==3?-90:0)", 0]}}}
+    # Shelves, racks and crates: holds the things themselves, as a note about them would leave things out.
+    ghost('keep', {'size': part(.05, 4, 1)}, {'minecraft:inventory': {'container_type': 'container', 'inventory_size': 32, 'can_be_siphoned_from': False}, 'minecraft:type_family': {'family': ['inanimate']}})
+    unseen = client('keep', {'default': 'textures/entity/flint/look_stone'}, 'geometry.ff.show', {}, [], 'controller.render.ff_unseen')
+    for k in ('animations', 'scripts'): del unseen['minecraft:client_entity']['description'][k]
+    write(RP/'entity/flint/keep.entity.json', unseen)
     CONTROL['controller.render.ff_unseen'] = {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'], 'part_visibility': [{'*': False}]}
     CONTROL['controller.render.ff_bright'] = {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'], 'ignore_lighting': True}
     CONTROL['controller.render.ff_skins'] = {'arrays': {'textures': {'Array.skins': ['Texture.default', 'Texture.s1', 'Texture.s2', 'Texture.s3']}}, 'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Array.skins[q.variant]']}

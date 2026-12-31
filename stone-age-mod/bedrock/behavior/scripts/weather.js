@@ -198,9 +198,36 @@ export function dustDevils(clock, time, wind, rain) {
   return sun * hot * clamp(1 - clock.cover / 0.4, 0, 1) * clamp((0.62 - wind) / 0.22, 0, 1);
 }
 
-/** How hard it blows, 0 to 1: windiest in November, stillest in August, stronger in bad weather and ahead of it, and never steady. rain: 0 to 1. */
+/** One gust may come in each stretch of this many ticks. It rises fast and dies down slowly. */
+const GUST = 220, RISES = 25, FALLS = 95;
+
+/** How strong the gust of this moment is, 0 between two of them. */
+export function gust(time) {
+  let most = 0;
+  for (let i = Math.floor(time / GUST) - 1; i <= Math.floor(time / GUST); i++) {
+    // A third of the time nothing comes, and that is a lull.
+    if (noise(i, 31, i * 5) < 0.34) continue;
+    const age = time - i * GUST - noise(i, 32, i * 5) * (GUST - RISES), up = age < 0 ? 0 : age < RISES ? age / RISES : Math.max(0, 1 - (age - RISES) / FALLS);
+    most = Math.max(most, (0.35 + 0.65 * noise(i, 33, i * 5)) * up * up * (3 - 2 * up));
+  }
+  return most;
+}
+
+/** How far the wind has swung from where it blows on the whole, in degrees: slowly back and forth, and it flutters in a gust. */
+export const swing = (time) => (wave(time / 2600 + 5000) - 0.5) * 80 + (wave(time / 420 + 9000) - 0.5) * 26 + (wave(time / 24 + 70000) - 0.5) * 24 * gust(time);
+
+/** In miles an hour. */
+export const mph = (wind) => Math.round(12 * wind + 48 * wind * wind);
+
+/** How hard it blows, 0 to 1, gusts and all. rain: 0 to 1. */
 export function wind(clock, time, rain) {
+  const by = breeze(clock, time, rain);
+  return clamp(by * 0.94 + gust(time) * (0.06 + 0.5 * by) + (wave(time / 60) - 0.5) * 0.08, 0, 1);
+}
+
+/** The wind between the gusts: windiest in November, stillest in August, stronger in bad weather and ahead of it. Some days are calm and some are not. */
+export function breeze(clock, time, rain) {
   const y = clock.year, front = 0.3 * clamp((clock.cover - 0.75) / 0.25, 0, 1) * (1 - rain);
   const season = 0.4 + 0.22 * hump(y, 2.8, 0.7) + 0.06 * hump(y, 0.1, 0.6) - 0.16 * hump(y, 1.7, 0.8);
-  return clamp(front + season * (0.35 + 1.1 * wave(time / 5000)) + rain * (clock.blizzard ? 0.6 : clock.severe ? 0.5 : 0.2) + (wave(time / 90) - 0.5) * 0.35, 0, 1);
+  return clamp(front + season * (0.08 + 0.95 * clamp((wave(time / 24000) - 0.5) * 1.6 + 0.5, 0, 1) + 0.5 * wave(time / 1900)) + rain * (clock.blizzard ? 0.6 : clock.severe ? 0.5 : 0.2), 0, 1);
 }

@@ -4,6 +4,7 @@ import * as W from "./world.js";
 import { config } from "./config.js";
 import { now } from "./clock.js";
 import { later } from "./later.js";
+import { busy } from "./titles.js";
 import { AGES } from "./agelist.js";
 
 /**
@@ -23,7 +24,7 @@ const SICKLE = "ls:bronze_sickle", QUERN = "ls:quern", OURS = /^ls:(flint_(knife
 
 const survival = (p) => p.getGameMode() !== "Creative" && p.getGameMode() !== "Spectator";
 const stone = (p) => config.stoneAge && survival(p);
-const isAxe = (i) => !!i && (i.typeId === AXE || i.hasTag?.("minecraft:is_axe") || /_axe$/.test(i.typeId));
+const isAxe = (i) => !!i && (i.typeId === AXE || i.hasTag?.("minecraft:is_axe") || /_axe$|:chainsaw$/.test(i.typeId));
 const say = (p, text) => p.isValid && p.onScreenDisplay.setActionBar(text);
 const give = (dim, id, n, at) => dim.spawnItem(new ItemStack(id, n), at);
 
@@ -308,6 +309,7 @@ function reach(player, step) {
   if (step === "stone") player.onScreenDisplay.setTitle(name, { subtitle: "Break grass, dig gravel", fadeInDuration: 20, stayDuration: 140, fadeOutDuration: 30 });
   else if (age || step === "winter") player.onScreenDisplay.setTitle(name, { subtitle: next(player, age), fadeInDuration: 10, stayDuration: 80, fadeOutDuration: 20 });
   else say(player, `${name}!`);
+  if (age || step === "stone" || step === "winter") busy.set(player.id, system.currentTick + (step === "stone" ? 190 : 110));
   if (step !== "stone") player.playSound?.("random.levelup");
 }
 

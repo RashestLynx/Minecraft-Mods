@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:big_book_bag",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_big_book_bag",
+      "minecraft:display_name": {
+        "value": "item.ls:big_book_bag"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

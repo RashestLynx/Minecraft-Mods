@@ -1620,6 +1620,24 @@
     },
     "ls_barbed_wire": {
       "textures": "textures/blocks/ls_barbed_wire"
+    },
+    "ls_x_putty": {
+      "textures": "textures/blocks/arms/x_putty"
+    },
+    "lf_wicker": {
+      "textures": "textures/blocks/lf_wicker"
+    },
+    "lf_patio_top": {
+      "textures": "textures/blocks/lf_patio_top"
+    },
+    "lf_cobble": {
+      "textures": "textures/blocks/cobblestone"
+    },
+    "lf_oak_log": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "lf_smooth_stone": {
+      "textures": "textures/blocks/stone_slab_top"
     }
   }
 }

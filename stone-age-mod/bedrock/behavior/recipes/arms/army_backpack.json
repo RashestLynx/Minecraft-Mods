@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:army_backpack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:titanium_ingot"
+      }
+    ],
+    "pattern": [
+      " T ",
+      "TBT",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "ls:titanium_ingot"
+      },
+      "B": {
+        "item": "ls:hiking_backpack"
+      }
+    },
+    "result": {
+      "item": "ls:army_backpack",
+      "count": 1
+    }
+  }
+}

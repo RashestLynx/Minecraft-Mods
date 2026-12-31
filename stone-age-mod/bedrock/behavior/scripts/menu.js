@@ -60,6 +60,7 @@ const SWITCHES = [
   ["hail", "Hail (beats down crops, and hurts without a helmet)"],
   ["dustDevils", "Dust devils: little whirlwinds over bare ground on clear, hot days (they harm nothing)"],
   ["tumbleweeds", "Tumbleweeds in deserts, badlands, savannas and fall plains"],
+  ["windPushes", "Strong gusts push you, arrows and dropped items (sneak to stand firm)"],
 ];
 
 function real(minutes) {
@@ -194,7 +195,7 @@ export function registerCommands(registry) {
   const { Any, GameDirectors } = CommandPermissionLevel, { Enum, Float } = CustomCommandParamType;
   registry.registerEnum("ls:season", [...SEASONS, ...STAGES].map(word));
   registry.registerEnum("ls:sky", ["clear", "storm", "blizzard", "severe", "tornado", "fog", "snow", "hail", "heatwave", "sandstorm", "dustdevil", "tumbleweeds"]);
-  registry.registerEnum("ls:direction", COMPASS);
+  registry.registerEnum("ls:direction", [...COMPASS, "free"]);
   registry.registerEnum("ls:play", ["stoneage", "normal"]);
   registry.registerEnum("ls:toughness", LEVELS.map((l) => l.toLowerCase()));
   registry.registerEnum("ls:class", Self.CLASSES);
@@ -256,6 +257,10 @@ export function registerCommands(registry) {
     return sky === "clear" ? "Skies clear" : "A blizzard hits (it only bites where it is cold enough to snow)";
   });
   add("seasonwind", "Where the wind blows", GameDirectors, [{ name: "ls:direction", type: Enum }], [], (p, way) => {
+    if (way === "free") {
+      Engine.freeWind();
+      return "The wind blows where it likes again";
+    }
     Engine.setWind(COMPASS.indexOf(way) * 90);
     return `The wind now blows toward the ${way}`;
   });

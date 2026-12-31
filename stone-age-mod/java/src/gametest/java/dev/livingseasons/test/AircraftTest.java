@@ -58,7 +58,7 @@ public class AircraftTest {
 		}
 		for (Item i : Aircraft.PARTS) check(h, made.contains(i), "a plan for " + i);
 		check(h, made.contains(Aircraft.PLANE_ITEM) && made.contains(Aircraft.HELICOPTER_ITEM), "both can be put together");
-		check(h, VehicleBench.plans(l).size() == 1 + Aircraft.PARTS.size() + 2 + dev.livingseasons.drive.Vehicles.CAR_PARTS.size() + 3 + dev.livingseasons.space.Moon.PARTS.size() + 2, "sneaking tells of all of them");
+		check(h, VehicleBench.plans(l).size() == 1 + Aircraft.PARTS.size() + 2 + dev.livingseasons.drive.Vehicles.CAR_PARTS.size() + 3 + dev.livingseasons.space.Moon.PARTS.size() + 2 + 2, "sneaking tells of all of them");
 		check(h, l.recipeAccess().getRecipes().stream().anyMatch(r -> r.id().identifier().getPath().equals("vehicle_workbench")), "the workbench is craftable");
 		h.succeed();
 	}

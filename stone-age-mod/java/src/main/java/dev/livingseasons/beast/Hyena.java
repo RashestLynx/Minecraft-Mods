@@ -54,7 +54,7 @@ public class Hyena extends Beast {
 	private static int smell(ItemStack i) {
 		if (i.isEmpty()) return 0;
 		if (MEAT.contains(i.getItem())) return SMELLS;
-		if (!i.is(Backpack.BACKPACK)) return i.has(DataComponents.FOOD) ? SMELLS_FOOD : 0;
+		if (!i.is(Backpack.BACKPACK) && !(i.getItem() instanceof dev.livingseasons.arms.Bag)) return i.has(DataComponents.FOOD) ? SMELLS_FOOD : 0;
 		int far = 0;
 		for (ItemStack in : i.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems()) far = Math.max(far, smell(in));
 		return far;

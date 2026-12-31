@@ -64,10 +64,13 @@ public class Chemistry {
 
 	public static final BlockEntityType<MachineEntity> MACHINE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("machine"),
 		FabricBlockEntityTypeBuilder.create(MachineEntity::new, MACHINES.values().toArray(Block[]::new)).build());
-	public static final Block NUKE = register("nuke", p -> new NukeBlock(p, false), bomb());
-	public static final Block HYDROGEN_BOMB = register("hydrogen_bomb", p -> new NukeBlock(p, true), bomb());
+	public static final Block NUKE = register("nuke", p -> new NukeBlock(p, Nukes.NUKE, true), bomb());
+	public static final Block HYDROGEN_BOMB = register("hydrogen_bomb", p -> new NukeBlock(p, Nukes.HYDROGEN, true), bomb());
+	public static final Block MINI_NUKE = register("mini_nuke", p -> new NukeBlock(p, Nukes.MINI, true), bomb());
+	public static final Block NEUTRON_BOMB = register("neutron_bomb", p -> new NukeBlock(p, Nukes.NUKE, false), bomb());
+	public static final Block GIANT_NUKE = register("giant_nuke", p -> new NukeBlock(p, Nukes.GIANT, true), bomb());
 	public static final BlockEntityType<NukeEntity> BOMB = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("nuke"),
-		FabricBlockEntityTypeBuilder.create(NukeEntity::new, NUKE, HYDROGEN_BOMB).build());
+		FabricBlockEntityTypeBuilder.create(NukeEntity::new, NUKE, HYDROGEN_BOMB, MINI_NUKE, NEUTRON_BOMB, GIANT_NUKE).build());
 	public static final Block GLOW_STICK = register("glow_stick", GlowStickBlock::new, Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).instabreak().sound(SoundType.CANDLE).noOcclusion().noCollision().lightLevel(s -> 12).pushReaction(PushReaction.DESTROY));
 	public static final Block PERIODIC_TABLE = register("periodic_table", PeriodicTableBlock::new, Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion().noCollision().ignitedByLava().pushReaction(PushReaction.DESTROY));
 

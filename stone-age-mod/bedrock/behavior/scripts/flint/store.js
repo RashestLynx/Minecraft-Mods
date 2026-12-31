@@ -1,4 +1,4 @@
-import { world, system, ItemStack, BlockPermutation } from "@minecraft/server";
+import { world, system, ItemStack, BlockPermutation, EnchantmentTypes } from "@minecraft/server";
 import { SAME, MSG, NAMES } from "./words.js";
 import { LOOKS } from "./places.js";
 
@@ -87,7 +87,7 @@ export function unpack(o) {
   if (o.d) s.getComponent("minecraft:durability").damage = o.d;
   if (o.t) s.nameTag = o.t;
   if (o.l) s.setLore(o.l);
-  if (o.e) for (const [type, level] of o.e) try { s.getComponent("minecraft:enchantable").addEnchantment({ type, level }); } catch (e) {}
+  if (o.e) for (const [type, level] of o.e) try { s.getComponent("minecraft:enchantable").addEnchantment({ type: EnchantmentTypes.get(type), level }); } catch (e) {}
   if (o.p) for (const [k, v] of Object.entries(o.p)) s.setDynamicProperty(k, v);
   return s;
 }
@@ -311,6 +311,8 @@ export function stray(e) {
 // ---------------------------------------------------------------- clicks
 
 const last = new Map();
+/** Where in a block a click went. On its sides the game tells the height upside down (measured in 1.26.71). */
+export const spot = (f, face) => ({ x: f?.x ?? 0.5, y: f ? (/^(Up|Down)$/.test(face) ? f.y : 1 - f.y) : 0.5, z: f?.z ?? 0.5 });
 /** Whether a click on one of our blocks was taken. */
 export function clicked(e) {
   const { player, block, itemStack, faceLocation: f, isFirstEvent, blockFace } = e, kind = kinds.get(block.typeId);
@@ -320,7 +322,7 @@ export function clicked(e) {
   const t = system.currentTick, was = last.get(player.id) ?? 0;
   if (isFirstEvent === false && (!kind.again || t - was < kind.again)) return true;
   last.set(player.id, t);
-  const dim = block.dimension, pos = { x: block.x, y: block.y, z: block.z }, at = { x: f?.x ?? 0.5, y: f?.y ?? 0.5, z: f?.z ?? 0.5 };
+  const dim = block.dimension, pos = { x: block.x, y: block.y, z: block.z }, at = spot(f, blockFace);
   system.run(() => {
     try {
       const s = player.isValid && siteAt(dim, pos);

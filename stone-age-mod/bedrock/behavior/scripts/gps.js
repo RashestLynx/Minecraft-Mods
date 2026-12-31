@@ -111,7 +111,7 @@ export function tick() {
     if (satellites() && n.w === p.dimension.id && far(p, n) < NEAR) {
       say(p, "here", n.n);
       arrived(p);
-    } else if (on?.typeId !== "ls:car" && !hushed(p) && holds(p)) line(p, guide(p));
+    } else if (on?.typeId !== "ls:car" && on?.typeId !== "ls:moon_rover" && !hushed(p) && holds(p)) line(p, guide(p));
   }
 }
 

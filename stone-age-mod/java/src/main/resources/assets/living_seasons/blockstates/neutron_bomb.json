@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_seasons:block/neutron_bomb"
+    },
+    "facing=east": {
+      "model": "living_seasons:block/neutron_bomb",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_seasons:block/neutron_bomb",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_seasons:block/neutron_bomb",
+      "y": 270
+    }
+  }
+}

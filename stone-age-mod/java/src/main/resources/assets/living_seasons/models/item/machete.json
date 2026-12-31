@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/machete"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        -0.0,
+        4.923,
+        0.337
+      ],
+      "scale": [
+        0.935,
+        0.935,
+        0.935
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0.0,
+        3.837,
+        -0.423
+      ],
+      "scale": [
+        0.935,
+        0.935,
+        0.935
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.683,
+        1.306
+      ],
+      "scale": [
+        0.713,
+        0.713,
+        0.713
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        3.376,
+        0.647
+      ],
+      "scale": [
+        0.713,
+        0.713,
+        0.713
+      ]
+    }
+  }
+}

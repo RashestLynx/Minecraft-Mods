@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:big_book_bag"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:book_bag"
+      }
+    ],
+    "pattern": [
+      "LWL",
+      "LBL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "W": {
+        "tag": "minecraft:wool"
+      },
+      "B": {
+        "item": "ls:book_bag"
+      }
+    },
+    "result": {
+      "item": "ls:big_book_bag",
+      "count": 1
+    }
+  }
+}

@@ -3,6 +3,8 @@ package dev.livingseasons.test;
 import dev.livingseasons.air.VehicleBench;
 import dev.livingseasons.block.ThermometerBlock;
 import dev.livingseasons.drive.Fuel;
+import dev.livingseasons.drive.Rover;
+import dev.livingseasons.drive.Vehicles;
 import dev.livingseasons.item.Gps;
 import dev.livingseasons.space.Base;
 import dev.livingseasons.space.LaunchPad;
@@ -221,5 +223,53 @@ public class SpaceTest {
 			check(h, BuiltInRegistries.ITEM.containsKey(dev.livingseasons.LivingSeasons.id(n)), "there is a " + n);
 		}
 		h.succeed();
+	}
+
+	@GameTest(maxTicks = 200)
+	public void theRoverRunsOnTheSunAndGivesAir(GameTestHelper h) {
+		ServerLevel m = moon(h);
+		load(m, 3000, 0);
+		BlockPos o = new BlockPos(3000, MoonLand.height(3000, 0) + 12, 0);
+		for (int x = -3; x <= 3; x++) for (int z = -3; z <= 14; z++) for (int y = -1; y < 6; y++) m.setBlock(o.offset(x, y, z), (y < 0 ? Moon.DUST : Blocks.AIR).defaultBlockState(), 2);
+		Rover r = Vehicles.ROVER.create(m, EntitySpawnReason.COMMAND);
+		r.snapTo(o.getX() + 0.5, o.getY(), o.getZ() + 0.5, 0, 0);
+		m.addFreshEntity(r);
+		boolean day = Moon.sun(m.getDayTime()) > 0.02;
+		check(h, r.charges(m) == (day ? Rover.SUN : 0), "the sun charges it by day: " + r.charges(m) + " " + m.getDayTime());
+		for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) m.setBlock(o.offset(x, 4, z), Blocks.STONE.defaultBlockState(), 2);
+		ServerPlayer p = on(h, m, o.offset(2, 0, 0));
+		EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+		for (int i = 0; i < 4; i++) p.setItemSlot(slots[i], new ItemStack(Moon.CLOTHES.get(i)));
+		p.getInventory().add(new ItemStack(Moon.AIR_TANK));
+		p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+		p.hasChangedDimension();
+		r.fill(0);
+		r.interact(p, InteractionHand.MAIN_HAND);
+		check(h, p.getVehicle() == r, "somebody gets in");
+		int before = Moon.airLeft(p);
+		for (int i = 0; i < 200; i++) {
+			p.tickCount++;
+			Moon.breathe(m, p);
+		}
+		int flat = Moon.airLeft(p);
+		check(h, flat < before, "an empty one has no air: " + before + " " + flat);
+		r.fill(Rover.BATTERY);
+		check(h, r.percent() == 100 && r.gives(), "a full battery: " + r.percent());
+		for (int i = 0; i < 200; i++) {
+			p.tickCount++;
+			Moon.breathe(m, p);
+		}
+		check(h, Moon.airLeft(p) == flat && p.getHealth() == 20, "it spares the tank: " + flat + " " + Moon.airLeft(p));
+		h.runAfterDelay(20, () -> {
+			check(h, r.charges(m) == 0, "not under a roof");
+			check(h, m.getBlockState(o.offset(0, 1, 3)).is(dev.livingseasons.block.ModBlocks.HELD_LIGHT) && m.getBlockState(o.offset(0, 1, 9)).is(dev.livingseasons.block.ModBlocks.HELD_LIGHT), "light ahead: " + m.getBlockState(o.offset(0, 1, 3)) + " at yaw " + r.getYRot());
+			p.stopRiding();
+		});
+		h.runAfterDelay(60, () -> {
+			check(h, m.getBlockState(o.offset(0, 1, 3)).isAir() && m.getBlockState(o.offset(0, 1, 9)).isAir(), "it goes out behind you");
+			r.discard();
+			p.discard();
+			h.succeed();
+		});
 	}
 }

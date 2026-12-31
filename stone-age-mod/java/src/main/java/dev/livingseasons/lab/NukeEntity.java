@@ -55,9 +55,9 @@ public class NukeEntity extends BlockEntity {
 		e.left--;
 		e.setChanged();
 		if (e.left <= 0) {
-			boolean big = ((NukeBlock) s.getBlock()).hydrogen;
+			NukeBlock bomb = (NukeBlock) s.getBlock();
 			level.removeBlock(pos, false);
-			Nukes.detonate(level, pos, big ? Nukes.HYDROGEN : Nukes.NUKE);
+			Nukes.detonate(level, pos, bomb.radius, bomb.breaks);
 			return;
 		}
 		// The beeps come closer and closer together.

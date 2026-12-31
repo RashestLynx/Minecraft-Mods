@@ -296,6 +296,37 @@ public class SeasonParticles {
 		}
 	}
 
+	/** A grain of sand or snow that a gust sweeps along, in the color of what it came from. */
+	public static class Swept extends SingleQuadParticle {
+		Swept(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
+			super(level, x, y, z, sprites.get(level.random));
+			this.xd = xd;
+			this.yd = yd;
+			this.zd = zd;
+			quadSize = 0.025F + random.nextFloat() * 0.045F;
+			setSize(0.02F, 0.02F);
+			lifetime = 14 + random.nextInt(22);
+			gravity = 0.12F;
+			friction = 0.985F;
+			var p = net.minecraft.core.BlockPos.containing(x, y - 0.2, z);
+			var s = level.getBlockState(p);
+			if (s.isAir()) s = level.getBlockState(p.below());
+			int c = s.getMapColor(level, p).col;
+			// A shade darker than the ground, or nobody would see it there.
+			float w = 0.78F + random.nextFloat() * 0.2F;
+			setColor(Math.min(1, (c >> 16 & 255) / 255F * w), Math.min(1, (c >> 8 & 255) / 255F * w), Math.min(1, (c & 255) / 255F * w));
+		}
+
+		@Override
+		protected Layer getLayer() {
+			return Layer.OPAQUE;
+		}
+
+		static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites) {
+			return (type, level, x, y, z, xd, yd, zd, random) -> new Swept(level, x, y, z, xd, yd, zd, sprites);
+		}
+	}
+
 	/** A grain of the moon. Without air nothing slows it down or keeps it up: it flies in a bow, slowly, and lies still again. */
 	public static class MoonDust extends SingleQuadParticle {
 		MoonDust(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {

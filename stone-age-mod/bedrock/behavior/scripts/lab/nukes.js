@@ -5,7 +5,8 @@ import * as W from "../world.js";
 import { later } from "../later.js";
 
 /** A crater that opens from the middle outward, scorched land around it, and radiation for three days. */
-export const BOMBS = { "ls:nuke": ["Nuke", 24], "ls:hydrogen_bomb": ["Hydrogen Bomb", 40] };
+/** Name, how wide, and whether it leaves every block as it is. */
+export const BOMBS = { "ls:nuke": ["Nuke", 24], "ls:hydrogen_bomb": ["Hydrogen Bomb", 40], "ls:mini_nuke": ["Mini Nuke", 12], "ls:neutron_bomb": ["Neutron Bomb", 24, true], "ls:giant_nuke": ["Giant Nuke", 80] };
 const TIMERS = [30, 60, 120], ARMED = "ls:armed";
 /** Seconds played until the radiation is gone. */
 export const FADES = 3600;
@@ -14,7 +15,7 @@ const SCORCH = 1.7, REACH = 2;
 /** Columns of blocks dug in one tick at most, and how many milliseconds that may take. */
 const DIG = 120, MS = 8;
 const RUNNING = "ls:bombs", BLASTS = "ls:blasts";
-/** Bombs that count down: {d, x, y, z, t}, t in ticks. Blasts: {d, x, y, z, r, left, dug, breaks}. */
+/** Bombs that count down: {d, x, y, z, t}, t in ticks. Blasts: {d, x, y, z, r, left, dug, breaks, wait}. wait: chunks that were asleep. */
 let bombs = [], blasts = [];
 const columns = new Map();
 const HARD = ["minecraft:bedrock", "minecraft:barrier", "minecraft:end_portal", "minecraft:end_portal_frame", "minecraft:portal", "minecraft:command_block", "minecraft:structure_block", "minecraft:light_block"];
@@ -75,7 +76,7 @@ export async function used(player, block) {
   const f = new ActionFormData().title(name);
   if (now) f.body(`${Math.ceil(now.t / 20)} seconds left. RUN!`).button("Defuse it").button("Leave it");
   else {
-    f.body(`How long until it goes off?\n\nIt reaches ${BOMBS[block.typeId][1] * REACH} blocks.${config.nukesBreakLand ? "" : " It will not break any blocks (see /seasons)."}\n`);
+    f.body(`How long until it goes off?\n\nIt reaches ${BOMBS[block.typeId][1] * REACH} blocks.${BOMBS[block.typeId][2] ? " It breaks no blocks." : config.nukesBreakLand ? "" : " It will not break any blocks (see /seasons)."}\n`);
     for (const t of TIMERS) f.button(`${t} seconds`);
     f.button("Cancel");
   }
@@ -111,10 +112,16 @@ export function tick() {
   const until = Date.now() + MS;
   for (const b of blasts) if (b.breaks && b.dug < around(b.r).length) {
     const all = around(b.r), dim = world.getDimension(b.d);
-    for (let n = 0; n < DIG && b.dug < all.length && (n < 10 || Date.now() < until); n++) dig(dim, b, ...all[b.dug++]);
+    for (let n = 0; n < DIG && b.dug < all.length && (n < 10 || Date.now() < until); n++) {
+      const [x, z] = all[b.dug++];
+      if (dig(dim, b, x, z)) continue;
+      const c = [(b.x + x) >> 4, (b.z + z) >> 4];
+      if (!(b.wait ??= []).some((o) => o[0] === c[0] && o[1] === c[1])) b.wait.push(c);
+    }
     if (b.dug >= all.length) save();
     break;
   }
+  if (system.currentTick % 4 === 0) for (const b of blasts) if (b.wait?.length && b.dug >= around(b.r).length && rest(b)) break;
   if (system.currentTick % 20) return;
   for (const b of blasts) b.left--;
   const had = blasts.length;
@@ -131,11 +138,11 @@ function count(b) {
     return save();
   }
   b.t--;
-  const mid = block.center(), [name, r] = BOMBS[block.typeId];
+  const mid = block.center(), [name, r, clean] = BOMBS[block.typeId];
   if (b.t <= 0) {
     bombs = bombs.filter((o) => o !== b);
     block.setType("minecraft:air");
-    return detonate(dim, block.location, r);
+    return detonate(dim, block.location, r, !clean);
   }
   // The beeps come closer and closer together.
   if (b.t % (b.t > 200 ? 20 : b.t > 60 ? 10 : 4) === 0) dim.playSound("note.pling", mid, { volume: 3, pitch: b.t > 200 ? 1.2 : 1.7 });
@@ -144,10 +151,10 @@ function count(b) {
   if (b.t % 100 === 0) save();
 }
 
-export function detonate(dim, { x, y, z }, r) {
+export function detonate(dim, { x, y, z }, r, breaks = true) {
   const mid = { x: x + 0.5, y: y + 0.5, z: z + 0.5 };
-  hurt(dim, mid, r);
-  blasts.push({ d: dim.id, x, y, z, r, left: FADES, dug: 0, breaks: config.nukesBreakLand });
+  hurt(dim, mid, r, breaks);
+  blasts.push({ d: dim.id, x, y, z, r, left: FADES, dug: 0, breaks: breaks && config.nukesBreakLand });
   save();
   const v = new MolangVariableMap();
   v.setFloat("variable.r", r);
@@ -172,15 +179,15 @@ export function detonate(dim, { x, y, z }, r) {
   });
 }
 
-function hurt(dim, mid, r) {
+function hurt(dim, mid, r, breaks) {
   const reach = r * REACH;
   for (const e of dim.getEntities({ location: mid, maxDistance: reach })) {
     if (!e.isValid) continue;
     const l = e.location, d = Math.hypot(l.x - mid.x, l.y - mid.y, l.z - mid.z) / reach;
     if (d >= 1) continue;
     // What lies around, and what machines and fridges keep inside. Without a crater those stay as they are.
-    if (e.typeId === "minecraft:item" || e.matches({ families: ["lf_store"] })) {
-      if (d < 0.5 && (config.nukesBreakLand || e.typeId === "minecraft:item")) e.remove();
+    if (e.typeId === "minecraft:item" || e.matches({ families: ["lf_store"] }) || e.typeId.startsWith("ls:bag_")) {
+      if (breaks && d < 0.5 && (config.nukesBreakLand || e.typeId === "minecraft:item")) e.remove();
       continue;
     }
     const power = 1 - d, head = e.getHeadLocation(), way = { x: head.x - mid.x, y: head.y - mid.y, z: head.z - mid.z };
@@ -197,21 +204,47 @@ function hurt(dim, mid, r) {
     try {
       const flat = Math.hypot(way.x, way.z) || 1;
       e.applyKnockback({ x: (way.x / flat) * power * 3, z: (way.z / flat) * power * 3 }, power * 1.2);
-      if (!safe) e.setOnFire(Math.ceil(8 * power), true);
+      if (!safe && breaks) e.setOnFire(Math.ceil(8 * power), true);
     } catch (x) {
       // Not everything can be pushed.
     }
   }
 }
 
-function dig(dim, b, dx, dz) {
-  const x = b.x + dx, z = b.z + dz;
-  let top;
-  try {
-    top = dim.getBlockBelow({ x, y: Math.min(dim.heightRange.max, b.y + Math.round(b.r * 1.5) + 1), z }, { includeLiquidBlocks: true, includePassableBlocks: true });
-  } catch (e) {
-    return;
+/** Digs one of the chunks that were asleep when it went off, once somebody has come near it. */
+function rest(b) {
+  const dim = world.getDimension(b.d), far = Math.ceil(b.r * SCORCH);
+  for (let n = Math.min(20, b.wait.length); n > 0; n--) {
+    const [cx, cz] = b.wait.shift();
+    let awake = true;
+    for (let i = 0; i < 256 && awake; i++) {
+      const dx = cx * 16 + (i & 15) - b.x, dz = cz * 16 + (i >> 4) - b.z;
+      if (dx * dx + dz * dz <= far * far) awake = dig(dim, b, dx, dz);
+    }
+    if (!awake) {
+      b.wait.push([cx, cz]);
+      continue;
+    }
+    save();
+    return true;
   }
+  return false;
+}
+
+/** False if that land is asleep. */
+function dig(dim, b, dx, dz) {
+  if (!at(dim, { x: b.x + dx, y: b.y, z: b.z + dz })) return false;
+  try {
+    column(dim, b, dx, dz);
+    return true;
+  } catch (e) {
+    if (/unloaded/i.test(`${e?.name} ${e}`)) return false;
+    throw e;
+  }
+}
+
+function column(dim, b, dx, dz) {
+  const x = b.x + dx, z = b.z + dz, top = dim.getBlockBelow({ x, y: Math.min(dim.heightRange.max, b.y + Math.round(b.r * 1.5) + 1), z }, { includeLiquidBlocks: true, includePassableBlocks: true });
   if (!top) return;
   const over = dim.id === "minecraft:overworld", d = Math.hypot(dx, dz) / b.r + (Math.random() - 0.5) * 0.06, high = top.y;
   if (over) W.forget(x, z);

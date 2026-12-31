@@ -13,6 +13,7 @@ import * as Water from "./water.js";
 import * as Regrow from "./regrow.js";
 import * as Fire from "./fire.js";
 import * as Avalanche from "./avalanche.js";
+import * as Gusts from "./gusts.js";
 import * as Weather from "./weather.js";
 import * as Far from "./far.js";
 import * as Tornado from "./tornado.js";
@@ -90,8 +91,11 @@ const budget = () => config.msPerTick * clamp(config.radius / 6, 1, 2) * clamp(p
 
 const perTick = () => (state.speed / (config.daysPerYear * 24000)) * 4;
 
+/** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
+const heading = () => (windLocked ? state.wind : state.wind + Weather.swing(system.currentTick));
+
 function publish() {
-  const a = (state.wind * Math.PI) / 180;
+  const a = (heading() * Math.PI) / 180;
   const hail = state.hail > 0 && state.hail <= Weather.HAIL && state.wet, rain = state.wet ? Math.max(strength(), hail ? 0.85 : 0) : 0, time = world.getAbsoluteTime(), alive = world.gameRules.doWeatherCycle;
   now.clock = new Clock(state.year, Math.cos(a), Math.sin(a), state.blizzard && raging(), state.severe, state.wet && state.flurry, 0, { hail, heatWave: state.heatWave, sandstorm: state.sand > 0 && state.sand <= Weather.SAND, dust: Weather.dust(state.sand, time), rain });
   now.clock.cover = state.wet ? 1 : state.asked || !alive ? 0 : Math.max(state.heatWave ? 0 : Weather.cloudy(now.clock, time, state.seed), Weather.gathering(state.span, state.storm, stormComing()));
@@ -191,6 +195,13 @@ export function setSpeed(s) {
   state.speed = s;
   publish();
   save();
+}
+
+/** It goes where it likes again. */
+export function freeWind() {
+  windLocked = false;
+  windTarget = state.wind;
+  publish();
 }
 
 export function setWind(degrees) {
@@ -756,5 +767,5 @@ const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-wes
 export function status(player) {
   const c = now.clock, { x, y, z } = player.location, bx = Math.floor(x), bz = Math.floor(z);
   const sky = c.blizzard ? "blizzard" : !now.storm ? (now.fog > 0.3 ? "foggy" : "clear") : c.flurry || c.freezing(66) ? "snowing" : state.severe ? "severe thunderstorm" : state.thunder ? "thunderstorm" : "raining";
-  return `${today()}. Weather: ${sky}. Wind blowing ${COMPASS[Math.round(state.wind / 45) % 8]}. Snow here: ${Snow.depthAt(bx, bz)} layers.` + (Tornado.current() ? ` ${Tornado.name()} ${Tornado.where(player.location, COMPASS)}.` : "") + (c.hail ? " Hail is falling." : "") + (c.heatWave ? " Heat wave." : "") + ` Rain ${Math.round(c.rain * 100)}%, clouds ${Math.round(c.cover * 100)}%, ${c.chill < 0 ? "" : "+"}${Math.round(c.chill)} degrees C against the usual.` + (c.sandstorm ? " A sandstorm blows in the deserts." : "") + (behind.length ? ` ${behind.length} chunks are still catching up.` : "") + (Far.waiting() ? " The land in the distance is still changing." : "");
+  return `${today()}. Weather: ${sky}. Wind blowing ${COMPASS[((Math.round(heading() / 45) % 8) + 8) % 8]} at ${Weather.mph(Gusts.at(player.getHeadLocation()))} mph. Snow here: ${Snow.depthAt(bx, bz)} layers.` + (Tornado.current() ? ` ${Tornado.name()} ${Tornado.where(player.location, COMPASS)}.` : "") + (c.hail ? " Hail is falling." : "") + (c.heatWave ? " Heat wave." : "") + ` Rain ${Math.round(c.rain * 100)}%, clouds ${Math.round(c.cover * 100)}%, ${c.chill < 0 ? "" : "+"}${Math.round(c.chill)} degrees C against the usual.` + (c.sandstorm ? " A sandstorm blows in the deserts." : "") + (behind.length ? ` ${behind.length} chunks are still catching up.` : "") + (Far.waiting() ? " The land in the distance is still changing." : "");
 }

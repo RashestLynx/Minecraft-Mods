@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:flashbang"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "pattern": [
+      " A ",
+      "AMA",
+      " A "
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "M": {
+        "item": "ls:magnesium_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:flashbang",
+      "count": 2
+    }
+  }
+}

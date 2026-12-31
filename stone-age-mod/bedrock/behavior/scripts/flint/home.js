@@ -1,3 +1,4 @@
+import { BlockTypes } from "@minecraft/server";
 import { F, T, say, tell, define, use, give, pack, heap, alike, stack, count, lying, cells, nameOf, unpack, pick } from "./store.js";
 import { GROUPS } from "./words.js";
 import { DIR, YAW, facing } from "./machines.js";
@@ -7,64 +8,107 @@ const left = (b) => {
   const [x, , z] = DIR[facing(b)];
   return [z, -x];
 };
+// ---------------------------------------------------------------- the things themselves
+
+/**
+ * A note cannot say everything about a thing: what a potion does, the trim and color of armor, the pages of a book. So an
+ * unseen helper in the block holds the things themselves. The note says what they are, in case the helper is ever lost.
+ */
+const KEEP = "flintfall:keep";
+const holding = (s) => s.dim.getEntities({ type: KEEP, location: s.at(), maxDistance: 0.4 })[0];
+const inside = (e) => e?.getComponent("minecraft:inventory")?.container;
+const all = (c) => (c ? Array.from({ length: c.size }, (_, i) => c.getItem(i)) : []);
+/** What a block holds. Blocks from before there were helpers get one with what their note says. */
+function keep(s, noted) {
+  const have = inside(holding(s));
+  if (have) return have;
+  const c = inside(s.dim.spawnEntity(KEEP, s.at()));
+  noted(s.d).forEach((one, i) => one && c.setItem(i, one));
+  return c;
+}
+const spill = (noted) => ({
+  drops: (s) => (holding(s) ? all(inside(holding(s))).filter(Boolean) : noted(s.d).filter(Boolean)),
+  gone(s) {
+    const e = holding(s);
+    inside(e)?.clearAll();
+    e?.remove();
+  },
+});
+
+/** The game holds blocks, flat items and tools at angles of their own, and each sits off its point by so much to the right and up. */
+const BLOCK = 0, FLAT = 2, TOOL = 3, OFF = { [BLOCK]: [-0.1, -0.34], [FLAT]: [-0.07, 0.2], [TOOL]: [0.33, 0.35] }, BOW = [-0.05, 0.09];
+const TOOLS = /(_sword|_pickaxe|_axe|_shovel|_hoe|_spear|_knife|_hammer|_chisel|_saw|:bow|:trident|:mace|:stick|:bone|_rod|_on_a_stick)$/;
+/** Blocks that are a flat picture in the hand. */
+const FLAT_BLOCKS = /^(lf:.*_parasol|ls:(fridge|freezer|flashlight)|flintfall:brass_lantern)$|^minecraft:.*(torch|lantern|flower_pot|sapling|door|bed|brewing_stand|cauldron|hopper|campfire|chain|ladder|rail|pane|bars|vine|vines|waterlily|flower|tulip|orchid|allium|azure_bluet|daisy|dandelion|poppy|lily_of_the_valley|rose|bush|lilac|peony|short_grass|tall_grass|fern|propagule|mushroom|fungus|roots|sprouts|coral|coral_fan|candle|sign|banner|cake|kelp|seagrass|sugar_cane|reeds|repeater|comparator|bell|wart|frame|lever|tripwire_hook|web|wheat|beetroot|pointed_dripstone|dripleaf|sea_pickle|turtle_egg|bamboo|amethyst_cluster|amethyst_bud|lichen|wire|string|petals|litter|eyeblossom|cocoa)$/;
+const poseOf = (id) => (TOOLS.test(id) ? TOOL : id === "minecraft:crossbow" ? BLOCK : BlockTypes.get(id) && (/trapdoor$/.test(id) || !FLAT_BLOCKS.test(id)) ? BLOCK : FLAT);
+/** A thing turned to whoever stands in front of the block: `right` and `up` as seen from there, `out` toward them. */
+function facingOut(b, id, right, up, out, size) {
+  const way = facing(b), [fx, , fz] = DIR[way], pose = poseOf(id), [r, u] = id === "minecraft:bow" ? BOW : OFF[pose], side = right - r * size;
+  return lying(id, [0.5 + fz * side + fx * out, up - u * size, 0.5 - fx * side + fz * out], { size, flat: pose, yaw: YAW[way] });
+}
+
+const four = (d) => d.items.map((o) => (o ? unpack(o) : undefined));
 const display = (rack) => ({
   placed: false,
   floor: false,
   fresh: () => ({ items: [null, null, null, null] }),
   click(s, p, h, { at }) {
-    const [x, z] = left(s.block), i = ((at.x - 0.5) * x + (at.z - 0.5) * z > 0 ? 1 : 0) + (at.y > 0.5 ? 2 : 0), was = s.d.items[i];
+    const [x, z] = left(s.block), i = ((at.x - 0.5) * x + (at.z - 0.5) * z > 0 ? 1 : 0) + (at.y > 0.5 ? 2 : 0), c = keep(s, four), was = c.getItem(i);
     if (was) {
-      s.d.items[i] = null;
-      for (const one of heap(was)) give(p, one);
+      c.setItem(i, undefined);
+      give(p, was);
     } else if (!h) return;
     else if (rack && !h.getComponent("minecraft:durability")) return say(p, "tools_only");
     else {
       const n = rack ? 1 : h.amount;
-      s.d.items[i] = { ...pack(h), n };
+      c.setItem(i, h);
       use(p, n);
     }
+    s.d.items = [0, 1, 2, 3].map((k) => pack(c.getItem(k)) ?? null);
     s.sound("block.itemframe.add_item");
     s.sync();
   },
-  drops: (s) => s.d.items.filter(Boolean).flatMap((o) => heap(o)),
-  shows(s) {
-    const b = s.block, f = DIR[facing(b)], [x, z] = left(b), back = rack ? -0.36 : -0.25;
-    return s.d.items.flatMap((o, i) => {
-      if (!o) return [];
-      const u = i % 2 ? 0.24 : -0.24, y = rack ? (i < 2 ? 0.26 : 0.74) : i < 2 ? 0.28 : 0.78;
-      return [lying(o.i, [0.5 + x * u + f[0] * back, y, 0.5 + z * u + f[2] * back], { size: rack ? 0.46 : 0.38, flat: 0, yaw: YAW[facing(b)] })];
-    });
-  },
+  ...spill(four),
+  shows: (s) => s.d.items.flatMap((o, i) => (o ? [facingOut(s.block, o.i, i % 2 ? 0.24 : -0.24, (rack ? 0.26 : 0.28) + (i < 2 ? 0 : rack ? 0.48 : 0.5), rack ? -0.36 : -0.25, rack ? 0.46 : 0.38)] : [])),
 });
 define("shelf", display(false));
 define("tool_rack", display(true));
 
+const piles = (d) => (d.kind ? heap(d.kind, d.n) : []);
+/** What does not stack is counted by its kind, though each stays as it is. */
+const same = (a, b) => a.isStackableWith(b) || (a.maxAmount === 1 && a.typeId === b.typeId);
 /** Holds 32 stacks of one kind of thing. */
 define("crate", {
   floor: false,
   fresh: () => ({ n: 0 }),
   click(s, p, h, { sneak }) {
-    const d = s.d, max = (o) => unpack({ ...o, n: 1 })?.maxAmount ?? 64;
-    if (h && (!d.kind || alike(d.kind, h)) && !/shulker_box$|backpack|linen_sack$|bundle$/.test(h.typeId)) {
-      d.kind ??= { ...pack(h), n: 1 };
-      const n = Math.min(sneak ? 1 : h.amount, max(d.kind) * 32 - d.n);
-      d.n += n;
-      if (n) use(p, n);
-    } else if (!h && d.n) {
-      const n = Math.min(sneak ? 1 : max(d.kind), d.n);
-      for (const one of heap(d.kind, n)) give(p, one);
-      if (!(d.n -= n)) delete d.kind;
+    const d = s.d, c = keep(s, piles), kind = all(c).find(Boolean);
+    if (h && (!kind || same(kind, h)) && !/shulker_box$|backpack|book_bag|linen_sack$|bundle$/.test(h.typeId)) {
+      const some = h.clone(), n = sneak ? 1 : h.amount;
+      some.amount = n;
+      const over = c.addItem(some)?.amount ?? 0;
+      if (n > over) use(p, n - over);
+    } else if (!h && kind) {
+      const items = all(c), last = items.findLastIndex(Boolean), one = items[last], n = sneak ? 1 : one.amount;
+      if (one.amount > n) {
+        const rest = one.clone();
+        rest.amount -= n;
+        c.setItem(last, rest);
+        one.amount = n;
+      } else c.setItem(last, undefined);
+      give(p, one);
     }
+    const now = all(c).filter(Boolean);
+    d.n = now.reduce((n, one) => n + one.amount, 0);
+    if (d.n) d.kind = { ...pack(now[0]), n: 1 };
+    else delete d.kind;
     s.sound("hit.wood", 1.2);
     s.sync();
-    if (d.kind) say(p, "crate", d.kind.t ?? nameOf(d.kind.i), d.n, max(d.kind) * 32);
+    if (d.n) say(p, "crate", d.kind.t ?? nameOf(d.kind.i), d.n, now[0].maxAmount * 32);
     else say(p, "crate_empty");
   },
-  drops: (s) => (s.d.kind ? heap(s.d.kind, s.d.n) : []),
-  shows(s) {
-    const f = DIR[facing(s.block)];
-    return s.d.kind ? [lying(s.d.kind.i, [0.5 + f[0] * 0.53, 0.5, 0.5 + f[2] * 0.53], { size: 0.5, flat: 0, yaw: YAW[facing(s.block)] })] : [];
-  },
+  ...spill(piles),
+  shows: (s) => (s.d.kind ? [facingOut(s.block, s.d.kind.i, 0, 0.5, 0.53, 0.5)] : []),
 });
 
 const HERD = ["minecraft:cow", "minecraft:pig", "minecraft:sheep", "minecraft:chicken", "minecraft:goat", "minecraft:rabbit"], BRED = "flintfall:bred", FED = "flintfall:fed";

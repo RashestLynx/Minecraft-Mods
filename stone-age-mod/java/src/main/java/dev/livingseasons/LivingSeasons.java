@@ -53,6 +53,8 @@ public class LivingSeasons implements ModInitializer {
 	public static final SimpleParticleType FOOTPRINT = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType SNOW_POWDER = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType MOON_DUST = FabricParticleTypes.simple(true);
+	/** Sand and loose snow that a gust sweeps along. */
+	public static final SimpleParticleType SWEPT = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType HOT_AIR = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType ROOM_SMOKE = FabricParticleTypes.simple(true);
 	public static final SimpleParticleType SAND_STREAK = FabricParticleTypes.simple(true);
@@ -92,6 +94,7 @@ public class LivingSeasons implements ModInitializer {
 		dev.livingseasons.feral.FenceBreaking.init();
 		dev.livingseasons.trap.AnimalTraps.init();
 		dev.livingseasons.lab.Chemistry.init();
+		dev.livingseasons.arms.Arms.init();
 		dev.livingseasons.worker.Workers.init();
 		dev.livingseasons.camp.Camp.init();
 		dev.livingseasons.camp.CavePainting.init();
@@ -128,6 +131,7 @@ public class LivingSeasons implements ModInitializer {
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("footprint"), FOOTPRINT);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("snow_powder"), SNOW_POWDER);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("moon_dust"), MOON_DUST);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("swept"), SWEPT);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("hot_air"), HOT_AIR);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("room_smoke"), ROOM_SMOKE);
 		Registry.register(BuiltInRegistries.PARTICLE_TYPE, id("sand_streak"), SAND_STREAK);
@@ -150,6 +154,8 @@ public class LivingSeasons implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			SeasonEngine.stop();
 			dev.livingseasons.feral.Ferals.stop();
+			dev.livingseasons.arms.Missile.clear();
+			dev.livingseasons.arms.Senses.clear();
 			SeasonConfig.leave();
 		});
 		ServerTickEvents.START_SERVER_TICK.register(server -> CatchUp.tickStarts());
@@ -163,6 +169,8 @@ public class LivingSeasons implements ModInitializer {
 					dev.livingseasons.care.Wounds.tick(level, player);
 				}
 			}
+			dev.livingseasons.arms.Missile.tick(level);
+			dev.livingseasons.arms.Senses.tick(level);
 			dev.livingseasons.lab.Nukes.tick(level);
 			dev.livingseasons.lab.Radiation.tick(level);
 			if (level.dimension() == ServerLevel.OVERWORLD) {

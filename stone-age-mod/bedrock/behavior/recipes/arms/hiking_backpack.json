@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:hiking_backpack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:aluminum_ingot"
+      }
+    ],
+    "pattern": [
+      " A ",
+      "ABA",
+      " A "
+    ],
+    "key": {
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "B": {
+        "item": "ls:big_book_bag"
+      }
+    },
+    "result": {
+      "item": "ls:hiking_backpack",
+      "count": 1
+    }
+  }
+}

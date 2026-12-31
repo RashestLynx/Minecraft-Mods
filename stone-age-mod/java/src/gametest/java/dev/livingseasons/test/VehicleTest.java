@@ -89,6 +89,9 @@ public class VehicleTest {
 		String[] car = {"car_wheel", "engine", "car_wheel", "steering_wheel", "car_body", "car_seats", "car_wheel", "", "car_wheel"};
 		check(h, craft(bench, car).is(Vehicles.CAR_ITEM), "a car out of its parts");
 		check(h, craft(table, car).isEmpty(), "but not at a crafting table");
+		String b = "minecraft:iron_bars";
+		check(h, craft(bench, "", b, "", b, "titanium_ingot", b, "", b, "").is(Vehicles.ROVER_WHEEL), "a wheel of wire");
+		check(h, craft(bench, "rover_wheel", "aircraft_controls", "rover_wheel", "solar_panel", "power_cell", "car_seats", "rover_wheel", a, "rover_wheel").is(Vehicles.ROVER_ITEM), "a moon rover");
 		check(h, craft(table, "", w, "", w, k, w, "", w, "").is(item("wooden_wheel")), "a wooden wheel");
 		check(h, craft(table, w, "", w, w, w, w, k, "minecraft:oak_log", k).is(item("wagon_bed")), "a wagon bed");
 		check(h, craft(table, l, l, l, k, "", k, "", "", "").is(item("wagon_cover")), "a cover");
@@ -97,7 +100,7 @@ public class VehicleTest {
 		check(h, craft(table, "", "minecraft:chest", "", "wooden_wheel", "wagon_bed", "wooden_wheel", "", "horse_harness", "").is(Vehicles.TRAILER_ITEM), "a storage trailer");
 		check(h, craft(table, k, i, "", "", i, "", "", "", "").is(Vehicles.TREE_TAP), "a tree tap");
 		check(h, h.getLevel().recipeAccess().getRecipes().stream().anyMatch(x -> x.id().identifier().equals(LivingSeasons.id("rubber"))), "latex is smelted");
-		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 6 + dev.livingseasons.space.Moon.PARTS.size() + 2, "the workbench tells of the car too");
+		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 6 + dev.livingseasons.space.Moon.PARTS.size() + 4, "the workbench tells of the car too");
 		p.discard();
 		h.succeed();
 	}

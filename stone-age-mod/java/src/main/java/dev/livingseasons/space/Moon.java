@@ -214,6 +214,8 @@ public class Moon {
 			fill(p, line);
 		}
 		if (line != null || ship) return true;
+		// The rover has air of its own to plug a suit into.
+		if (suited(p) && p.getVehicle() instanceof dev.livingseasons.drive.Rover r && r.gives()) return true;
 		if (!suited(p)) {
 			say(p, "vacuum");
 			return false;
@@ -270,7 +272,7 @@ public class Moon {
 		if (s.is(Items.FLINT_AND_STEEL) || s.is(Items.FIRE_CHARGE)) return true;
 		if (!(s.getItem() instanceof BlockItem i)) return false;
 		Block b = i.getBlock();
-		return b instanceof BaseTorchBlock && !(b instanceof RedstoneTorchBlock) || b instanceof CampfireBlock || b instanceof LanternBlock || b instanceof AbstractCandleBlock;
+		return b instanceof BaseTorchBlock && !(b instanceof RedstoneTorchBlock) || b instanceof CampfireBlock || b instanceof dev.livingfurniture.block.FirePitBlock || b instanceof LanternBlock || b instanceof AbstractCandleBlock;
 	}
 
 	private static boolean grows(ItemStack s) {

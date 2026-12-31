@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BTB",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "T": "living_seasons:titanium_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:rover_wheel"
+  }
+}

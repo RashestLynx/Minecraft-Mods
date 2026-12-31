@@ -32,7 +32,7 @@ import java.util.stream.Stream;
 
 /** How the car, the wagon and the storage trailer look, and what one hears of the car. */
 class VehicleClient {
-	private static final ModelLayerLocation CAR = layer("car"), WAGON = layer("wagon"), TRAILER = layer("storage_trailer");
+	private static final ModelLayerLocation CAR = layer("car"), ROVER = layer("moon_rover"), WAGON = layer("wagon"), TRAILER = layer("storage_trailer");
 	static final ModelLayerLocation HARNESS = layer("harness");
 
 	private static ModelLayerLocation layer(String name) {
@@ -41,10 +41,12 @@ class VehicleClient {
 
 	static void register() {
 		EntityModelLayerRegistry.registerModelLayer(CAR, VehicleShapes::car);
+		EntityModelLayerRegistry.registerModelLayer(ROVER, VehicleShapes::moonRover);
 		EntityModelLayerRegistry.registerModelLayer(WAGON, VehicleShapes::wagon);
 		EntityModelLayerRegistry.registerModelLayer(TRAILER, VehicleShapes::storageTrailer);
 		EntityModelLayerRegistry.registerModelLayer(HARNESS, VehicleShapes::harness);
 		EntityRendererRegistry.register(Vehicles.CAR, c -> new Drawn<>(c, CAR, 0.28F));
+		EntityRendererRegistry.register(Vehicles.ROVER, c -> new Drawn<>(c, ROVER, 0.38F));
 		EntityRendererRegistry.register(Vehicles.WAGON, c -> new Drawn<>(c, WAGON, 0.5F));
 		EntityRendererRegistry.register(Vehicles.TRAILER, c -> new Drawn<>(c, TRAILER, 0.5F));
 		ClientEntityEvents.ENTITY_LOAD.register((e, level) -> {
@@ -169,8 +171,8 @@ class VehicleClient {
 			y = of.getY();
 			z = of.getZ();
 			float fast = (float) Math.hypot(of.getX() - of.xo, of.getZ() - of.zo);
-			volume = Mth.lerp(0.15F, volume, of.runs() ? 0.7F : 0.001F);
-			pitch = Mth.lerp(0.15F, pitch, 0.75F + Math.min(1, fast) * 0.75F);
+			volume = Mth.lerp(0.15F, volume, of.runs() ? of instanceof dev.livingseasons.drive.Rover ? 0.15F : 0.7F : 0.001F);
+			pitch = Mth.lerp(0.15F, pitch, (of instanceof dev.livingseasons.drive.Rover ? 1.4F : 0.75F) + Math.min(1, fast) * 0.75F);
 		}
 	}
 }

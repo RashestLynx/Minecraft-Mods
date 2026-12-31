@@ -8,7 +8,7 @@ road are 30 guns, a laboratory and nukes. Or play it as Normal and pick what you
 This mod used to be called **Living Seasons**. It is the same mod, with everything in it, and your worlds go on as they were.
 
 **[Download](#download)** · [Install on Java](#install-java) · [Install on Bedrock](#install-bedrock) · [Update](#update-from-an-older-version) · [Controls](#controls) · [What is new](#what-is-new) · [Everything in it](#everything-in-it) ·
-[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Fruit and berries](#fruit-berries-and-vegetables) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Laboratory](#laboratory) ·
+[The ages](#from-the-stone-age-to-today) · [Stone Age or Normal](#stone-age-or-normal) · [The year](#what-happens-in-a-year) · [Storms](#severe-storms-and-tornadoes) · [Summer heat](#summer-heat) · [Crops](#crop-seasons) · [Fruit and berries](#fruit-berries-and-vegetables) · [Food](#food) · [Winter](#winter) · [Heaters](#heaters) · [Furniture](#furniture) · [Cooking](#cooking) · [Villagers](#hired-villagers) · [Metals](#metals) · [Guns](#guns) · [Weapons](#weapons) · [Bombs](#bombs) · [Bags](#bags) · [Laboratory](#laboratory) ·
 [Deer and reindeer](#deer-and-reindeer) · [Dangerous animals](#dangerous-animals) · [Giants](#giants-of-the-seasons) · [The Ferals](#the-ferals) · [Your own camp](#your-own-camp) · [Wounds](#wounds-and-medicine) · [Horses](#horses) · [Vehicles](#vehicles) · [Wagons](#wagons-and-trailers) · [Animal traps](#animal-traps) · [Flintfall](#flintfall) · [Backpack](#backpack) · [Settings](#settings) · [Commands](#commands) · [Old versions](download/README.md)
 
 [![I survived the Minecraft Stone Age. Gary didn't.](https://i.ytimg.com/vi/-6CsdaKPNFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=-6CsdaKPNFk)
@@ -26,9 +26,9 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.36.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.37.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Stone Age Mod, Bedrock** (1.39.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.40.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -44,7 +44,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.36.0** | **1.39.0** | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
+| **1.37.0** | **1.40.0** | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
+| 1.36.0 | 1.39.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 1.35.0 | 1.38.0 | A [chain link gate and barbed wire](#fences) to craft |
 | 1.34.0 | 1.37.0 | [Chain link fences](#fences) to craft. Zombies, illagers and [Ferals](#the-ferals) now break through any fence that is in their way. Fixed on Bedrock: they could jump over a palisade |
 | 1.33.1 | 1.36.0 | The storm command brings a storm that [builds up and fades](#storms-that-build-up), like those that come by themselves |
@@ -118,7 +119,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Animal traps](#animal-traps)** | Four traps to craft, from a rabbit snare to a bear trap. Put bait in and come back later |
 | **[Wounds and medicine](#wounds-and-medicine)** | Cuts bleed, legs break, wounds go bad. Bandages, splints and herb medicine help |
 | **[Horses](#horses)** | Four levels of trust. Gallop with stamina, slide to a halt, rear, whistle for it, and save it when it goes down |
-| **[Vehicles](#vehicles)** | Planes, helicopters and cars that you build out of their parts. Hang a nuke under one and drop it. A [GPS](#gps-and-autopilot) shows the way, and its autopilot flies you there |
+| **[Vehicles](#vehicles)** | Planes, helicopters, cars and a moon rover that you build out of their parts. Hang a nuke under one and drop it. A [GPS](#gps-and-autopilot) shows the way, and its autopilot flies you there |
 | **[The moon](#the-moon)** | A rocket, a space suit, satellites and a base with oxygen on a moon like the real one |
 | **[Wagons and trailers](#wagons-and-trailers)** | A wagon for two horses and a storage trailer, with harness and reins, and wild herds to tame |
 | **[Owl, canoe and cave paintings](#owl-canoe-and-cave-paintings)** | An owl that shows you your enemies, a fast canoe, and eight paintings for rock walls |
@@ -126,12 +127,14 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Staying warm](#staying-warm)** | A warmth bar, 24 pieces of [warm armor](#warm-armor), 12 warmer [fur clothes](#fur-clothes), torches that light your way in your hand |
 | **[Heaters](#heaters)** | Coal stoves that warm a whole house. Two side by side join into a long one that reaches farther |
 | **[Furniture](#furniture)** | A whole house of it: couches, chairs, tables, lamps, kitchen counters, a stove, sinks, a bathtub, desks, bookcases, TVs and more: 187 pieces |
-| **[Cooking](#cooking)** | Mix ingredients in the stove and get one of 26 dishes, from bacon and eggs to chocolate cake |
+| **[Cooking](#cooking)** | Mix ingredients in the stove or on a grill and get one of 29 dishes, from bacon and eggs to chocolate cake |
 | **[Breeding seasons](#breeding-seasons)** | Lambs in spring, chicks until September: each farm animal has its own months |
 | **[Hired villagers](#hired-villagers)** | A farmer, a breeder and a cook who work for gold, emeralds or diamonds |
 | **[Deer and reindeer](#deer-and-reindeer)** | Shy deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly |
 | **[Metals](#metals)** | 16 new ores, every metal there is, 21 alloys, [12 spears](#spears), a flashlight |
 | **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
+| **[Weapons and bombs](#weapons)** | Knives, a katana, a chainsaw, launchers, a flamethrower, [grenades, mines](#bombs) and a flying [nuke](#nukes) |
+| **[Bags](#bags)** | Four bags with 9 to 54 slots, each made out of the one before |
 | **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree tips over. Do not stand under it |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
@@ -196,6 +199,8 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Reload** | R. An empty gun reloads by itself | Left mouse button in the air. An empty gun reloads by itself |
 | **Hit with a bayonet** | Left mouse button | The same |
 | **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
+| **Throw a bomb, use a launcher, press the Detonator** | Right-click | Right-click |
+| **Flamethrower, Compound Bow** | Hold right-click | Hold right-click |
 | **Handbook: how to make everything** | H | Type `/handbook` |
 | **Whistle for your horse** | J, with a bone whistle in your inventory, or use the whistle | Right mouse button with the bone whistle in your hand |
 | **Pat your horse while you ride it** | J | Right mouse button with the bone whistle in your hand |
@@ -371,7 +376,16 @@ The year has twelve stages, one for each month, and each has its own weather. Ev
 | **Midwinter** | January | The heaviest snow, and half of all storms are blizzards | 54% |
 | **Late Winter** | February | Fewer storms, but a late blizzard is possible | 20% |
 
-Wind blows all year, in gusts, and changes direction with the weather. It carries leaves, snow and fire.
+### Wind that changes
+
+- **Never the same for long.** Some days are calm and some are windy. Gusts rise in a second and die down slowly, with lulls in between. The wind swings back and forth on its own, and turns for good with the weather.
+- **Harder high up**, on mountains and towers. Behind a wall, a hill or a wood, and under a roof, you are out of it, and you hear it less too.
+- **A strong gust pushes you** while you walk, jump, glide or hang under a parachute, and it pushes the boat you row. Standing still or sneaking keeps you where you are.
+- **It carries things off:** leaves, snow, fire, tumbleweeds, and arrows in flight, so aim into the wind. The hardest gusts roll dropped items along the ground.
+- **You can see it** by the pale streaks in the air, and by the sand and loose snow it sweeps along.
+- **Windmills** turn as fast as the wind really blows, faster in a storm.
+- **How hard?** `/seasons` tells you the direction and the speed in mph where you stand. Turn the pushing off in the [settings](#settings).
+- **Set it yourself:** `/seasons wind east`, on Bedrock `/seasonwind east`. Use `free` to let it blow where it likes again.
 
 ### Storms that build up
 
@@ -696,7 +710,7 @@ tenth of spring has passed everything is back to what it was.
 
 Ice gathers high in the mountains, thickest in hollows and valleys: blue at the sides, swept bare or dusted with snow on top, and
 split by cracks that move over the year. Its lower edge creeps down in winter and draws back in summer. The highest ice
-stays all year. Where a glacier meets water, pieces break off. It keeps clear of trees and of anything you build.
+stays all year. Where a glacier meets water, pieces break off. It keeps clear of trees, of anything you build and of you.
 Turn it off in the settings and the ice melts away.
 
 ### Dunes
@@ -900,20 +914,41 @@ The fridge and freezer are the [ones of this mod](#fridge-and-freezer). Those th
 
 ![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
 
+### Patio and grills
+
+![A patio: a table with chairs and a parasol, a row of grills, and garden chairs around a fire pit](docs/patio.jpg)
+
+- **Garden chairs** in all 12 kinds of wood, and wicker **patio chairs** with a cushion in 16 colors. Use a dye on a patio chair to recolor the cushion.
+- **Patio tables** next to each other join into one big table.
+- **Parasols** in 16 colors are two blocks tall. A click folds one up or opens it.
+- **The fire pit** gives light. A click puts it out or lights it. It warms you in winter and burns nobody.
+- **The kettle grill and the grill** cook everything the [stove](#cooking) does, with the same fuel. The lid opens while you look inside.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Garden chair | slab, –, slab | slab, slab, slab | stick, –, stick | 2 |
+| Patio chair | bamboo, –, – | bamboo, wool, bamboo | bamboo, –, bamboo | 1 |
+| Patio table | bamboo, bamboo, bamboo | bamboo, –, bamboo | bamboo, –, bamboo | 2 |
+| Parasol | wool, wool, wool | –, stick, – | –, stone, – | 1 |
+| Fire pit | cobblestone, campfire, cobblestone | cobblestone ×3 | | 1 |
+| Kettle grill | iron bars ×3 | iron ingot, campfire, iron ingot | iron ingot, –, iron ingot | 1 |
+| Grill | iron ingot ×3 | iron bars, furnace, iron bars | iron ingot, –, iron ingot | 1 |
+
 ## Cooking
 
 ![A kitchen with a stove, a sink, counters and cabinets](docs/kitchen.jpg)
 
-Open the stove, put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
+Open the stove or a [grill](#patio-and-grills), put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
 eggs and a raw porkchop make bacon and eggs.
 
 - **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
+- **For the grill:** barbecue ribs (2 raw porkchops, 1 sugar), kebab (1 raw mutton, 1 carrot, 1 beetroot) and grilled salmon (1 raw salmon, 1 sweet berries). The stove makes them too.
 - Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
 - When the stove is full, it waits until you take something out.
 - Dishes fill you up more than their parts, and [keep](#food) for 8 days.
 - **The cookbook** lists every dish. Craft it from a book and wheat.
 
-![The 26 dishes](docs/dishes.png)
+![26 of the 29 dishes](docs/dishes.png)
 
 | Dish | What goes in | Dish | What goes in |
 |---|---|---|---|
@@ -1040,6 +1075,7 @@ there first, then put them together there. Sneak and use the workbench on Java, 
 | **Plane** | Engine, propeller, 2 wings, body, tail, landing gear, controls, bomb rack |
 | **Helicopter** | Engine, main rotor, tail rotor, cabin, tail, skids, controls, bomb rack |
 | **Car** | Engine, 4 wheels, steering wheel, body, seats |
+| **[Moon rover](#moon-rover)** | 4 rover wheels, controls, solar panel, power cell, car seats, aluminum |
 
 - **Rubber** is for engines, wheels and landing gear. Make a **tree tap** and use it on a log: the bark comes off and latex runs out. Jungle, acacia and mangrove give twice as much. Smelt the latex.
 - **Fuel:** cars run on gasoline, planes and helicopters on jet fuel. See [Fuel](#fuel). One can fills half a tank: use it on the vehicle. A full tank lasts two hours, enough to fly 80,000 blocks out and back again. Standing still on the ground uses none.
@@ -1105,12 +1141,27 @@ To launch without getting in, sneak and use an empty hand on a loaded rocket. It
 ### What it is like up there
 
 - **A sixth of the weight.** You jump much higher and fall slowly.
-- **No air.** Without a suit you can hold your breath for 15 seconds. A tank lasts 20 minutes, and a line on your screen counts down. With the helmet on you look out through its visor.
+- **No air.** Without a suit you can hold your breath for 15 seconds. A tank lasts 20 minutes. With the helmet on you look out through its visor, and a **gauge** curves along its left edge: blue, then yellow for the last 7 minutes, then red for the last 3. The time left stands under it.
 - **No fire and no plants** outside of a room with air. Animals need air too.
 - **A black sky** with stars by day, and the Earth in it, which has phases like the moon has here.
 - **Up to 120 °C in the sun, -150 °C in the dark.**
 - **Dust.** Every step kicks some up, and a landing even more. It flies in little arcs and falls again. **Footprints stay**, as there is no wind and no rain to wipe them away.
 - **Craters** big and small, dark seas of dust, **titanium, iron, aluminum and silicon ore**, and **moon ice** at the bottom of deep craters and in the rock.
+
+### Moon rover
+
+Make it at the [vehicle workbench](#vehicles). A **rover wheel** is a titanium ingot between four iron bars.
+
+| | | |
+|---|---|---|
+| Rover wheel | Aircraft controls | Rover wheel |
+| Solar panel | Power cell | Car seats |
+| Rover wheel | Aluminum ingot | Rover wheel |
+
+- **It needs no fuel.** The sun charges it, and an oxygenator or a tether that works charges it four times as fast. A full battery drives for ten minutes, longer in the sun. It works on Earth too.
+- **It gives you air.** In a space suit you breathe the rover's air while it has power, and your own tank is spared.
+- **It hops.** With a sixth of the weight it leaves the ground at every bump and floats down again, throwing up dust.
+- **Lights** come on in front of it while you drive. Two can ride. Sneak and use it to open the trunk.
 
 ### Moon base
 
@@ -1489,6 +1540,92 @@ Damage is for one shot: 2 is one heart. A shotgun splits it over eight pellets, 
 
 Not every gun takes every attachment. The Gun Handbook says which ones fit.
 
+### Weapons
+
+![The new weapons, bombs and bags](docs/weapons.png)
+
+| Weapon | Damage | What it does |
+|---|---|---|
+| Combat Knife | 5 | Stabs fast |
+| Machete | 6 | Cuts leaves, vines and cobwebs at once |
+| Katana | 9 | Reaches one and a half blocks further than a sword |
+| Battle Axe | 12 | Slow. On Java it breaks shields |
+| War Hammer | 11 | Slow. Throws back everything around the one it hits |
+| Spiked Bat | 7 | Knocks hard |
+| Throwing Knife | 5 | Throw it, then pick it up again |
+| Compound Bow | | Its arrows fly half as fast again as a bow's |
+| Rocket Launcher | | Shoots Launcher Rockets. A big explosion where they land |
+| Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
+| Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
+| Chainsaw | 8 | Brings a [whole tree](#falling-trees) down, also when you cut it higher up. Sneak to cut only one log |
+
+The two launchers, the flamethrower and the launcher rockets are made at the Gunsmith Table, everything else at a crafting table. All of it is in the **Gun Handbook** too.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Combat Knife | steel ingot | steel ingot | leather | 1 |
+| Machete | –, steel ingot, steel ingot | –, steel ingot, – | planks, –, – | 1 |
+| Katana | –, –, chromoly steel ingot | –, chromoly steel ingot, – | leather, –, – | 1 |
+| Battle Axe | steel ingot, planks, steel ingot | steel ingot, planks, steel ingot | –, planks, – | 1 |
+| War Hammer | tungsten steel ingot, tungsten steel ingot, tungsten steel ingot | tungsten steel ingot, planks, tungsten steel ingot | –, planks, – | 1 |
+| Spiked Bat | iron nugget, planks, iron nugget | iron nugget, planks, iron nugget | –, planks, – | 1 |
+| Throwing Knife | –, steel ingot | steel ingot, – |  | 4 |
+| Compound Bow | –, duralumin ingot, string | duralumin ingot, –, string | –, duralumin ingot, string | 1 |
+| Chainsaw | steel ingot, piston, – | coal, steel ingot, steel ingot |  | 1 |
+| Rocket Launcher | heavy barrel, heavy barrel, receiver | –, trigger group, grip |  | 1 |
+| Launcher Rocket | –, steel ingot, – | steel ingot, gunpowder, steel ingot | –, gunpowder, – | 4 |
+| Grenade Launcher | long barrel, receiver, stock | –, trigger group, – |  | 1 |
+| Flamethrower | –, trigger group, steel ingot | gas tank, steel ingot, blaze rod | –, grip, – | 1 |
+
+### Bombs
+
+| | What it does |
+|---|---|
+| Dynamite | Goes off where it lands and digs a hole |
+| Hand Grenade | Goes off after 4 seconds. Breaks no blocks |
+| Smoke Grenade | Mobs lose sight of you for 15 seconds. On Bedrock they stop where they are |
+| Flashbang | Blinds and slows everybody who sees it, you too |
+| Fire Bottle | Burns where it breaks |
+| Sticky Bomb | Sticks to walls and to mobs, goes off after 4 seconds |
+| Land Mine | Ready after 2 seconds, then goes off under whoever steps on it, you too. Sneak past it |
+| Remote Bomb | Goes off when you press your Detonator. That sets off all of yours that are near |
+
+There are also [bear traps](#animal-traps) and [barbed wire](#fences).
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Dynamite | Anywhere: gunpowder, gunpowder, paper, string |  |  | 2 |
+| Hand Grenade | –, steel ingot, – | steel ingot, gunpowder, steel ingot | –, steel ingot, – | 2 |
+| Smoke Grenade | –, steel ingot, – | coal, gray dye, coal | –, steel ingot, – | 2 |
+| Flashbang | –, aluminum ingot, – | aluminum ingot, magnesium ingot, aluminum ingot | –, aluminum ingot, – | 2 |
+| Fire Bottle | Anywhere: glass bottle, blaze powder |  |  | 1 |
+| Sticky Bomb | Anywhere: hand grenade, slime ball |  |  | 1 |
+| Land Mine | –, stone pressure plate, – | steel ingot, gunpowder, steel ingot |  | 2 |
+| Remote Bomb | gunpowder, redstone, gunpowder | gunpowder, copper ingot, gunpowder |  | 1 |
+| Detonator | redstone | copper ingot |  | 1 |
+
+### Bags
+
+| Bag | Slots |
+|---|---|
+| Book Bag | 9 |
+| Big Book Bag | 18 |
+| Hiking Backpack | 27 |
+| Army Backpack | 54 |
+
+Each is made out of the one before it. On Java what is inside moves along into the bigger one. On Bedrock empty it first: a full one does not
+fit into a recipe. Bags do not go into bags.
+
+On Java, use a bag to open it. On Bedrock, using it sets it down: click it to open it, hit it to take it along with everything in it. [Hyenas](#dangerous-animals) smell the food in it.
+The [backpack](#backpack) you wear is something else, and you can carry both.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Book Bag | leather, string, leather | leather, –, leather | leather, leather, leather | 1 |
+| Big Book Bag | leather, wool, leather | leather, book bag, leather | leather, leather, leather | 1 |
+| Hiking Backpack | –, aluminum ingot, – | aluminum ingot, big book bag, aluminum ingot | –, aluminum ingot, – | 1 |
+| Army Backpack | –, titanium ingot, – | titanium ingot, hiking backpack, titanium ingot | –, titanium ingot, – | 1 |
+
 ## Laboratory
 
 ![The machines of the laboratory, with two bombs beside them](docs/laboratory.jpg)
@@ -1526,8 +1663,25 @@ shows how bad it is.
 Set one down and choose 30, 60 or 120 seconds. On Java, use it to choose, and sneak and use it with an empty hand to start or stop it. On Bedrock,
 use it and pick from the menu; use it again to stop it. Then run.
 
-A Nuke hurts everything within 48 blocks and digs a crater 48 blocks across. A Hydrogen Bomb reaches 80 blocks and digs one 80 across. The land
-around it burns, and the place stays radioactive for three days. Walls between you and the blast help.
+| | Reaches | Crater across |
+|---|---|---|
+| Mini Nuke | 24 blocks | 24 blocks |
+| Nuke | 48 blocks | 48 blocks |
+| Neutron Bomb | 48 blocks | None: it breaks no blocks, but leaves the radiation |
+| Hydrogen Bomb | 80 blocks | 80 blocks |
+| Giant Nuke | 160 blocks | 160 blocks |
+
+The land around a crater burns, and the place stays radioactive for three days. Walls between you and the blast help.
+
+The **Nuclear Missile** is a Nuke that flies. Look at a place at least 64 blocks away (52 on Bedrock) and use it. It goes off as soon as it lands,
+and nothing can stop it.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Mini Nuke | steel ingot, dynamite, steel ingot | dynamite, uranium ingot, dynamite | steel ingot, dynamite, steel ingot | 1 |
+| Neutron Bomb | –, beryllium ingot, – | beryllium ingot, nuke, beryllium ingot | –, beryllium ingot, – | 1 |
+| Giant Nuke | tungsten steel block, hydrogen bomb, tungsten steel block | hydrogen bomb, –, hydrogen bomb | tungsten steel block, hydrogen bomb, tungsten steel block | 1 |
+| Nuclear Missile | –, titanium ingot, – | titanium ingot, nuke, titanium ingot | blaze rod, titanium ingot, blaze rod | 1 |
 
 **A crater is for good.** Back up your world first, or play as [Normal](#stone-age-or-normal) and turn off **Nukes break land**. On a server, anybody who can
 craft one can set it off, so do that there if you do not trust everybody.
@@ -1599,6 +1753,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Hail | On | Three in ten [thunderstorms](#hail-heat-waves-and-sandstorms) from April to August |
 | Dust devils | On | [Little whirlwinds](#dust-devils-and-tumbleweeds) over bare ground on hot days |
 | Tumbleweeds | On | [Dry bushes](#dust-devils-and-tumbleweeds) that roll with the wind |
+| Wind pushes | On | [Strong gusts](#wind-that-changes) push you, arrows, boats and dropped items |
 | Rust storms | On | They bring [rust creatures](#flintfall) |
 | Tired soil | On | The same crop again and again grows slower |
 | Eating a mix of foods | On | Gives you more hearts |
@@ -1651,7 +1806,7 @@ Everything except `/seasons` needs cheats or operator rights. The percent is how
 | `/seasons play <stoneage\|normal>` | [How to play](#stone-age-or-normal) this world |
 | `/seasons ages <on\|off>` | [The ages](#from-the-stone-age-to-today) in a world on Normal |
 | `/seasons winter <off\|easy\|normal\|hard>` | How harsh winter is, in a world on Normal |
-| `/seasons wind <east\|south\|west\|north>` | Where the wind blows. A number of degrees works too |
+| `/seasons wind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again. A number of degrees works too |
 | `/flintfall diet` | What you have eaten lately |
 | `/flintfall storm` | Start a rust storm |
 | `/flintfall rift` | Open a rift near you |
@@ -1679,7 +1834,7 @@ weather. The rest are shortcuts for operators.
 | `/seasondistance <chunks>` | How far snowfall, wind and melting reach around each player, up to 12 |
 | `/seasonweather <clear\|storm\|severe\|tornado\|blizzard\|fog\|snow\|hail\|heatwave\|sandstorm\|dustdevil\|tumbleweeds>` | Change the weather. Snow falls in winter, March and November, and heat waves come in July and August |
 | `/seasonweather tornado <1 to 5>` | A tornado of that category |
-| `/seasonwind <east\|south\|west\|north>` | Where the wind blows |
+| `/seasonwind <east\|south\|west\|north\|free>` | Where the wind blows. `free` lets it choose again |
 | `/goals` | What there is to do in a year, and what you have done |
 | `/handbook` | How to make everything |
 | `/class` | Who you were before |

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_seasons:block/mini_nuke"
+    },
+    "facing=east": {
+      "model": "living_seasons:block/mini_nuke",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_seasons:block/mini_nuke",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_seasons:block/mini_nuke",
+      "y": 270
+    }
+  }
+}

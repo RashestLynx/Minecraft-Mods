@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:rover_wheel"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      " B ",
+      "BTB",
+      " B "
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:iron_bars"
+      },
+      "T": {
+        "item": "ls:titanium_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:iron_bars"
+      }
+    ],
+    "result": {
+      "item": "ls:rover_wheel",
+      "count": 1
+    }
+  }
+}

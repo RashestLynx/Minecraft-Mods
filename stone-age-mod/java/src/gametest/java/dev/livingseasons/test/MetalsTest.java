@@ -190,7 +190,7 @@ public class MetalsTest {
 		var player = helper.makeMockServerPlayerInLevel();
 		var where = ContainerLevelAccess.create(level, at);
 		var recipes = level.recipeAccess().getRecipes().stream().filter(r -> r.value().getType() == Metals.GUNSMITHING).toList();
-		check(recipes.size() == 59, "59 recipes: 14 parts, 45 guns, attachments and kinds of shots", recipes.size());
+		check(recipes.size() == 63, "63 recipes: 14 parts, 45 guns, attachments and kinds of shots, 3 launchers and rockets", recipes.size());
 		for (var r : recipes) {
 			var shape = (net.minecraft.world.item.crafting.ShapedRecipe) r.value();
 			var table = new GunsmithMenu(1, player.getInventory(), where);

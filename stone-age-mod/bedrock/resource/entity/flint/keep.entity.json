@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:keep",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flint/look_stone"
+      },
+      "geometry": {
+        "default": "geometry.ff.show"
+      },
+      "render_controllers": [
+        "controller.render.ff_unseen"
+      ]
+    }
+  }
+}

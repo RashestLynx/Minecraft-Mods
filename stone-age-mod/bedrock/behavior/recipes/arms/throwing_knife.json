@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:throwing_knife"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      " S",
+      "S "
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:throwing_knife",
+      "count": 4
+    }
+  }
+}

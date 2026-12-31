@@ -37,6 +37,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		SeasonColors.register();
 		WarmthBar.register();
 		PhoneScreen.register();
+		ArmsClient.register();
 		GunHud.register();
 		GunFire.register();
 		ColdBoxDoors.register();
@@ -60,6 +61,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		particles.register(LivingSeasons.FOOTPRINT, Footprints.Print::provider);
 		particles.register(LivingSeasons.SNOW_POWDER, SeasonParticles.Powder::provider);
 		particles.register(LivingSeasons.MOON_DUST, SeasonParticles.MoonDust::provider);
+		particles.register(LivingSeasons.SWEPT, SeasonParticles.Swept::provider);
 
 		particles.register(LivingSeasons.HOT_AIR, SeasonParticles.HotAir::provider);
 		particles.register(LivingSeasons.ROOM_SMOKE, SeasonParticles.RoomSmoke::provider);
@@ -112,6 +114,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 			Hearths.tick(mc, level);
 			PhoneScreen.tick(mc, level);
 			HotAir.tick(mc, level);
+			Gale.tick(mc, level);
 			DevilDust.tick(level);
 			FallingTrees.tick(mc, level);
 			Funnel.show(mc, level);

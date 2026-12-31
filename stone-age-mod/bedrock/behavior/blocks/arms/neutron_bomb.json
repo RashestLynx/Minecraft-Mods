@@ -1,0 +1,120 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:neutron_bomb",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "ls:armed": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.neutron_bomb",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_c_blue",
+          "render_method": "opaque"
+        },
+        "c_blue": {
+          "texture": "ls_c_blue",
+          "render_method": "opaque"
+        },
+        "c_dark": {
+          "texture": "ls_c_dark",
+          "render_method": "opaque"
+        },
+        "c_rad": {
+          "texture": "ls_c_rad",
+          "render_method": "opaque"
+        },
+        "c_steel": {
+          "texture": "ls_c_steel",
+          "render_method": "opaque"
+        },
+        "c_white": {
+          "texture": "ls_c_white",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:neutron_bomb.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1200
+      },
+      "minecraft:map_color": "#3c7a48",
+      "ls:nuke": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:armed') == true",
+        "components": {
+          "minecraft:light_emission": 7
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:bag",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "living_seasons:aluminum_ingot",
+    "B": "living_seasons:big_book_bag"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:hiking_backpack"
+  }
+}

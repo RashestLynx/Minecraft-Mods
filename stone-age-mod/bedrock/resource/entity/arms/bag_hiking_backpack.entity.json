@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:bag_hiking_backpack",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/arms/hiking_backpack"
+      },
+      "geometry": {
+        "default": "geometry.ls.bag_hiking_backpack"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

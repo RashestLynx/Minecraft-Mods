@@ -48,11 +48,12 @@ public class WindSound extends AbstractTickableSoundInstance {
 		}
 		BlockPos at = BlockPos.containing(mc.player.getEyePosition());
 		double wind = Weather.wind(SeasonClock.current, level.getGameTime(), level.getRainLevel(1));
+		wind *= 1 - 0.6 * Gale.sheltered;
 		wind = Math.max(wind, Ambience.sand * 0.95);
 		int sky = level.getBrightness(net.minecraft.world.level.LightLayer.SKY, at);
 		double open = mc.player.isUnderWater() || sky == 0 ? 0 : level.canSeeSky(at) ? 1 : 0.15 + 0.35 * sky / 15;
 		float target = (float) (Math.clamp((wind - 0.25) / 0.75, 0, 1) * open * 0.45 * (1 + Math.clamp((at.getY() - 80) / 100.0, 0, 0.6)));
-		volume = Mth.approach(volume, Math.max(0.001F, target), 0.006F);
+		volume = Mth.approach(volume, Math.max(0.001F, target), 0.014F);
 		pitch = (float) (0.55 + wind * 0.45);
 	}
 }

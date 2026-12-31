@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CDC",
+    " S "
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "C": "minecraft:coal",
+    "D": "minecraft:gray_dye"
+  },
+  "result": {
+    "count": 2,
+    "id": "living_seasons:smoke_grenade"
+  }
+}

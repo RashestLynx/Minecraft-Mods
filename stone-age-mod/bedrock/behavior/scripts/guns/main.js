@@ -2,6 +2,7 @@ import { world, system, ItemStack, EquipmentSlot, EntityDamageCause } from "@min
 import { ActionFormData } from "@minecraft/server-ui";
 import { open } from "../metals/handbook.js";
 import { GUNS, PLACES, NAMES, CODE, HOW, CHAPTERS } from "./table.js";
+import { CHAPTERS as ARMS } from "../arms/table.js";
 
 /** Use it to shoot, hold on for the ones that keep going. An empty one loads itself, a punch in the air loads it early. */
 const HAND = EquipmentSlot.Mainhand, ID = "ls:gun", ON = "ls:on";
@@ -74,7 +75,7 @@ export const parts = (has) => Object.values(has).reduce((n, a) => n + CODE[a], 0
  * the first thing it was told under a name. So it is said again and again under two names, new ones for every change, and
  * only one of them holds the gun: the others end at once, unless that one is gone or older.
  */
-function pose(p, h) {
+export function pose(p, h) {
   const n = parts(h.has), now = system.currentTick;
   if (h.shown !== n) Object.assign(h, { shown: n, since: now % 1000000, again: 0 });
   if (now < h.again) return;
@@ -215,7 +216,7 @@ function reloaded(p, h) {
 
 /** Pressed: one shot, or the first of many. */
 export function used(p, item) {
-  if (item?.typeId === "ls:gun_handbook") return open(p, ["Gun Handbook", HOW, CHAPTERS]);
+  if (item?.typeId === "ls:gun_handbook") return open(p, ["Gun Handbook", HOW, [...CHAPTERS, ...ARMS]]);
   if (!kindOf(item)) return;
   const h = look(p), now = system.currentTick;
   if (!h || h.ready || now < h.next) return;

@@ -296,13 +296,44 @@ public class Weather {
 		return sun * hot * Math.clamp(1 - clock.cover() / 0.4, 0, 1) * Math.clamp((0.62 - wind) / 0.22, 0, 1);
 	}
 
-	/** How hard it blows, 0 to 1: windiest in November, stillest in August, stronger in bad weather, and never steady. Both sides work it out alike. */
+	/** One gust may come in each stretch of this many ticks. It rises fast and dies down slowly. */
+	private static final int GUST = 220, RISES = 25, FALLS = 95;
+
+	/** How strong the gust of this moment is, 0 between two of them. Both sides work it out alike. */
+	public static double gust(long time) {
+		double most = 0;
+		for (long i = Math.floorDiv(time, GUST) - 1; i <= Math.floorDiv(time, GUST); i++) {
+			// A third of the time nothing comes, and that is a lull.
+			if (hash(i * 6007 + 31) < 0.34) continue;
+			double age = time - i * GUST - hash(i * 6007 + 32) * (GUST - RISES), up = age < 0 ? 0 : age < RISES ? age / RISES : Math.max(0, 1 - (age - RISES) / FALLS);
+			most = Math.max(most, (0.35 + 0.65 * hash(i * 6007 + 33)) * up * up * (3 - 2 * up));
+		}
+		return most;
+	}
+
+	/** How far the wind has swung from where it blows on the whole, in degrees: slowly back and forth, and it flutters in a gust. */
+	public static double swing(long time) {
+		return (wave(time / 2600.0 + 5000) - 0.5) * 80 + (wave(time / 420.0 + 9000) - 0.5) * 26 + (wave(time / 24.0 + 70000) - 0.5) * 24 * gust(time);
+	}
+
+	/** In miles an hour. */
+	public static long mph(double wind) {
+		return Math.round(12 * wind + 48 * wind * wind);
+	}
+
+	/** How hard it blows, 0 to 1, gusts and all. */
 	public static double wind(SeasonClock clock, long time, double rain) {
+		double breeze = breeze(clock, time, rain);
+		return Math.clamp(breeze * 0.94 + gust(time) * (0.06 + 0.5 * breeze) + (wave(time / 60.0) - 0.5) * 0.08, 0, 1);
+	}
+
+	/** The wind between the gusts: windiest in November, stillest in August, stronger in bad weather. Some days are calm and some are not. */
+	public static double breeze(SeasonClock clock, long time, double rain) {
 		double y = clock.year();
 		double season = 0.4 + 0.22 * hump(y, 2.8, 0.7) + 0.06 * hump(y, 0.1, 0.6) - 0.16 * hump(y, 1.7, 0.8);
-		double calm = wave(time / 5000.0), gust = wave(time / 90.0);
+		double day = Math.clamp((wave(time / 24000.0) - 0.5) * 1.6 + 0.5, 0, 1), calm = wave(time / 1900.0);
 		// It picks up ahead of a storm.
 		double front = 0.3 * Math.clamp((clock.cover() - 0.75) / 0.25, 0, 1) * (1 - Math.clamp(rain, 0, 1));
-		return Math.clamp(front + season * (0.35 + 1.1 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2) + (gust - 0.5) * 0.35, 0, 1);
+		return Math.clamp(front + season * (0.08 + 0.95 * day + 0.5 * calm) + rain * (clock.blizzard() ? 0.6 : clock.severe() ? 0.5 : 0.2), 0, 1);
 	}
 }

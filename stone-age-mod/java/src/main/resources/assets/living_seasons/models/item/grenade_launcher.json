@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/grenade_launcher"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        1.219,
+        -0.281,
+        0
+      ],
+      "scale": [
+        1.326,
+        1.326,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -0.6,
+        -0.96,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1
+      ]
+    },
+    "ground": {
+      "translation": [
+        0.4,
+        2.36,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        1.587,
+        -3.212
+      ],
+      "scale": [
+        1.812,
+        1.812,
+        1.812
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0,
+        1.587,
+        -3.212
+      ],
+      "scale": [
+        1.812,
+        1.812,
+        1.812
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -1,
+        3.062,
+        -3.237
+      ],
+      "scale": [
+        1.438,
+        1.438,
+        1.438
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        -1,
+        3.062,
+        -3.237
+      ],
+      "scale": [
+        1.438,
+        1.438,
+        1.438
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:rocket_launcher",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/arms/rocket_launcher"
+      },
+      "geometry": {
+        "default": "geometry.ls.rocket_launcher"
+      },
+      "animations": {
+        "first": "animation.ls.arms.first_rocket_launcher",
+        "third": "animation.ls.arms.third"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

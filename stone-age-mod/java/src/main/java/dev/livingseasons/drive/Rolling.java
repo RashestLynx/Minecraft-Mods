@@ -71,6 +71,8 @@ public abstract class Rolling extends VehicleEntity {
 	/** Goes along the ground: up a block in a smooth ramp, and down by its own weight. */
 	protected void roll(double vx, double vz) {
 		double up = climb(vx, vz), fall = onGround() ? -0.08 : Math.max(-1.5, getDeltaMovement().y - 0.08);
+		// On the moon it comes off every bump, and floats down again.
+		if (dev.livingseasons.space.Moon.on(level()) && !onGround()) fall = Math.max(-1.5, Math.min(getDeltaMovement().y, 0.13) - 0.08 * dev.livingseasons.space.Moon.GRAVITY);
 		setDeltaMovement(vx, isInWater() ? Math.max(fall, -0.1) : Double.isNaN(up) ? fall : up, vz);
 		move(MoverType.SELF, getDeltaMovement());
 	}

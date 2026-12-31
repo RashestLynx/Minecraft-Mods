@@ -489,8 +489,8 @@
         "hold": {
           "scale": "q.property('flintfall:size')",
           "rotation": [
-            "q.property('flintfall:flat')==1?90:0",
-            0,
+            "q.property('flintfall:flat')==1?90:(q.property('flintfall:flat')==2?-77:(q.property('flintfall:flat')==3?-45:0))",
+            "q.property('flintfall:flat')==2?-18:(q.property('flintfall:flat')==3?-90:0)",
             0
           ]
         }

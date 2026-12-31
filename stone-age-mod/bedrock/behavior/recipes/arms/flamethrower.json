@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:flamethrower"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:trigger_group"
+      }
+    ],
+    "pattern": [
+      " tS",
+      "FSB",
+      " g "
+    ],
+    "key": {
+      "t": {
+        "item": "ls:trigger_group"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "F": {
+        "item": "ls:gas_tank"
+      },
+      "B": {
+        "item": "minecraft:blaze_rod"
+      },
+      "g": {
+        "item": "ls:grip"
+      }
+    },
+    "result": {
+      "item": "ls:flamethrower",
+      "count": 1
+    }
+  }
+}

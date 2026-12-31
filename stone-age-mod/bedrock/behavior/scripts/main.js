@@ -20,6 +20,7 @@ import * as Ores from "./metals/ores.js";
 import * as Flashlight from "./flashlight.js";
 import * as Lab from "./lab/main.js";
 import * as Guns from "./guns/main.js";
+import * as Arms from "./arms/main.js";
 import * as Timber from "./timber.js";
 import * as Reindeer from "./reindeer.js";
 import * as Workers from "./workers/main.js";
@@ -60,6 +61,7 @@ import * as Extras from "./extras.js";
 import * as Aircraft from "./aircraft.js";
 import * as Gps from "./gps.js";
 import * as Drive from "./drive.js";
+import * as Gusts from "./gusts.js";
 import * as Herds from "./herds.js";
 import * as Moon from "./moon.js";
 import * as Base from "./base.js";
@@ -74,6 +76,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Heater.register(blockComponentRegistry);
   Furniture.register(blockComponentRegistry);
   Lab.register(blockComponentRegistry, itemComponentRegistry);
+  Arms.register(blockComponentRegistry);
   Workers.register(itemComponentRegistry);
   StoneAge.register(blockComponentRegistry);
   Giants.register(blockComponentRegistry);
@@ -140,6 +143,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Grit.tick);
   every(Hail.tick);
   every(DryWinds.tick);
+  every(Gusts.tick);
   every(Gifts.tick);
   every(Goals.tick);
   every(Almanac.tick);
@@ -147,6 +151,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(() => Smoke.tick(daylight));
   Lab.start();
   every(Lab.tick);
+  Arms.start();
+  every(Arms.tick);
   Workers.start();
   every(Workers.tick);
 });
@@ -236,6 +242,7 @@ world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => Sto
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Fridge.struck(damagingEntity, hitEntity);
   Guns.struck(damagingEntity, hitEntity);
+  Arms.struck(damagingEntity, hitEntity);
   Beasts.bit({ damagingEntity, hitEntity });
   Backpack.struck(damagingEntity, hitEntity);
   Extras.struck({ damagingEntity, hitEntity });
@@ -246,13 +253,15 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
   eating(source, true);
   Guns.held(source, itemStack);
+  Arms.held(source, itemStack);
   Flint.started(source, itemStack);
 });
 world.afterEvents.itemStopUse.subscribe(({ source }) => {
   eating(source, false);
   Guns.letGo(source);
+  Arms.letGo(source);
 });
-world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => (Guns.letGo(source), Flint.released(source, itemStack)));
+world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => (Guns.letGo(source), Arms.letGo(source), Flint.released(source, itemStack)));
 world.afterEvents.playerSwingStart?.subscribe(({ player }) => Aircraft.swung(player) || Guns.swung(player));
 world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(source, itemStack), Flint.ate(source, itemStack), itemStack?.typeId.startsWith("flintfall:") && Wounds.used(source, itemStack)));
 
@@ -286,6 +295,7 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   // A roof closed just now counts at once, for smoke and shelter.
   if (overworld(block.dimension)) W.forget(block.x, block.z);
   Lab.placed(player, block);
+  Arms.placed(player, block);
   Fridge.placed(block);
   Heater.placedHeater(block);
   StoneAge.placed(player, block);
@@ -297,10 +307,11 @@ world.afterEvents.playerPlaceBlock.subscribe(({ player, block }) => {
   }
   W.forgetNear(block.x, block.z, 2);
 });
-world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => (Base.broken(block, explodedBlockPermutation), Ores.blownUp(block, explodedBlockPermutation), Flint.broken(block)));
+world.afterEvents.blockExplode.subscribe(({ block, explodedBlockPermutation }) => (Base.broken(block, explodedBlockPermutation), Ores.blownUp(block, explodedBlockPermutation), Arms.blownUp(block, explodedBlockPermutation), Flint.broken(block)));
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation, itemStackBeforeBreak }) => {
   Ores.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   StoneAge.mined(player, block, brokenBlockPermutation, itemStackBeforeBreak);
+  Arms.broken(player, block, brokenBlockPermutation, itemStackBeforeBreak);
   Timber.cut(player, block, brokenBlockPermutation);
   broken(block);
   Flint.broken(block, player, brokenBlockPermutation, itemStackBeforeBreak);
@@ -364,6 +375,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
   Guns.used(source, itemStack);
+  Arms.used(source, itemStack);
   Flashlight.used(source, itemStack);
   Phone.used(source, itemStack);
   Gps.used(source, itemStack);

@@ -590,7 +590,7 @@ export function hearth(x0, y0, z0, x1, y1, z1) {
     if (dim.containsBlock(area, { includeTypes: HOT }, true)) return true;
     for (const p of dim.getBlocks(area, { includeTypes: CAMPFIRES }, true).getBlockLocationIterator()) if (!dim.getBlock(p).permutation.getState("extinguished")) return true;
     for (const p of dim.getBlocks(area, { includeTypes: ["ls:bonfire"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("ls:fire") > 0) return true;
-    for (const p of dim.getBlocks(area, { includeTypes: ["flintfall:firepit", "flintfall:clay_oven", "flintfall:ember_brazier"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("flintfall:lit")) return true;
+    for (const p of dim.getBlocks(area, { includeTypes: ["flintfall:firepit", "flintfall:clay_oven", "flintfall:ember_brazier", "lf:fire_pit"] }, true).getBlockLocationIterator()) if (dim.getBlock(p).permutation.getState("flintfall:lit") || dim.getBlock(p).permutation.getState("lf:lit")) return true;
   } catch (e) {
     /* the edge of the loaded world */
   }

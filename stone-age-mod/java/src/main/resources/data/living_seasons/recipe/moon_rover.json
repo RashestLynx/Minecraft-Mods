@@ -1,0 +1,21 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "SPE",
+    "WAW"
+  ],
+  "key": {
+    "W": "living_seasons:rover_wheel",
+    "C": "living_seasons:aircraft_controls",
+    "S": "living_seasons:solar_panel",
+    "P": "living_seasons:power_cell",
+    "E": "living_seasons:car_seats",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:moon_rover"
+  }
+}

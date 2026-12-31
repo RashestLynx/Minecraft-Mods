@@ -29,7 +29,7 @@ export const weather = (f) => (sky = f);
 export function wind(b) {
   const [x, , z] = DIR[facing(b)], top = b.dimension.getTopmostBlock({ x: b.x + x, z: b.z + z });
   if (top && top.y > b.y) return 0;
-  return ((0.5 + Math.max(0, Math.min(0.7, (b.y - 64) / 100)) + sky()) * b.permutation.getState("flintfall:sails")) / 4;
+  return ((Math.max(0, Math.min(0.7, (b.y - 64) / 100)) + (b.dimension.id === "minecraft:overworld" ? sky() : 0.5)) * b.permutation.getState("flintfall:sails")) / 4;
 }
 /** Flowing water anywhere around the rim turns the wheel; still water does nothing. */
 export function water(b) {

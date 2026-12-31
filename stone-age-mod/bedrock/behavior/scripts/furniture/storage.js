@@ -1,4 +1,4 @@
-import { system, ItemStack } from "@minecraft/server";
+import { system, world, ItemStack, StructureSaveMode } from "@minecraft/server";
 import * as Food from "../food.js";
 import { cook } from "./stove.js";
 import { ARC } from "../metals/arc.js";
@@ -14,7 +14,7 @@ import { held, pack, unpack, setHeld, free } from "../flint/store.js";
 const FRIDGE = "lf:fridge", FREEZER = "lf:freezer";
 const WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"];
 /** The one-block kinds that are not cold, and the helper of each. */
-const HOME = { "lf:stove": "lf:stove_store", "ls:arc_furnace": "ls:arc_furnace_store", "lf:trash_can": "lf:trash_can_store" };
+const HOME = { "lf:stove": "lf:stove_store", "lf:kettle_grill": "lf:kettle_grill_store", "lf:grill": "lf:grill_store", "ls:arc_furnace": "ls:arc_furnace_store", "lf:trash_can": "lf:trash_can_store" };
 /** From Flintfall. Clay keeps food cool, best of all in the dark, and a sack is taken along with what is in it. */
 const VESSEL = "flintfall:storage_vessel", SACK = "flintfall:sack", SACKED = "ff:sack", COLD = new Set([FRIDGE, FREEZER]);
 for (const n of ["trunk", "reed_basket", "storage_vessel", "sack"]) HOME[`flintfall:${n}`] = `flintfall:${n}_store`;
@@ -32,10 +32,11 @@ const dark = ({ dimension, x, y, z }) => {
 const slowness = (block) => (block.typeId === VESSEL && dark(block) ? 4 : SLOWER[block.typeId]);
 const HELPER = { "lf:fridge_store": FRIDGE, "lf:freezer_store": FREEZER, "lf:large_freezer_store_x": FREEZER, "lf:large_freezer_store_z": FREEZER };
 const PLAIN = new Set(Object.values(HOME)), TRASH = "lf:trash_can_store";
+const COOKS = new Set(["lf:stove", "lf:kettle_grill", "lf:grill"]);
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
 const belongs = (entity, id) => (PLAIN.has(entity.typeId) ? HOME[id] === entity.typeId : HELPER[entity.typeId] === id);
 const isHelper = (entity) => PLAIN.has(entity.typeId) || entity.typeId in HELPER;
-const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash|^ls:/.test(entity.typeId);
+const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|grill|trash|^ls:/.test(entity.typeId);
 const TOP = "lf:top", OPEN = "lf:open", SIDE = "lf:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 const LEFT = 1, RIGHT = 2, BESIDE = { north: [1, 0], east: [0, 1], south: [-1, 0], west: [0, -1] };
@@ -138,7 +139,7 @@ export function register(registry) {
     onTick({ block }) {
       // Left open with nobody at it: it falls shut.
       if (!block.permutation.getState(OPEN)) {
-        if (block.typeId === "lf:stove") cook(block, find(block.dimension, block.typeId, [cell(block)]));
+        if (COOKS.has(block.typeId)) cook(block, find(block.dimension, block.typeId, [cell(block)]));
         if (block.typeId === "ls:arc_furnace") cook(block, find(block.dimension, block.typeId, [cell(block)]), ARC);
         if (MACHINES[block.typeId]) work(block, find(block.dimension, block.typeId, [cell(block)]));
         return;
@@ -252,6 +253,7 @@ export function usedBlock(block) {
   const id = block.typeId;
   if (!SLOWER[id]) return;
   const all = cells(block, block.permutation);
+  if (coming.has(spot(block.dimension, all))) return;
   find(block.dimension, id, all) ?? summon(block.dimension, id, all);
 }
 
@@ -324,6 +326,46 @@ function takeDown(dim, all, gone, id, drop) {
   if (drop) dim.spawnItem(new ItemStack(id, 1), { x: gone.x + 0.5, y: gone.y + 0.5, z: gone.z + 0.5 });
 }
 
+/** Where in the world's own store the helper of a sack that was picked up lies, with all that is in it just as it was. */
+const KEPT = "ff:kept", coming = new Set();
+function keep(e, note) {
+  const id = `ls:sack_${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`, p = footOf(e);
+  try {
+    world.structureManager.createFromWorld(id, e.dimension, p, p, { includeBlocks: false, includeEntities: true, saveMode: StructureSaveMode.World });
+    note.setDynamicProperty(KEPT, id);
+  } catch (x) {
+    /* the notes have to do */
+  }
+}
+/** Puts what was in a sack back into the one that was just set down. The notes help out if the helper does not come back. */
+function giveBack(dim, foot, id, notes) {
+  const all = [foot], key = spot(dim, all);
+  const write = (e) => {
+    for (const [i, o] of notes) inside(e).setItem(i, unpack(o));
+  };
+  if (!id || !world.structureManager.get(id)) return write(summon(dim, SACK, all));
+  coming.add(key);
+  try {
+    world.structureManager.place(id, dim, foot, { includeBlocks: false, includeEntities: true });
+  } catch (x) {
+    /* seen below */
+  }
+  let left = 20;
+  const look = () => {
+    const e = find(dim, SACK, all);
+    if (!e && left-- > 0) return system.runTimeout(look, 1);
+    coming.delete(key);
+    if (at(dim, foot)?.typeId !== SACK) {
+      // Taken away again in that one second.
+      if (e) empty(e);
+      return;
+    }
+    if (!e) write(summon(dim, SACK, all));
+    world.structureManager.delete(id);
+  };
+  look();
+}
+
 /** A sack with everything that lies in the helper, which goes away. Sacks do not fit into sacks. */
 function stow(e) {
   const out = new ItemStack("flintfall:linen_sack", 1), c = inside(e), all = [];
@@ -331,9 +373,12 @@ function stow(e) {
   for (let i = 0; c && i < c.size; i++) {
     const s = c.getItem(i);
     if (!s) continue;
-    if (/linen_sack$|backpack|shulker_box$|bundle$/.test(s.typeId)) e.dimension.spawnItem(s, e.location);
-    else all.push([i, pack(s)]);
+    if (/linen_sack$|backpack|book_bag|shulker_box$|bundle$/.test(s.typeId)) {
+      c.setItem(i, undefined);
+      e.dimension.spawnItem(s, e.location);
+    } else all.push([i, pack(s)]);
   }
+  if (all.length) keep(e, out);
   c?.clearAll();
   e.remove();
   if (!all.length) return out;
@@ -348,8 +393,7 @@ export function setDown(player, dim, pos) {
   const all = JSON.parse(h.getDynamicProperty(SACKED) ?? "[]");
   if (all.length || !free(player)) setHeld(player, undefined);
   b.setType(SACK);
-  const c = inside(summon(dim, SACK, [cell(b)]));
-  for (const [i, o] of all) c.setItem(i, unpack(o));
+  giveBack(dim, cell(b), h.getDynamicProperty(KEPT), all);
   dim.playSound("dig.cloth", middle(pos));
 }
 

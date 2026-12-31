@@ -1,0 +1,17 @@
+{
+  "type": "living_seasons:bag",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TBT",
+    " T "
+  ],
+  "key": {
+    "T": "living_seasons:titanium_ingot",
+    "B": "living_seasons:hiking_backpack"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:army_backpack"
+  }
+}

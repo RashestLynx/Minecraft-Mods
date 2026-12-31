@@ -1,0 +1,103 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.arms.first_rocket_launcher": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -6.09,
+            24.53,
+            -7.48
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.arms.first_grenade_launcher": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -4.1,
+            25.03,
+            -6.58
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.arms.first_flamethrower": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -4.1,
+            25.03,
+            -6.58
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.arms.first_chainsaw": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            -3.85,
+            26.64,
+            -5.81
+          ],
+          "rotation": [
+            82.64,
+            61.26,
+            -51.57
+          ]
+        }
+      }
+    },
+    "animation.ls.arms.third": {
+      "loop": true,
+      "bones": {
+        "gun": {
+          "position": [
+            0,
+            22,
+            -1
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ls.arms.missile": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "q.property('ls:pitch')",
+            0,
+            0
+          ],
+          "scale": 1.6
+        }
+      }
+    }
+  }
+}

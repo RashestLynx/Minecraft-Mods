@@ -42,21 +42,44 @@ public class Car extends Rolling {
 		super(type, level, 27);
 	}
 
+	/** What it holds, and how fast it gets. */
+	protected int tank() {
+		return Aircraft.TANK;
+	}
+
+	protected double fast() {
+		return FAST;
+	}
+
+	/** What a tick of driving takes. */
+	protected int uses() {
+		return 1;
+	}
+
+	public int left() {
+		return fuel;
+	}
+
 	public int percent() {
 		return entityData.get(FUEL);
 	}
 
 	public void fill(int ticks) {
-		fuel = Mth.clamp(ticks, 0, Aircraft.TANK);
-		entityData.set(FUEL, Mth.ceil(fuel * 100F / Aircraft.TANK));
+		fuel = Mth.clamp(ticks, 0, tank());
+		entityData.set(FUEL, Mth.ceil(fuel * 100F / tank()));
 	}
 
 	public boolean runs() {
 		return entityData.get(RUNS);
 	}
 
-	private boolean powered() {
-		return !dev.livingseasons.space.Moon.on(level()) && (percent() > 0 || driver() != null && driver().isCreative());
+	/** A motor needs air. */
+	protected boolean works() {
+		return !dev.livingseasons.space.Moon.on(level());
+	}
+
+	protected boolean powered() {
+		return works() && (percent() > 0 || driver() != null && driver().isCreative());
 	}
 
 	@Override
@@ -78,14 +101,14 @@ public class Car extends Rolling {
 
 	/** A tick of driving. */
 	public void steer(Input keys, float look, boolean power) {
-		if (power && keys.forward()) speed += speed < 0 ? BRAKES : GAINS * (1.3 - speed / FAST);
+		if (power && keys.forward()) speed += speed < 0 ? BRAKES : GAINS * (1.3 - speed / fast());
 		else if (keys.backward()) speed = speed > 0.03 ? Math.max(0, speed - BRAKES) : power ? Math.max(-BACK, speed - 0.01) : speed * 0.9;
 		else speed *= 0.975;
-		speed = Mth.clamp(speed, -BACK, FAST);
+		speed = Mth.clamp(speed, -BACK, fast());
 		if (isInWater()) speed *= 0.85;
 		if (Math.abs(speed) < 0.004) speed = 0;
 		// Standing it does not turn, and at full speed the bends are wide.
-		float most = (float) (Mth.clamp(Math.abs(speed) / 0.25, 0, 1) * (6 - 2.5 * Math.abs(speed) / FAST));
+		float most = (float) (Mth.clamp(Math.abs(speed) / 0.25, 0, 1) * (6 - 2.5 * Math.abs(speed) / fast()));
 		turns += (Mth.clamp(Mth.wrapDegrees(look - getYRot()) * 0.16F, -most, most) - turns) * 0.3F;
 		if (speed == 0) turns = 0;
 		setYRot(getYRot() + turns);
@@ -94,15 +117,15 @@ public class Car extends Rolling {
 		if (horizontalCollision && Math.hypot(getX() - xo, getZ() - zo) < Math.abs(speed) * 0.5) speed *= 0.4;
 	}
 
-	private void serve(ServerLevel level) {
+	protected void serve(ServerLevel level) {
 		Vec3 went = was == Vec3.ZERO || was.distanceToSqr(position()) > 16 ? Vec3.ZERO : position().subtract(was);
 		was = position();
 		double fast = went.horizontalDistance();
 		boolean on = driver() != null && powered();
 		if (on != runs()) entityData.set(RUNS, on);
-		if (on && !driver().isCreative() && fast > 0.01) fill(fuel - 1);
+		if (on && !driver().isCreative() && fast > 0.01) fill(fuel - uses());
 		if (quiet > 0) quiet--;
-		else if (driver() != null && tickCount % 5 == 0) driver().displayClientMessage(Component.empty().append(Vehicles.word("hud", Math.round(fast * 20), percent())).append(dev.livingseasons.item.Gps.dial(driver())), true);
+		else if (driver() != null && tickCount % 5 == 0) driver().displayClientMessage(Component.empty().append(dials(Math.round(fast * 20))).append(dev.livingseasons.item.Gps.dial(driver())), true);
 		if (fast < 0.35) return;
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.3).expandTowards(went.x, 0, went.z), e -> !e.isPassenger() && !(e instanceof Player) && !(e instanceof TamableAnimal t && t.isTame()) && !(e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse h && h.isTamed()))) {
 			if (!e.hurtServer(level, level.damageSources().mobAttack(driver()), (float) (fast * 14))) continue;
@@ -111,12 +134,16 @@ public class Car extends Rolling {
 		}
 	}
 
+	protected Component dials(long speed) {
+		return Vehicles.word("hud", speed, percent());
+	}
+
 	/** Leaves the line over the hotbar to somebody else for a while. */
 	public void hush() {
 		quiet = 50;
 	}
 
-	private void say(Player p, String key, Object... with) {
+	protected void say(Player p, String key, Object... with) {
 		p.displayClientMessage(Vehicles.word(key, with), true);
 		quiet = 50;
 	}

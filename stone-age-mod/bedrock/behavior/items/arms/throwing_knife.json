@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:throwing_knife",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_throwing_knife",
+      "minecraft:display_name": {
+        "value": "item.ls:throwing_knife"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:hand_equipped": true
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { system, ItemStack } from "@minecraft/server";
 import { LOOKS } from "./places.js";
-import { define, say, held, setHeld, wear, free, T, cells, nameOf, site, siteAt } from "./store.js";
+import { define, say, held, setHeld, wear, free, T, cells, nameOf, site, siteAt, spot } from "./store.js";
 
 /** Carving a solid block into any shape, on a grid of eight by eight by eight. */
 const N = 8, ALL = "ffffffffffffffff", SIZE = "flintfall:size", NOTE = "flintfall:carved", ID = "flintfall:chiseled_block";
@@ -89,7 +89,7 @@ export function used({ player: p, block, blockFace, faceLocation, itemStack, isF
   const ours = block.typeId === ID, add = p.isSneaking;
   if (!ours && (add || !carvable(block.typeId))) return false;
   if (isFirstEvent === false) return true;
-  const dim = block.dimension, pos = block.location, at = { ...faceLocation };
+  const dim = block.dimension, pos = block.location, at = spot(faceLocation, blockFace);
   system.run(() => {
     const b = p.isValid && dim.getBlock(pos), h = p.isValid && held(p);
     if (!b || h?.typeId !== itemStack.typeId) return;

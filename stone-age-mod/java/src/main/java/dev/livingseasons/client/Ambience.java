@@ -172,7 +172,7 @@ public class Ambience {
 		if (level.dimension() != Level.OVERWORLD) return;
 		fireflies(level, clock, eye);
 		double wind = dev.livingseasons.core.Weather.wind(clock, level.getGameTime(), level.getRainLevel(1));
-		for (int i = 0; i < 2 && blizzard < 0.1F && sand < 0.1F; i++) {
+		for (int i = 0; i < 2 + 4 * dev.livingseasons.core.Weather.gust(level.getGameTime()) && blizzard < 0.1F && sand < 0.1F; i++) {
 			if (random.nextDouble() >= (wind - 0.3) * 1.6) continue;
 			double x = eye.x + (random.nextDouble() - 0.5) * 36 - wx * 8, y = eye.y + (random.nextDouble() - 0.3) * 10, z = eye.z + (random.nextDouble() - 0.5) * 36 - wz * 8;
 			if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) < y) level.addParticle(LivingSeasons.WIND_LINE, x, y, z, wx * (0.2 + wind * 0.5), 0, wz * (0.2 + wind * 0.5));

@@ -23,6 +23,18 @@ final class VehicleShapes {
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 
+	static LayerDefinition moonRover() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("frame", CubeListBuilder.create().texOffs(0, 0).addBox(-10.0F, 14.0F, -20.0F, 20.0F, 2.0F, 40.0F).texOffs(44, 58).addBox(-12.0F, 17.0F, -16.0F, 24.0F, 2.0F, 2.0F).texOffs(44, 58).addBox(-12.0F, 17.0F, 14.0F, 24.0F, 2.0F, 2.0F).texOffs(116, 42).addBox(-8.0F, 10.0F, -21.0F, 16.0F, 4.0F, 7.0F).texOffs(28, 58).addBox(-7.0F, 11.0F, -22.0F, 3.0F, 3.0F, 1.0F).texOffs(28, 58).addBox(4.0F, 11.0F, -22.0F, 3.0F, 3.0F, 1.0F).texOffs(232, 42).addBox(1.0F, 9.0F, -11.0F, 2.0F, 5.0F, 2.0F).texOffs(0, 58).addBox(-3.0F, 6.0F, -12.0F, 11.0F, 3.0F, 3.0F).texOffs(170, 42).addBox(-9.0F, 11.0F, -5.0F, 7.0F, 2.0F, 8.0F).texOffs(170, 42).addBox(2.0F, 11.0F, -5.0F, 7.0F, 2.0F, 8.0F).texOffs(200, 42).addBox(-9.0F, 2.0F, 3.0F, 7.0F, 9.0F, 1.0F).texOffs(200, 42).addBox(2.0F, 2.0F, 3.0F, 7.0F, 9.0F, 1.0F).texOffs(156, 0).addBox(-9.0F, 8.0F, 7.0F, 18.0F, 6.0F, 12.0F).texOffs(162, 42).addBox(-1.0F, 0.0F, 14.0F, 2.0F, 8.0F, 2.0F).texOffs(0, 42).addBox(-12.0F, -1.0F, 7.0F, 24.0F, 1.0F, 15.0F).texOffs(152, 0).addBox(-9.0F, -4.0F, -20.0F, 1.0F, 18.0F, 1.0F).texOffs(216, 42).addBox(-12.0F, -9.0F, -20.0F, 7.0F, 7.0F, 1.0F).texOffs(36, 58).addBox(-9.0F, -6.0F, -23.0F, 1.0F, 1.0F, 3.0F).texOffs(78, 42).addBox(-17.0F, 10.0F, -22.0F, 6.0F, 1.0F, 13.0F).texOffs(78, 42).addBox(11.0F, 10.0F, -22.0F, 6.0F, 1.0F, 13.0F).texOffs(78, 42).addBox(-17.0F, 10.0F, 9.0F, 6.0F, 1.0F, 13.0F).texOffs(78, 42).addBox(11.0F, 10.0F, 9.0F, 6.0F, 1.0F, 13.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+		root.addOrReplaceChild("handle", CubeListBuilder.create().texOffs(96, 58).addBox(-2.0F, -1.0F, 0.0F, 4.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(5.0F, 7.0F, -8.0F, -0.5F, 0.0F, 0.0F));
+		root.addOrReplaceChild("front_right_wheel", CubeListBuilder.create().texOffs(120, 0).addBox(-2.0F, -6.0F, -6.0F, 4.0F, 12.0F, 12.0F), PartPose.offset(-14.0F, 18.0F, -15.0F));
+		root.addOrReplaceChild("front_left_wheel", CubeListBuilder.create().texOffs(120, 0).addBox(-2.0F, -6.0F, -6.0F, 4.0F, 12.0F, 12.0F), PartPose.offset(14.0F, 18.0F, -15.0F));
+		root.addOrReplaceChild("back_right_wheel", CubeListBuilder.create().texOffs(120, 0).addBox(-2.0F, -6.0F, -6.0F, 4.0F, 12.0F, 12.0F), PartPose.offset(-14.0F, 18.0F, 15.0F));
+		root.addOrReplaceChild("back_left_wheel", CubeListBuilder.create().texOffs(120, 0).addBox(-2.0F, -6.0F, -6.0F, 4.0F, 12.0F, 12.0F), PartPose.offset(14.0F, 18.0F, 15.0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
 	static LayerDefinition wagon() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();

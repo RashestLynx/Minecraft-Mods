@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:hand_grenade",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_hand_grenade",
+      "minecraft:display_name": {
+        "value": "item.ls:hand_grenade"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

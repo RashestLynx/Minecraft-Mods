@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "living_seasons:hand_grenade",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:sticky_bomb"
+  }
+}

@@ -1,4 +1,5 @@
 import { world, system } from "@minecraft/server";
+import { breeze } from "../weather.js";
 import * as Store from "./store.js";
 import * as Work from "./work.js";
 import * as Smith from "./smith.js";
@@ -24,7 +25,7 @@ export function register(blocks) {
     skep: { onRandomTick: ({ block }) => Math.random() < 1 / 5 && Cellar.bees(block) },
   };
   for (const id of ["thing", "crop", "berry", "leaves", "cheese", "skep", "sapling", "slab"]) blocks.registerCustomComponent(`flintfall:${id}`, does[id] ?? {});
-  Machines.weather(() => (now.storm ? 0.25 : 0));
+  Machines.weather(() => (now.clock ? 0.2 + 0.85 * breeze(now.clock, system.currentTick, now.clock.rain) : 0.5));
 }
 
 export function tick() {

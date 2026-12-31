@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:bag",
+  "category": "misc",
+  "pattern": [
+    "LWL",
+    "LBL",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "#minecraft:wool",
+    "B": "living_seasons:book_bag"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:big_book_bag"
+  }
+}

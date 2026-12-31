@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:rover_wheel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_rover_wheel",
+      "minecraft:display_name": {
+        "value": "item.ls:rover_wheel"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

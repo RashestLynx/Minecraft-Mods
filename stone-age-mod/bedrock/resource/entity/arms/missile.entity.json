@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:missile",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/arms/missile"
+      },
+      "geometry": {
+        "default": "geometry.ls.missile"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "fly": "animation.ls.arms.missile"
+      },
+      "scripts": {
+        "animate": [
+          "fly"
+        ]
+      }
+    }
+  }
+}

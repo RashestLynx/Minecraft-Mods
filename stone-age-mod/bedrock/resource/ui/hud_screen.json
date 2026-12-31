@@ -2501,8 +2501,5205 @@
         "value": [
           {
             "ls_visor@hud.ls_visor": {}
+          },
+          {
+            "ls_air@hud.ls_air": {}
           }
         ]
+      }
+    ]
+  },
+  "ls_air": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "dial_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue950') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            36,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue951') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            72,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue952') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            108,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue953') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            144,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue954') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            180,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue955') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            216,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue956') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            252,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue957') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            288,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue958') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            324,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue959') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_10": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            360,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95a') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_11": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            396,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95b') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_12": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            432,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95c') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_13": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            468,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95d') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_14": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            504,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95e') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_15": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            540,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue95f') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_16": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            576,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue960') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_17": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            612,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue961') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_18": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            648,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue962') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_19": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            684,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue963') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "dial_20": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_dial",
+          "uv": [
+            720,
+            0
+          ],
+          "uv_size": [
+            36,
+            124
+          ],
+          "size": [
+            "11.2500%",
+            "68.8889%"
+          ],
+          "offset": [
+            "1.2500%",
+            "20.0000%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue964') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue970') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue971') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue972') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue973') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue974') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue975') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue976') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue977') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue978') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_0_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue979') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue980') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue981') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue982') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue983') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue984') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue985') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue986') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue987') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue988') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_1_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue989') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_2_10": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            40,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "11.5625%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue966') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue990') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue991') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue992') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue993') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue994') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue995') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue996') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue997') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue998') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_3_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue999') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a0') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a1') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a2') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a3') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a4') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a5') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a6') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a7') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a8') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_0_4_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            0
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue966') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a9') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue970') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue971') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue972') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue973') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue974') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue975') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue976') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue977') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue978') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_0_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue979') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue980') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue981') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue982') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue983') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue984') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue985') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue986') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue987') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue988') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_1_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue989') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_2_10": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            40,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "11.5625%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue967') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue990') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue991') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue992') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue993') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue994') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue995') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue996') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue997') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue998') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_3_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue999') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a0') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a1') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a2') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a3') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a4') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a5') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a6') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a7') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a8') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_1_4_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            6
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue967') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a9') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue970') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue971') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue972') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue973') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue974') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue975') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue976') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue977') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue978') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_0_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "9.3750%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue979') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue980') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue981') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue982') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue983') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue984') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue985') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue986') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue987') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue988') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_1_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "10.6250%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue989') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_2_10": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            40,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "11.5625%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '\ue968') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue990') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue991') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue992') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue993') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue994') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue995') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue996') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue997') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue998') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_3_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "12.5000%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue999') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_0": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            0,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a0') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_1": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            4,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a1') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_2": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            8,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a2') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_3": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            12,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a3') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_4": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            16,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a4') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_5": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            20,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a5') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_6": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            24,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a6') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_7": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            28,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a7') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_8": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            32,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a8') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "figure_2_4_9": {
+          "type": "image",
+          "texture": "textures/ui/ls_air_figures",
+          "uv": [
+            36,
+            12
+          ],
+          "uv_size": [
+            4,
+            6
+          ],
+          "size": [
+            "1.2500%",
+            "3.3333%"
+          ],
+          "offset": [
+            "13.7500%",
+            "81.6667%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "keep_ratio": false,
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#hud_title_text_string - '\ue968') = #hud_title_text_string)) and (not ((#hud_title_text_string - '\ue9a9') = #hud_title_text_string)))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
       }
     ]
   }

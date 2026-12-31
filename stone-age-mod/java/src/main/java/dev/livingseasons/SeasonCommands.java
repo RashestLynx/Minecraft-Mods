@@ -67,6 +67,10 @@ public class SeasonCommands {
 			SeasonEngine.setWind(DoubleArgumentType.getDouble(c, "degrees"));
 			return say(c, "Wind changed");
 		}));
+		wind.then(literal("free").executes(c -> {
+			SeasonEngine.freeWind();
+			return say(c, "The wind blows where it likes again");
+		}));
 		String[] names = {"east", "south", "west", "north"};
 		for (int i = 0; i < 4; i++) {
 			int deg = i * 90;

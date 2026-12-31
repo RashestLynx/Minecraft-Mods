@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:katana"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:chromoly_steel_ingot"
+      }
+    ],
+    "pattern": [
+      "  M",
+      " M ",
+      "L  "
+    ],
+    "key": {
+      "M": {
+        "item": "ls:chromoly_steel_ingot"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:katana",
+      "count": 1
+    }
+  }
+}

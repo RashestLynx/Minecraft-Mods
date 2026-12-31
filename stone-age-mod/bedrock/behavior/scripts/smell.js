@@ -6,7 +6,8 @@ const MEAT = new Set(["minecraft:beef", "minecraft:porkchop", "minecraft:mutton"
 /** Food that no worker would eat. */
 const ODD = new Set(["minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:poisonous_potato", "minecraft:chorus_fruit", "minecraft:suspicious_stew"]);
 
-const smellOf = (item) => (!item ? 0 : MEAT.has(item.typeId) ? RAW : ODD.has(item.typeId) || foodIn(item) > 0 ? FOOD : 0);
+/** A full bag has it written on it. */
+const smellOf = (item) => (!item ? 0 : /^ls:\w+_(bag|backpack)_full$/.test(item.typeId) ? item.getDynamicProperty("ls:smell") ?? 0 : MEAT.has(item.typeId) ? RAW : ODD.has(item.typeId) || foodIn(item) > 0 ? FOOD : 0);
 
 /** The strongest smell in a container. `other` tells it of a thing that holds more things. */
 export function smellIn(c, other = () => 0) {

@@ -178,8 +178,13 @@ public class SeasonEngine {
 		return speed / (SeasonConfig.INSTANCE.daysPerYear * 24000) * 4;
 	}
 
+	/** Where it blows right now. On the whole it goes with the weather, and swings about that by itself, unless somebody chose it. */
+	private static double heading() {
+		return windLocked ? wind : wind + Weather.swing(overworld.getGameTime());
+	}
+
 	private static void publish() {
-		double a = Math.toRadians(wind);
+		double a = Math.toRadians(heading());
 		boolean hails = hail > 0 && hail <= Weather.HAIL && raining;
 		float rain = overworld.getLevelData().isRaining() ? Math.max(strength(), hails ? 0.85F : 0) : 0;
 		SeasonClock.current = new SeasonClock(year, perTick(), (float) Math.cos(a), (float) Math.sin(a), blizzard && Weather.raging(span, strength(), peak), severe, fog, flurry && raining, rime,
@@ -315,6 +320,13 @@ public class SeasonEngine {
 	public static void setWind(double degrees) {
 		wind = ((degrees % 360) + 360) % 360;
 		windLocked = true;
+		sync();
+	}
+
+	/** It goes where it likes again. */
+	public static void freeWind() {
+		windLocked = false;
+		windTarget = wind;
 		sync();
 	}
 
@@ -478,7 +490,7 @@ public class SeasonEngine {
 		fog = fogNow(level);
 		rime = rimeNow(level);
 		publish();
-		if (now % 20 == 0) sync();
+		if (now % (Weather.gust(now) > 0.2 && !windLocked ? 5 : 20) == 0) sync();
 		Avalanche.tickAll();
 		Meltwater.tick(level);
 		CatchUp.tick(level);
@@ -491,6 +503,7 @@ public class SeasonEngine {
 		}
 		Hail.tick(level);
 		DryWinds.tick(level);
+		Gusts.tick(level);
 		Goals.tick(level);
 		for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) Spoilage.tick(p);
 		droughtLightning(level);
@@ -827,9 +840,9 @@ public class SeasonEngine {
 		int g = SnowPhysics.ground(level, at.getX(), at.getZ());
 		String tornado = Twister.where(at);
 		var t = dev.livingseasons.core.Tornado.current;
-		return "%s. %s, %.0f%% through the season (year %.2f), speed x%s. At your height it feels like %.2f. Wind blowing %s%s. Snow here: %d layers.%s%s".formatted(c.date(),
+		return "%s. %s, %.0f%% through the season (year %.2f), speed x%s. At your height it feels like %.2f. Wind blowing %s at %d mph%s. Snow here: %d layers.%s%s".formatted(c.date(),
 			c.stage(), (year - (int) year) * 100, year, speed == (long) speed ? String.valueOf((long) speed) : String.valueOf(speed), c.localYear(at.getY()),
-			COMPASS[(int) Math.round(wind / 45) % 8], c.blizzard() ? ", BLIZZARD" : !level.isRaining() ? fog > 0.3F ? ", foggy" : "" : c.flurry() || c.freezing(66) ? ", snowing" : severe ? ", SEVERE THUNDERSTORM" : level.isThundering() ? ", thunderstorm" : ", raining",
+			COMPASS[Math.floorMod(Math.round(heading() / 45), 8)], Weather.mph(Gusts.at(level, at.above().getCenter())), c.blizzard() ? ", BLIZZARD" : !level.isRaining() ? fog > 0.3F ? ", foggy" : "" : c.flurry() || c.freezing(66) ? ", snowing" : severe ? ", SEVERE THUNDERSTORM" : level.isThundering() ? ", thunderstorm" : ", raining",
 			g == SnowPhysics.NONE ? 0 : SnowPhysics.depth(level, at.getX(), g, at.getZ()),
 			(c.hail() ? " Hail is falling." : "") + (c.heatWave() ? " Heat wave." : "") + " Rain %.0f%%, clouds %.0f%%, %+.0f degrees C against the usual.".formatted(c.rain() * 100, c.cover() * 100, c.chill()) + (c.sandstorm() ? " A sandstorm blows in the deserts." : "") +
 			(tornado == null ? "" : " CATEGORY " + t.category() + (t.water() ? " WATERSPOUT " : " TORNADO ") + tornado + "."),

@@ -78,6 +78,8 @@ export const DEFAULTS = {
   dustDevils: true,
   /** Dry bushes that the wind rolls through dry land, most of them in fall. */
   tumbleweeds: true,
+  /** Strong gusts push whoever walks, flies or sails, and carry arrows and dropped things off. */
+  windPushes: true,
   /** Average number of dry-lightning strikes near each player during a summer drought. */
   droughtLightningPerSummer: 1.5,
   /** Fraction of melted layers that runs off as water instead of soaking into the ground. */

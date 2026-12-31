@@ -31,6 +31,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.*;
 
 /** Every machine makes what the book says, every element can be found, and nukes do what they should and no more. */
@@ -354,5 +355,20 @@ public class ChemistryTest {
 	@GameTest
 	public void aNukeThatBreaksNothing(GameTestHelper helper) {
 		blow(helper, 2000, Nukes.NUKE, false);
+	}
+
+	/** Who is far enough from it to live is too far away to keep the land there awake. The crater comes all the same. */
+	@GameTest(maxTicks = 900)
+	public void aCraterWhereNobodyIs(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos at = helper.absolutePos(BlockPos.ZERO).offset(-3000, 0, 3000).atY(-61), rim = at.offset(18, 0, 0), beyond = at.offset(60, 0, 0);
+		check(!level.hasChunkAt(at), "the land there is asleep", "");
+		Nukes.detonate(level, at, Nukes.NUKE);
+		helper.runAfterDelay(500, () -> {
+			for (BlockPos p : List.of(at, rim, beyond)) level.getChunkAt(p);
+			int middle = level.getHeight(Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()), edge = level.getHeight(Heightmap.Types.WORLD_SURFACE, rim.getX(), rim.getZ()), land = level.getHeight(Heightmap.Types.WORLD_SURFACE, beyond.getX(), beyond.getZ());
+			check(middle < land && edge < land, "a crater where nobody is", middle + ", " + edge + ", around it " + land);
+			helper.succeed();
+		});
 	}
 }

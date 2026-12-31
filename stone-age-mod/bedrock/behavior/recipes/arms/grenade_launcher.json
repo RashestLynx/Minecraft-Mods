@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:grenade_launcher"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:long_barrel"
+      }
+    ],
+    "pattern": [
+      "lrk",
+      " t "
+    ],
+    "key": {
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      }
+    },
+    "result": {
+      "item": "ls:grenade_launcher",
+      "count": 1
+    }
+  }
+}

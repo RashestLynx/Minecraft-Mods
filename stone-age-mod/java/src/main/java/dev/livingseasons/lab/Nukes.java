@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -36,7 +37,7 @@ import java.util.Map;
 /** What happens when one goes off: a crater that opens from the middle outward, scorched land around it, and radiation for three days. */
 public class Nukes {
 	/** How wide the crater is, from its middle. */
-	public static final int NUKE = 24, HYDROGEN = 40;
+	public static final int MINI = 12, NUKE = 24, HYDROGEN = 40, GIANT = 80;
 	/** Ticks until the radiation is gone. */
 	public static final int FADES = 72000;
 	/** So much further than the crater the heat reaches, and the blast and the radiation. */
@@ -87,11 +88,16 @@ public class Nukes {
 	}
 
 	public static void detonate(ServerLevel level, BlockPos at, int radius) {
+		detonate(level, at, radius, true);
+	}
+
+	/** Without `breaks` it leaves every block as it is, also what is only lying around. */
+	public static void detonate(ServerLevel level, BlockPos at, int radius, boolean breaks) {
 		List<Blast> all = new ArrayList<>(blasts(level));
-		all.add(new Blast(at.immutable(), radius, level.getGameTime(), 0, SeasonConfig.INSTANCE.nukesBreakLand));
+		all.add(new Blast(at.immutable(), radius, level.getGameTime(), 0, breaks && SeasonConfig.INSTANCE.nukesBreakLand));
 		level.setAttached(BLASTS, List.copyOf(all));
 		Vec3 mid = at.getCenter();
-		hurt(level, mid, radius);
+		hurt(level, mid, radius, breaks);
 		for (var p : level.players()) {
 			level.sendParticles(p, Chemistry.NUKE_CLOUD, true, true, mid.x, mid.y, mid.z, 0, radius, 0, 0, 1);
 			double far = p.position().distanceTo(mid);
@@ -106,11 +112,12 @@ public class Nukes {
 		}
 	}
 
-	private static void hurt(ServerLevel level, Vec3 mid, int radius) {
+	private static void hurt(ServerLevel level, Vec3 mid, int radius, boolean breaks) {
 		double reach = radius * REACH;
 		for (Entity e : level.getEntities((Entity) null, new AABB(mid, mid).inflate(reach), e -> !e.isSpectator())) {
 			double d = e.position().distanceTo(mid) / reach;
 			if (d >= 1) continue;
+			if (!breaks && !(e instanceof LivingEntity)) continue;
 			if (e instanceof ItemEntity) {
 				if (d < 0.5) e.discard();
 				continue;
@@ -126,7 +133,7 @@ public class Nukes {
 			Vec3 away = who.position().subtract(mid).multiply(1, 0, 1).normalize();
 			who.push(away.x * power * 3, power * 1.5, away.z * power * 3);
 			who.hurtMarked = true;
-			if (!sheltered) who.igniteForSeconds((float) (8 * power));
+			if (!sheltered && breaks) who.igniteForSeconds((float) (8 * power));
 		}
 	}
 
@@ -138,7 +145,8 @@ public class Nukes {
 		for (Blast b : all) {
 			List<int[]> columns = columns(b.radius);
 			if (b.breaks && b.dug < columns.size()) {
-				int to = Math.min(columns.size(), b.dug + DIG);
+				int to = b.dug;
+				while (to < Math.min(columns.size(), b.dug + DIG) && awake(level, b.at.offset(columns.get(to)[0], 0, columns.get(to)[1]))) to++;
 				for (int i = b.dug; i < to; i++) dig(level, b, columns.get(i)[0], columns.get(i)[1]);
 				b = new Blast(b.at, b.radius, b.since, to, true);
 				changed = true;
@@ -147,6 +155,13 @@ public class Nukes {
 			else changed = true;
 		}
 		if (changed) level.setAttached(BLASTS, List.copyOf(next));
+	}
+
+	/** Whoever is far enough away to live has left that land asleep. So it is woken for a moment, a few chunks at a time. */
+	private static boolean awake(ServerLevel level, BlockPos p) {
+		if (level.hasChunkAt(p)) return true;
+		level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, new net.minecraft.world.level.ChunkPos(p), 2);
+		return false;
 	}
 
 	private static void dig(ServerLevel level, Blast b, int dx, int dz) {

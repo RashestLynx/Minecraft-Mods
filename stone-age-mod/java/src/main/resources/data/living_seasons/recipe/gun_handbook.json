@@ -60,7 +60,11 @@
           "Drum Magazine\nTwo and a half times the shots.\n\nTop: steel, magazine, steel\nMiddle: spring, magazine, spring\nBottom: steel, steel, steel",
           "Foregrip\nKicks a third less.\n\nTop: steel, leather\nMiddle: planks, -",
           "Bipod\nCrouch: hardly any spread or kick.\n\nTop: steel, steel, steel\nMiddle: steel, -, steel\nBottom: steel, -, steel",
-          "Laser Sight\nShoots straight from the hip.\n\nTop: steel, redstone, steel\nMiddle: glass pane, red dye, steel"
+          "Laser Sight\nShoots straight from the hip.\n\nTop: steel, redstone, steel\nMiddle: glass pane, red dye, steel",
+          "Rocket Launcher\n\nTop: heavy barrel, heavy barrel, receiver\nMiddle: -, trigger group, grip\n\nNeeds a Launcher Rocket.",
+          "Grenade Launcher\n\nTop: long barrel, receiver, stock\nMiddle: -, trigger group, -\n\nShoots Hand Grenades.",
+          "Flamethrower\n\nTop: -, trigger group, steel\nMiddle: gas tank, steel, blaze rod\nBottom: -, grip, -\n\nHold to spray fire. Burns Blaze Powder.",
+          "Launcher Rocket (4)\n\nTop: -, steel, -\nMiddle: steel, gunpowder, steel\nBottom: -, gunpowder, -\n\nFor the Rocket Launcher."
         ]
       }
     }
