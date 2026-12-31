@@ -40,6 +40,11 @@ public class Bag extends Item {
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
+	/** What may be put into it. */
+	public boolean takes(ItemStack s) {
+		return s.getItem().canFitInsideContainerItems();
+	}
+
 	/** Not into another one, nor into a shulker box: it would have no end. */
 	@Override
 	public boolean canFitInsideContainerItems() {
@@ -86,8 +91,12 @@ public class Bag extends Item {
 			return p.getItemInHand(hand) == in.bag && !in.bag.isEmpty();
 		}
 
-		private static boolean fits(ItemStack s) {
-			return s.isEmpty() || s.getItem().canFitInsideContainerItems();
+		boolean of(ItemStack bag) {
+			return in.bag == bag;
+		}
+
+		private boolean fits(ItemStack s) {
+			return s.isEmpty() || ((Bag) in.bag.getItem()).takes(s);
 		}
 
 		/** The open bag stays where it is, and what may not go into a bag does not. */

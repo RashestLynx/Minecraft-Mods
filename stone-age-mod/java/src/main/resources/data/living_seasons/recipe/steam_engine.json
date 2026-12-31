@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SBS",
+    "SFS"
+  ],
+  "key": {
+    "P": "minecraft:piston",
+    "S": "living_seasons:steel_ingot",
+    "B": "minecraft:bucket",
+    "F": "minecraft:furnace"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:steam_engine"
+  }
+}

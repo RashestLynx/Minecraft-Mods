@@ -3,6 +3,8 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { open } from "../metals/handbook.js";
 import { GUNS, PLACES, NAMES, CODE, HOW, CHAPTERS } from "./table.js";
 import { CHAPTERS as ARMS } from "../arms/table.js";
+import { draw as take, owns } from "../arms/hands.js";
+import { bullet } from "../arms/gear.js";
 
 /** Use it to shoot, hold on for the ones that keep going. An empty one loads itself, a punch in the air loads it early. */
 const HAND = EquipmentSlot.Mainhand, ID = "ls:gun", ON = "ls:on";
@@ -14,6 +16,9 @@ const loaded = new Map();
 const waiting = new Map();
 
 const kindOf = (item) => item && GUNS[item.typeId];
+/** No gun, but the table puts a sight on it, too. */
+const SIGHTS = ["red_dot_sight", "scope", "long_range_scope"], CROSSBOW = { "ls:tactical_crossbow": SIGHTS, "ls:tactical_crossbow_full": SIGHTS };
+const fits = (item) => kindOf(item)?.fits ?? CROSSBOW[item?.typeId];
 const holds = (p) => p.getComponent("minecraft:equippable")?.getEquipment(HAND);
 const free = (p) => p.getGameMode() === "Creative";
 const say = (p, text) => p.onScreenDisplay.setActionBar(text);
@@ -47,6 +52,10 @@ export function fill(id, n) {
 export function dress(gun, has) {
   const kind = GUNS[gun.typeId];
   gun.setDynamicProperty(ON, JSON.stringify(has));
+  if (!kind) {
+    gun.setLore(Object.values(has).map((a) => `§r§a+ ${NAMES[a]}`));
+    return gun;
+  }
   gun.setLore([`§r§7${kind.damage} damage, ${kind.shots === 1 ? Math.round(60 / (kind.reload + 1)) : Math.round(kind.rate * 60)} shots a minute`, `§r§7Holds ${shots(kind, has)} ${NAMES[kind.ammo]}s`, ...Object.values(has).map((a) => `§r§a+ ${NAMES[a]}`)]);
   return gun;
 }
@@ -157,35 +166,11 @@ export function shoot(p, h) {
       }
     }
   }
-  for (const [e, damage] of hits) hurt(p, e, damage);
+  for (const [e, damage] of hits) hurt(p, e, bullet(e, damage));
   count(p, h);
 }
 
 const bag = (p) => p.getComponent("minecraft:inventory").container;
-
-/** Takes up to so many of a thing out of a bag and says how many there were. */
-function take(p, id, most) {
-  const c = bag(p);
-  let got = 0;
-  for (let i = 0; i < c.size && got < most; i++) {
-    const s = c.getItem(i);
-    if (s?.typeId !== id) continue;
-    const n = Math.min(most - got, s.amount);
-    got += n;
-    if (n === s.amount) c.setItem(i, undefined);
-    else {
-      s.amount -= n;
-      c.setItem(i, s);
-    }
-  }
-  return got;
-}
-
-function owns(p, id) {
-  const c = bag(p);
-  for (let i = 0; i < c.size; i++) if (c.getItem(i)?.typeId === id) return true;
-  return false;
-}
 
 function give(p, id, n) {
   for (; n > 0; n -= 64) {
@@ -248,7 +233,7 @@ export function struck(p, target) {
   target.applyDamage(7, { cause: EntityDamageCause.entityAttack, damagingEntity: p });
 }
 
-const seen = new Map();
+const seen = new Map(), bows = new Map();
 function aim(p, h) {
   const z = zoom(p, h);
   if ((seen.get(p.id) ?? 1) === z) return;
@@ -266,7 +251,9 @@ export function tick() {
       if (h && h !== was) count(p, h);
       else if (h && now % 40 === 0 && !h.ready) count(p, h);
     }
-    aim(p, h);
+    // The sight of a crossbow, looked up now and then only.
+    if (!h && (now % 4 === 0 || !bows.has(p.id))) bows.set(p.id, CROSSBOW[holds(p)?.typeId] ? { has: on(holds(p)) } : undefined);
+    aim(p, h ?? bows.get(p.id));
     if (!h) continue;
     pose(p, h);
     if (h.ready && now >= h.ready) reloaded(p, h);
@@ -284,13 +271,24 @@ export function tick() {
 
 /** With a gun in hand the table puts things on it and takes them off. */
 export function atTable({ player, block, itemStack, isFirstEvent }) {
-  if (block.typeId !== "ls:gunsmith_table" || !kindOf(itemStack)) return false;
+  if (block.typeId !== "ls:gunsmith_table" || !fits(itemStack)) return false;
   if (isFirstEvent !== false) system.run(() => player.isValid && bench(player));
   return true;
 }
 
 /** Puts one thing on, or with nothing to put on takes off what is in that place. What was there and the shots that no longer fit come back. */
 export function change(p, place, a) {
+  const bow = holds(p);
+  if (CROSSBOW[bow?.typeId]) {
+    const has = on(bow), old = has[place];
+    if (a && (!SIGHTS.includes(a) || !take(p, "ls:" + a, 1))) return false;
+    delete has[place];
+    if (a) has[place] = a;
+    p.getComponent("minecraft:equippable").setEquipment(HAND, dress(bow, has));
+    if (old) give(p, "ls:" + old, 1);
+    p.dimension.playSound("smithing_table.use", p.location, { volume: 0.6 });
+    return true;
+  }
   const h = look(p);
   if (!h || (a && (!h.kind.fits.includes(a) || !take(p, "ls:" + a, 1)))) return false;
   const old = h.has[place], has = { ...h.has };
@@ -310,9 +308,9 @@ export function change(p, place, a) {
 }
 
 async function bench(p) {
-  const h = look(p);
+  const item = holds(p), h = CROSSBOW[item?.typeId] ? { kind: { fits: SIGHTS }, has: on(item), type: item.typeId } : look(p);
   if (!h) return;
-  const mine = Object.entries(h.has), fit = h.kind.fits.filter((a) => h.has[PLACES[a]] !== a && owns(p, "ls:" + a)), f = new ActionFormData().title(NAMES[h.type]);
+  const mine = Object.entries(h.has), fit = h.kind.fits.filter((a) => h.has[PLACES[a]] !== a && owns(p, "ls:" + a)), f = new ActionFormData().title(NAMES[h.type] ?? "Tactical Crossbow");
   f.body(h.kind.fits.length ? `Fits: ${h.kind.fits.map((a) => NAMES[a]).join(", ")}\n\nMake them at this table with no gun in your hand.` : "Nothing goes on this one.");
   for (const a of fit) f.button(`Put on: ${NAMES[a]}`, `textures/items/guns/${a}`);
   for (const [, a] of mine) f.button(`Take off: ${NAMES[a]}`, `textures/items/guns/${a}`);

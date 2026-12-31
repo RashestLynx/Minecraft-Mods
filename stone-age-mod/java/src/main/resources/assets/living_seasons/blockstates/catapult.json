@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,ready=false": {
+      "model": "living_seasons:block/catapult_thrown"
+    },
+    "facing=north,ready=true": {
+      "model": "living_seasons:block/catapult"
+    },
+    "facing=east,ready=false": {
+      "model": "living_seasons:block/catapult_thrown",
+      "y": 90
+    },
+    "facing=east,ready=true": {
+      "model": "living_seasons:block/catapult",
+      "y": 90
+    },
+    "facing=south,ready=false": {
+      "model": "living_seasons:block/catapult_thrown",
+      "y": 180
+    },
+    "facing=south,ready=true": {
+      "model": "living_seasons:block/catapult",
+      "y": 180
+    },
+    "facing=west,ready=false": {
+      "model": "living_seasons:block/catapult_thrown",
+      "y": 270
+    },
+    "facing=west,ready=true": {
+      "model": "living_seasons:block/catapult",
+      "y": 270
+    }
+  }
+}

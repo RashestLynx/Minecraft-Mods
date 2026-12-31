@@ -3,6 +3,7 @@ package dev.livingseasons.gun;
 import com.mojang.serialization.Codec;
 import dev.livingseasons.LivingSeasons;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import dev.livingseasons.arms.TacticalCrossbow;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -114,6 +115,15 @@ public class Guns {
 		return gun.getOrDefault(ON.get(place), "");
 	}
 
+	/** What can be put on this one. */
+	public static List<String> fits(ItemStack s) {
+		return s.getItem() instanceof Gun g ? g.kind.fits() : s.getItem() instanceof TacticalCrossbow ? TacticalCrossbow.FITS : List.of();
+	}
+
+	private static boolean takesParts(ItemStack s) {
+		return s.getItem() instanceof Gun || s.getItem() instanceof TacticalCrossbow;
+	}
+
 	private static String name(ItemStack s) {
 		return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
 	}
@@ -124,7 +134,7 @@ public class Guns {
 		List<String> add = new ArrayList<>();
 		for (ItemStack s : grid) {
 			if (s.isEmpty()) continue;
-			if (s.getItem() instanceof Gun) {
+			if (takesParts(s)) {
 				if (!gun.isEmpty()) return ItemStack.EMPTY;
 				gun = s;
 			} else if (s.is(ITEMS.get(name(s))) && PLACES.containsKey(name(s))) add.add(name(s));
@@ -139,9 +149,10 @@ public class Guns {
 		}
 		for (String a : add) {
 			var place = ON.get(PLACES.get(a));
-			if (!((Gun) out.getItem()).kind.fits().contains(a) || add.stream().filter(b -> PLACES.get(b).equals(PLACES.get(a))).count() > 1 || a.equals(out.get(place))) return ItemStack.EMPTY;
+			if (!fits(out).contains(a) || add.stream().filter(b -> PLACES.get(b).equals(PLACES.get(a))).count() > 1 || a.equals(out.get(place))) return ItemStack.EMPTY;
 			out.set(place, a);
 		}
+		if (!(out.getItem() instanceof Gun)) return out;
 		out.set(LOADED, Math.min(out.getOrDefault(LOADED, 0), Gun.shots(out)));
 		if (on(out, "muzzle").equals("bayonet")) out.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder().add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 6, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
 			.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build());
@@ -153,7 +164,7 @@ public class Guns {
 	public static List<ItemStack> leftover(List<ItemStack> grid) {
 		ItemStack after = join(grid);
 		if (after.isEmpty()) return List.of();
-		ItemStack before = grid.stream().filter(s -> s.getItem() instanceof Gun).findFirst().orElseThrow();
+		ItemStack before = grid.stream().filter(Guns::takesParts).findFirst().orElseThrow();
 		List<ItemStack> out = new ArrayList<>();
 		for (String place : ON.keySet()) if (!on(before, place).isEmpty() && !on(before, place).equals(on(after, place))) out.add(new ItemStack(ITEMS.get(on(before, place))));
 		int shots = before.getOrDefault(LOADED, 0) - after.getOrDefault(LOADED, 0);

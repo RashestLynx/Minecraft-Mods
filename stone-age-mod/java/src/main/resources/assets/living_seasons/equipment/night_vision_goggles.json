@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_seasons:night_vision_goggles"
+      }
+    ]
+  }
+}

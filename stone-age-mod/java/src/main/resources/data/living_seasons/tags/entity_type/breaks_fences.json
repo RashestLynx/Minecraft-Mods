@@ -9,6 +9,24 @@
     "minecraft:ravager",
     "living_seasons:feral_brawler",
     "living_seasons:feral_archer",
-    "living_seasons:feral_alpha"
+    "living_seasons:feral_alpha",
+    "living_seasons:bronze_raider",
+    "living_seasons:bronze_bowman",
+    "living_seasons:bronze_warlord",
+    "living_seasons:man_at_arms",
+    "living_seasons:horse_archer",
+    "living_seasons:black_knight",
+    "living_seasons:outlaw",
+    "living_seasons:outlaw_rifleman",
+    "living_seasons:outlaw_boss",
+    "living_seasons:gangster",
+    "living_seasons:trench_soldier",
+    "living_seasons:crime_boss",
+    "living_seasons:mercenary",
+    "living_seasons:mercenary_sniper",
+    "living_seasons:mercenary_commander",
+    "living_seasons:combat_robot",
+    "living_seasons:hunter_robot",
+    "living_seasons:war_robot"
   ]
 }

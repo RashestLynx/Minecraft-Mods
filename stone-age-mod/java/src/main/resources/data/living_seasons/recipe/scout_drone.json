@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PAP",
+    "ABA",
+    "PSP"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "A": "living_seasons:aluminum_ingot",
+    "B": "living_seasons:battery",
+    "S": "living_seasons:silicon"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:scout_drone"
+  }
+}

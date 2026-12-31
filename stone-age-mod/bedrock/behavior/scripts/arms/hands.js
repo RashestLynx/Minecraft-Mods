@@ -1,4 +1,4 @@
-import { EquipmentSlot } from "@minecraft/server";
+import { EquipmentSlot, ItemStack } from "@minecraft/server";
 
 /** What somebody holds, uses up and wears out. */
 export const free = (p) => p.getGameMode() === "Creative";
@@ -18,20 +18,76 @@ export function pay(p, id, always = false) {
   } else put(p, undefined);
 }
 
-/** Takes so many of a thing out of the pockets, or nothing at all. */
-export function take(p, id, n) {
+/** What can be shot, and fits into an Ammo Box. */
+export const BOX = "ls:ammo_box", AMMO = new Set(["ls:pistol_round", "ls:rifle_round", "ls:heavy_round", "ls:shotgun_shell", "ls:musket_ball", "ls:launcher_rocket", "ls:hand_grenade", "ls:tranquilizer_dart", "ls:battery", "minecraft:arrow"]);
+const IN = "ls:in", NAMED = (id) => id.replace(/^.*:/, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** How many of what are in a box. */
+export function content(box) {
+  try {
+    return JSON.parse(box.getDynamicProperty(IN) ?? "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+export function write(box, has) {
+  const some = Object.entries(has).filter(([, n]) => n > 0);
+  box.setDynamicProperty(IN, some.length ? JSON.stringify(Object.fromEntries(some)) : undefined);
+  box.setLore(some.map(([id, n]) => `§r§7${n} ${NAMED(id)}`));
+  return box;
+}
+
+/** Takes up to so many of a thing out of one box. */
+export function fromBox(box, id, most) {
+  const has = content(box), n = Math.min(most, has[id] ?? 0);
+  if (n) write(box, { ...has, [id]: has[id] - n });
+  return n;
+}
+
+export function owns(p, id) {
   const c = pockets(p);
   for (let i = 0; i < c.size; i++) {
     const s = c.getItem(i);
-    if (s?.typeId !== id || s.amount < n) continue;
-    if (s.amount === n) c.setItem(i, undefined);
+    if (s?.typeId === id || (s?.typeId === BOX && AMMO.has(id) && content(s)[id])) return true;
+  }
+  return false;
+}
+
+/** Takes up to so many of a thing, out of the pockets first and then out of the boxes in them, and says how many there were. */
+export function draw(p, id, most) {
+  const c = pockets(p);
+  let got = 0;
+  for (let i = 0; i < c.size && got < most; i++) {
+    const s = c.getItem(i);
+    if (s?.typeId !== id) continue;
+    const n = Math.min(most - got, s.amount);
+    got += n;
+    if (n === s.amount) c.setItem(i, undefined);
     else {
       s.amount -= n;
       c.setItem(i, s);
     }
-    return true;
   }
-  return false;
+  if (AMMO.has(id)) for (let i = 0; i < c.size && got < most; i++) {
+    const s = c.getItem(i);
+    if (s?.typeId !== BOX) continue;
+    const n = fromBox(s, id, most - got);
+    if (n) c.setItem(i, s);
+    got += n;
+  }
+  return got;
+}
+
+/** One of a thing, or false when there is none. */
+export const take = (p, id) => draw(p, id, 1) === 1;
+
+/** Into the pockets, and what does not fit falls down. */
+export function giveOut(p, id, n) {
+  for (const most = new ItemStack(id).maxAmount; n > 0; n -= most) {
+    const rest = pockets(p).addItem(new ItemStack(id, Math.min(most, n)));
+    if (rest) p.dimension.spawnItem(rest, p.location);
+  }
 }
 
 export function give(p, item) {

@@ -12,7 +12,7 @@ export function register(blocks) {
 }
 
 /** Whoever stands on or in it and does not sneak. */
-function feet(b, high) {
+export function feet(b, high) {
   return b.dimension.getEntities({ location: { x: b.x + 0.5, y: b.y + 0.5, z: b.z + 0.5 }, maxDistance: 2 }).filter((e) => {
     if (!e.getComponent("minecraft:health") || isOurs(e) || e.isSneaking) return false;
     if (e.typeId === "minecraft:player" && e.getGameMode() !== "Survival" && e.getGameMode() !== "Adventure") return false;
@@ -22,7 +22,7 @@ function feet(b, high) {
 }
 
 /** Without ground under it, it falls apart. */
-function hangs(b) {
+export function hangs(b) {
   const under = b.below();
   if (!under?.isAir) return false;
   b.dimension.runCommand(`setblock ${b.x} ${b.y} ${b.z} air destroy`);

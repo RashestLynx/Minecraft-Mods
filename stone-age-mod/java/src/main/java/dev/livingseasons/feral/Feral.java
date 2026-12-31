@@ -1,5 +1,9 @@
 package dev.livingseasons.feral;
 
+import net.minecraft.world.entity.Mob;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
 import dev.livingseasons.SeasonConfig;
 import dev.livingseasons.beast.Beasts;
 import dev.livingseasons.beast.Bola;
@@ -33,22 +37,89 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 
-/** Somebody who lost their mind in the woods. Those of a camp stay near its fire, raiders go for somebody's home until it gets light. */
+/** Somebody who lost their mind in the woods, or who takes their place in a later age, cleverer every time. Those of a camp stay near its fire, raiders go for somebody's home until it gets light. */
 public class Feral extends Monster implements RangedAttackMob {
+	/** What somebody does in their band. */
+	public enum Role {
+		FIGHTER, SHOOTER, LEADER
+	}
+
+	/** Every age has its own band: who fights up close, who shoots, and who leads them. */
 	public enum Kind {
-		BRAWLER("feral_brawler", 24, 6, 0.31, 1, 6), ARCHER("feral_archer", 18, 3, 0.29, 1, 6), ALPHA("feral_alpha", 80, 7, 0.28, 1.2, 25);
+		BRAWLER("feral_brawler", 0, Role.FIGHTER, 24, 6, 0.31, 1, 6, 0, "minecraft:bone", 0),
+		ARCHER("feral_archer", 0, Role.SHOOTER, 18, 3, 0.29, 1, 6, 0, "minecraft:bow", 0),
+		ALPHA("feral_alpha", 0, Role.LEADER, 80, 7, 0.28, 1.2, 25, 0, "living_seasons:tusk_club", 0),
+		BRONZE_RAIDER("bronze_raider", 1, Role.FIGHTER, 26, 6, 0.3, 1, 8, 4, "living_seasons:bronze_sword", 0),
+		BRONZE_BOWMAN("bronze_bowman", 1, Role.SHOOTER, 20, 3, 0.29, 1, 8, 2, "minecraft:bow", 0),
+		BRONZE_WARLORD("bronze_warlord", 1, Role.LEADER, 90, 8, 0.28, 1.15, 30, 8, "living_seasons:bronze_axe", 0),
+		MAN_AT_ARMS("man_at_arms", 2, Role.FIGHTER, 28, 7, 0.29, 1, 10, 8, "minecraft:iron_sword", 0),
+		HORSE_ARCHER("horse_archer", 2, Role.SHOOTER, 24, 3, 0.29, 1, 10, 4, "minecraft:bow", 0),
+		BLACK_KNIGHT("black_knight", 2, Role.LEADER, 100, 9, 0.27, 1.1, 35, 14, "living_seasons:battle_axe", 0),
+		OUTLAW("outlaw", 3, Role.FIGHTER, 26, 3, 0.31, 1, 12, 2, "living_seasons:colt_single_action_army", 1),
+		OUTLAW_RIFLEMAN("outlaw_rifleman", 3, Role.SHOOTER, 24, 4, 0.3, 1, 12, 2, "living_seasons:winchester_1873", 1),
+		OUTLAW_BOSS("outlaw_boss", 3, Role.LEADER, 90, 7, 0.3, 1.1, 40, 6, "living_seasons:double_barrel", 1),
+		GANGSTER("gangster", 4, Role.FIGHTER, 28, 3, 0.31, 1, 14, 4, "living_seasons:thompson", 4),
+		TRENCH_SOLDIER("trench_soldier", 4, Role.SHOOTER, 28, 5, 0.3, 1, 14, 6, "living_seasons:lee_enfield", 1),
+		CRIME_BOSS("crime_boss", 4, Role.LEADER, 100, 4, 0.3, 1.1, 45, 8, "living_seasons:thompson", 6),
+		MERCENARY("mercenary", 5, Role.FIGHTER, 32, 4, 0.32, 1, 16, 10, "living_seasons:m16", 3),
+		MERCENARY_SNIPER("mercenary_sniper", 5, Role.SHOOTER, 28, 7, 0.32, 1, 16, 8, "living_seasons:dragunov_svd", 1),
+		MERCENARY_COMMANDER("mercenary_commander", 5, Role.LEADER, 110, 5, 0.31, 1.1, 50, 12, "living_seasons:scar_l", 4),
+		COMBAT_ROBOT("combat_robot", 6, Role.FIGHTER, 40, 4, 0.31, 1, 20, 14, "living_seasons:p90", 5),
+		HUNTER_ROBOT("hunter_robot", 6, Role.SHOOTER, 36, 8, 0.33, 1, 20, 12, "living_seasons:dragunov_svd", 1),
+		WAR_ROBOT("war_robot", 6, Role.LEADER, 140, 5, 0.27, 1.3, 60, 18, "living_seasons:minigun", 10);
 
 		public final String name;
-		final double health, hit, speed, size;
+		/** Counted like the ages of the players. */
+		public final int age;
+		public final Role role;
+		final double health, hit, speed, size, armor;
 		final int xp;
+		private final String weapon;
+		/** Shots one after the other, 0 for those without a gun. */
+		public final int burst;
 
-		Kind(String name, double health, double hit, double speed, double size, int xp) {
+		Kind(String name, int age, Role role, double health, double hit, double speed, double size, int xp, double armor, String weapon, int burst) {
 			this.name = name;
+			this.age = age;
+			this.role = role;
 			this.health = health;
 			this.hit = hit;
 			this.speed = speed;
 			this.size = size;
 			this.xp = xp;
+			this.armor = armor;
+			this.weapon = weapon;
+			this.burst = burst;
+		}
+
+		public Item weapon() {
+			return BuiltInRegistries.ITEM.getValue(Identifier.parse(weapon));
+		}
+
+		public boolean gun() {
+			return burst > 0;
+		}
+
+		public boolean bow() {
+			return weapon.equals("minecraft:bow");
+		}
+
+		/** From the Bronze Age on they carry one, until there are guns. */
+		public boolean shield() {
+			return !gun() && !bow() && age > 0;
+		}
+
+		public boolean robot() {
+			return age == 6;
+		}
+
+		public boolean grenades() {
+			return this == TRENCH_SOLDIER || this == CRIME_BOSS || age == 5 && role != Role.SHOOTER || this == WAR_ROBOT;
+		}
+
+		public static Kind of(int age, Role role) {
+			for (Kind k : values()) if (k.age == age && k.role == role) return k;
+			throw new IllegalArgumentException("nobody of the age " + age);
 		}
 	}
 
@@ -70,19 +141,26 @@ public class Feral extends Monster implements RangedAttackMob {
 
 	static AttributeSupplier.Builder attributes(Kind k) {
 		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, k.health).add(Attributes.ATTACK_DAMAGE, k.hit).add(Attributes.MOVEMENT_SPEED, k.speed).add(Attributes.FOLLOW_RANGE, 40)
-			.add(Attributes.SCALE, k.size).add(Attributes.KNOCKBACK_RESISTANCE, k == Kind.ALPHA ? 0.5 : 0);
+			.add(Attributes.SCALE, k.size).add(Attributes.KNOCKBACK_RESISTANCE, k.role == Role.LEADER ? 0.5 : 0).add(Attributes.ARMOR, k.armor);
 	}
 
 	private void addGoals() {
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(2, new OpenDoorGoal(this, false));
-		if (kind == Kind.ARCHER) goalSelector.addGoal(3, new RangedBowAttackGoal<>(this, 1, 32, 14) {
-			@Override
-			public boolean canUse() {
-				return !hasEffect(Bola.TANGLED) && super.canUse();
-			}
-		});
-		else goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.15, false));
+		if (kind.gun()) goalSelector.addGoal(3, new Tactics.Gunfight(this));
+		else if (kind.bow()) {
+			if (kind.age >= 2) goalSelector.addGoal(2, new Tactics.Circle(this));
+			goalSelector.addGoal(3, new RangedBowAttackGoal<>(this, 1, 32, 14) {
+				@Override
+				public boolean canUse() {
+					return !hasEffect(Bola.TANGLED) && super.canUse();
+				}
+			});
+		} else {
+			if (kind.shield()) goalSelector.addGoal(1, new Tactics.Guard(this));
+			if (kind.age >= 2) goalSelector.addGoal(2, new Tactics.Surround(this));
+			goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.15, false));
+		}
 		goalSelector.addGoal(4, new March());
 		goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
 		goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
@@ -141,15 +219,33 @@ public class Feral extends Monster implements RangedAttackMob {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		if (tickCount % 20 != 0 || hasCustomName()) return;
+		if (camp != null && Ferals.replaced(level, this)) return;
 		if ((camp != null || raids != null) && !SeasonConfig.INSTANCE.feralPeople) discard();
 		// With the first light those who are left slip away.
-		else if (raids != null && level.isBrightOutside() && (getTarget() == null || level.getNearestPlayer(this, 24) == null)) discard();
+		else if (raids != null && level.isBrightOutside() && (getTarget() == null || level.getNearestPlayer(this, 24) == null)) leave();
+	}
+
+	/** Away, and the horse with it. */
+	void leave() {
+		if (getVehicle() instanceof Mob horse) horse.discard();
+		discard();
+	}
+
+	/** Those who hold their shield up do not strike. */
+	@Override
+	public boolean isWithinMeleeAttackRange(LivingEntity who) {
+		return !isBlocking() && super.isWithinMeleeAttackRange(who);
+	}
+
+	/** Their friends nearby who are after the same one, this one included, always in the same order. */
+	java.util.List<Feral> band() {
+		return level().getEntitiesOfClass(Feral.class, getBoundingBox().inflate(24), f -> f.isAlive() && f.getTarget() == getTarget()).stream().sorted(java.util.Comparator.comparingInt(Entity::getId)).toList();
 	}
 
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		if (kind == Kind.ALPHA && camp != null && level() instanceof ServerLevel level) Ferals.alphaFell(level, camp);
+		if (kind.role == Role.LEADER && camp != null && level() instanceof ServerLevel level) Ferals.alphaFell(level, camp);
 	}
 
 	@Override
@@ -168,11 +264,11 @@ public class Feral extends Monster implements RangedAttackMob {
 
 	@Override
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
-		setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(switch (kind) {
-			case BRAWLER -> Items.BONE;
-			case ARCHER -> Items.BOW;
-			case ALPHA -> Beasts.TUSK_CLUB;
-		}));
+		setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(kind.weapon()));
+		if (kind.shield()) {
+			setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+			setDropChance(EquipmentSlot.OFFHAND, 0.05F);
+		}
 		setDropChance(EquipmentSlot.MAINHAND, 0.05F);
 	}
 
@@ -199,21 +295,21 @@ public class Feral extends Monster implements RangedAttackMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.ZOMBIE_VILLAGER_AMBIENT;
+		return kind.robot() ? SoundEvents.IRON_GOLEM_STEP : kind.age > 0 ? SoundEvents.PILLAGER_AMBIENT : SoundEvents.ZOMBIE_VILLAGER_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ZOMBIE_VILLAGER_HURT;
+		return kind.robot() ? SoundEvents.IRON_GOLEM_HURT : kind.age > 0 ? SoundEvents.PILLAGER_HURT : SoundEvents.ZOMBIE_VILLAGER_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ZOMBIE_VILLAGER_DEATH;
+		return kind.robot() ? SoundEvents.IRON_GOLEM_DEATH : kind.age > 0 ? SoundEvents.PILLAGER_DEATH : SoundEvents.ZOMBIE_VILLAGER_DEATH;
 	}
 
 	@Override
 	public float getVoicePitch() {
-		return super.getVoicePitch() * 1.15F;
+		return super.getVoicePitch() * (kind.age > 0 ? 0.9F : 1.15F);
 	}
 }

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:ammo_box",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_ammo_box",
+      "minecraft:display_name": {
+        "value": "item.ls:ammo_box"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

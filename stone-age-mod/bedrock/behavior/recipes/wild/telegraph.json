@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:telegraph"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "CRC",
+      "WWW"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:telegraph",
+      "count": 1
+    }
+  }
+}

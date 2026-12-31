@@ -9,28 +9,50 @@ const ROLLS = new Set(["ls:hand_grenade", "ls:smoke_grenade", "ls:flashbang"]);
 const FLIES = new Set(["ls:dynamite", "ls:fire_bottle", "ls:sticky_bomb", "ls:throwing_knife"]);
 /** entity id -> { e, kind, by, at: the tick it goes off, on, spot }. on: who it sticks to. */
 const out = new Map();
+/** What happens when other things that fly hit something, by their kind. And what may stay although it is not in `out`. */
+const others = {}, stays = new Set();
+export const flies = (kind, run) => (others[kind] = run);
+export const keep = (e) => (stays.add(e.id), e);
 let clouds = [];
 
 export const isThrown = (id) => ROLLS.has(id) || FLIES.has(id);
-export const isOurs = (e) => /^ls:(thrown_|shot_grenade|stuck_bomb|missile|bag_)/.test(e.typeId);
+export const isOurs = (e) => /^ls:(thrown_|shot_grenade|stuck_bomb|missile|bag_|stuck_hook|parachute|\w+_turret_head)/.test(e.typeId);
 export const mayHurt = (p, e) => e.typeId !== "minecraft:player" || world.gameRules.pvp;
 
 /** What was in the air when the world was closed has forgotten what it was up to. */
 export function start() {
   world.afterEvents.entityLoad.subscribe(({ entity: e }) => {
-    if (e.isValid && isOurs(e) && !e.typeId.startsWith("ls:bag_") && !out.has(e.id)) e.remove();
+    if (e.isValid && isOurs(e) && !/^ls:bag_|_turret_head$/.test(e.typeId) && !out.has(e.id) && !stays.has(e.id)) e.remove();
   });
-  world.afterEvents.projectileHitBlock.subscribe((e) => hit(e.projectile, e.location));
-  world.afterEvents.projectileHitEntity.subscribe((e) => hit(e.projectile, e.location, e.getEntityHit()?.entity));
+  world.afterEvents.projectileHitBlock.subscribe((e) => hit(e.projectile, wall(e.dimension, out.get(e.projectile?.id)?.last, e.location) ?? e.location));
+  world.afterEvents.projectileHitEntity.subscribe((e) => {
+    const w = wall(e.dimension, out.get(e.projectile?.id)?.last, e.location);
+    hit(e.projectile, w ?? e.location, w ? undefined : e.getEntityHit()?.entity);
+  });
 }
 
-function send(p, type, kind, power) {
+/** Where something came to a wall on its way. What is fast can be behind it before the game notices. */
+export function wall(dim, from, to) {
+  if (!from || !dim) return undefined;
+  const v = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, n = Math.hypot(v.x, v.y, v.z);
+  if (n < 0.05) return undefined;
+  try {
+    // The game counts whole blocks and may stop short of the last one, so it looks further, and this is what measures.
+    const h = dim.getBlockFromRay(from, v, { maxDistance: n + 2, includePassableBlocks: false, includeLiquidBlocks: false }), at = h && add(h.block.location, h.faceLocation, 1);
+    return at && Math.hypot(at.x - from.x, at.y - from.y, at.z - from.z) <= n ? add(at, v, -0.05 / n) : undefined;
+  } catch (e) {
+    // Outside the loaded world.
+    return undefined;
+  }
+}
+
+export function send(p, type, kind, power) {
   const look = p.getViewDirection(), e = p.dimension.spawnEntity(type, add(p.getHeadLocation(), look, 0.5)), v = { x: look.x * power, y: look.y * power, z: look.z * power }, fly = e.getComponent("minecraft:projectile");
   if (fly) {
     fly.owner = p;
     fly.shoot(v);
   } else e.applyImpulse(v);
-  out.set(e.id, { e, kind, by: p, at: system.currentTick + (fly ? 200 : FUSE) });
+  out.set(e.id, { e, kind, by: p, at: system.currentTick + (fly ? 200 : FUSE), last: fly && p.getHeadLocation() });
   return e;
 }
 
@@ -66,6 +88,7 @@ function hit(e, at, target) {
   out.delete(e.id);
   const dim = o.by.isValid && !e.isValid ? o.by.dimension : e.dimension;
   if (e.isValid) e.remove();
+  if (others[o.kind]) return others[o.kind](o.by, dim, at, target);
   if (o.kind === "throwing_knife") {
     if (target?.isValid && mayHurt(o.by, target)) hurt(target, 5, o.by, EntityDamageCause.entityAttack);
     dim.playSound(target ? "item.trident.hit" : "item.trident.hit_ground", at, { volume: 0.7, pitch: 1.6 });
@@ -76,7 +99,7 @@ function hit(e, at, target) {
   }
   if (o.kind !== "sticky_bomb") return goOff(dim, at, o);
   const s = dim.spawnEntity("ls:stuck_bomb", at), l = target?.isValid && target.location;
-  out.set(s.id, { ...o, e: s, at: o.at - 200 + FUSE, on: l ? target : undefined, spot: l && { x: (at.x - l.x) * 0.6, y: at.y - l.y, z: (at.z - l.z) * 0.6 } });
+  out.set(s.id, { ...o, last: undefined, e: s, at: o.at - 200 + FUSE, on: l ? target : undefined, spot: l && { x: (at.x - l.x) * 0.6, y: at.y - l.y, z: (at.z - l.z) * 0.6 } });
   dim.playSound("mob.slime.small", at);
 }
 
@@ -122,9 +145,7 @@ function burn(dim, at, by) {
 
 /** Whether anything stands between. */
 export function sees(dim, from, to) {
-  const v = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, n = Math.hypot(v.x, v.y, v.z);
-  if (n < 0.1) return true;
-  return !dim.getBlockFromRay(from, v, { maxDistance: n, includePassableBlocks: false, includeLiquidBlocks: false });
+  return !wall(dim, from, to);
 }
 
 function flash(dim, at) {
@@ -173,13 +194,42 @@ export function tick() {
       continue;
     }
     const at = o.e.location, dim = o.e.dimension;
+    if (o.last) {
+      const w = wall(dim, o.last, at);
+      if (w) {
+        hit(o.e, w);
+        continue;
+      }
+      o.last = { ...at };
+    }
+    if (o.flat) {
+      // The game brakes everything that flies far sideways. A bomb out of a mortar gets that back.
+      const v = o.e.getVelocity();
+      o.e.applyImpulse({ x: o.flat.x - v.x, y: 0, z: o.flat.z - v.z });
+      o.flat.x *= 0.99;
+      o.flat.z *= 0.99;
+    }
     if (o.on?.isValid && o.on.dimension.id === dim.id) o.e.teleport(add(o.on.location, o.spot, 1));
     if (o.kind === "rocket" || o.kind === "dynamite") puff(dim, at, o.kind === "rocket" ? 3 : 1, 0.1, o.kind === "rocket" ? "minecraft:campfire_smoke_particle" : "minecraft:basic_smoke_particle");
     if (now < o.at) continue;
     out.delete(id);
     o.e.remove();
-    if (o.kind !== "throwing_knife") goOff(dim, at, o);
+    if (o.kind !== "throwing_knife" && !others[o.kind]) goOff(dim, at, o);
   }
+}
+
+/** Out of a mortar: in a high arc, and it goes off where it comes down. */
+export function lob(p, dim, from, v, id, byHand) {
+  const kind = id.slice(3), e = dim.spawnEntity(ROLLS.has(id) ? "ls:shot_grenade" : "ls:thrown_" + kind, from), fly = e.getComponent("minecraft:projectile");
+  fly.owner = p;
+  fly.shoot(v);
+  out.set(e.id, { e, kind, by: p, at: system.currentTick + 400, last: from, flat: { x: v.x, z: v.z } });
+  if (byHand) dim.playSound("random.bow", from, { pitch: 0.5 });
+  else {
+    dim.playSound("firework.large_blast", from, { volume: 3, pitch: 0.5 });
+    puff(dim, from, 10, 0.2);
+  }
+  return e;
 }
 
 /** For the tests. */

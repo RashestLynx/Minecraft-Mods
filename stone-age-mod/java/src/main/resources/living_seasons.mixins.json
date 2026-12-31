@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MobGoals",
+    "SlotMixin",
+    "ArmorSlotMixin",
     "ServerLevelMixin",
     "BiomeMixin",
     "SnowLayerBlockMixin",
@@ -28,9 +30,14 @@
     "FoodDietMixin",
     "AxeRemainsMixin",
     "MoonGravityMixin",
-    "MoonFallMixin"
+    "MoonFallMixin",
+    "LivingEntityMixin",
+    "CrossbowItemMixin"
   ],
   "client": [
+    "client.LivingEntityRendererMixin",
+    "client.CameraMixin",
+    "client.GameRendererMixin",
     "client.AtmosphericFogMixin",
     "client.PlayerScopeMixin",
     "client.AbstractClientPlayerMixin",

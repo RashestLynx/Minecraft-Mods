@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "living_seasons:block/computer"
+    },
+    "facing=north,lit=true": {
+      "model": "living_seasons:block/computer_lit"
+    },
+    "facing=east,lit=false": {
+      "model": "living_seasons:block/computer",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "living_seasons:block/computer_lit",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "living_seasons:block/computer",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "living_seasons:block/computer_lit",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "living_seasons:block/computer",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "living_seasons:block/computer_lit",
+      "y": 270
+    }
+  }
+}

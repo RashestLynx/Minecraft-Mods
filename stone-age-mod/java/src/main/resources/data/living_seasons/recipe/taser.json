@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "CPP",
+    "CBt",
+    "  g"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "living_seasons:plastic",
+    "B": "living_seasons:battery",
+    "t": "living_seasons:trigger_group",
+    "g": "living_seasons:grip"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:taser"
+  }
+}

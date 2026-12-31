@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "SRS",
+    "AAA"
+  ],
+  "key": {
+    "P": "living_seasons:plastic",
+    "G": "minecraft:glass",
+    "S": "living_seasons:silicon",
+    "R": "minecraft:redstone",
+    "A": "living_seasons:aluminum_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:computer"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,up=false": {
+      "model": "living_seasons:block/drawbridge_board"
+    },
+    "facing=north,up=true": {
+      "model": "living_seasons:block/drawbridge_board_up"
+    },
+    "facing=east,up=false": {
+      "model": "living_seasons:block/drawbridge_board",
+      "y": 90
+    },
+    "facing=east,up=true": {
+      "model": "living_seasons:block/drawbridge_board_up",
+      "y": 90
+    },
+    "facing=south,up=false": {
+      "model": "living_seasons:block/drawbridge_board",
+      "y": 180
+    },
+    "facing=south,up=true": {
+      "model": "living_seasons:block/drawbridge_board_up",
+      "y": 180
+    },
+    "facing=west,up=false": {
+      "model": "living_seasons:block/drawbridge_board",
+      "y": 270
+    },
+    "facing=west,up=true": {
+      "model": "living_seasons:block/drawbridge_board_up",
+      "y": 270
+    }
+  }
+}

@@ -1638,6 +1638,72 @@
     },
     "lf_smooth_stone": {
       "textures": "textures/blocks/stone_slab_top"
+    },
+    "ls_x_black": {
+      "textures": "textures/blocks/arms/x_black"
+    },
+    "ls_x_olive": {
+      "textures": "textures/blocks/arms/x_olive"
+    },
+    "ls_ca_planks": {
+      "textures": "textures/blocks/ls_ca_planks"
+    },
+    "ls_ca_beam": {
+      "textures": "textures/blocks/ls_ca_beam"
+    },
+    "ls_ca_iron": {
+      "textures": "textures/blocks/ls_ca_iron"
+    },
+    "ls_ca_rope": {
+      "textures": "textures/blocks/ls_ca_rope"
+    },
+    "ls_ca_paper": {
+      "textures": "textures/blocks/ls_ca_paper"
+    },
+    "ls_in_iron": {
+      "textures": "textures/blocks/ls_in_iron"
+    },
+    "ls_in_dark": {
+      "textures": "textures/blocks/ls_in_dark"
+    },
+    "ls_in_red": {
+      "textures": "textures/blocks/ls_in_red"
+    },
+    "ls_in_white": {
+      "textures": "textures/blocks/ls_in_white"
+    },
+    "ls_in_brass": {
+      "textures": "textures/blocks/ls_in_brass"
+    },
+    "ls_in_stone": {
+      "textures": "textures/blocks/ls_in_stone"
+    },
+    "ls_in_wood": {
+      "textures": "textures/blocks/ls_in_wood"
+    },
+    "ls_in_cloth": {
+      "textures": "textures/blocks/ls_in_cloth"
+    },
+    "ls_in_dial": {
+      "textures": "textures/blocks/ls_in_dial"
+    },
+    "ls_in_bulb": {
+      "textures": "textures/blocks/ls_in_bulb"
+    },
+    "ls_in_bulb_lit": {
+      "textures": "textures/blocks/ls_in_bulb_lit"
+    },
+    "ls_in_screen": {
+      "textures": "textures/blocks/ls_in_screen"
+    },
+    "ls_in_keys": {
+      "textures": "textures/blocks/ls_in_keys"
+    },
+    "ls_in_fire": {
+      "textures": "textures/blocks/ls_in_fire"
+    },
+    "ls_in_lens": {
+      "textures": "textures/blocks/ls_in_lens"
     }
   }
 }

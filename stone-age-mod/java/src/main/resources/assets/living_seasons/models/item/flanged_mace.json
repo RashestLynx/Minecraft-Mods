@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/flanged_mace"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        -0.0,
+        5.48,
+        0.239
+      ],
+      "scale": [
+        0.977,
+        0.977,
+        0.977
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0.0,
+        3.739,
+        -0.98
+      ],
+      "scale": [
+        0.977,
+        0.977,
+        0.977
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.979,
+        1.413
+      ],
+      "scale": [
+        0.729,
+        0.729,
+        0.729
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        3.483,
+        0.351
+      ],
+      "scale": [
+        0.729,
+        0.729,
+        0.729
+      ]
+    }
+  }
+}

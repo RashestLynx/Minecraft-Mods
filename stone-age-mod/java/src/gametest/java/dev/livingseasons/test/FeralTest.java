@@ -49,13 +49,13 @@ public class FeralTest {
 		check(h, l.getBlockState(at).getValue(BonfireBlock.FIRE) == 1, "their fire burns");
 		check(h, l.getBlockEntity(at.offset(0, 0, -5)) instanceof ChestBlockEntity box && box.getLootTable() != null, "there is a chest with something in it");
 		List<Feral> all = folk(l, at);
-		check(h, all.size() >= 6 && all.stream().filter(t -> t.kind == Feral.Kind.ALPHA).count() == 1, "people live there: " + all.size());
+		check(h, all.size() >= 6 && all.stream().filter(t -> t.kind.role == Feral.Role.LEADER).count() == 1, "people live there: " + all.size());
 		check(h, all.stream().noneMatch(t -> t.getMainHandItem().isEmpty()), "and they are armed");
 		check(h, all.stream().allMatch(t -> t.goals().size() > 5), "and know what to do");
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
 		use(l, at, p, new ItemStack(Items.TORCH));
 		check(h, l.getBlockState(at).getValue(BonfireBlock.FIRE) == 1 && !Ferals.safe(l, at), "it cannot be taken while the alpha stands");
-		Feral alpha = all.stream().filter(t -> t.kind == Feral.Kind.ALPHA).findFirst().orElseThrow();
+		Feral alpha = all.stream().filter(t -> t.kind.role == Feral.Role.LEADER).findFirst().orElseThrow();
 		alpha.hurtServer(l, l.damageSources().playerAttack(p), 5000);
 		check(h, l.getBlockState(at).getValue(BonfireBlock.FIRE) == 0, "without the alpha the fire goes out");
 		check(h, !l.getEntitiesOfClass(ItemEntity.class, alpha.getBoundingBox().inflate(4)).isEmpty(), "the alpha leaves something");

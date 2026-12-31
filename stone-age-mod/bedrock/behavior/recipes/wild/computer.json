@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:computer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PGP",
+      "SRS",
+      "AAA"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "S": {
+        "item": "ls:silicon"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:silicon"
+      }
+    ],
+    "result": {
+      "item": "ls:computer",
+      "count": 1
+    }
+  }
+}

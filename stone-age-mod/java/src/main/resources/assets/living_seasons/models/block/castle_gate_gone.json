@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "cutout",
+  "textures": {
+    "particle": "living_seasons:block/ca_iron",
+    "rough_bark": "living_seasons:block/rough_bark",
+    "rough_cut": "living_seasons:block/rough_cut",
+    "rough_stone": "living_seasons:block/rough_stone",
+    "rough_cord": "living_seasons:block/rough_cord",
+    "ca_iron": "living_seasons:block/ca_iron"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15.9,
+        7.9
+      ],
+      "to": [
+        0.1,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            15.9,
+            0.1,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            15.9,
+            0.1,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            15.9,
+            0.1,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            15.9,
+            0.1,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            7.9,
+            0.1,
+            8.0
+          ]
+        },
+        "down": {
+          "texture": "#ca_iron",
+          "uv": [
+            0,
+            7.9,
+            0.1,
+            8.0
+          ]
+        }
+      }
+    }
+  ]
+}

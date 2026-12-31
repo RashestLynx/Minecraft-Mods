@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,8 +33,17 @@ public class Chainsaw extends Item implements HeldLevel {
 	public boolean mineBlock(ItemStack s, Level level, BlockState was, BlockPos pos, LivingEntity who) {
 		if (level instanceof ServerLevel server && was.is(BlockTags.LOGS)) {
 			server.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.PLAYERS, 1, 0.6F);
-			if (!who.isShiftKeyDown() && !Timber.falls(server, pos, was.getBlock())) for (BlockPos p : tree(server, pos)) {
+			if (who.isShiftKeyDown() || Timber.falls(server, pos, was.getBlock())) return super.mineBlock(s, level, was, pos, who);
+			List<BlockPos> logs = tree(server, pos);
+			// A big trunk is cut through at once, and falls with all its leaves.
+			for (BlockPos p : logs) if (p.getY() == pos.getY() && !s.isEmpty()) {
+				server.destroyBlock(p, true, who);
+				s.hurtAndBreak(1, who, EquipmentSlot.MAINHAND);
+			}
+			if (who instanceof Player player && !s.isEmpty() && Timber.falls(server, pos, was.getBlock())) Timber.fell(server, player, pos, was.getBlock());
+			else for (BlockPos p : logs) {
 				if (s.isEmpty()) break;
+				if (server.getBlockState(p).isAir()) continue;
 				server.destroyBlock(p, true, who);
 				s.hurtAndBreak(1, who, EquipmentSlot.MAINHAND);
 			}

@@ -410,6 +410,234 @@
           "hurt": "mob.parrot.hurt",
           "death": "mob.parrot.death"
         }
+      },
+      "ls:bronze_raider": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:bronze_bowman": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:bronze_warlord": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:man_at_arms": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:horse_archer": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:black_knight": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:outlaw": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:outlaw_rifleman": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:outlaw_boss": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:gangster": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:trench_soldier": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:crime_boss": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:mercenary": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:mercenary_sniper": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:mercenary_commander": {
+        "volume": 1,
+        "pitch": [
+          0.8,
+          1
+        ],
+        "events": {
+          "ambient": "mob.pillager.idle",
+          "hurt": "mob.pillager.hurt",
+          "death": "mob.pillager.death"
+        }
+      },
+      "ls:combat_robot": {
+        "volume": 1,
+        "pitch": [
+          1.1,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death"
+        }
+      },
+      "ls:hunter_robot": {
+        "volume": 1,
+        "pitch": [
+          1.1,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death"
+        }
+      },
+      "ls:war_robot": {
+        "volume": 1,
+        "pitch": [
+          1.1,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death"
+        }
+      },
+      "ls:war_horse": {
+        "volume": 0.8,
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "events": {
+          "ambient": "mob.horse.idle",
+          "hurt": "mob.horse.hit",
+          "death": "mob.horse.death"
+        }
       }
     }
   }

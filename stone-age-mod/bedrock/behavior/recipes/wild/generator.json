@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:generator"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SCS",
+      "BFB",
+      "SRS"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "B": {
+        "item": "ls:battery"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:battery"
+      }
+    ],
+    "result": {
+      "item": "ls:generator",
+      "count": 1
+    }
+  }
+}

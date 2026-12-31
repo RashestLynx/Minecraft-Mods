@@ -1,0 +1,16 @@
+{
+  "minecraft:raw_iron": "minecraft:iron_ingot",
+  "minecraft:raw_copper": "minecraft:copper_ingot",
+  "minecraft:raw_gold": "minecraft:gold_ingot",
+  "living_seasons:raw_aluminum": "living_seasons:aluminum_ingot",
+  "living_seasons:raw_crucible": "living_seasons:clay_crucible",
+  "living_seasons:raw_lead": "living_seasons:lead_ingot",
+  "living_seasons:raw_lithium": "living_seasons:lithium_ingot",
+  "living_seasons:raw_magnesium": "living_seasons:magnesium_ingot",
+  "living_seasons:raw_manganese": "living_seasons:manganese_ingot",
+  "living_seasons:raw_nickel": "living_seasons:nickel_ingot",
+  "living_seasons:raw_silver": "living_seasons:silver_ingot",
+  "living_seasons:raw_storage_pot": "living_seasons:storage_pot",
+  "living_seasons:raw_tin": "living_seasons:tin_ingot",
+  "living_seasons:raw_zinc": "living_seasons:zinc_ingot"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  C",
+    "WBW",
+    "WRW"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "W": "#minecraft:planks",
+    "B": "living_seasons:battery",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:radio"
+  }
+}

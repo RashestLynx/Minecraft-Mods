@@ -64,7 +64,13 @@
           "Rocket Launcher\n\nTop: heavy barrel, heavy barrel, receiver\nMiddle: -, trigger group, grip\n\nNeeds a Launcher Rocket.",
           "Grenade Launcher\n\nTop: long barrel, receiver, stock\nMiddle: -, trigger group, -\n\nShoots Hand Grenades.",
           "Flamethrower\n\nTop: -, trigger group, steel\nMiddle: gas tank, steel, blaze rod\nBottom: -, grip, -\n\nHold to spray fire. Burns Blaze Powder.",
-          "Launcher Rocket (4)\n\nTop: -, steel, -\nMiddle: steel, gunpowder, steel\nBottom: -, gunpowder, -\n\nFor the Rocket Launcher."
+          "Launcher Rocket (4)\n\nTop: -, steel, -\nMiddle: steel, gunpowder, steel\nBottom: -, gunpowder, -\n\nFor the Rocket Launcher.",
+          "Tactical Crossbow\n\nTop: duralumin, string, duralumin\nMiddle: -, receiver, -\nBottom: -, stock, -\n\nLoads faster and shoots harder. Takes a scope.",
+          "Taser\n\nTop: copper, plastic, plastic\nMiddle: copper, battery, trigger group\nBottom: -, -, grip\n\nDrops whoever it hits to the ground. Runs on a Battery.",
+          "Tranquilizer Gun\n\nTop: long barrel, receiver, stock\nMiddle: -, trigger group, gas tank\n\nPuts one to sleep. Needs Tranquilizer Darts.",
+          "Mortar\n\nTop: -, -, heavy barrel\nMiddle: -, heavy barrel, -\nBottom: steel, steel, steel\n\nUse it to set how far. Use it with a bomb to fire.",
+          "Sniper Turret\n\nTop: scope, -, -\nMiddle: long barrel, receiver, battery\nBottom: steel, -, steel\n\nShoots monsters from far away. Fill it with Heavy Rounds.",
+          "Machine Gun Turret\n\nTop: heavy barrel, receiver, battery\nMiddle: steel, steel, steel\nBottom: steel, -, steel\n\nShoots monsters nearby, fast. Fill it with Rifle Rounds."
         ]
       }
     }

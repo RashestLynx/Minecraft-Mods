@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:scout_drone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PAP",
+      "ABA",
+      "PSP"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "A": {
+        "item": "ls:aluminum_ingot"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "S": {
+        "item": "ls:silicon"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:silicon"
+      }
+    ],
+    "result": {
+      "item": "ls:scout_drone",
+      "count": 1
+    }
+  }
+}

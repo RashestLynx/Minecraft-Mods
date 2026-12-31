@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:taser"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:copper_ingot"
+      }
+    ],
+    "pattern": [
+      "CPP",
+      "CBt",
+      "  g"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "P": {
+        "item": "ls:plastic"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      },
+      "g": {
+        "item": "ls:grip"
+      }
+    },
+    "result": {
+      "item": "ls:taser",
+      "count": 1
+    }
+  }
+}

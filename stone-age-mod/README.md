@@ -26,10 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.38.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.39.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
-| **Controller add-on, Java** (1.0.0) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
-| **Stone Age Mod, Bedrock** (1.41.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
+| **Stone Age Mod, Bedrock** (1.42.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.38.0** | **1.41.0** | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
+| **1.39.0** | **1.42.0** | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
+| 1.38.0 | 1.41.0 | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
 | 1.37.0 | 1.40.0 | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
 | 1.36.0 | 1.39.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
 | 1.35.0 | 1.38.0 | A [chain link gate and barbed wire](#fences) to craft |
@@ -95,7 +96,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | | |
 |---|---|
-| **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron, steel, electricity |
+| **[Ages](#from-the-stone-age-to-today)** | Start with bare hands in the Stone Age and work your way up to today: flint, fire, bronze, iron, steel, electricity. Every age has its own tools, [inventions](#inventions) and [enemies](#enemies-of-each-age) |
+| **[Middle Ages](#iron-age-and-middle-ages)** | Knight armor, longsword, mace and halberd, a castle gate, a drawbridge, a catapult and a printing press |
 | **[Normal](#stone-age-or-normal)** | One switch, and it plays like Minecraft always did, with the seasons to look at. Then switch on what you like |
 | **[Seasons](#what-happens-in-a-year)** | A 12-month calendar. Leaves turn, fall, pile up and grow back. Snow stacks, drifts and slides. Lakes freeze. Meltwater floods, ponds dry up |
 | **[Land](#grass)** | [Grass](#grass) dies in fall and returns in spring, [frost](#frost) in winter, [glaciers](#glaciers) in the mountains, burned forests that grow back |
@@ -203,6 +205,11 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Put attachments on, take them off** | Right-click the Gunsmith Table, then put the gun and the attachments in it | Right-click the Gunsmith Table with the gun in your hand, then choose |
 | **Throw a bomb, use a launcher, press the Detonator** | Right-click | Right-click |
 | **Flamethrower, Compound Bow** | Hold right-click | Hold right-click |
+| **Tactical Crossbow** | Hold right-click to load it, press it again to shoot | The same |
+| **Riot Shield** | Hold right-click | Hold Left Shift (sneak) |
+| **Grappling Hook** | Right-click. Sneak to let go | The same |
+| **Turret: put rounds in, take them out** | Right-click it with rounds or an Ammo Box. Sneak and right-click with an empty hand | The same |
+| **Mortar: set how far, fire** | Right-click it with an empty hand, then with a bomb | The same |
 | **Handbook: how to make everything** | H | Type `/handbook` |
 | **Whistle for your horse** | J, with a bone whistle in your inventory, or use the whistle | Right mouse button with the bone whistle in your hand |
 | **Pat your horse while you ride it** | J | Right mouse button with the bone whistle in your hand |
@@ -296,17 +303,18 @@ all of their settings as they were. It has nothing to do with Minecraft's own di
 You start with nothing, and there are seven ages up to today. Each age gives you what you need for the next one, so there is always a way back to the modern day.
 On Java the steps are advancements (press L). On Bedrock they are in the `/seasons` menu.
 
-| Age | You reach it when you | It gives you |
-|---|---|---|
-| **Stone** | Begin | Flint tools, fire, clothes of hide, dried meat, clay |
-| **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots |
-| **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](#metals) |
-| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](#metals) and the machines of the [laboratory](#laboratory) |
-| **Electric** | Make a battery in the Chemistry Lab | What the phone runs on |
-| **Modern** | Craft a [phone](#phone) | The season in your pocket |
-| **Atomic** | Build a [nuclear reactor](#laboratory) | Uranium and more |
+| Age | You reach it when you | It gives you | Who comes for you |
+|---|---|---|---|
+| **Stone** | Begin | Flint tools, fire, clothes of hide, dried meat, clay | [Ferals](#the-ferals) |
+| **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots, a [plow and a sundial](#bronze-age) | Bronze raiders and their warlord |
+| **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](#metals), and the [Middle Ages](#iron-age-and-middle-ages): knights, castles, a catapult | Men-at-arms, archers on horseback, the Black Knight |
+| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](#metals), the [laboratory](#laboratory), the first guns, dynamite, a [steam engine and a telegraph](#inventions) | Outlaws and their boss |
+| **Electric** | Make a battery in the Chemistry Lab | Cars, planes, fridges, a [generator, light bulbs and a radio](#inventions) | Gangsters and soldiers |
+| **Modern** | Craft a [phone](#phone) | Helicopters, the GPS, modern guns, [cameras, a computer and a drone](#inventions) | Mercenaries |
+| **Atomic** | Build a [nuclear reactor](#laboratory) | Uranium, nukes, the [rocket to the moon](#the-moon) | Robots |
 
-The Stone and Bronze Ages have their own tools and rules. The later ones are made of what was already in the mod, and will get more of their own.
+**No age can be skipped.** What belongs to a later age can be neither crafted, worn nor used before you get there. If you try, the game says which age it belongs to and what to do next.
+Creative mode has no locks. If you come from a world without them, you keep the age your things belong to.
 
 New worlds start in the Stone Age. In a world on [Normal](#stone-age-or-normal), switch on **Ages** in the settings to play with them.
 
@@ -349,6 +357,79 @@ That makes **four bronze ingots**, and you get the crucible back.
 - **Sickle**: cuts ripe crops 3 by 3 and sows them again. Two ingots on top, one below them on the left, a stick under that.
 - **Quern**: six cobblestones and a stick above them. Hold wheat and keep using it to grind flour. Three flour make two loaves, so the same wheat gives twice the bread.
 - **Storage pot**: eight clay balls in a ring, fired in a campfire or furnace. It has 27 slots and keeps food three times as long.
+
+- **Plow**: tills nine blocks at once, three rows side by side. Sneak to till only one.
+- **Sundial**: shows the hour while the sun is on it.
+
+```
+Plow      Sundial
+/ . /     . B .
+. / .     B B B
+B B B     C C C
+
+/ = Stick   B = Bronze Ingot   C = Cobblestone
+```
+
+### Iron Age and Middle Ages
+
+![A castle with its drawbridge down, three knights in front of it, two printing presses and two catapults](docs/castle.jpg)
+
+The knights and their castles are the second half of the Iron Age.
+
+- **Knight armor**: helmet, breastplate, leg armor and boots, 18 armor points together. A full set of iron has 15.
+- **Longsword**: reaches a block further than a sword.
+- **Flanged mace**: dazes whoever it hits, so they are slow and weak for a moment.
+- **Halberd**: slow and heavy, and reaches two blocks further.
+- **Castle gate**: put as many next to each other and on top of each other as the way needs. Use one, and the whole gate goes up into the wall, up to 64 blocks of it.
+- **Drawbridge**: place it at the edge of a moat, looking across. Use it, and it lets down a bridge five blocks long. Several side by side turn together. Pulled up, it closes the way.
+- **Catapult**: use it with cobblestone, TNT or a fire charge. It throws where you look, and further when you look up. Then it takes a moment to wind up.
+- **Printing press**: hold a written book and use it. Each copy takes a book and an ink sac, and copies of copies work too.
+
+```
+Knight Helmet   Breastplate   Leg Armor   Boots       Longsword   Flanged Mace   Halberd
+I G I           I L I         I G I       I G I       . I .       I I I          . I I
+I L I           I G I         I L I       L . L       . I .       I I I          . / I
+                I I I         I . I                   N / N       . / .          / . .
+
+Castle Gate (6)   Drawbridge   Catapult   Printing Press
+B I B             P P P        I C .      P I P
+B I B             P P P        P P P      P I P
+B I B             I C I        O . O      O . O
+
+I = Iron Ingot   G = Gold Ingot   L = Leather   N = Iron Nugget   / = Stick
+B = Iron Bars    P = Planks       O = Log       C = String
+```
+
+### Inventions
+
+![Left: a steam engine at work and a telegraph. Right: a radio, a computer and a security camera](docs/inventions.jpg)
+
+| Age | | What it does |
+|---|---|---|
+| **Steel** | **Steam Engine** | Hold raw metal and use it: eight pieces and one coal become sixteen ingots, twice as many as in a furnace |
+| **Steel** | **Telegraph** | Use one, and everybody near another one reads where you need help. Hold a thing with a name on it to send that name instead |
+| **Electric** | **Power Generator** | Burns coal, four minutes for each. It runs everything electric in this table within 24 blocks |
+| **Electric** | **Light Bulb** | Hangs from the ceiling and lights up as long as a generator runs nearby |
+| **Electric** | **Radio** | Five stations. Use it to change to the next |
+| **Modern** | **Security Camera** | Put it on a wall. It tells you when something dangerous comes within 12 blocks of it |
+| **Modern** | **Computer** | Shows what your cameras saw, how much fuel is left and which enemies are within 48 blocks. Needs a generator |
+| **Modern** | **Scout Drone** | Flies up, tells you which enemies are within 64 blocks and marks them. Needs open sky |
+
+```
+Steam Engine   Telegraph   Power Generator   Light Bulb (4)
+. P .          . S .       S C S             . C .
+S B S          C R C       A F A             G T G
+S F S          W W W       S R S             . G .
+
+Radio       Security Camera (2)   Computer   Scout Drone
+. . C       L L L                 L G L      L U L
+W A W       G A R                 I R I      U A U
+W R W       L L L                 U U U      L I L
+
+S = Steel Ingot   C = Copper Ingot   R = Redstone   A = Battery   G = Glass   T = Tungsten Ingot
+W = Planks        L = Plastic        I = Silicon    U = Aluminum Ingot
+P = Piston        B = Bucket         F = Furnace
+```
 
 ## What happens in a year
 
@@ -1292,7 +1373,7 @@ Turn them on or off with **Giants of the seasons** in the settings, in a world o
 People who lost their minds in the woods. They make camp not far from you once a world is a day old, and the game tells you in which direction the smoke rises.
 
 - **In a camp** live brawlers with bones, archers, and one big **alpha**. A chest in a shelter holds food, pelts, traps and copper.
-- **Take a camp.** Kill the alpha and the bonfire goes out. Light it with a torch, a fire drill or flint and steel, and the camp is yours: no raids and no wild animals of this mod within 48 blocks, and its fire keeps you warm.
+- **Take a camp.** Kill the alpha, or the leader of a [later age](#enemies-of-each-age), and the bonfire goes out. Light it with a torch, a fire drill or flint and steel, and the camp is yours: no raids and no wild animals of this mod within 48 blocks, and its fire keeps you warm.
 - **Raids** come at night from a camp within 400 blocks, when you are at home by a fire or your bed. You hear screams in the dark first, and 15 seconds later they are there. Two come the first time, more every time after that, and two extra in winter. They rest for 3 days between raids, but only 1 in winter. The first light drives them off.
 - **On Peaceful** there are none.
 
@@ -1303,6 +1384,23 @@ People who lost their minds in the woods. They make camp not far from you once a
 | **Palisade** | Logs and plant fiber or string | A wall nobody can jump over, and the one that holds the longest |
 
 Sneak to cross stakes and snares unhurt. Turn the Ferals on or off with **Ferals in the woods** in the settings, in a world on [Normal](#stone-age-or-normal).
+
+### Enemies of each age
+
+![Everybody who comes for you, from three Ferals to the bronze raiders, knights, outlaws, gangsters, mercenaries and robots](docs/enemies.jpg)
+
+The Ferals belong to the Stone Age. With every age you reach, new enemies take the place of the last ones: in the camps, in the raids and out in the wild. And they get smarter.
+
+| Age | Who | What they have learned |
+|---|---|---|
+| **Bronze** | Bronze Raider, Bronze Bowman, **Bronze Warlord** | They hold up shields |
+| **Iron** | Man-at-Arms, Horse Archer, **Black Knight** | They surround you, and shoot from horseback while they ride around you |
+| **Steel** | Outlaw, Outlaw Rifleman, **Outlaw Boss** | Guns. They keep away from you and reload behind cover |
+| **Electric** | Gangster, Trench Soldier, **Crime Boss** | They throw grenades, and never reload all at once |
+| **Modern** | Mercenary, Mercenary Sniper, **Mercenary Commander** | Half of them come from behind |
+| **Atomic** | Combat Robot, Hunter Robot, **War Robot** | Everything the others know, and they never run |
+
+The last one in each row is the leader. Beat the leader of a camp, and its bonfire goes out.
 
 ### Fences
 
@@ -1585,8 +1683,11 @@ Not every gun takes every attachment. The Gun Handbook says which ones fit.
 | Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
 | Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
 | Chainsaw | 8 | Brings a [whole tree](#falling-trees) down, also when you cut it higher up. Sneak to cut only one log |
+| Tactical Crossbow | | Loads in half the time and shoots half as hard again as a crossbow. The Gunsmith Table puts a sight on it |
+| Taser | 1 | Whoever it hits falls down, twitches and can neither move nor hit for 4 seconds. Reaches 8 blocks. A battery lasts 10 shots |
+| Tranquilizer Gun | | Shoots Tranquilizer Darts. Mobs lie down and sleep for 30 seconds, or until something hurts them. Players get dizzy and slow |
 
-The two launchers, the flamethrower and the launcher rockets are made at the Gunsmith Table, everything else at a crafting table. All of it is in the **Gun Handbook** too.
+The launchers, the flamethrower, the launcher rockets, the taser, the tranquilizer gun and the tactical crossbow are made at the Gunsmith Table, everything else at a crafting table. All of it is in the **Gun Handbook** too.
 
 | | Top row | Middle row | Bottom row | Makes |
 |---|---|---|---|---|
@@ -1603,6 +1704,10 @@ The two launchers, the flamethrower and the launcher rockets are made at the Gun
 | Launcher Rocket | –, steel ingot, – | steel ingot, gunpowder, steel ingot | –, gunpowder, – | 4 |
 | Grenade Launcher | long barrel, receiver, stock | –, trigger group, – |  | 1 |
 | Flamethrower | –, trigger group, steel ingot | gas tank, steel ingot, blaze rod | –, grip, – | 1 |
+| Tactical Crossbow | duralumin ingot, string, duralumin ingot | –, receiver, – | –, stock, – | 1 |
+| Taser | copper ingot, plastic, plastic | copper ingot, battery, trigger group | –, –, grip | 1 |
+| Tranquilizer Gun | long barrel, receiver, stock | –, trigger group, gas tank |  | 1 |
+| Tranquilizer Dart | feather | medicine | iron nugget | 4 |
 
 ### Bombs
 
@@ -1616,6 +1721,9 @@ The two launchers, the flamethrower and the launcher rockets are made at the Gun
 | Sticky Bomb | Sticks to walls and to mobs, goes off after 4 seconds |
 | Land Mine | Ready after 2 seconds, then goes off under whoever steps on it, you too. Sneak past it |
 | Remote Bomb | Goes off when you press your Detonator. That sets off all of yours that are near |
+| Claymore | Goes off at whoever walks in front of it, up to 4 blocks away. Hurts only what is in front, breaks nothing |
+| C4 Door Charge | Sticks to a wall or a door. Use it, get away, and 4 seconds later there is a way through |
+| Mortar | Throws any of the bombs here in a high arc, 10 to 80 blocks far, 60 on Bedrock. Use it with an empty hand to set how far, then with a bomb to fire |
 
 There are also [bear traps](#animal-traps) and [barbed wire](#fences).
 
@@ -1630,6 +1738,38 @@ There are also [bear traps](#animal-traps) and [barbed wire](#fences).
 | Land Mine | –, stone pressure plate, – | steel ingot, gunpowder, steel ingot |  | 2 |
 | Remote Bomb | gunpowder, redstone, gunpowder | gunpowder, copper ingot, gunpowder |  | 1 |
 | Detonator | redstone | copper ingot |  | 1 |
+| Claymore | steel ingot, steel ingot, steel ingot | gunpowder, gunpowder, gunpowder | steel ingot, –, steel ingot | 2 |
+| C4 Door Charge | gunpowder, clock, gunpowder | clay ball, redstone, clay ball |  | 2 |
+| Mortar (at the Gunsmith Table) | –, –, heavy barrel | –, heavy barrel, – | steel ingot, steel ingot, steel ingot | 1 |
+
+### Turrets and gear
+
+![Turrets, armor and gear](docs/gear.png)
+
+| | What it does |
+|---|---|
+| Sniper Turret | Shoots monsters up to 48 blocks away. Heavy Rounds, 18 damage |
+| Machine Gun Turret | Shoots monsters up to 20 blocks away. Rifle Rounds, 5 damage, very fast |
+| Ammo Box | Holds 27 stacks of ammo. Guns and turrets load straight out of it |
+| Bulletproof Vest | Bullets do 60 % less |
+| Combat Helmet | Bullets do 20 % less |
+| Riot Shield | Stops blows, bullets and tasers from the front. Hold the right mouse button on Java, sneak on Bedrock |
+| Night Vision Goggles | Come on by themselves in the dark. A battery lasts 15 minutes |
+| Grappling Hook | Pulls you up to 40 blocks to where it bites. Sneak to let go |
+
+Use a turret with rounds or an Ammo Box to fill it. Sneak and use it with an empty hand to take the rounds out. Turrets shoot monsters,
+[Ferals](#the-ferals) and wild [hunters](#dangerous-animals). They leave players, survivors, peaceful animals and everything you have tamed alone.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Sniper Turret (at the Gunsmith Table) | scope, –, – | long barrel, receiver, battery | steel ingot, –, steel ingot | 1 |
+| Machine Gun Turret (at the Gunsmith Table) | heavy barrel, receiver, battery | steel ingot, steel ingot, steel ingot | steel ingot, –, steel ingot | 1 |
+| Ammo Box | steel ingot, chest, steel ingot | steel ingot, steel ingot, steel ingot |  | 1 |
+| Bulletproof Vest | wool, –, wool | steel ingot, steel ingot, steel ingot | wool, steel ingot, wool | 1 |
+| Combat Helmet | steel ingot, steel ingot, steel ingot | steel ingot, leather, steel ingot |  | 1 |
+| Riot Shield | steel ingot, glass pane, steel ingot | steel ingot, glass pane, steel ingot | steel ingot, leather, steel ingot | 1 |
+| Night Vision Goggles | leather, battery, leather | glass, steel ingot, glass |  | 1 |
+| Grappling Hook | –, steel ingot, steel ingot | –, string, steel ingot | string, –, – | 1 |
 
 ### Bags
 

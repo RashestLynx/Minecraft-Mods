@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:catapult_stone",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/blocks/cobblestone"
+      },
+      "geometry": {
+        "default": "geometry.ls.catapult_stone"
+      },
+      "animations": {
+        "rolls": "animation.ls.catapult_stone.rolls"
+      },
+      "scripts": {
+        "animate": [
+          "rolls"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

@@ -154,8 +154,22 @@
 		"living_seasons:mini_nuke",
 		"living_seasons:neutron_bomb",
 		"living_seasons:giant_nuke",
+		"living_seasons:mortar",
+		"living_seasons:claymore",
+		"living_seasons:c4_door_charge",
+		"living_seasons:sniper_turret",
+		"living_seasons:machine_gun_turret",
 		"living_furniture:fire_pit",
 		"living_furniture:kettle_grill",
-		"living_furniture:grill"
+		"living_furniture:grill",
+		"living_seasons:castle_gate",
+		"living_seasons:sundial",
+		"living_seasons:steam_engine",
+		"living_seasons:telegraph",
+		"living_seasons:generator",
+		"living_seasons:light_bulb",
+		"living_seasons:radio",
+		"living_seasons:security_camera",
+		"living_seasons:computer"
 	]
 }

@@ -150,15 +150,17 @@ public class Ages {
 		if (p.getAttachedOrElse(WINTER_FIELDS, false) != fields) p.setAttached(WINTER_FIELDS, fields);
 		if (p.getAttachedOrElse(PLAYER, false) != on()) p.setAttached(PLAYER, on());
 		if (!on() || p.isCreative() || p.isSpectator()) return;
+		Locks.welcome(p, STEPS);
 		reach(p, "stone");
 		// The ages come one after the other. The small steps of the Stone Age come as they please.
-		boolean next = true;
+		boolean next = reached(p, "bronze") || reached(p, "axe") && reached(p, "fire");
 		for (var step : STEPS.entrySet()) {
 			boolean age = AGES.contains(step.getKey());
 			if (age && !next) break;
 			for (Item i : step.getValue()) if (p.getInventory().contains(s -> s.is(i))) reach(p, step.getKey());
 			if (age) next = reached(p, step.getKey());
 		}
+		Locks.look(p);
 		Season season = SeasonClock.current.season();
 		if (season == Season.WINTER) p.setAttached(WINTERED, true);
 		else if (season == Season.SPRING && p.hasAttached(WINTERED)) reach(p, "winter");

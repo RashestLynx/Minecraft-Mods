@@ -1,0 +1,142 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:catapult",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 0
+        }
+      },
+      "states": {
+        "ls:thrown": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.catapult",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_ca_beam",
+          "render_method": "opaque"
+        },
+        "ca_beam": {
+          "texture": "ls_ca_beam",
+          "render_method": "opaque"
+        },
+        "ca_planks": {
+          "texture": "ls_ca_planks",
+          "render_method": "opaque"
+        },
+        "ca_iron": {
+          "texture": "ls_ca_iron",
+          "render_method": "opaque"
+        },
+        "ca_rope": {
+          "texture": "ls_ca_rope",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:catapult.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#7f5a34",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_axe')"
+            },
+            "destroy_speed": 0.625
+          }
+        ]
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "ls:catapult": {},
+      "minecraft:tick": {
+        "interval_range": [
+          10,
+          10
+        ],
+        "looping": true
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:thrown')",
+        "components": {
+          "minecraft:geometry": "geometry.ls.catapult_thrown",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_ca_beam",
+              "render_method": "opaque"
+            },
+            "ca_beam": {
+              "texture": "ls_ca_beam",
+              "render_method": "opaque"
+            },
+            "ca_planks": {
+              "texture": "ls_ca_planks",
+              "render_method": "opaque"
+            },
+            "ca_iron": {
+              "texture": "ls_ca_iron",
+              "render_method": "opaque"
+            },
+            "ca_rope": {
+              "texture": "ls_ca_rope",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

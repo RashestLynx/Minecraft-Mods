@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:catapult"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IC ",
+      "PPP",
+      "O O"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "O": {
+        "tag": "minecraft:logs"
+      },
+      "C": {
+        "item": "minecraft:string"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:catapult",
+      "count": 1
+    }
+  }
+}

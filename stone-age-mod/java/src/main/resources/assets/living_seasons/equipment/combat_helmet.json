@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_seasons:combat_helmet"
+      }
+    ]
+  }
+}

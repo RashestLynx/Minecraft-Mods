@@ -23,6 +23,7 @@ public class StoneAgeClientTest implements FabricClientGameTest {
 			context.getInput().resizeWindow(1280, 720);
 			w.getServer().runOnServer(server -> {
 				if (!Ages.on()) throw new AssertionError("a new world is not in the Stone Age");
+				EveryAge.none(server.overworld().players().getFirst());
 				server.overworld().players().getFirst().setGameMode(GameType.SURVIVAL);
 			});
 			context.waitTicks(80);

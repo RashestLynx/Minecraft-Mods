@@ -10,10 +10,9 @@ FOLK = {'feral_brawler': ('Feral Brawler', 24, 6, .31, 1, 6, ('minecraft:bone', 
         'feral_archer': ('Feral Archer', 18, 3, .29, 1, 6, ('minecraft:bow', 'minecraft:bow')),
         'feral_alpha': ('Feral Alpha', 80, 7, .28, 1.2, 25, ('living_seasons:tusk_club', 'ls:tusk_club'))}
 BLOCKS = {'stakes': 'Sharpened Stakes', 'snare': 'Snare', 'palisade': 'Palisade', 'bonfire': 'Bonfire'}
-WORDS = {**{f'found.{i}': f'Smoke rises in the {w}. The ferals have made camp in the woods' for i, w in enumerate(('north', 'east', 'south', 'west'))},
-    'screams': 'Screams in the dark. The ferals are coming!', 'raid': 'The ferals are here!', 'over': 'The ferals are gone. For now',
-    'alpha': 'The alpha is dead and the bonfire goes out. Light it to make this camp yours', 'yours': 'This camp is yours now. No ferals and no wild animals come near its fire',
-    'held': 'The ferals still hold this camp. Kill their alpha first', 'light': 'You need something to light it with: a torch, a fire drill or flint and steel', 'sneak': 'Hold still! Sneak to cross stakes and snares unhurt'}
+WORDS = {**{f'found.{i}': f'Smoke rises in the {w}. %s have made camp there' for i, w in enumerate(('north', 'east', 'south', 'west'))},
+    'raid': '%s are here!', 'over': '%s are gone. For now', 'alpha': 'Their leader is dead and the bonfire goes out. Light it to make this camp yours', 'yours': 'This camp is yours now. No enemies of this kind and no wild animals come near its fire',
+    'held': 'They still hold this camp. Kill their leader first', 'light': 'You need something to light it with: a torch, a fire drill or flint and steel', 'sneak': 'Hold still! Sneak to cross stakes and snares unhurt'}
 
 # ---------------------------------------------------------------- skins, on the sheet people have
 PARTS = {'head': (0, 0, 8, 8, 8), 'hat': (32, 0, 8, 8, 8), 'body': (16, 16, 8, 12, 4), 'coat': (16, 32, 8, 12, 4), 'right_arm': (40, 16, 4, 12, 4), 'right_leg': (0, 16, 4, 12, 4), 'left_arm': (32, 48, 4, 12, 4), 'left_leg': (16, 48, 4, 12, 4),
@@ -216,7 +215,6 @@ def people():
     lang = RP/'texts/en_US.lang'; text = lang.read_text(encoding='utf-8'); have = {l.split('=')[0] for l in text.splitlines()}
     new = {**{f'tile.ls:{n}.name': t for n, t in BLOCKS.items()}, **{f'entity.ls:{n}.name': f[0] for n, f in FOLK.items()}, **{f'item.spawn_egg.entity.ls:{n}.name': f[0] + ' Spawn Egg' for n, f in FOLK.items()}}
     lang.write_bytes((text.rstrip('\n') + '\n' + ''.join(f'{k}={v}\n' for k, v in new.items() if k not in have)).replace('\n', '\r\n').encode('utf-8'))
-    write(BP/'scripts/feralwords.js', '/** Written by tools/gen_ferals.py. Change the words there, not here. */\nexport const WORDS = ' + json.dumps(WORDS, indent=2) + ';\n')
 
 if __name__ == '__main__':
     for n in FOLK: skin(n)

@@ -1,0 +1,168 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:drawbridge_board",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 0
+        }
+      },
+      "states": {
+        "ls:up": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.drawbridge_board",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_ca_planks",
+          "render_method": "opaque"
+        },
+        "ca_planks": {
+          "texture": "ls_ca_planks",
+          "render_method": "opaque"
+        },
+        "ca_iron": {
+          "texture": "ls_ca_iron",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:drawbridge_board.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#7f5a34",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_axe')"
+            },
+            "destroy_speed": 0.625
+          }
+        ]
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "ls:drawbridge_board": {},
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          13,
+          -8
+        ],
+        "size": [
+          16,
+          3,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          13,
+          -8
+        ],
+        "size": [
+          16,
+          3,
+          16
+        ]
+      },
+      "minecraft:loot": "loot_tables/blocks/ls_nothing.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:up')",
+        "components": {
+          "minecraft:geometry": "geometry.ls.drawbridge_board_up",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_ca_planks",
+              "render_method": "opaque"
+            },
+            "ca_planks": {
+              "texture": "ls_ca_planks",
+              "render_method": "opaque"
+            },
+            "ca_iron": {
+              "texture": "ls_ca_iron",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

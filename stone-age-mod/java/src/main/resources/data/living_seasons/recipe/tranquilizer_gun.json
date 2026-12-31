@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "lrk",
+    " tF"
+  ],
+  "key": {
+    "l": "living_seasons:long_barrel",
+    "r": "living_seasons:receiver",
+    "k": "living_seasons:stock",
+    "t": "living_seasons:trigger_group",
+    "F": "living_seasons:gas_tank"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:tranquilizer_gun"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,open=false,top=false": {
+      "model": "living_seasons:block/castle_gate"
+    },
+    "facing=north,open=false,top=true": {
+      "model": "living_seasons:block/castle_gate"
+    },
+    "facing=north,open=true,top=false": {
+      "model": "living_seasons:block/castle_gate_gone"
+    },
+    "facing=north,open=true,top=true": {
+      "model": "living_seasons:block/castle_gate_top"
+    },
+    "facing=east,open=false,top=false": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 90
+    },
+    "facing=east,open=false,top=true": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 90
+    },
+    "facing=east,open=true,top=false": {
+      "model": "living_seasons:block/castle_gate_gone",
+      "y": 90
+    },
+    "facing=east,open=true,top=true": {
+      "model": "living_seasons:block/castle_gate_top",
+      "y": 90
+    },
+    "facing=south,open=false,top=false": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 180
+    },
+    "facing=south,open=false,top=true": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 180
+    },
+    "facing=south,open=true,top=false": {
+      "model": "living_seasons:block/castle_gate_gone",
+      "y": 180
+    },
+    "facing=south,open=true,top=true": {
+      "model": "living_seasons:block/castle_gate_top",
+      "y": 180
+    },
+    "facing=west,open=false,top=false": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 270
+    },
+    "facing=west,open=false,top=true": {
+      "model": "living_seasons:block/castle_gate",
+      "y": 270
+    },
+    "facing=west,open=true,top=false": {
+      "model": "living_seasons:block/castle_gate_gone",
+      "y": 270
+    },
+    "facing=west,open=true,top=true": {
+      "model": "living_seasons:block/castle_gate_top",
+      "y": 270
+    }
+  }
+}

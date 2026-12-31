@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:sniper_turret"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:scope"
+      }
+    ],
+    "pattern": [
+      "s  ",
+      "lrB",
+      "S S"
+    ],
+    "key": {
+      "s": {
+        "item": "ls:scope"
+      },
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:sniper_turret",
+      "count": 1
+    }
+  }
+}

@@ -1,5 +1,7 @@
 package dev.livingseasons.feral;
 
+import dev.livingseasons.age.Locks;
+import dev.livingseasons.age.Ages;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.livingseasons.LivingSeasons;
@@ -72,7 +74,7 @@ public class Ferals {
 
 	/** Ticks between two looks, and the chance of a camp and of a raid at each. The first ones come when a world is a day and two days old. */
 	private static final int EVERY = 200, DAY = 24000;
-	private static final float SETTLES = 0.02F, RAIDS = 0.05F;
+	private static final float SETTLES = 0.02F, RAIDS = 0.05F, ROAMS = 0.04F;
 	/** How far apart two camps of theirs are, how far it raids, and how far around its fire a camp of yours is safe. */
 	private static final int APART = 500, REACH = 400, SAFE = 48;
 	private static final int RADIUS = 7;
@@ -121,6 +123,34 @@ public class Ferals {
 
 	private static Component say(String key) {
 		return Component.translatable("living_seasons.feral." + key);
+	}
+
+	/** The same, about those of this age. */
+	private static Component say(String key, int age) {
+		return Component.translatable("living_seasons.feral." + key, Component.translatable("living_seasons.feral.folk." + age));
+	}
+
+	// ---------------------------------------------------------------- ages
+
+	/** Whose enemies come: those of the age somebody is in. Where no ages are played it is always the ferals. */
+	public static int age(Player p) {
+		return Ages.on() ? Locks.of(p) : 0;
+	}
+
+	private static int age(ServerLevel level, BlockPos at) {
+		Player p = level.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 128, false);
+		return p == null ? 0 : age(p);
+	}
+
+	/** Those of a past age make room for those of the next, while nobody looks. */
+	static boolean replaced(ServerLevel level, Feral old) {
+		Player p = level.getNearestPlayer(old, 96);
+		BlockPos fire = old.camp();
+		if (p == null || fire == null || age(p) <= old.kind.age || p.distanceToSqr(old) < 24 * 24 || p.hasLineOfSight(old)) return false;
+		if (!(level.getBlockState(fire).is(BONFIRE))) return false;
+		folk(level, fire, Feral.Kind.of(age(p), old.kind.role), 1);
+		old.leave();
+		return true;
 	}
 
 	// ---------------------------------------------------------------- camps
@@ -202,9 +232,10 @@ public class Ferals {
 		Camp c = new Camp(at.immutable(), false, false, 0, level.getGameTime());
 		keep(level, c.at, c);
 		int more = Winter.cold(level, at) ? 1 : 0;
-		folk(level, at, Feral.Kind.ALPHA, 1);
-		folk(level, at, Feral.Kind.BRAWLER, 3 + more);
-		folk(level, at, Feral.Kind.ARCHER, 2 + more);
+		int age = age(level, at);
+		folk(level, at, Feral.Kind.of(age, Feral.Role.LEADER), 1);
+		folk(level, at, Feral.Kind.of(age, Feral.Role.FIGHTER), 3 + more + age / 3);
+		folk(level, at, Feral.Kind.of(age, Feral.Role.SHOOTER), 2 + more + age / 4);
 		put(level, at.offset(4, 0, -3), PALISADE.defaultBlockState());
 		put(level, at.offset(4, 1, -3), PALISADE.defaultBlockState());
 		dev.livingseasons.camp.Camp.captive(level, at.offset(3, 0, -3));
@@ -303,10 +334,27 @@ public class Ferals {
 	public static void raid(ServerLevel level, ServerPlayer p, Camp c) {
 		keep(level, c.at, new Camp(c.at, false, false, c.raids + 1, level.getGameTime()));
 		raids.put(p.getUUID(), new Raid(p.blockPosition(), c.at));
-		tell(level, p.blockPosition(), say("screams"));
+		tell(level, p.blockPosition(), say("screams." + age(p)));
 	}
 
 	public static List<Feral> arrive(ServerLevel level, BlockPos home, int n) {
+		return arrive(level, home, n, age(level, home));
+	}
+
+	/** An army of the Iron Age comes on horseback. */
+	private static void mount(ServerLevel level, Feral rider) {
+		var horse = EntityType.HORSE.create(level, EntitySpawnReason.JOCKEY);
+		if (horse == null) return;
+		horse.snapTo(rider.getX(), rider.getY(), rider.getZ(), rider.getYRot(), 0);
+		horse.finalizeSpawn(level, level.getCurrentDifficultyAt(rider.blockPosition()), EntitySpawnReason.JOCKEY, null);
+		horse.setAge(0);
+		horse.setTamed(true);
+		horse.setItemSlot(net.minecraft.world.entity.EquipmentSlot.SADDLE, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SADDLE));
+		level.addFreshEntity(horse);
+		rider.startRiding(horse, true, false);
+	}
+
+	public static List<Feral> arrive(ServerLevel level, BlockPos home, int n, int age) {
 		List<Feral> came = new ArrayList<>();
 		RandomSource random = level.getRandom();
 		double turn = random.nextDouble() * Math.PI * 2;
@@ -317,14 +365,27 @@ public class Ferals {
 			if (!level.hasChunkAt(new BlockPos(x, 0, z))) continue;
 			BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
 			if (Math.abs(at.getY() - home.getY()) > 20 || !level.getFluidState(at.below()).isEmpty() || !level.noCollision(new AABB(at).inflate(0.1, 0, 0.1).expandTowards(0, 1, 0).move(0, 0.1, 0))) continue;
-			Feral t = FOLK.get(came.size() % 3 == 2 ? Feral.Kind.ARCHER : Feral.Kind.BRAWLER).create(level, EntitySpawnReason.EVENT);
+			Feral t = FOLK.get(Feral.Kind.of(age, came.size() % 3 == 2 || age == 2 && came.size() % 3 == 0 ? Feral.Role.SHOOTER : Feral.Role.FIGHTER)).create(level, EntitySpawnReason.EVENT);
 			if (t == null) break;
 			t.snapTo(x + 0.5, at.getY(), z + 0.5, random.nextFloat() * 360, 0);
 			t.finalizeSpawn(level, level.getCurrentDifficultyAt(at), EntitySpawnReason.EVENT, null);
 			t.raid(home);
-			if (level.addFreshEntity(t)) came.add(t);
+			if (!level.addFreshEntity(t)) continue;
+			came.add(t);
+			if (t.kind == Feral.Kind.HORSE_ARCHER) mount(level, t);
 		}
 		return came;
+	}
+
+	/** What is heard before they come. */
+	private static net.minecraft.sounds.SoundEvent heard(int age) {
+		return switch (age) {
+			case 0 -> SoundEvents.FOX_SCREECH;
+			case 1 -> SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0).value();
+			case 2 -> SoundEvents.HORSE_GALLOP;
+			case 6 -> SoundEvents.IRON_GOLEM_STEP;
+			default -> dev.livingseasons.gun.Guns.SOUNDS.get(age == 3 ? "pistol" : age == 4 ? "smg" : "rifle");
+		};
 	}
 
 	private static void go(ServerLevel level) {
@@ -334,7 +395,7 @@ public class Ferals {
 			if (r.screams > 0) {
 				if (r.screams % 45 == 0) {
 					BlockPos from = r.home.offset((int) Math.signum(r.camp.getX() - r.home.getX()) * 12, 0, (int) Math.signum(r.camp.getZ() - r.home.getZ()) * 12);
-					level.playSound(null, from, SoundEvents.FOX_SCREECH, SoundSource.HOSTILE, 4, 0.55F + level.getRandom().nextFloat() * 0.3F);
+					level.playSound(null, from, heard(age(level, r.home)), SoundSource.HOSTILE, 4, 0.55F + level.getRandom().nextFloat() * 0.3F);
 				}
 				if (--r.screams > 0) continue;
 				Camp c = camp(level, r.camp);
@@ -344,11 +405,12 @@ public class Ferals {
 					continue;
 				}
 				BlockPos home = p.blockPosition();
-				r.out.addAll(arrive(level, home, strength(c.raids - 1, Winter.cold(level, home))));
-				tell(level, home, say(r.out.isEmpty() ? "over" : "raid"));
+				int age = age(p);
+				r.out.addAll(arrive(level, home, strength(c.raids - 1, Winter.cold(level, home)) + age / 2, age));
+				tell(level, home, say(r.out.isEmpty() ? "over" : "raid", age));
 				if (r.out.isEmpty()) it.remove();
 			} else if (level.getGameTime() % 20 == 0 && r.out.stream().noneMatch(t -> t.isAlive() && !t.isRemoved())) {
-				tell(level, r.home, say("over"));
+				tell(level, r.home, say("over", r.out.getFirst().kind.age));
 				it.remove();
 			}
 		}
@@ -366,10 +428,13 @@ public class Ferals {
 				Camp c = settle(level, p, 48, 80, 8);
 				if (c != null) {
 					int dx = c.at.getX() - at.getX(), dz = c.at.getZ() - at.getZ();
-					tell(level, at, say("found." + (Math.abs(dz) > Math.abs(dx) ? dz < 0 ? 0 : 2 : dx > 0 ? 1 : 3)));
+					tell(level, at, say("found." + (Math.abs(dz) > Math.abs(dx) ? dz < 0 ? 0 : 2 : dx > 0 ? 1 : 3), age(p)));
 				}
 				continue;
 			}
+			// From the Bronze Age on some of them are also about at night by themselves.
+			if (age(p) > 0 && level.isDarkOutside() && random.nextFloat() < ROAMS && !raids.containsKey(p.getUUID()) && !safe(level, at) && level.canSeeSky(at) && level.getEntitiesOfClass(Feral.class, new AABB(at).inflate(64), Feral::isAlive).size() < 2 + age(p) / 2)
+				arrive(level, at, 2 + age(p) / 3, age(p));
 			if (!level.isDarkOutside() || level.getGameTime() < 2 * DAY || raids.containsKey(p.getUUID()) || random.nextFloat() >= RAIDS || safe(level, at)) continue;
 			Camp c = ready(level, at);
 			if (c != null && atHome(level, p)) raid(level, p, c);

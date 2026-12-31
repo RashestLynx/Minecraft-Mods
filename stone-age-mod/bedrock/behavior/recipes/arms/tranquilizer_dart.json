@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tranquilizer_dart"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:feather"
+      }
+    ],
+    "pattern": [
+      "F",
+      "M",
+      "N"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:feather"
+      },
+      "M": {
+        "item": "ls:medicine"
+      },
+      "N": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "result": {
+      "item": "ls:tranquilizer_dart",
+      "count": 4
+    }
+  }
+}

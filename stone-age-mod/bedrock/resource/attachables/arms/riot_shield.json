@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ls:riot_shield",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/arms/riot_shield"
+      },
+      "geometry": {
+        "default": "geometry.ls.riot_shield"
+      },
+      "animations": {
+        "first": "animation.ls.arms.first_riot_shield",
+        "third": "animation.ls.arms.third_riot_shield"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

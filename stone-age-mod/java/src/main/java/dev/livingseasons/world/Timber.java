@@ -178,7 +178,7 @@ public class Timber {
 		return true;
 	}
 
-	private static void fell(ServerLevel level, Player player, BlockPos cut, Block log) {
+	public static void fell(ServerLevel level, Player player, BlockPos cut, Block log) {
 		fell(level, player, cut, log, player.getMainHandItem());
 	}
 

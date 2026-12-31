@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:machine_gun_turret_head",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/arms/machine_gun_turret_head"
+      },
+      "geometry": {
+        "default": "geometry.ls.machine_gun_turret_head"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "aim": "animation.ls.arms.turret"
+      },
+      "scripts": {
+        "animate": [
+          "aim"
+        ]
+      }
+    }
+  }
+}

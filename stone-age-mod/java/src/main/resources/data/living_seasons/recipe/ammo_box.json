@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:ammo_box"
+  }
+}

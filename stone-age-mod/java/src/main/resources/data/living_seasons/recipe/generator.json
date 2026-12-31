@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "BFB",
+    "SRS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "C": "minecraft:copper_ingot",
+    "F": "minecraft:furnace",
+    "R": "minecraft:redstone",
+    "B": "living_seasons:battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:generator"
+  }
+}

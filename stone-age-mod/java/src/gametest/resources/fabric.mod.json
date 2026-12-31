@@ -6,6 +6,7 @@
   "environment": "*",
   "mixins": ["living_seasons_test.mixins.json"],
   "entrypoints": {
+    "main": ["dev.livingseasons.test.EveryAge"],
     "fabric-gametest": [
       "dev.livingseasons.test.ConfigTest",
       "dev.livingseasons.test.VideoClaimsTest",
@@ -21,6 +22,10 @@
       "dev.livingseasons.test.GunsTest",
       "dev.livingseasons.test.ChemistryTest",
       "dev.livingseasons.test.ArmsTest",
+      "dev.livingseasons.test.GearTest",
+      "dev.livingseasons.test.FoeTest",
+      "dev.livingseasons.test.CastleTest",
+      "dev.livingseasons.test.InventTest",
       "dev.livingseasons.test.WorkersTest",
       "dev.livingseasons.test.StoneAgeTest",
       "dev.livingfurniture.test.FurnitureTest",
@@ -80,6 +85,9 @@
       "dev.livingseasons.test.AirDialClientTest",
       "dev.livingseasons.test.PadClientTest",
       "dev.livingseasons.test.ArmsClientTest",
+      "dev.livingseasons.test.GearClientTest",
+      "dev.livingseasons.test.CastleClientTest",
+      "dev.livingseasons.test.InventClientTest",
       "dev.livingfurniture.test.PatioPictures",
       "dev.livingseasons.test.SpaceClientTest",
       "dev.livingseasons.test.DesertClientTest",

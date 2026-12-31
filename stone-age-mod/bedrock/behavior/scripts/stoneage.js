@@ -6,6 +6,7 @@ import { now } from "./clock.js";
 import { later } from "./later.js";
 import { busy } from "./titles.js";
 import { AGES } from "./agelist.js";
+import * as Locks from "./locks.js";
 
 /**
  * A world can start in the Stone Age: bare hands fell no tree, and a fire has to be lit by hand. New worlds do, worlds
@@ -305,6 +306,7 @@ function reach(player, step) {
   const have = reachedBy(player);
   if (have.has(step)) return;
   player.setDynamicProperty("ls:ages", [...have, step].join(" "));
+  Locks.forget(player);
   const [name, goal, age] = AGES[step];
   if (step === "stone") player.onScreenDisplay.setTitle(name, { subtitle: "Break grass, dig gravel", fadeInDuration: 20, stayDuration: 140, fadeOutDuration: 30 });
   else if (age || step === "winter") player.onScreenDisplay.setTitle(name, { subtitle: next(player, age), fadeInDuration: 10, stayDuration: 80, fadeOutDuration: 20 });
@@ -325,15 +327,32 @@ export function progress(player) {
   return Object.entries(AGES).map(([k, [name, goal]]) => (have.has(k) ? `\u00a7a${name}\u00a7r` : `\u00a77${name}\u00a7r: ${goal}`)).join("\n");
 }
 
+/** Who comes along with things of a later age, from a world without locks, has got that far already. */
+function welcome(p, held) {
+  if (p.getDynamicProperty("ls:locks")) return;
+  p.setDynamicProperty("ls:locks", true);
+  const have = reachedBy(p);
+  let n = 0;
+  for (const [step, items] of STEPS) if (AGES[step][2] && (have.has(step) || items.some((i) => held.has(i)))) n = Locks.ORDER.indexOf(step);
+  if (!n) return;
+  p.setDynamicProperty("ls:ages", [...new Set([...have, "stone", "axe", "fire", ...Locks.ORDER.slice(1, n + 1)])].join(" "));
+  Locks.forget(p);
+}
+
 export function tick() {
   if (!config.stoneAge || system.currentTick % 20) return;
   for (const p of world.getAllPlayers()) {
     if (!p.isValid || !survival(p)) continue;
-    reach(p, "stone");
     const bag = p.getComponent("minecraft:inventory")?.container, worn = p.getComponent("minecraft:equippable"), held = new Set();
     for (let i = 0; i < (bag?.size ?? 0); i++) held.add(bag.getItem(i)?.typeId);
     for (const s of WORN) held.add(worn?.getEquipment(s)?.typeId);
+    welcome(p, held);
+    reach(p, "stone");
+    Locks.look(p);
     for (const [step, items] of STEPS) {
+      // Who has no axe and has not even lit a fire casts no bronze.
+      const have = reachedBy(p);
+      if (step === "bronze" && !have.has("bronze") && !(have.has("axe") && have.has("fire"))) break;
       if (items.some((i) => held.has(i))) reach(p, step);
       if (AGES[step][2] && !reachedBy(p).has(step)) break;
     }

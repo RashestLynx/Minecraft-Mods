@@ -6,6 +6,10 @@
     "living_seasons:compound_bow",
     "living_seasons:rocket_launcher",
     "living_seasons:grenade_launcher",
-    "living_seasons:flamethrower"
+    "living_seasons:flamethrower",
+    "living_seasons:tactical_crossbow",
+    "living_seasons:tranquilizer_gun",
+    "living_seasons:riot_shield",
+    "living_seasons:grappling_hook"
   ]
 }

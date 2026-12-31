@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "PIP",
+    "O O"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "O": "#minecraft:logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:printing_press"
+  }
+}

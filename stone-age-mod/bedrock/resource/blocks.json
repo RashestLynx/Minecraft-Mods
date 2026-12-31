@@ -1623,5 +1623,59 @@
   },
   "lf:pink_parasol": {
     "sound": "cloth"
+  },
+  "ls:mortar": {
+    "sound": "iron"
+  },
+  "ls:claymore": {
+    "sound": "iron"
+  },
+  "ls:c4_door_charge": {
+    "sound": "cloth"
+  },
+  "ls:sniper_turret": {
+    "sound": "iron"
+  },
+  "ls:machine_gun_turret": {
+    "sound": "iron"
+  },
+  "ls:castle_gate": {
+    "sound": "iron"
+  },
+  "ls:drawbridge": {
+    "sound": "wood"
+  },
+  "ls:catapult": {
+    "sound": "wood"
+  },
+  "ls:printing_press": {
+    "sound": "wood"
+  },
+  "ls:drawbridge_board": {
+    "sound": "wood"
+  },
+  "ls:sundial": {
+    "sound": "stone"
+  },
+  "ls:steam_engine": {
+    "sound": "iron"
+  },
+  "ls:telegraph": {
+    "sound": "wood"
+  },
+  "ls:generator": {
+    "sound": "iron"
+  },
+  "ls:light_bulb": {
+    "sound": "glass"
+  },
+  "ls:radio": {
+    "sound": "wood"
+  },
+  "ls:security_camera": {
+    "sound": "iron"
+  },
+  "ls:computer": {
+    "sound": "iron"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SVS",
+    "SVS",
+    "SLS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "V": "minecraft:glass_pane",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:riot_shield"
+  }
+}

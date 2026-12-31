@@ -1,0 +1,297 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ls:war_robot",
+      "spawn_category": "monster",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "ls:raider": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": false,
+          "must_see_forget_duration": 10,
+          "reselect_targets": true,
+          "within_radius": 48,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ls_tame"
+                  }
+                ]
+              },
+              "max_dist": 48
+            }
+          ]
+        },
+        "minecraft:follow_range": {
+          "value": 56,
+          "max": 64
+        }
+      },
+      "ls:fight": {
+        "minecraft:behavior.move_around_target": {
+          "priority": 4,
+          "destination_position_range": [
+            8,
+            16
+          ],
+          "destination_pos_spread_degrees": 90,
+          "movement_speed": 1.2,
+          "height_difference_limit": 10,
+          "horizontal_search_distance": 5,
+          "vertical_search_distance": 5
+        }
+      },
+      "ls:flank": {
+        "minecraft:behavior.move_around_target": {
+          "priority": 2,
+          "destination_position_range": [
+            8,
+            14
+          ],
+          "destination_pos_spread_degrees": 40,
+          "movement_speed": 1.2,
+          "height_difference_limit": 10,
+          "horizontal_search_distance": 5,
+          "vertical_search_distance": 5
+        }
+      },
+      "ls:hide": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ls_tame"
+                  }
+                ]
+              },
+              "max_dist": 20,
+              "max_flee": 14,
+              "walk_speed_multiplier": 1.25,
+              "sprint_speed_multiplier": 1.35
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "war_robot",
+          "ls_feral",
+          "ls_foe",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 140,
+        "max": 140
+      },
+      "minecraft:attack": {
+        "damage": 5
+      },
+      "minecraft:movement": {
+        "value": 0.27
+      },
+      "minecraft:scale": {
+        "value": 1.3
+      },
+      "minecraft:follow_range": {
+        "value": 28,
+        "max": 64
+      },
+      "minecraft:equipment": {
+        "table": "loot_tables/entities/ls_war_robot_gear.json",
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0.05
+          }
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true,
+        "can_open_doors": true,
+        "can_pass_doors": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:loot": {
+        "table": "loot_tables/entities/ls_war_robot.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 60 : 0"
+      },
+      "minecraft:home": {
+        "restriction_radius": 16,
+        "restriction_type": "random_movement"
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "must_see_forget_duration": 10,
+        "reselect_targets": true,
+        "within_radius": 20,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "ls_tame"
+                }
+              ]
+            },
+            "max_dist": 20
+          }
+        ]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.open_door": {
+        "priority": 5,
+        "close_door_after": false
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "alert_same_type": true
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.7
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.5
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "damage_multiplier": 0.46
+          }
+        ]
+      },
+      "minecraft:behavior.move_around_target": {
+        "priority": 4,
+        "destination_position_range": [
+          8,
+          16
+        ],
+        "destination_pos_spread_degrees": 90,
+        "movement_speed": 1.2,
+        "height_difference_limit": 10,
+        "horizontal_search_distance": 5,
+        "vertical_search_distance": 5
+      },
+      "minecraft:behavior.look_at_target": {
+        "priority": 3
+      }
+    },
+    "events": {
+      "ls:raid": {
+        "add": {
+          "component_groups": [
+            "ls:raider"
+          ]
+        }
+      },
+      "ls:fight": {
+        "add": {
+          "component_groups": [
+            "ls:fight"
+          ]
+        }
+      },
+      "ls:fight_over": {
+        "remove": {
+          "component_groups": [
+            "ls:fight"
+          ]
+        }
+      },
+      "ls:flank": {
+        "add": {
+          "component_groups": [
+            "ls:flank"
+          ]
+        }
+      },
+      "ls:flank_over": {
+        "remove": {
+          "component_groups": [
+            "ls:flank"
+          ]
+        }
+      },
+      "ls:hide": {
+        "add": {
+          "component_groups": [
+            "ls:hide"
+          ]
+        }
+      },
+      "ls:hide_over": {
+        "remove": {
+          "component_groups": [
+            "ls:hide"
+          ]
+        }
+      }
+    }
+  }
+}

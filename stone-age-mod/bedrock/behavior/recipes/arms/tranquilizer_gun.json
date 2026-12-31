@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tranquilizer_gun"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:long_barrel"
+      }
+    ],
+    "pattern": [
+      "lrk",
+      " tF"
+    ],
+    "key": {
+      "l": {
+        "item": "ls:long_barrel"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "k": {
+        "item": "ls:stock"
+      },
+      "t": {
+        "item": "ls:trigger_group"
+      },
+      "F": {
+        "item": "ls:gas_tank"
+      }
+    },
+    "result": {
+      "item": "ls:tranquilizer_gun",
+      "count": 1
+    }
+  }
+}

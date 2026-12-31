@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "SSS",
+    "WSW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:bulletproof_vest"
+  }
+}

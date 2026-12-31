@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BBB",
+    "CCC"
+  ],
+  "key": {
+    "B": "living_seasons:bronze_ingot",
+    "C": "minecraft:cobblestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:sundial"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:security_camera"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "GBR",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "ls:plastic"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:plastic"
+      }
+    ],
+    "result": {
+      "item": "ls:security_camera",
+      "count": 2
+    }
+  }
+}

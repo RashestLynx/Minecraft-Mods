@@ -2866,6 +2866,138 @@
     },
     "lf_grilled_salmon": {
       "textures": "textures/items/lf_grilled_salmon"
+    },
+    "ls_tactical_crossbow": {
+      "textures": "textures/items/arms/tactical_crossbow"
+    },
+    "ls_taser": {
+      "textures": "textures/items/arms/taser"
+    },
+    "ls_tranquilizer_gun": {
+      "textures": "textures/items/arms/tranquilizer_gun"
+    },
+    "ls_mortar": {
+      "textures": "textures/items/arms/mortar"
+    },
+    "ls_claymore": {
+      "textures": "textures/items/arms/claymore"
+    },
+    "ls_c4_door_charge": {
+      "textures": "textures/items/arms/c4_door_charge"
+    },
+    "ls_bulletproof_vest": {
+      "textures": "textures/items/arms/bulletproof_vest"
+    },
+    "ls_combat_helmet": {
+      "textures": "textures/items/arms/combat_helmet"
+    },
+    "ls_riot_shield": {
+      "textures": "textures/items/arms/riot_shield"
+    },
+    "ls_night_vision_goggles": {
+      "textures": "textures/items/arms/night_vision_goggles"
+    },
+    "ls_sniper_turret": {
+      "textures": "textures/items/arms/sniper_turret"
+    },
+    "ls_machine_gun_turret": {
+      "textures": "textures/items/arms/machine_gun_turret"
+    },
+    "ls_grappling_hook": {
+      "textures": "textures/items/arms/grappling_hook"
+    },
+    "ls_ammo_box": {
+      "textures": "textures/items/arms/ammo_box"
+    },
+    "ls_tactical_crossbow_empty": {
+      "textures": "textures/items/arms/tactical_crossbow_empty"
+    },
+    "ls_tranquilizer_dart": {
+      "textures": "textures/items/arms/tranquilizer_dart"
+    },
+    "ls_grapple_claw": {
+      "textures": "textures/items/arms/grapple_claw"
+    },
+    "ls_bronze_raider_spawn_egg": {
+      "textures": "textures/items/ls_bronze_raider_spawn_egg"
+    },
+    "ls_bronze_bowman_spawn_egg": {
+      "textures": "textures/items/ls_bronze_bowman_spawn_egg"
+    },
+    "ls_bronze_warlord_spawn_egg": {
+      "textures": "textures/items/ls_bronze_warlord_spawn_egg"
+    },
+    "ls_man_at_arms_spawn_egg": {
+      "textures": "textures/items/ls_man_at_arms_spawn_egg"
+    },
+    "ls_horse_archer_spawn_egg": {
+      "textures": "textures/items/ls_horse_archer_spawn_egg"
+    },
+    "ls_black_knight_spawn_egg": {
+      "textures": "textures/items/ls_black_knight_spawn_egg"
+    },
+    "ls_outlaw_spawn_egg": {
+      "textures": "textures/items/ls_outlaw_spawn_egg"
+    },
+    "ls_outlaw_rifleman_spawn_egg": {
+      "textures": "textures/items/ls_outlaw_rifleman_spawn_egg"
+    },
+    "ls_outlaw_boss_spawn_egg": {
+      "textures": "textures/items/ls_outlaw_boss_spawn_egg"
+    },
+    "ls_gangster_spawn_egg": {
+      "textures": "textures/items/ls_gangster_spawn_egg"
+    },
+    "ls_trench_soldier_spawn_egg": {
+      "textures": "textures/items/ls_trench_soldier_spawn_egg"
+    },
+    "ls_crime_boss_spawn_egg": {
+      "textures": "textures/items/ls_crime_boss_spawn_egg"
+    },
+    "ls_mercenary_spawn_egg": {
+      "textures": "textures/items/ls_mercenary_spawn_egg"
+    },
+    "ls_mercenary_sniper_spawn_egg": {
+      "textures": "textures/items/ls_mercenary_sniper_spawn_egg"
+    },
+    "ls_mercenary_commander_spawn_egg": {
+      "textures": "textures/items/ls_mercenary_commander_spawn_egg"
+    },
+    "ls_combat_robot_spawn_egg": {
+      "textures": "textures/items/ls_combat_robot_spawn_egg"
+    },
+    "ls_hunter_robot_spawn_egg": {
+      "textures": "textures/items/ls_hunter_robot_spawn_egg"
+    },
+    "ls_war_robot_spawn_egg": {
+      "textures": "textures/items/ls_war_robot_spawn_egg"
+    },
+    "ls_knight_helmet": {
+      "textures": "textures/items/ls_knight_helmet"
+    },
+    "ls_knight_chestplate": {
+      "textures": "textures/items/ls_knight_chestplate"
+    },
+    "ls_knight_leggings": {
+      "textures": "textures/items/ls_knight_leggings"
+    },
+    "ls_knight_boots": {
+      "textures": "textures/items/ls_knight_boots"
+    },
+    "ls_longsword": {
+      "textures": "textures/items/ls_longsword"
+    },
+    "ls_flanged_mace": {
+      "textures": "textures/items/ls_flanged_mace"
+    },
+    "ls_halberd": {
+      "textures": "textures/items/ls_halberd"
+    },
+    "ls_plow": {
+      "textures": "textures/items/ls_plow"
+    },
+    "ls_scout_drone": {
+      "textures": "textures/items/ls_scout_drone"
     }
   }
 }

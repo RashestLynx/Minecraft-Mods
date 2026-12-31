@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "DTD",
+    " r ",
+    " k "
+  ],
+  "key": {
+    "D": "living_seasons:duralumin_ingot",
+    "T": "minecraft:string",
+    "r": "living_seasons:receiver",
+    "k": "living_seasons:stock"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:tactical_crossbow"
+  }
+}

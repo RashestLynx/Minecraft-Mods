@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:man_at_arms",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_man_at_arms"
+      },
+      "geometry": {
+        "default": "geometry.ls.feral"
+      },
+      "animations": {
+        "walk": "animation.ls.feral.walk",
+        "look": "animation.common.look_at_target",
+        "bow": "animation.ls.feral.bow",
+        "guard": "animation.ls.foe.guard"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          {
+            "guard": "query.property('ls:guard')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "texture": "ls_man_at_arms_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

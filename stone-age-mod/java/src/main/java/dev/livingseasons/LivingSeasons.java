@@ -76,9 +76,13 @@ public class LivingSeasons implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SeasonConfig.load();
+		// First of all: what is held back is held back from everything else.
+		dev.livingseasons.age.Locks.init();
 		ModBlocks.init();
 		dev.livingseasons.entity.ModEntities.init();
 		dev.livingseasons.block.ChainLinkFence.init();
+		dev.livingseasons.castle.Castle.init();
+		dev.livingseasons.invent.Invent.init();
 		dev.livingseasons.metal.Metals.init();
 		dev.livingseasons.gun.Guns.init();
 		dev.livingseasons.world.Timber.init();
@@ -170,6 +174,7 @@ public class LivingSeasons implements ModInitializer {
 				}
 			}
 			dev.livingseasons.arms.Missile.tick(level);
+			dev.livingseasons.arms.Arms.tick(level);
 			dev.livingseasons.arms.Senses.tick(level);
 			dev.livingseasons.lab.Nukes.tick(level);
 			dev.livingseasons.lab.Radiation.tick(level);

@@ -252,7 +252,7 @@ function comes(n, e) {
 
 // ---------------------------------------------------------------- riding it
 
-const FERAL = /^ls:feral_/, HUGE = /^minecraft:(ravager|warden|iron_golem_)|^ls:(storm|ember|frost)/;
+const FERAL = /^ls:(feral_|bronze_(raider|bowman|warlord)|man_at_arms|horse_archer|black_knight|outlaw|gangster|trench_soldier|crime_boss|mercenary|\w+_robot)/, HUGE = /^minecraft:(ravager|warden|iron_golem_)|^ls:(storm|ember|frost)/;
 const enemy = (e) => e.isValid && !e.hasTag("ls_tame") && (e.matches({ families: ["monster"] }) || FERAL.test(e.typeId));
 const scary = (e) => enemy(e) && (e.matches({ families: ["beast"] }) || FERAL.test(e.typeId) || HUGE.test(e.typeId));
 

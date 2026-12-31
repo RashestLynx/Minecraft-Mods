@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:flying_drone",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_flying_drone"
+      },
+      "geometry": {
+        "default": "geometry.ls.flying_drone"
+      },
+      "animations": {
+        "spins": "animation.ls.flying_drone.spins"
+      },
+      "scripts": {
+        "animate": [
+          "spins"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

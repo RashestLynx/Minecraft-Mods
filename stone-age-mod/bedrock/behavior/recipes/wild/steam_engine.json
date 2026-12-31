@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:steam_engine"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " P ",
+      "SBS",
+      "SFS"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:piston"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "B": {
+        "item": "minecraft:bucket"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "result": {
+      "item": "ls:steam_engine",
+      "count": 1
+    }
+  }
+}

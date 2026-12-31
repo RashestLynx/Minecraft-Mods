@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:grappling_hook"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:steel_ingot"
+      }
+    ],
+    "pattern": [
+      " SS",
+      " TS",
+      "T  "
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "T": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "ls:grappling_hook",
+      "count": 1
+    }
+  }
+}

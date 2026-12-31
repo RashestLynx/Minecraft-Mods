@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:radio"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "  C",
+      "WBW",
+      "WRW"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:battery"
+      }
+    ],
+    "result": {
+      "item": "ls:radio",
+      "count": 1
+    }
+  }
+}

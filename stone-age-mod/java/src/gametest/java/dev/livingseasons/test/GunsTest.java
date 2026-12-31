@@ -94,9 +94,11 @@ public class GunsTest {
 			if (!id(out.getItem()).equals(want) || count(p, out.getItem()) != out.getCount() || !empty) check(false, want + " is made", out + " got " + count(p, out.getItem()));
 			for (int i = 1; i < 10; i++) menu.getSlot(i).set(ItemStack.EMPTY);
 		}
-		check(recipes == 14 + 45 + 4, "every recipe of the table gives what it should", recipes);
+		check(recipes == 14 + 45 + 4 + 6, "every recipe of the table gives what it should", recipes);
 		check(Guns.ALL.size() == 30 && made.containsAll(Guns.ITEMS.keySet()), "30 guns, 11 attachments and 5 kinds of ammo can all be made", Guns.ITEMS.size());
 		needed.removeIf(n -> made.contains(n) || n.equals("gas_tank") || Metals.of(n.replace("_ingot", "")) != null);
+		// Batteries and plastic come out of the Chemistry Lab.
+		needed.removeIf(n -> dev.livingseasons.lab.Chemistry.RECIPES.stream().anyMatch(r -> r.outs().stream().anyMatch(o -> o.what().stream().anyMatch(i -> id(i).equals(n)))));
 		check(needed.isEmpty(), "and all they need can be made, too", needed);
 		done(helper);
 	}

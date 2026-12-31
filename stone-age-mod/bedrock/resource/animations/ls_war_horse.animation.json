@@ -1,0 +1,52 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.war_horse.move": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 32 + 0) * 38 * math.min(1, query.modified_move_speed * 1.5)",
+            0,
+            0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 32 + 40) * 38 * math.min(1, query.modified_move_speed * 1.5)",
+            0,
+            0
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 32 + 180) * 38 * math.min(1, query.modified_move_speed * 1.5)",
+            0,
+            0
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 32 + 220) * 38 * math.min(1, query.modified_move_speed * 1.5)",
+            0,
+            0
+          ]
+        },
+        "neck": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 32 + 90) * 6 * math.min(1, query.modified_move_speed * 1.5)",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "math.min(1, query.modified_move_speed) * -30",
+            0,
+            "math.sin(query.life_time * 90) * 5"
+          ]
+        }
+      }
+    }
+  }
+}

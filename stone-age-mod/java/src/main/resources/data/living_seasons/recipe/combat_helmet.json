@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSS",
+    "SLS"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:combat_helmet"
+  }
+}

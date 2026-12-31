@@ -35,15 +35,10 @@ public class Launcher extends Item implements HeldLevel {
 		return Arms.ITEMS.get(shoots);
 	}
 
-	private static ItemStack find(Player p, Item what) {
-		for (ItemStack s : p.getInventory()) if (s.is(what)) return s;
-		return p.hasInfiniteMaterials() ? new ItemStack(what) : ItemStack.EMPTY;
-	}
-
 	@Override
 	public InteractionResult use(Level level, Player p, InteractionHand hand) {
-		ItemStack gun = p.getItemInHand(hand), shot = find(p, ammo());
-		if (shot.isEmpty()) {
+		ItemStack gun = p.getItemInHand(hand);
+		if (!AmmoBox.has(p, ammo())) {
 			if (!level.isClientSide()) {
 				p.displayClientMessage(Component.translatable("living_seasons.needs", ammo().getName(new ItemStack(ammo()))), true);
 				level.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.7F, 1.4F);
@@ -52,8 +47,8 @@ public class Launcher extends Item implements HeldLevel {
 		}
 		if (level instanceof ServerLevel server) {
 			boolean rocket = shoots.equals("launcher_rocket");
-			Projectile.spawnProjectileFromRotation((l, who, s) -> new ThrownBomb(l, who, s, true), server, shot.copyWithCount(1), p, 0, power, stray);
-			shot.consume(1, p);
+			Projectile.spawnProjectileFromRotation((l, who, s) -> new ThrownBomb(l, who, s, true), server, new ItemStack(ammo()), p, 0, power, stray);
+			AmmoBox.take(p, ammo(), 1);
 			gun.hurtAndBreak(1, p, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 			server.playSound(null, p.blockPosition(), rocket ? SoundEvents.FIREWORK_ROCKET_LAUNCH : SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, rocket ? 3 : 1.5F, rocket ? 0.6F : 0.7F);
 			// The flame leaves at the back, so nobody is thrown over.
@@ -68,7 +63,7 @@ public class Launcher extends Item implements HeldLevel {
 	@Override
 	public void inventoryTick(ItemStack s, ServerLevel level, Entity who, EquipmentSlot slot) {
 		if (!shoots.equals("launcher_rocket") || !(who instanceof Player p)) return;
-		boolean empty = p.getCooldowns().isOnCooldown(s) || find(p, ammo()).isEmpty();
+		boolean empty = p.getCooldowns().isOnCooldown(s) || !AmmoBox.has(p, ammo());
 		if (empty == s.has(Arms.EMPTY)) return;
 		if (empty) s.set(Arms.EMPTY, Unit.INSTANCE);
 		else s.remove(Arms.EMPTY);

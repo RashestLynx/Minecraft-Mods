@@ -1,0 +1,19 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "hrB",
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "h": "living_seasons:heavy_barrel",
+    "r": "living_seasons:receiver",
+    "B": "living_seasons:battery",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:machine_gun_turret"
+  }
+}

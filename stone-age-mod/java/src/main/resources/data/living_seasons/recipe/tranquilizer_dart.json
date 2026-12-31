@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F",
+    "M",
+    "N"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "M": "living_seasons:medicine",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "count": 4,
+    "id": "living_seasons:tranquilizer_dart"
+  }
+}

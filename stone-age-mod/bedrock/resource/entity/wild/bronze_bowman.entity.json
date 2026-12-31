@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:bronze_bowman",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_bronze_bowman"
+      },
+      "geometry": {
+        "default": "geometry.ls.feral"
+      },
+      "animations": {
+        "walk": "animation.ls.feral.walk",
+        "look": "animation.common.look_at_target",
+        "bow": "animation.ls.feral.bow",
+        "guard": "animation.ls.foe.guard"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          {
+            "walk": "!query.has_target"
+          },
+          {
+            "bow": "query.has_target"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "texture": "ls_bronze_bowman_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

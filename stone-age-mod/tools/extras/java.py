@@ -1,4 +1,5 @@
 """Writes the pictures, shapes, recipes and names for Java. python tools/extras/java.py"""
+# OUT OF DATE since the weapons 1.2.0 merge: running this overwrites newer files with older ones. Do not run it as it is.
 import json, math, os, sys
 import numpy as np
 from PIL import Image

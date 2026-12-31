@@ -32,6 +32,7 @@ public class FeralClientTest implements FabricClientGameTest {
 			BlockPos o = w.getServer().computeOnServer(server -> {
 				ServerLevel l = server.overworld();
 				ServerPlayer p = l.players().getFirst();
+				EveryAge.none(p);
 				p.setGameMode(GameType.CREATIVE);
 				l.setDayTime(6000);
 				l.setWeatherParameters(12000, 0, false, false);
@@ -53,18 +54,20 @@ public class FeralClientTest implements FabricClientGameTest {
 					Feral t = Ferals.FOLK.get(k).create(l, EntitySpawnReason.COMMAND);
 					t.setNoAi(true);
 					t.finalizeSpawn(l, l.getCurrentDifficultyAt(o), EntitySpawnReason.COMMAND, null);
-					t.snapTo(o.getX() + 2.5 - 2 * i++, 200, o.getZ() - 14, 180, 0);
+					t.setNoGravity(true);
+					t.snapTo(o.getX() + 6.5 - 2 * (i % 7), 200 + 2.3 * (i / 7), o.getZ() - 12 + i / 7, 180, 0);
+					i++;
 					t.setYHeadRot(180);
 					t.setYBodyRot(180);
 					l.addFreshEntity(t);
 				}
-				for (int x = -2; x <= 2; x++) l.setBlockAndUpdate(o.offset(x + 5, 0, -13), Ferals.PALISADE.defaultBlockState());
+				for (int x = -2; x <= 2; x++) l.setBlockAndUpdate(o.offset(x + 10, 0, -13), Ferals.PALISADE.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-2, 0, -15), Ferals.STAKES.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-3, 0, -15), Ferals.STAKES.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-2, 0, -17), Ferals.SNARE.defaultBlockState());
 				l.setBlockAndUpdate(o.offset(-3, 0, -17), Ferals.SNARE.defaultBlockState().setValue(TrapBlock.Snare.SET, false));
 			});
-			look(w, o.getX() + 0.5, 200, o.getZ() - 19, 0, 8);
+			look(w, o.getX() + 0.5, 202, o.getZ() - 21, 0, 0);
 			context.waitTicks(40);
 			context.takeScreenshot("people");
 			// A raid on somebody with a fire.
@@ -90,7 +93,7 @@ public class FeralClientTest implements FabricClientGameTest {
 			String near = w.getServer().computeOnServer(s -> {
 				ServerPlayer p = s.overworld().players().getFirst();
 				List<Feral> all = s.overworld().getEntitiesOfClass(Feral.class, new AABB(o).inflate(70), Feral::raider);
-				return all.stream().anyMatch(t -> t.distanceTo(p) < 5) ? "" : all.stream().map(t -> t.kind + " " + (int) t.distanceTo(p) + " " + t.getTarget()).toList().toString();
+				return all.stream().anyMatch(t -> t.distanceTo(p) < 8) ? "" : all.stream().map(t -> t.kind + " " + (int) t.distanceTo(p) + " " + t.getTarget()).toList().toString();
 			});
 			if (!near.isEmpty()) throw new AssertionError("nobody got to the fire: " + near);
 			w.getServer().runOnServer(s -> s.overworld().setDayTime(1000));

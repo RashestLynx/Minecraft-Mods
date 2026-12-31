@@ -5,16 +5,19 @@ import { players } from "./engine.js";
 import { coldAt } from "./survive.js";
 import * as Taming from "./taming.js";
 import * as Warmth from "./warmth.js";
-import { WORDS } from "./feralwords.js";
+import { WORDS, FOLK, SCREAMS as HEARD } from "./feralwords.js";
+import { FOES } from "./foelist.js";
+import * as Foes from "./foes.js";
+import * as Locks from "./locks.js";
 import * as Camp from "./workers/camp.js";
 import * as Traps from "./traps.js";
 
 /** People who went mad in the woods: where their camps are, who holds them, the raids, and the traps against them. How its people fight is in entities/wild. */
-const ALPHA = "ls:feral_alpha", BRAWLER = "ls:feral_brawler", ARCHER = "ls:feral_archer", FIRE = "ls:bonfire", STAKES = "ls:stakes", SNARE = "ls:snare";
+const FIRE = "ls:bonfire", STAKES = "ls:stakes", SNARE = "ls:snare";
 /** What pricks: how much each time, and how much it slows down. Barbed wire hurts less than stakes and holds longer. */
 const PRICKS = { [STAKES]: [3, 2], "ls:barbed_wire": [2, 4] };
 /** Ticks between two looks, and the chance of a camp and of a raid at each. The first ones come when a world is a day and two days old. */
-const EVERY = 200, DAY = 24000, SETTLES = 0.02, RAIDS = 0.05;
+const EVERY = 200, DAY = 24000, SETTLES = 0.02, RAIDS = 0.05, ROAMS = 0.04;
 /** How far apart two camps of theirs are, how far it raids, and how far around its fire a camp of yours is safe. */
 const APART = 500, REACH = 400, SAFE = 48, RADIUS = 7;
 /** Ticks for which the screams are heard before the raid. */
@@ -28,7 +31,29 @@ const same = (a, b) => a.x === b.x && a.y === b.y && a.z === b.z;
 const calm = () => world.getDifficulty() === Difficulty.Peaceful;
 const winterAt = ({ x, y, z }) => coldAt(x, y, z);
 const near = (at, r) => W.dim.getPlayers({ location: at, maxDistance: r });
-const tell = (at, key) => near(at, 64).forEach((p) => p.sendMessage(WORDS[key]));
+const tell = (at, key, age = 0) => near(at, 64).forEach((p) => p.sendMessage((WORDS[key] ?? key).replace("%s", FOLK[age])));
+
+// ---------------------------------------------------------------- ages
+
+const FERALS = { fighter: "ls:feral_brawler", shooter: "ls:feral_archer", leader: "ls:feral_alpha" };
+/** Who does this in the band of an age. */
+export const who = (age, role) => (age ? Object.keys(FOES).find((id) => FOES[id].age === age && FOES[id].role === role) : FERALS[role]);
+const ageOf = (id) => FOES[id]?.age ?? 0;
+const roleOf = (id) => FOES[id]?.role ?? Object.keys(FERALS).find((k) => FERALS[k] === id);
+/** Whose enemies come: those of the age somebody is in. Where no ages are played it is always the ferals. */
+export const age = (p) => (p && config.stoneAge ? Locks.of(p) : 0);
+const ageAt = (at) => age(W.dim.getPlayers({ location: at, maxDistance: 128, closest: 1 })[0]);
+
+/** Those of a past age make room for those of the next, while nobody is near. */
+function replaced(e, camp) {
+  const p = W.dim.getPlayers({ location: e.location, maxDistance: 96, closest: 1 })[0], now = age(p);
+  if (!p || now <= ageOf(e.typeId) || flatFar(p.location, e.location) < 24 || W.typeAt(camp.x, camp.y, camp.z) !== FIRE) return false;
+  const next = who(now, roleOf(e.typeId));
+  if (!next) return false;
+  W.dim.spawnEntity(next, e.location).setDynamicProperty("ls:camp", camp);
+  e.remove();
+  return true;
+}
 
 // ---------------------------------------------------------------- camps
 
@@ -116,8 +141,8 @@ export function build(at) {
   const c = { at: { ...at }, yours: false, beaten: false, raids: 0, last: world.getAbsoluteTime() };
   camps().push(c);
   save();
-  const more = winterAt(at) ? 1 : 0;
-  for (const [id, n] of [[ALPHA, 1], [BRAWLER, 3 + more], [ARCHER, 2 + more]])
+  const more = winterAt(at) ? 1 : 0, now = ageAt(at);
+  for (const [id, n] of [[who(now, "leader"), 1], [who(now, "fighter"), 3 + more + Math.floor(now / 3)], [who(now, "shooter"), 2 + more + Math.floor(now / 4)]])
     for (let i = 0; i < n; i++) W.dim.spawnEntity(id, { x: at.x + 0.5 + W.rnd(5) - 2, y: at.y, z: at.z + 2.5 + W.rnd(2) }).setDynamicProperty("ls:camp", at);
   return c;
 }
@@ -140,7 +165,7 @@ function shelter(put, x, z, ox, oz) {
 
 /** Without its alpha the camp is lost, and its fire goes out. */
 export function died(e) {
-  if (e?.typeId !== ALPHA) return;
+  if (roleOf(e?.typeId) !== "leader") return;
   const at = e.getDynamicProperty("ls:camp"), c = at && campAt(at);
   if (!c || !hostile(c)) return;
   c.beaten = true;
@@ -223,10 +248,10 @@ export function raid(p, c) {
   c.last = world.getAbsoluteTime();
   save();
   raids.set(p.id, { home: cell(p.location), camp: c.at, screams: SCREAMS, out: [] });
-  tell(p.location, "screams");
+  tell(p.location, HEARD[age(p)]);
 }
 
-export function arrive(home, n) {
+export function arrive(home, n, now = ageAt(home)) {
   const came = [], turn = Math.random() * Math.PI * 2;
   for (let i = 0; i < n * 12 && came.length < n; i++) {
     // After a while from any side.
@@ -235,10 +260,11 @@ export function arrive(home, n) {
       let b = W.dim.getTopmostBlock({ x, z });
       for (let k = 0; b && k < 4 && soft(b); k++) b = b.below();
       if (!b || b.isLiquid || Math.abs(b.y + 1 - home.y) > 20) continue;
-      const e = W.dim.spawnEntity(came.length % 3 === 2 ? ARCHER : BRAWLER, { x: x + 0.5, y: b.y + 1, z: z + 0.5 });
+      const e = W.dim.spawnEntity(who(now, came.length % 3 === 2 || (now === 2 && came.length % 3 === 0) ? "shooter" : "fighter"), { x: x + 0.5, y: b.y + 1, z: z + 0.5 });
       e.addTag("ls_raider");
       e.triggerEvent("ls:raid");
       came.push(e);
+      if (e.typeId === "ls:horse_archer") Foes.mount(e, home);
     } catch (e) {
       /* asleep */
     }
@@ -246,12 +272,15 @@ export function arrive(home, n) {
   return came;
 }
 
+/** What is heard before they come, age by age. */
+const NOISE = ["mob.fox.screech", "raid.horn", "mob.horse.gallop", "ls.gun.pistol", "ls.gun.smg", "ls.gun.rifle", "mob.irongolem.walk"];
+
 function go() {
   for (const [id, r] of raids) {
     if (r.screams > 0) {
       if (r.screams % 45 === 0) {
         const from = { x: r.home.x + Math.sign(r.camp.x - r.home.x) * 12, y: r.home.y, z: r.home.z + Math.sign(r.camp.z - r.home.z) * 12 };
-        W.dim.playSound("mob.fox.screech", from, { volume: 4, pitch: 0.55 + Math.random() * 0.3 });
+        W.dim.playSound(NOISE[age(players().find((q) => q.id === id))], from, { volume: 4, pitch: 0.55 + Math.random() * 0.3 });
       }
       if (--r.screams > 0) continue;
       const c = campAt(r.camp), p = players().find((q) => q.id === id);
@@ -260,11 +289,12 @@ function go() {
         continue;
       }
       const home = cell(p.location);
-      r.out = arrive(home, strength(c.raids - 1, winterAt(home)));
-      tell(home, r.out.length ? "raid" : "over");
+      r.age = age(p);
+      r.out = arrive(home, strength(c.raids - 1, winterAt(home)) + Math.floor(r.age / 2), r.age);
+      tell(home, r.out.length ? "raid" : "over", r.age);
       if (!r.out.length) raids.delete(id);
     } else if (system.currentTick % 20 === 0 && !r.out.some((e) => e.isValid && (e.getComponent("minecraft:health")?.currentValue ?? 0) > 0)) {
-      tell(r.home, "over");
+      tell(r.home, "over", r.age);
       raids.delete(id);
     }
   }
@@ -281,10 +311,13 @@ function look() {
       const c = settle(p, 40, 76, 8);
       if (c) {
         const dx = c.at.x - at.x, dz = c.at.z - at.z;
-        tell(at, "found." + (Math.abs(dz) > Math.abs(dx) ? (dz < 0 ? 0 : 2) : dx > 0 ? 1 : 3));
+        tell(at, "found." + (Math.abs(dz) > Math.abs(dx) ? (dz < 0 ? 0 : 2) : dx > 0 ? 1 : 3), age(p));
       }
       continue;
     }
+    // From the Bronze Age on some of them are also about at night by themselves.
+    const now = age(p);
+    if (now && dark() && Math.random() < ROAMS && !raids.has(p.id) && !safe(at) && !Warmth.underRoof(p) && W.dim.getEntities({ location: at, maxDistance: 64, families: ["ls_feral"] }).length < 2 + Math.floor(now / 2)) arrive(at, 2 + Math.floor(now / 3), now);
     if (!dark() || time < 2 * DAY || raids.has(p.id) || Math.random() >= RAIDS || safe(at)) continue;
     const c = ready(at);
     if (c && atHome(p)) raid(p, c);
@@ -302,7 +335,8 @@ function folk() {
     if (e.nameTag) continue;
     const raider = e.hasTag("ls_raider"), camp = e.getDynamicProperty("ls:camp");
     if (!raider && !camp) continue;
-    if (!config.feralPeople || calm() || (raider && !dark() && !near(e.location, 24).length)) e.remove();
+    if (!config.feralPeople || calm() || (raider && !dark() && !near(e.location, 24).length)) Foes.leave(e);
+    else if (camp) replaced(e, camp);
   }
 }
 
@@ -391,5 +425,6 @@ export function tick() {
   if (t % 5 === 0) prick();
   if (t % 8 === 0) smoke();
   if (t % 20 === 5) folk();
+  Foes.tick();
   if (t % EVERY === 50) look();
 }

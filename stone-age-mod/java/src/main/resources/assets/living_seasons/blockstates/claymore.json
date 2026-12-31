@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_seasons:block/claymore"
+    },
+    "facing=east": {
+      "model": "living_seasons:block/claymore",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_seasons:block/claymore",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_seasons:block/claymore",
+      "y": 270
+    }
+  }
+}

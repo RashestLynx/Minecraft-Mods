@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:gunsmithing",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "lrB",
+    "S S"
+  ],
+  "key": {
+    "s": "living_seasons:scope",
+    "l": "living_seasons:long_barrel",
+    "r": "living_seasons:receiver",
+    "B": "living_seasons:battery",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:sniper_turret"
+  }
+}

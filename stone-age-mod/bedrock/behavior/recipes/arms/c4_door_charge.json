@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:c4_door_charge"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:clock"
+      }
+    ],
+    "pattern": [
+      "GCG",
+      "PRP"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:gunpowder"
+      },
+      "C": {
+        "item": "minecraft:clock"
+      },
+      "P": {
+        "item": "minecraft:clay_ball"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "ls:c4_door_charge",
+      "count": 2
+    }
+  }
+}

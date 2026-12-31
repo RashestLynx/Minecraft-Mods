@@ -1,5 +1,8 @@
 package dev.livingseasons.test;
 
+import net.minecraft.world.InteractionResult;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import dev.livingseasons.age.Locks;
 import dev.livingseasons.LivingSeasons;
 import dev.livingseasons.age.*;
 import dev.livingseasons.lab.Chemistry;
@@ -46,6 +49,7 @@ public class StoneAgeTest {
 
 	private static ServerPlayer player(GameTestHelper h, BlockPos at) {
 		ServerPlayer p = ChemistryTest.somebody(h.getLevel());
+		EveryAge.none(p);
 		p.teleportTo(h.getLevel(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), 0, 0, false);
 		return p;
 	}
@@ -164,6 +168,12 @@ public class StoneAgeTest {
 			check(h, p.getInventory().countItem(StoneAge.DRIED_MEAT) == 3 && l.getBlockState(r).getValue(DryingRackBlock.HUNG) == 0, "then it is dried meat, taken by hand");
 
 			// the ages, in order
+			p.getInventory().add(new ItemStack(Metals.of("bronze")));
+			Ages.tell(p);
+			check(h, !Ages.reached(p, "bronze"), "no Bronze Age before the first axe");
+			p.getInventory().clearContent();
+			p.getInventory().add(new ItemStack(StoneAge.DRIED_MEAT, 3));
+			p.getInventory().add(new ItemStack(StoneAge.FLINT_AXE));
 			Ages.tell(p);
 			check(h, Ages.reached(p, "stone") && Ages.reached(p, "meat") && !Ages.reached(p, "bronze"), "the steps are counted");
 			p.getInventory().add(new ItemStack(Items.IRON_INGOT));
@@ -172,6 +182,7 @@ public class StoneAgeTest {
 			p.getInventory().add(new ItemStack(Metals.of("bronze")));
 			Ages.tell(p);
 			check(h, Ages.reached(p, "bronze") && Ages.reached(p, "iron") && !Ages.reached(p, "steel"), "bronze first, then iron");
+			locks(h, l, p, o);
 			for (String i : new String[]{"steel_ingot", "battery", "phone", "nuclear_reactor"}) p.getInventory().add(new ItemStack(BuiltInRegistries.ITEM.getValue(LivingSeasons.id(i))));
 			Ages.tell(p);
 			check(h, Ages.reached(p, "atomic"), "and all the way to the Atomic Age");
@@ -184,6 +195,34 @@ public class StoneAgeTest {
 			p.connection.disconnect(Component.literal("done"));
 		}
 		h.succeed();
+	}
+
+	/** Here somebody is in the Iron Age. */
+	private static void locks(GameTestHelper h, ServerLevel l, ServerPlayer p, BlockPos o) {
+		Item steel = BuiltInRegistries.ITEM.getValue(LivingSeasons.id("chemistry_lab")), phone = BuiltInRegistries.ITEM.getValue(LivingSeasons.id("phone"));
+		check(h, Locks.of(p) == 2 && !Locks.locked(p, Items.IRON_PICKAXE) && Locks.locked(p, steel) && Locks.locked(p, phone), "in the Iron Age iron works, and steel does not yet: " + Locks.of(p));
+		BlockPos at = o.offset(3, 0, 3);
+		hold(p, steel);
+		check(h, UseBlockCallback.EVENT.invoker().interact(p, l, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at.below()), Direction.UP, at.below(), false)) == InteractionResult.FAIL, "a machine of a later age cannot be set up");
+		l.setBlockAndUpdate(at, ((net.minecraft.world.item.BlockItem) steel).getBlock().defaultBlockState());
+		hold(p, null);
+		check(h, UseBlockCallback.EVENT.invoker().interact(p, l, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)) == InteractionResult.FAIL, "nor used where one stands");
+		l.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+		var made = new net.minecraft.world.inventory.ResultContainer();
+		var slot = new net.minecraft.world.inventory.ResultSlot(p, p.inventoryMenu.getCraftSlots(), made, 0, 0, 0);
+		made.setItem(0, new ItemStack(phone));
+		check(h, !slot.mayPickup(p), "nor made");
+		made.setItem(0, new ItemStack(Items.IRON_PICKAXE));
+		check(h, slot.mayPickup(p), "what belongs to this age can be made");
+		Item helmet = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("flintfall:steel_helmet"));
+		p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(helmet));
+		Ages.tell(p);
+		check(h, p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty() && p.getInventory().countItem(helmet) == 1, "armor of a later age comes off again");
+		Ages.set(false);
+		Ages.tell(p);
+		check(h, !Locks.locked(p, phone), "and without the ages, too");
+		Ages.set(true);
+		Ages.tell(p);
 	}
 
 	private static void bronze(GameTestHelper h, ServerLevel l, ServerPlayer p, BlockPos o) {

@@ -26,21 +26,21 @@ import java.util.function.Function;
 
 /** Plays with everything in a real game window, with the mouse, the way a player does. Run by ./gradlew runClientGameTest. */
 public class ArmsClientTest implements FabricClientGameTest {
-	private static final int LEFT = 0, RIGHT = 1;
+	static final int LEFT = 0, RIGHT = 1;
 	private final List<String> wrong = new ArrayList<>();
-	private ClientGameTestContext c;
-	private TestServerContext srv;
+	ClientGameTestContext c;
+	TestServerContext srv;
 
-	private void check(boolean ok, String claim) {
+	void check(boolean ok, String claim) {
 		System.out.println((ok ? "[click ok]   " : "[click FAIL] ") + claim);
 		if (!ok) wrong.add(claim);
 	}
 
-	private <T> T ask(Function<ServerPlayer, T> f) {
+	<T> T ask(Function<ServerPlayer, T> f) {
 		return srv.computeOnServer(s -> f.apply(s.getPlayerList().getPlayers().getFirst()));
 	}
 
-	private boolean until(Function<ServerPlayer, Boolean> f, int ticks) {
+	boolean until(Function<ServerPlayer, Boolean> f, int ticks) {
 		for (int i = 0; i < ticks; i++) {
 			if (ask(f)) return true;
 			c.waitTick();
@@ -49,7 +49,7 @@ public class ArmsClientTest implements FabricClientGameTest {
 	}
 
 	/** A clean floor with nobody on it, a thing in the hand and one in the pocket. */
-	private void fresh(String hand, ItemStack pocket, double pitch) {
+	void fresh(String hand, ItemStack pocket, double pitch) {
 		ask(p -> {
 			ServerLevel l = p.level();
 			for (Entity e : l.getEntities((Entity) null, new AABB(-60, 100, -60, 60, 250, 60), e -> e != p)) e.discard();
@@ -67,7 +67,7 @@ public class ArmsClientTest implements FabricClientGameTest {
 		c.waitTicks(22);
 	}
 
-	private void cow(double z) {
+	void cow(double z) {
 		ask(p -> {
 			LivingEntity e = EntityType.COW.create(p.level(), EntitySpawnReason.COMMAND);
 			e.snapTo(0.5, 150, z);
@@ -77,11 +77,11 @@ public class ArmsClientTest implements FabricClientGameTest {
 		c.waitTicks(3);
 	}
 
-	private boolean cowHurt(int ticks) {
+	boolean cowHurt(int ticks) {
 		return until(p -> p.level().getEntities(EntityType.COW, new AABB(-60, 100, -60, 60, 250, 60), e -> true).stream().allMatch(e -> e.getHealth() < 10), ticks);
 	}
 
-	private boolean empty(ServerPlayer p) {
+	boolean empty(ServerPlayer p) {
 		return p.getMainHandItem().isEmpty();
 	}
 
@@ -93,8 +93,15 @@ public class ArmsClientTest implements FabricClientGameTest {
 			srv.runCommand("gamemode survival @a");
 			srv.runCommand("gamerule spawn_mobs false");
 			srv.runCommand("difficulty easy");
-			var in = c.getInput();
+			play();
+		}
+		if (!wrong.isEmpty()) throw new AssertionError("Clicks that did not work: " + wrong);
+		System.out.println("[click] everything works");
+	}
 
+	void play() {
+		var in = c.getInput();
+		{
 			for (String n : new String[]{"dynamite", "hand_grenade", "fire_bottle", "sticky_bomb", "smoke_grenade", "flashbang"}) {
 				fresh(n, ItemStack.EMPTY, 0);
 				boolean hurts = !n.equals("smoke_grenade") && !n.equals("flashbang");
@@ -195,7 +202,5 @@ public class ArmsClientTest implements FabricClientGameTest {
 			c.waitTicks(20);
 			c.takeScreenshot("click_missile_landed");
 		}
-		if (!wrong.isEmpty()) throw new AssertionError("Clicks that did not work: " + wrong);
-		System.out.println("[click] everything works");
 	}
 }

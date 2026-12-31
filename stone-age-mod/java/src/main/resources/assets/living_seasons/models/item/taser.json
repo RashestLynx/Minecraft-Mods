@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/taser"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        2.312,
+        -2.125
+      ],
+      "scale": [
+        0.725,
+        0.725,
+        0.725
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0,
+        2.312,
+        -2.125
+      ],
+      "scale": [
+        0.725,
+        0.725,
+        0.725
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -1,
+        3.638,
+        -2.375
+      ],
+      "scale": [
+        0.575,
+        0.575,
+        0.575
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        -1,
+        3.638,
+        -2.375
+      ],
+      "scale": [
+        0.575,
+        0.575,
+        0.575
+      ]
+    }
+  }
+}

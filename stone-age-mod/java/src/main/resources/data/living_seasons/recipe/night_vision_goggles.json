@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LBL",
+    "VSV"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "B": "living_seasons:battery",
+    "V": "minecraft:glass",
+    "S": "living_seasons:steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:night_vision_goggles"
+  }
+}

@@ -45,6 +45,7 @@ import * as Taming from "./taming.js";
 import * as Horse from "./horse.js";
 import * as Giants from "./giants.js";
 import * as Ferals from "./ferals.js";
+import * as Foes from "./foes.js";
 import * as Fences from "./fences.js";
 import * as Traps from "./traps.js";
 import * as WildFruit from "./flint/wildfruit.js";
@@ -66,8 +67,15 @@ import * as Herds from "./herds.js";
 import * as Moon from "./moon.js";
 import * as Base from "./base.js";
 import * as Rocket from "./rocket.js";
+import * as Castle from "./castle.js";
+import * as Invent from "./invent.js";
+import * as Locks from "./locks.js";
 
 const overworld = (d) => d.id === "minecraft:overworld";
+
+// First of all: what is held back is held back from everything else.
+Locks.start();
+Foes.start();
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry, customCommandRegistry, dimensionRegistry }) => {
   Moon.register(dimensionRegistry);
@@ -82,6 +90,8 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
   Giants.register(blockComponentRegistry);
   Ferals.register(blockComponentRegistry);
   Fences.register(blockComponentRegistry);
+  Castle.register(blockComponentRegistry);
+  Invent.register(blockComponentRegistry, itemComponentRegistry);
   Traps.register(blockComponentRegistry);
   WildFruit.register(blockComponentRegistry);
   Extras.register(blockComponentRegistry, itemComponentRegistry);
@@ -123,6 +133,10 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Giants.tick);
   every(Ferals.tick);
   every(Fences.tick);
+  Castle.start();
+  Invent.start();
+  every(Castle.tick);
+  every(Invent.tick);
   every(Traps.tick);
   every(WildFruit.tick);
   every(Cozy.tick);
@@ -243,6 +257,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Fridge.struck(damagingEntity, hitEntity);
   Guns.struck(damagingEntity, hitEntity);
   Arms.struck(damagingEntity, hitEntity);
+  Castle.struck(damagingEntity, hitEntity);
   Beasts.bit({ damagingEntity, hitEntity });
   Backpack.struck(damagingEntity, hitEntity);
   Extras.struck({ damagingEntity, hitEntity });
@@ -251,6 +266,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Rocket.struck({ damagingEntity, hitEntity });
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+  if (Arms.isDown(source) || Locks.stops(source, itemStack?.typeId)) return;
   eating(source, true);
   Guns.held(source, itemStack);
   Arms.held(source, itemStack);
@@ -268,6 +284,7 @@ world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => (ate(sour
 /** Nothing takes root in frozen ground. */
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
+  if (Locks.stops(player, block.typeId) || Locks.stops(player, itemStack?.typeId)) return void (e.cancel = true);
   if (Moon.used(e) || Camp.used(e) || DeepWinter.used(e) || LeftHand.used(e) || Guns.atTable(e) || Flint.used(e) || StoneAge.used(e) || Survive.tendFire(e) || Heater.tend(e)) return void (e.cancel = true);
   if (!itemStack) return;
   if (!tooCold(block, itemStack.typeId)) {
@@ -331,6 +348,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
 /** Frozen farmland and crops are dug up as what they really are, so they drop what they should. */
 world.beforeEvents.playerBreakBlock.subscribe((e) => {
   const { player, block } = e;
+  if (e.cancel) return;
   if (StoneAge.tooHard(player, block, e.itemStack)) return void (e.cancel = true);
   if (block.typeId !== W.FIELD && block.typeId !== W.FROZEN_CROP) return;
   e.cancel = true;
@@ -372,6 +390,7 @@ function walkOnIce() {
 
 world.afterEvents.itemUse.subscribe(LeftHand.usedInAir);
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
+  if (Locks.locked(source, itemStack?.typeId)) return;
   if (itemStack?.typeId === "lf:cookbook") read(source);
   if (itemStack?.typeId === "ls:metal_handbook") readMetals(source);
   Guns.used(source, itemStack);

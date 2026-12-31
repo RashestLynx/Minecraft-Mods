@@ -1,0 +1,163 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:computer",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 0
+        }
+      },
+      "states": {
+        "ls:lit": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ls.computer",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_in_dark",
+          "render_method": "opaque"
+        },
+        "in_dark": {
+          "texture": "ls_in_dark",
+          "render_method": "opaque"
+        },
+        "in_keys": {
+          "texture": "ls_in_keys",
+          "render_method": "opaque"
+        },
+        "in_white": {
+          "texture": "ls_in_white",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "tile.ls:computer.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#8f97a5",
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -5
+        ],
+        "size": [
+          16,
+          16,
+          11
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -5
+        ],
+        "size": [
+          16,
+          16,
+          11
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 4
+      },
+      "ls:computer": {},
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.5
+          }
+        ]
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          20
+        ],
+        "looping": true
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:lit')",
+        "components": {
+          "minecraft:geometry": "geometry.ls.computer_lit",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_in_dark",
+              "render_method": "opaque"
+            },
+            "in_dark": {
+              "texture": "ls_in_dark",
+              "render_method": "opaque"
+            },
+            "in_screen": {
+              "texture": "ls_in_screen",
+              "render_method": "opaque"
+            },
+            "in_keys": {
+              "texture": "ls_in_keys",
+              "render_method": "opaque"
+            },
+            "in_white": {
+              "texture": "ls_in_white",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 7
+        }
+      }
+    ]
+  }
+}

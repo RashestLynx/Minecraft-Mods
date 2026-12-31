@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CRC",
+    "WWW"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:telegraph"
+  }
+}

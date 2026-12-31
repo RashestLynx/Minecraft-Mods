@@ -240,6 +240,10 @@
     "living_furniture:blue_parasol",
     "living_furniture:purple_parasol",
     "living_furniture:magenta_parasol",
-    "living_furniture:pink_parasol"
+    "living_furniture:pink_parasol",
+    "living_seasons:drawbridge",
+    "living_seasons:drawbridge_board",
+    "living_seasons:catapult",
+    "living_seasons:printing_press"
   ]
 }

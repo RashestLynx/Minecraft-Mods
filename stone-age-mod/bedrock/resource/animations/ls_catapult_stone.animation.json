@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.catapult_stone.rolls": {
+      "loop": true,
+      "bones": {
+        "stone": {
+          "rotation": [
+            "query.life_time * 300",
+            "query.life_time * 90",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

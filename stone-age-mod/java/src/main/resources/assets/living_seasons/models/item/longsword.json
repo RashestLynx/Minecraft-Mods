@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_seasons:item/longsword"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        -0.0,
+        7.599,
+        -0.135
+      ],
+      "scale": [
+        1.232,
+        1.232,
+        1.232
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0.0,
+        3.365,
+        -3.099
+      ],
+      "scale": [
+        1.232,
+        1.232,
+        1.232
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        4.792,
+        1.709
+      ],
+      "scale": [
+        0.819,
+        0.819,
+        0.819
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        3.779,
+        -0.462
+      ],
+      "scale": [
+        0.819,
+        0.819,
+        0.819
+      ]
+    }
+  }
+}

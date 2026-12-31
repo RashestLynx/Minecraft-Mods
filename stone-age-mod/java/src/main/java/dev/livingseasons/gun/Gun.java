@@ -1,5 +1,7 @@
 package dev.livingseasons.gun;
 
+import dev.livingseasons.arms.AmmoBox;
+import dev.livingseasons.arms.Gear;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -60,7 +62,7 @@ public class Gun extends Item {
 	/** How many times bigger things look: 1 without a scope or while not crouching. */
 	public static float zoom(LivingEntity e) {
 		ItemStack s = e.getMainHandItem();
-		if (!e.isCrouching() || !(s.getItem() instanceof Gun)) return 1;
+		if (!e.isCrouching() || Guns.fits(s).isEmpty()) return 1;
 		return has(s, "long_range_scope") ? 8 : has(s, "scope") ? 3 : 1;
 	}
 
@@ -160,7 +162,7 @@ public class Gun extends Item {
 		hits.forEach((e, damage) -> {
 			// Every shot counts, however fast they come.
 			e.invulnerableTime = 0;
-			e.hurtServer(l, source, damage);
+			e.hurtServer(l, source, e instanceof LivingEntity who ? Gear.bullet(who, damage) : damage);
 		});
 		l.gameEvent(player, GameEvent.PROJECTILE_SHOOT, eye);
 		if (!player.isCreative() && !player.isSpectator()) for (Monster m : l.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(quiet ? QUIET : LOUD), m -> m.getTarget() == null)) m.setTarget(player);
@@ -173,7 +175,7 @@ public class Gun extends Item {
 	/** Starts changing the magazine, if there is anything to put in. */
 	public void reload(ServerPlayer p, ItemStack s) {
 		if (s.has(Guns.READY) || s.getOrDefault(Guns.LOADED, 0) >= shots(s)) return;
-		boolean any = p.hasInfiniteMaterials() || p.getInventory().contains(i -> i.is(Guns.ITEMS.get(kind.ammo())));
+		boolean any = AmmoBox.has(p, Guns.ITEMS.get(kind.ammo()));
 		p.level().playSound(null, p.blockPosition(), Guns.SOUNDS.get(any ? "reload" : "empty"), SoundSource.PLAYERS, 0.7F, 1);
 		if (!any) {
 			p.displayClientMessage(Component.translatable("living_seasons.gun.needs", ammo()).withStyle(ChatFormatting.RED), true);
@@ -196,14 +198,7 @@ public class Gun extends Item {
 		}
 		if (level.getGameTime() < ready) return;
 		s.remove(Guns.READY);
-		int room = shots(s) - s.getOrDefault(Guns.LOADED, 0), got = p.hasInfiniteMaterials() ? room : 0;
-		for (int i = 0; i < p.getInventory().getContainerSize() && got < room; i++) {
-			ItemStack a = p.getInventory().getItem(i);
-			if (!a.is(Guns.ITEMS.get(kind.ammo()))) continue;
-			int n = Math.min(room - got, a.getCount());
-			a.shrink(n);
-			got += n;
-		}
+		int got = AmmoBox.take(p, Guns.ITEMS.get(kind.ammo()), shots(s) - s.getOrDefault(Guns.LOADED, 0));
 		s.set(Guns.LOADED, s.getOrDefault(Guns.LOADED, 0) + got);
 	}
 

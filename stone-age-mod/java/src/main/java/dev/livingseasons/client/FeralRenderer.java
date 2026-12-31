@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.Items;
 
 /** People of the ferals have the shape of a player, coat and sleeves included. */
 public class FeralRenderer extends HumanoidMobRenderer<Feral, HumanoidRenderState, FeralRenderer.Shape> {
@@ -41,7 +40,12 @@ public class FeralRenderer extends HumanoidMobRenderer<Feral, HumanoidRenderStat
 
 	@Override
 	protected HumanoidModel.ArmPose getArmPose(Feral t, HumanoidArm arm) {
-		return t.getMainArm() == arm && t.isAggressive() && t.getMainHandItem().is(Items.BOW) ? HumanoidModel.ArmPose.BOW_AND_ARROW : super.getArmPose(t, arm);
+		if (t.isBlocking() && t.getMainArm() != arm) return HumanoidModel.ArmPose.BLOCK;
+		if (t.getMainArm() == arm && t.isAggressive()) {
+			if (t.kind.bow()) return HumanoidModel.ArmPose.BOW_AND_ARROW;
+			if (t.kind.gun()) return HumanoidModel.ArmPose.CROSSBOW_HOLD;
+		}
+		return super.getArmPose(t, arm);
 	}
 
 	@Override

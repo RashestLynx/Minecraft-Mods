@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.flying_drone.spins": {
+      "loop": true,
+      "bones": {
+        "rotor0": {
+          "rotation": [
+            0,
+            "query.life_time * 1400",
+            0
+          ]
+        },
+        "rotor1": {
+          "rotation": [
+            0,
+            "query.life_time * 1400",
+            0
+          ]
+        },
+        "rotor2": {
+          "rotation": [
+            0,
+            "query.life_time * 1400",
+            0
+          ]
+        },
+        "rotor3": {
+          "rotation": [
+            0,
+            "query.life_time * 1400",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

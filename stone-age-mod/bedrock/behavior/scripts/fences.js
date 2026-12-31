@@ -1,10 +1,11 @@
 import { world, system, GameMode, MolangVariableMap } from "@minecraft/server";
+import { FOES } from "./foelist.js";
 
 /**
  * Enemies that are after somebody break the fence in their way once they cannot get any further. Several of them are faster,
  * for every one adds to the same damage. What they break drops, and with mobGriefing off they leave fences alone.
  */
-const BREAKERS = new Set([..."zombie zombie_villager zombie_villager_v2 husk drowned vindicator pillager ravager".split(" ").map((n) => "minecraft:" + n), "ls:feral_brawler", "ls:feral_archer", "ls:feral_alpha"]);
+const BREAKERS = new Set([..."zombie zombie_villager zombie_villager_v2 husk drowned vindicator pillager ravager".split(" ").map((n) => "minecraft:" + n), "ls:feral_brawler", "ls:feral_archer", "ls:feral_alpha", ...Object.keys(FOES)]);
 const GATE = "ls:chain_link_fence_gate";
 /** Ticks one of them needs for wood, for metal and stone, and for a palisade. */
 export const WOOD = 100, METAL = 200, PALISADE = 300;

@@ -90,7 +90,7 @@ public final class Pad {
 	}
 
 	public static void register() {
-		for (String other : List.of("controlify", "fighterpad", "midnightcontrols", "controllable")) if (FabricLoader.getInstance().isModLoaded(other)) {
+		for (String other : List.of("controlify", "fighterpad", "midnightcontrols", "controllable", "dbcport")) if (FabricLoader.getInstance().isModLoaded(other)) {
 			Pad.LOG.info("The controller is left to {}", other);
 			off = true;
 			return;

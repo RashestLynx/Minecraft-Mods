@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:tactical_crossbow"
+    },
+    "tags": [
+      "gunsmith_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:duralumin_ingot"
+      }
+    ],
+    "pattern": [
+      "DTD",
+      " r ",
+      " k "
+    ],
+    "key": {
+      "D": {
+        "item": "ls:duralumin_ingot"
+      },
+      "T": {
+        "item": "minecraft:string"
+      },
+      "r": {
+        "item": "ls:receiver"
+      },
+      "k": {
+        "item": "ls:stock"
+      }
+    },
+    "result": {
+      "item": "ls:tactical_crossbow",
+      "count": 1
+    }
+  }
+}

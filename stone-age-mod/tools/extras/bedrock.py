@@ -1,4 +1,5 @@
 """Writes the pictures, shapes, recipes and names for Bedrock. python tools/extras/bedrock.py"""
+# OUT OF DATE since the weapons 1.2.0 merge: running this overwrites newer files with older ones. Do not run it as it is.
 import json, os, re, shutil, sys
 from math import asin, atan2, cos, degrees, radians, sin
 import numpy as np

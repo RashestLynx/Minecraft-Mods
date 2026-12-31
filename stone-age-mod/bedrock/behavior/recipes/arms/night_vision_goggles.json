@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:night_vision_goggles"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:battery"
+      }
+    ],
+    "pattern": [
+      "LBL",
+      "VSV"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "B": {
+        "item": "ls:battery"
+      },
+      "V": {
+        "item": "minecraft:glass"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      }
+    },
+    "result": {
+      "item": "ls:night_vision_goggles",
+      "count": 1
+    }
+  }
+}
