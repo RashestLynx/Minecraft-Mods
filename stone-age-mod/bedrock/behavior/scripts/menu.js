@@ -24,7 +24,7 @@ const LOCKED = "Everything is on in the Stone Age. Use /playstyle normal to choo
 const COMPASS = ["east", "south", "west", "north"];
 const SWITCHES = [
   ["leavesFall", "Falling leaves"],
-  ["treesFall", "Whole trees fall when you cut the bottom (sneak to take one log)"],
+  ["treesFall", "Whole trees fall when you cut the trunk (sneak to take one log)"],
   ["roofsCollapse", "Roofs break"],
   ["avalanches", "Avalanches"],
   ["blizzards", "Blizzards"],

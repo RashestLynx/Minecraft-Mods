@@ -232,6 +232,8 @@ public class ArmsTest {
 		level.setBlockAndUpdate(at.offset(3, 0, 0), Blocks.AIR.defaultBlockState());
 		saw.getItem().mineBlock(saw, level, log, at.offset(3, 0, 0), p);
 		c.check(level.getBlockState(at.offset(3, 1, 0)).is(Blocks.OAK_LOG), "cut at the foot, it leaves the tree to fall over by itself", "");
+		// Where trees do not fall, it takes them apart itself.
+		dev.livingseasons.SeasonConfig.INSTANCE.treesFall = false;
 		level.setBlockAndUpdate(at.offset(3, 0, 0), log);
 		level.setBlockAndUpdate(at.offset(3, 1, 0), Blocks.AIR.defaultBlockState());
 		saw.getItem().mineBlock(saw, level, log, at.offset(3, 1, 0), p);
@@ -241,7 +243,9 @@ public class ArmsTest {
 		for (int y = 0; y < 5; y++) for (int k = 0; k < 4; k++) if (y + k > 0) level.setBlockAndUpdate(at.offset(3 + k % 2, y, 5 + k / 2), log);
 		for (int x = 2; x < 6; x++) for (int z = 4; z < 8; z++) level.setBlockAndUpdate(at.offset(x, 5, z), Blocks.OAK_LEAVES.defaultBlockState());
 		saw = give(p, Arms.CHAINSAW, 1);
-		saw.getItem().mineBlock(saw, level, log, at.offset(3, 0, 5), p);
+		dev.livingseasons.SeasonConfig.INSTANCE.treesFall = true;
+		level.setBlockAndUpdate(at.offset(3, 0, 5), log);
+		p.gameMode.destroyBlock(at.offset(3, 0, 5));
 		c.check(level.getBlockState(at.offset(4, 0, 6)).isAir() && level.getBlockState(at.offset(4, 4, 6)).isAir() && level.getBlockState(at.offset(3, 5, 5)).isAir(), "a trunk of four falls at once, and its leaves with it", saw.getDamageValue());
 		p.discard();
 		c.done(helper);

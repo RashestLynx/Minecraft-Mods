@@ -3,11 +3,11 @@ import * as W from "./world.js";
 import { config } from "./config.js";
 
 /**
- * Cut through the foot of a tree and all of it tips over, away from whoever did it, onto whoever stands there.
+ * Cut into the trunk of a tree and all that stands on it tips over, away from whoever did it, onto whoever stands there.
  * Then it breaks up into its blocks, and every log lies where it landed. Sneak to take a single block.
  */
 const LOG = /^minecraft:(?!stripped_)\w+_log$|^minecraft:(crimson|warped)_stem$/;
-const MOST_LOGS = 300, MOST_LEAVES = 900, WIDE = 9;
+const MOST_LOGS = 2000, MOST_LEAVES = 900, WIDE = 9;
 /** What may touch a tree that nobody built with. */
 const WILD = new Set(("air dirt grass_block podzol mycelium coarse_dirt dirt_with_roots mud muddy_mangrove_roots mangrove_roots moss_block pale_moss_block moss_carpet pale_moss_carpet pale_hanging_moss sand red_sand gravel clay farmland " +
   "stone granite diorite andesite deepslate tuff sandstone red_sandstone water flowing_water snow snow_layer powder_snow ice packed_ice vine glow_lichen bee_nest cocoa creaking_heart resin_clump mangrove_propagule brown_mushroom red_mushroom reeds bamboo " +
@@ -26,28 +26,101 @@ function type(dim, p) {
   }
 }
 
-/** Every log above a cut, or none if it is not cut through yet or is part of a building. */
-export function tree(dim, cut, log) {
-  const logs = [], next = [cut], seen = new Set([key(cut)]);
-  if (type(dim, at(cut, 0, -1, 0)) === log) return logs;
+/** Leaves that grew there, and what the trees of the Nether have instead. */
+function grew(dim, p) {
+  const t = type(dim, p) ?? "";
+  if (/wart_block$/.test(t) || t === W.LEAF) return true;
+  return /leaves/.test(t) && !dim.getBlock(p).permutation.getState("persistent_bit");
+}
+
+/** Whether all of it fits into two by two. */
+const slim = (all) => ["x", "z"].every((k) => Math.max(...all.map((p) => p[k])) - Math.min(...all.map((p) => p[k])) < 2);
+
+/** Whether something touches it that only people put there. */
+const built = (dim, p) => SIX.some(([a, b, c]) => {
+  const t = type(dim, at(p, a, b, c));
+  return t && !wild(t);
+});
+
+/** What rests against a log without being built on it. */
+const SMALL = /torch|lantern|ladder|chain|sign|fence|button|lever|slab|stairs|door|chest|pane|bars|carpet|campfire|banner|_wall$/;
+const holds = (dim, p) => SIX.some(([a, b, c]) => {
+  const t = type(dim, at(p, a, b, c));
+  return t && !wild(t) && !SMALL.test(t);
+});
+const far = (p, cut) => Math.abs(p.x - cut.x) > WIDE || Math.abs(p.z - cut.z) > WIDE;
+const column = (p) => `${p.x},${p.z}`;
+
+/** The logs at the height of this one that hang together with it. */
+function beside(dim, from, cut, log) {
+  const all = [], seen = new Set([key(from)]), next = [from];
   while (next.length) {
     const p = next.shift();
+    for (let x = -1; x < 2; x++) for (let z = -1; z < 2; z++) {
+      const q = at(p, x, 0, z);
+      if (seen.has(key(q)) || far(q, cut) || type(dim, q) !== log) continue;
+      seen.add(key(q));
+      all.push(q);
+      next.push(q);
+    }
+  }
+  return all;
+}
+
+/** The four feet of a thick trunk that this one belongs to, or only itself. */
+function square(one, feet) {
+  const has = new Set(feet.map(column));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) {
+    const four = [at(one, x, 0, 0), at(one, 0, 0, z), at(one, x, 0, z)];
+    if (four.every((p) => has.has(column(p)))) return four;
+  }
+  return [];
+}
+
+/**
+ * Every log above a cut, and the rest of a thick trunk beside it, wherever it is cut. Of trunks that grew side by side only the
+ * one that is cut. None if it is part of a building: a wall of logs, or a post without leaves that something is built on.
+ */
+export function tree(dim, cut, log) {
+  const level = beside(dim, cut, cut, log), others = new Set(), thick = slim([cut, ...level]);
+  let crowd = false, branch = false;
+  if (!thick) {
+    let foot = cut;
+    while (type(dim, at(foot, 0, -1, 0)) === log) foot = at(foot, 0, -1, 0);
+    branch = foot === cut && /air$|leaves/.test(type(dim, at(foot, 0, -1, 0)) ?? "");
+    const feet = beside(dim, foot, cut, log);
+    crowd = !branch && !slim([foot, ...feet]);
+    if (crowd) {
+      for (const p of feet) others.add(column(p));
+      for (const p of square(foot, feet)) others.delete(column(p));
+    }
+  }
+  const logs = level.filter((p) => !others.has(column(p)) && (thick || !holds(dim, p))), seen = new Set([cut, ...level].map(key)), next = [...logs, cut];
+  for (let i = 0; i < next.length && logs.length < MOST_LOGS; i++) {
+    const p = next[i];
     // Never down again: that would be the trunk of a neighbour.
     for (let y = 0; y < 2; y++) for (let x = -1; x < 2; x++) for (let z = -1; z < 2; z++) {
       const q = at(p, x, y, z);
-      if (seen.has(key(q)) || Math.abs(q.x - cut.x) > WIDE || Math.abs(q.z - cut.z) > WIDE || type(dim, q) !== log) continue;
+      if (seen.has(key(q)) || far(q, cut) || others.has(column(q)) || type(dim, q) !== log) continue;
+      // A branch that a house is built on stays with the house. The trunk comes down all the same.
+      if ((x || z) && holds(dim, q)) continue;
       seen.add(key(q));
-      // Something still holds it up, like the other three trunks of a big one. A wall of logs ends here, too.
-      if (q.y === cut.y || logs.length >= MOST_LOGS) return [];
-      for (const [a, b, c] of SIX) {
-        const t = type(dim, at(q, a, b, c));
-        if (t && !wild(t)) return [];
-      }
       logs.push(q);
       next.push(q);
     }
   }
-  return logs.length < 2 ? [] : logs;
+  if (!logs.length) return [];
+  const grown = logs.some((p) => SIX.some(([a, b, c]) => grew(dim, at(p, a, b, c)))), touched = () => built(dim, cut) || logs.some((p) => built(dim, p));
+  if (grown ? crowd && touched() : crowd || branch || touched()) return [];
+  // The ends of branches that hang down go along, but not the trunk of a neighbour.
+  for (const p of [...logs]) {
+    const hangs = [];
+    let q = at(p, 0, -1, 0);
+    for (; !seen.has(key(q)) && type(dim, q) === log; q = at(q, 0, -1, 0)) hangs.push(q);
+    if (!hangs.length || seen.has(key(q)) || !/air$|leaves/.test(type(dim, q) ?? "") || hangs.some((h) => holds(dim, h))) continue;
+    for (const h of hangs) logs.push(h), seen.add(key(h));
+  }
+  return logs;
 }
 
 /** The leaves that hang on these logs, from the inside out. */
@@ -117,7 +190,7 @@ function swinging(high, stop) {
 /** How far it leans when the trunk comes to rest: flat on the ground, or against a hill, a house or another tree. */
 function lies(dim, way, logs) {
   // Branches break, the trunk does not.
-  const trunk = logs.filter((p) => Math.abs(p.x - way.foot.x) <= 1 && Math.abs(p.z - way.foot.z) <= 1), soft = new Map();
+  const trunk = logs.filter((p) => p.y > way.foot.y && Math.abs(p.x - way.foot.x) <= 1 && Math.abs(p.z - way.foot.z) <= 1), soft = new Map();
   let lean = 0.12;
   for (; lean < 2; lean += 0.03) for (const p of trunk) {
     const a = leaning(way, p, lean + 0.03), q = { x: Math.floor(a.x), y: Math.floor(a.y - 0.4), z: Math.floor(a.z) }, k = key(q);
@@ -132,7 +205,7 @@ function lies(dim, way, logs) {
 
 function crush(dim, way, logs, from, to, hit, player) {
   if (to < 0.25) return;
-  const now = logs.map((p) => leaning(way, p, to)), was = logs.map((p) => leaning(way, p, from));
+  const high = logs.filter((p) => p.y > way.foot.y), now = high.map((p) => leaning(way, p, to)), was = high.map((p) => leaning(way, p, from));
   const mid = now[now.length >> 1], reach = Math.max(...now.map((p) => Math.hypot(p.x - mid.x, p.y - mid.y, p.z - mid.z))) + 3;
   let near = [];
   try {

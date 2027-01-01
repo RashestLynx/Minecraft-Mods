@@ -27,6 +27,7 @@
       "dev.livingseasons.test.CastleTest",
       "dev.livingseasons.test.InventTest",
       "dev.livingseasons.test.RailTest",
+      "dev.livingseasons.test.FellingTest",
       "dev.livingseasons.test.WorkersTest",
       "dev.livingseasons.test.StoneAgeTest",
       "dev.livingfurniture.test.FurnitureTest",

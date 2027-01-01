@@ -813,7 +813,7 @@
   "living_seasons.gun.fits": "Attach at a Gunsmith Table: %s",
   "living_seasons.gun.reloading": "Reloading...",
   "living_seasons.settings.timber": "Trees Fall",
-  "living_seasons.settings.timber.tip": "Cut through the bottom of a tree and the whole tree comes down. Sneak to break one log at a time.",
+  "living_seasons.settings.timber.tip": "Cut the trunk of a tree and everything above it comes down. Sneak to break one log at a time.",
   "entity.living_seasons.dire_wolf": "Dire Wolf",
   "entity.living_seasons.sabertooth": "Sabertooth",
   "entity.living_seasons.cave_bear": "Cave Bear",

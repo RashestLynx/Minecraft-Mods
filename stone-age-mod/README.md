@@ -26,10 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.40.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.40.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
-| **Stone Age Mod, Bedrock** (1.43.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.43.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.40.0** | **1.43.0** | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
+| **1.40.1** | **1.43.1** | [Trees](#falling-trees) fall at the first cut, wherever you cut them: tall ones, thick ones, bare ones, and ones that grew side by side |
+| 1.40.0 | 1.43.0 | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
 | 1.39.0 | 1.42.0 | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
 | 1.38.0 | 1.41.0 | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
 | 1.37.0 | 1.40.0 | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
@@ -140,7 +141,7 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 | **[Guns](#guns)** | 30 of them with 11 attachments, made at the Gunsmith Table |
 | **[Weapons and bombs](#weapons)** | Knives, a katana, a chainsaw, launchers, a flamethrower, [grenades, mines](#bombs) and a flying [nuke](#nukes) |
 | **[Bags](#bags)** | Four bags with 9 to 54 slots, each made out of the one before |
-| **[Falling trees](#falling-trees)** | Cut through the bottom and the whole tree tips over. Do not stand under it |
+| **[Falling trees](#falling-trees)** | Cut into the trunk once and the tree tips over. Do not stand under it |
 | **[Laboratory](#laboratory)** | Seven machines that make all 118 elements, a periodic table that fills in, hazmat suits, [nukes](#nukes) |
 | **[Phone](#phone)** | The season, the temperature, the wind and the exact time on a phone in your hand |
 | **[Hot air](#hot-air)** | Lava and fire lift you when you fly over them with an elytra |
@@ -1584,9 +1585,9 @@ A parachute goes on your backpack, so you keep all 27 slots. Craft it from three
 
 ## Falling trees
 
-Cut the lowest log of a tree and the whole tree tips over, away from you. It crushes whoever stands in the way, and the top hits hardest.
+Cut any log of the trunk and everything above it tips over, away from you. One cut is enough, for the giant trees with a trunk of four logs too. Cut higher up and a stump stays behind. It crushes whoever stands in the way, and the top hits hardest.
 A wall, a hill or another trunk stops it. Once it lies on the ground it breaks into its blocks: every log drops where it landed, and the
-leaves drop their saplings and apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only.
+leaves drop their saplings and apples. It wears your axe as much as cutting every log by hand. Sneak to take one log only. Log walls and the posts of a house stay up.
 
 Turn it off with **Trees Fall** in the settings (on Bedrock: **Whole trees fall**), in a world on [Normal](#stone-age-or-normal).
 
@@ -1929,7 +1930,7 @@ On Java, press Esc, then **Seasons...**. On Bedrock, type `/seasons` and pick **
 | Dangerous nights | On | More animals hunt in the dark, and [night stalkers](#dangerous-animals) come out |
 | Food spoils | On | [Food](#food) goes bad with the time you play |
 | Falling leaves | On | Trees go bare in fall and grow back in spring |
-| Trees fall | On | [Whole trees](#falling-trees) come down when you cut the bottom |
+| Trees fall | On | [Whole trees](#falling-trees) come down when you cut the trunk |
 | Roofs break | On | Flat roofs give way under eight layers of snow |
 | Avalanches | On | Loaded slopes slide |
 | Blizzards | On | Winter storms that freeze you |

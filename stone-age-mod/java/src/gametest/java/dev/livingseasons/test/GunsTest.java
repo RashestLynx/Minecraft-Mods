@@ -277,13 +277,13 @@ public class GunsTest {
 		check(logs(l, o, Blocks.OAK_LOG) == 5, "sneaking takes one block", logs(l, o, Blocks.OAK_LOG));
 		p.setShiftKeyDown(false);
 		chop(l, p, o.above(3));
-		check(logs(l, o, Blocks.OAK_LOG) == 4, "so does cutting higher up", logs(l, o, Blocks.OAK_LOG));
+		check(logs(l, o, Blocks.OAK_LOG) == 2, "cut higher up, all above it comes down", logs(l, o, Blocks.OAK_LOG));
 		tree(l, o, 6, Blocks.OAK_LOG, Blocks.OAK_LEAVES);
 		l.getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
 		int worn = axe.getDamageValue();
 		chop(l, p, o);
 		check(logs(l, o, Blocks.OAK_LOG) == 0 && axe.getDamageValue() - worn == 6, "cutting the foot brings it all down", "axe wears " + (axe.getDamageValue() - worn));
-		// Four trunks: it stands until the last is through.
+		// Four trunks: the first cut brings all of it down.
 		BlockPos b = o.offset(0, 25, 0);
 		for (int i = 0; i < 4; i++) for (int y = 0; y < 8; y++) l.setBlockAndUpdate(b.offset(i & 1, y, i >> 1), Blocks.DARK_OAK_LOG.defaultBlockState());
 		p.teleportTo(b.getX() + 0.5, b.getY(), b.getZ() + 2.5);
@@ -292,7 +292,7 @@ public class GunsTest {
 			chop(l, p, b.offset(i & 1, 0, i >> 1));
 			stands[i] = logs(l, b, Blocks.DARK_OAK_LOG);
 		}
-		check(stands[2] == 29 && stands[3] == 0, "a big one falls once all four trunks are cut", Arrays.toString(stands));
+		check(stands[0] == 0, "a big one falls at the first cut", Arrays.toString(stands));
 		// A post with planks on it is a house.
 		BlockPos h = b.offset(0, 25, 0);
 		for (int y = 0; y < 4; y++) l.setBlockAndUpdate(h.above(y), Blocks.OAK_LOG.defaultBlockState());

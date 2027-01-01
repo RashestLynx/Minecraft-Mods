@@ -44,11 +44,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Cut through the foot of a tree and all of it tips over, away from whoever did it, onto whoever stands there.
+ * Cut into the trunk of a tree and all that stands on it tips over, away from whoever did it, onto whoever stands there.
  * Then it breaks up, and every log lies where it landed. Sneak to take a single block.
  */
 public class Timber {
-	private static final int MOST_LOGS = 300, MOST_LEAVES = 900, WIDE = 9;
+	private static final int MOST_LOGS = 2000, MOST_LEAVES = 900, WIDE = 9;
 	/** What the trunk does to somebody for every block a tick it is going, and at most. */
 	private static final double HARD = 42, WORST = 30;
 	public static final ResourceKey<DamageType> TREE = ResourceKey.create(Registries.DAMAGE_TYPE, LivingSeasons.id("falling_tree"));
@@ -90,6 +90,7 @@ public class Timber {
 			if (to < 0.25F) return;
 			AABB all = null;
 			for (BlockPos p : logs) {
+				if (p.getY() <= way.cut().getY()) continue;
 				AABB one = AABB.ofSize(way.at(p, to), 1.2, 1.2, 1.2);
 				all = all == null ? one : all.minmax(one);
 			}
@@ -98,6 +99,7 @@ public class Timber {
 				// The part of it that hits hardest.
 				double speed = -1;
 				for (BlockPos p : logs) {
+					if (p.getY() <= way.cut().getY()) continue;
 					// Halfway too, or the tip would skip over somebody small.
 					Vec3 now = way.at(p, to);
 					if (e.getBoundingBox().intersects(AABB.ofSize(now, 1, 1, 1)) || e.getBoundingBox().intersects(AABB.ofSize(way.at(p, (from + to) / 2), 1, 1, 1))) speed = Math.max(speed, now.distanceTo(way.at(p, from)));
@@ -146,25 +148,119 @@ public class Timber {
 		return SeasonConfig.INSTANCE.treesFall && !tree(level, cut, log).isEmpty();
 	}
 
-	/** Every log above a cut, or nothing if it is not cut through yet or is part of a building. */
+	/** Leaves that grew there, and what the trees of the Nether have instead. */
+	private static boolean grew(BlockState s) {
+		return s.is(BlockTags.LEAVES) && !(s.hasProperty(LeavesBlock.PERSISTENT) && s.getValue(LeavesBlock.PERSISTENT)) || s.is(BlockTags.WART_BLOCKS);
+	}
+
+	/**
+	 * Every log above a cut, and the rest of a thick trunk beside it, wherever it is cut. Of trunks that grew side by side only the
+	 * one that is cut. Nothing if it is part of a building: a wall of logs, or a post without leaves that something is built on.
+	 */
 	static Set<BlockPos> tree(ServerLevel level, BlockPos cut, Block log) {
-		Set<BlockPos> logs = new LinkedHashSet<>();
-		if (level.getBlockState(cut.below()).is(log)) return logs;
-		ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(cut));
-		Set<BlockPos> seen = new HashSet<>(next);
-		while (!next.isEmpty()) {
-			BlockPos at = next.poll();
-			// Never down again: that would be the trunk of a neighbour.
-			for (BlockPos q : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 1, 1))) {
-				if (!level.getBlockState(q).is(log) || Math.abs(q.getX() - cut.getX()) > WIDE || Math.abs(q.getZ() - cut.getZ()) > WIDE || !seen.add(q.immutable())) continue;
-				// Something still holds it up, like the other three trunks of a big one. A wall of logs ends here, too.
-				if (q.getY() == cut.getY() || logs.size() >= MOST_LOGS) return Set.of();
-				for (Direction d : Direction.values()) if (!wild(level.getBlockState(q.relative(d)))) return Set.of();
-				logs.add(q.immutable());
-				next.add(q.immutable());
+		Set<BlockPos> beside = beside(level, cut, cut, log), others = new HashSet<>();
+		boolean crowd = false, branch = false;
+		if (!slim(cut, beside)) {
+			BlockPos foot = cut;
+			while (level.getBlockState(foot.below()).is(log)) foot = foot.below();
+			BlockState under = level.getBlockState(foot.below());
+			branch = foot.equals(cut) && (under.isAir() || under.is(BlockTags.LEAVES));
+			Set<BlockPos> feet = beside(level, foot, cut, log);
+			crowd = !branch && !slim(foot, feet);
+			if (crowd) {
+				for (BlockPos p : feet) others.add(p.atY(0));
+				for (BlockPos p : square(foot, feet)) others.remove(p.atY(0));
 			}
 		}
-		return logs.size() < 2 ? Set.of() : logs;
+		Set<BlockPos> logs = new LinkedHashSet<>(), seen = new HashSet<>(beside);
+		seen.add(cut);
+		boolean thick = slim(cut, beside), touched = built(level, cut), grown = false;
+		for (BlockPos p : beside) if (!others.contains(p.atY(0)) && (thick || !holds(level, p))) logs.add(p);
+		ArrayDeque<BlockPos> next = new ArrayDeque<>(logs);
+		next.add(cut);
+		while (!next.isEmpty() && logs.size() < MOST_LOGS) {
+			BlockPos at = next.poll();
+			// Never down again: that would be the trunk of a neighbour.
+			for (BlockPos q : around(at, 1)) {
+				if (!level.getBlockState(q).is(log) || far(q, cut) || others.contains(q.atY(0)) || seen.contains(q)) continue;
+				// A branch that a house is built on stays with the house. The trunk comes down all the same.
+				if (!q.equals(at.above()) && holds(level, q)) continue;
+				seen.add(q);
+				logs.add(q);
+				next.add(q);
+			}
+		}
+		for (BlockPos p : logs) {
+			touched |= built(level, p);
+			for (Direction d : Direction.values()) grown |= grew(level.getBlockState(p.relative(d)));
+		}
+		if (grown ? crowd && touched : crowd || branch || touched) return Set.of();
+		// The ends of branches that hang down go along, but not the trunk of a neighbour.
+		for (BlockPos p : List.copyOf(logs)) {
+			List<BlockPos> hangs = new ArrayList<>();
+			BlockPos q = p.below();
+			for (; !seen.contains(q) && level.getBlockState(q).is(log); q = q.below()) hangs.add(q);
+			BlockState under = level.getBlockState(q);
+			if (!hangs.isEmpty() && !seen.contains(q) && (under.isAir() || under.is(BlockTags.LEAVES)) && hangs.stream().noneMatch(x -> holds(level, x))) {
+				logs.addAll(hangs);
+				seen.addAll(hangs);
+			}
+		}
+		return logs;
+	}
+
+	private static boolean far(BlockPos p, BlockPos cut) {
+		return Math.abs(p.getX() - cut.getX()) > WIDE || Math.abs(p.getZ() - cut.getZ()) > WIDE;
+	}
+
+	/** The logs at the height of this one that hang together with it. */
+	private static Set<BlockPos> beside(ServerLevel level, BlockPos from, BlockPos cut, Block log) {
+		Set<BlockPos> all = new LinkedHashSet<>();
+		ArrayDeque<BlockPos> next = new ArrayDeque<>(List.of(from));
+		while (!next.isEmpty()) for (BlockPos q : around(next.poll(), 0)) if (!q.equals(from) && !far(q, cut) && level.getBlockState(q).is(log) && all.add(q)) next.add(q);
+		return all;
+	}
+
+	/** The four feet of a thick trunk that this one belongs to, or only itself. */
+	private static List<BlockPos> square(BlockPos one, Set<BlockPos> feet) {
+		for (int x = -1; x < 2; x += 2) for (int z = -1; z < 2; z += 2) {
+			List<BlockPos> four = List.of(one.offset(x, 0, 0), one.offset(0, 0, z), one.offset(x, 0, z));
+			if (feet.containsAll(four)) return four;
+		}
+		return List.of();
+	}
+
+	/** Whether all of it fits into two by two. */
+	private static boolean slim(BlockPos one, Collection<BlockPos> others) {
+		int x0 = one.getX(), x1 = x0, z0 = one.getZ(), z1 = z0;
+		for (BlockPos q : others) {
+			x0 = Math.min(x0, q.getX());
+			x1 = Math.max(x1, q.getX());
+			z0 = Math.min(z0, q.getZ());
+			z1 = Math.max(z1, q.getZ());
+		}
+		return x1 - x0 < 2 && z1 - z0 < 2;
+	}
+
+	private static List<BlockPos> around(BlockPos p, int up) {
+		List<BlockPos> all = new ArrayList<>();
+		for (BlockPos q : BlockPos.betweenClosed(p.offset(-1, 0, -1), p.offset(1, up, 1))) if (!q.equals(p)) all.add(q.immutable());
+		return all;
+	}
+
+	/** Whether something touches it that only people put there. */
+	private static boolean built(ServerLevel level, BlockPos p) {
+		for (Direction d : Direction.values()) if (!wild(level.getBlockState(p.relative(d)))) return true;
+		return false;
+	}
+
+	/** Whether a solid block that only people put there rests against it. */
+	private static boolean holds(ServerLevel level, BlockPos p) {
+		for (Direction d : Direction.values()) {
+			BlockState s = level.getBlockState(p.relative(d));
+			if (!wild(s) && s.isCollisionShapeFullBlock(level, p.relative(d))) return true;
+		}
+		return false;
 	}
 
 	/** Something big runs into this trunk. Returns whether the tree comes down. */
@@ -218,7 +314,7 @@ public class Timber {
 	private static float lies(ServerLevel level, Topple way, Set<BlockPos> logs, Set<BlockPos> own) {
 		BlockPos cut = way.cut();
 		// Branches break, the trunk does not.
-		List<BlockPos> trunk = logs.stream().filter(p -> Math.abs(p.getX() - cut.getX()) <= 1 && Math.abs(p.getZ() - cut.getZ()) <= 1).toList();
+		List<BlockPos> trunk = logs.stream().filter(p -> p.getY() > cut.getY() && Math.abs(p.getX() - cut.getX()) <= 1 && Math.abs(p.getZ() - cut.getZ()) <= 1).toList();
 		float step = 0.03F, lean = 0.12F;
 		for (; lean < 2; lean += step) for (BlockPos p : trunk) {
 			Vec3 at = way.at(p, lean + step);
