@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:photograph",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_photograph",
+      "minecraft:display_name": {
+        "value": "item.ls:photograph"
+      },
+      "minecraft:max_stack_size": 1,
+      "ls:photograph": {}
+    }
+  }
+}

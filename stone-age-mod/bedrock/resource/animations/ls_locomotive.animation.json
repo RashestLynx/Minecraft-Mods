@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ls.locomotive.rolls": {
+      "loop": true,
+      "bones": {
+        "front_right_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "front_left_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "middle_right_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "middle_left_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "back_right_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "back_left_wheel": {
+          "rotation": [
+            "v.way",
+            0,
+            0
+          ]
+        },
+        "all": {
+          "rotation": [
+            "v.pitch",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

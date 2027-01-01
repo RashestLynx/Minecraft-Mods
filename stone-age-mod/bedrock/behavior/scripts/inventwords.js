@@ -1,5 +1,7 @@
 /** Written by tools/gen_invent.py. Change the words there, not here. */
 export const WORDS = {
+  "paper": "You need a sheet of paper for a picture",
+  "no_disc": "Hold a music disc",
   "time": "It is about %s",
   "no_sun": "There is no sun on it",
   "raw": "Hold raw metal, up to 8 at a time",
@@ -33,6 +35,8 @@ export const WORDS = {
   "w": "west",
   "nw": "northwest"
 };
+/** Our own records, and how long they play. */
+export const RECORDS = {"ls:record_cave_stomp": ["Cave Stomp", 48], "ls:record_iron_road": ["Iron Road", 51], "ls:record_neon_night": ["Neon Night", 48]};
 /** Raw metal and what the steam engine makes of it. */
 export const MELTS = {
   "minecraft:raw_iron": "minecraft:iron_ingot",

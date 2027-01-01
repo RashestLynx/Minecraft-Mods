@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:record_cave_stomp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " U ",
+      "UDU",
+      " K "
+    ],
+    "key": {
+      "U": {
+        "item": "ls:rubber"
+      },
+      "D": {
+        "item": "minecraft:bone"
+      },
+      "K": {
+        "item": "minecraft:coal"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:record_cave_stomp",
+      "count": 1
+    }
+  }
+}

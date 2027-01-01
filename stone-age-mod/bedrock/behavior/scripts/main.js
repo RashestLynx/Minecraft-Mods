@@ -62,6 +62,7 @@ import * as Extras from "./extras.js";
 import * as Aircraft from "./aircraft.js";
 import * as Gps from "./gps.js";
 import * as Drive from "./drive.js";
+import * as Train from "./train.js";
 import * as Gusts from "./gusts.js";
 import * as Herds from "./herds.js";
 import * as Moon from "./moon.js";
@@ -149,6 +150,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Extras.tick);
   every(Aircraft.tick);
   every(Drive.tick);
+  every(Train.tick);
   every(Gps.tick);
   every(Rocket.tick);
   every(Moon.tick);
@@ -218,7 +220,7 @@ world.afterEvents.playerInteractWithBlock.subscribe(({ player, block, beforeItem
   if (overworld(block.dimension)) W.forget(block.x, block.z);
 });
 world.beforeEvents.playerInteractWithEntity.subscribe((e) => {
-  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Aircraft.touched(e) || Rocket.touched(e) || Drive.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
+  if (Horse.touched(e) || Wounds.touched(e) || Extras.touched(e) || Aircraft.touched(e) || Rocket.touched(e) || Drive.touched(e) || Train.touched(e) || Taming.touched(e) || Workers.touched(e.player, e.target, e.itemStack) || Survive.refuses(e.player, e.target, e.itemStack)) e.cancel = true;
   else Fridge.touched(e.player, e.target);
 });
 // The window itself opening and closing says it best, where the game tells us.
@@ -263,6 +265,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Extras.struck({ damagingEntity, hitEntity });
   Aircraft.struck({ damagingEntity, hitEntity });
   Drive.struck({ damagingEntity, hitEntity });
+  Train.struck({ damagingEntity, hitEntity });
   Rocket.struck({ damagingEntity, hitEntity });
 });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
@@ -407,6 +410,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
   Aircraft.usedItem(source, itemStack);
   Rocket.usedItem(source, itemStack);
   Drive.usedItem(source, itemStack);
+  Train.usedItem(source, itemStack);
   Horse.usedItem(source, itemStack);
   if (itemStack?.typeId.startsWith("ls:")) Wounds.used(source, itemStack);
 });

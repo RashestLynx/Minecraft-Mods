@@ -100,7 +100,7 @@ public class VehicleTest {
 		check(h, craft(table, "", "minecraft:chest", "", "wooden_wheel", "wagon_bed", "wooden_wheel", "", "horse_harness", "").is(Vehicles.TRAILER_ITEM), "a storage trailer");
 		check(h, craft(table, k, i, "", "", i, "", "", "", "").is(Vehicles.TREE_TAP), "a tree tap");
 		check(h, h.getLevel().recipeAccess().getRecipes().stream().anyMatch(x -> x.id().identifier().equals(LivingSeasons.id("rubber"))), "latex is smelted");
-		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 6 + dev.livingseasons.space.Moon.PARTS.size() + 4, "the workbench tells of the car too");
+		check(h, VehicleBench.plans(h.getLevel()).size() == dev.livingseasons.air.Aircraft.PARTS.size() + Vehicles.CAR_PARTS.size() + 6 + dev.livingseasons.space.Moon.PARTS.size() + 9, "the workbench tells of the car too");
 		p.discard();
 		h.succeed();
 	}

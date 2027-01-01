@@ -1,0 +1,8 @@
+{
+  "sound_event": "living_seasons:record_cave_stomp",
+  "description": {
+    "translate": "jukebox_song.living_seasons.cave_stomp"
+  },
+  "length_in_seconds": 48,
+  "comparator_output": 7
+}

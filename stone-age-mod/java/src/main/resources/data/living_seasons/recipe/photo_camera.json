@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BSB",
+    "WGW",
+    "WWW"
+  ],
+  "key": {
+    "B": "living_seasons:bronze_ingot",
+    "S": "living_seasons:steel_ingot",
+    "W": "#minecraft:planks",
+    "G": "minecraft:spyglass"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:photo_camera"
+  }
+}

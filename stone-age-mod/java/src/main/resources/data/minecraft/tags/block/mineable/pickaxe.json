@@ -170,6 +170,7 @@
 		"living_seasons:light_bulb",
 		"living_seasons:radio",
 		"living_seasons:security_camera",
-		"living_seasons:computer"
+		"living_seasons:computer",
+		"living_seasons:record_player"
 	]
 }

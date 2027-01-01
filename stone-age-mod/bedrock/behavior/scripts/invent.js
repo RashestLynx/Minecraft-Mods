@@ -1,22 +1,25 @@
-import { world, system, ItemStack } from "@minecraft/server";
+import { world, system, MolangVariableMap, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import * as W from "./world.js";
 import * as Frost from "./frost.js";
 import { later } from "./later.js";
-import { WORDS, MELTS } from "./inventwords.js";
+import * as Photos from "./photos.js";
+import { WORDS, MELTS, RECORDS } from "./inventwords.js";
 
-/** What people invented, age by age: plow and sundial, steam engine and telegraph, generator, light bulb and radio, camera, computer and drone. */
+/** What people invented, age by age: plow and sundial, steam engine and telegraph, photo camera, generator, light bulb, radio and record player, security camera, computer and drone. */
 export const REACH = 24, COAL = 4800, FULL = COAL * 16, LOAD = 8, STEAM = 100, FAR = 64, RESTS = 400;
 const SEES = 12, HEARD = 16, KNOWS = 48, KEY = "ls:inventions", FLYING = "ls:flying_drone";
-const KINDS = ["sundial", "steam_engine", "telegraph", "generator", "light_bulb", "radio", "security_camera", "computer"];
+const KINDS = ["sundial", "steam_engine", "telegraph", "generator", "light_bulb", "radio", "record_player", "security_camera", "computer"];
 const STATIONS = [["cat", "C418 - cat"], ["blocks", "C418 - blocks"], ["stal", "C418 - stal"], ["mellohi", "C418 - mellohi"], ["otherside", "Lena Raine - otherside"]];
+/** How long the game's own discs play, in seconds. */
+const DISCS = { 13: 178, cat: 185, blocks: 345, chirp: 185, far: 174, mall: 197, mellohi: 96, stal: 150, strad: 188, ward: 251, 11: 71, wait: 238, otherside: 195, 5: 178, pigstep: 149, relic: 218, creator: 176, creator_music_box: 73, precipice: 299, tears: 175, lava_chicken: 135 };
 const BURNS = new Set(["minecraft:coal", "minecraft:charcoal"]);
 const LOOKS = { north: { x: 0, z: 1 }, south: { x: 0, z: -1 }, east: { x: -1, z: 0 }, west: { x: 1, z: 0 } };
 const AROUND = ["n", "ne", "e", "se", "s", "sw", "w", "nw"];
 
 // ---------------------------------------------------------------- where they stand
 
-/** By place: k kind, o owner, u how long it still runs, i what melts, n how much or which station. Kept with the world, so that they find each other over any distance. */
+/** By place: k kind, o owner, u how long it still runs or plays, i what melts or the record that is in it, n how much or which station. Kept with the world, so that they find each other over any distance. */
 let spots, changed = false;
 const at = (b) => `${b.dimension.id}|${b.x},${b.y},${b.z}`;
 
@@ -144,6 +147,7 @@ function ticks(b) {
   const kind = b.typeId.slice(3), c = middle(b), dim = b.dimension;
   if (kind === "light_bulb" || kind === "computer") return lit(b, power(b).length > 0);
   if (kind === "security_camera") return watch(b);
+  if (kind === "record_player") return spins(b);
   const s = spot(b), on = s.u > 0;
   if (kind === "generator") {
     lit(b, on);
@@ -175,12 +179,38 @@ function gone({ block: b, dimension: dim, brokenBlockPermutation }) {
   if (!s) return;
   spots.delete(key), (changed = true);
   if (s.k === "steam_engine" && s.n) dim.spawnItem(new ItemStack(s.i, s.n), middle(b));
+  if (s.k === "record_player" && s.i) hush(b, s.i), dim.spawnItem(new ItemStack(s.i), middle(b));
   if (s.k === "radio" && s.n) quiet(b, s.n);
 }
 
 // ---------------------------------------------------------------- what they do for somebody
 
 const quiet = (b, n) => b.dimension.runCommand(`stopsound @a[x=${b.x},y=${b.y},z=${b.z},r=80] record.${STATIONS[n - 1][0]}`);
+/** What a record is called to the game, its name, and how long it plays. Nothing where it is no record. */
+export function song(id) {
+  if (RECORDS[id]) return [`ls.${id.slice(3)}`, `Stone Age Mod - ${RECORDS[id][0]}`, RECORDS[id][1]];
+  const n = /^minecraft:music_disc_(.+)$/.exec(id ?? "")?.[1];
+  return n && [`record.${n}`, { translate: `item.record_${n}.desc` }, DISCS[n] ?? 180];
+}
+const hush = (b, id) => b.dimension.runCommand(`stopsound @a[x=${b.x},y=${b.y},z=${b.z},r=80] ${song(id)[0]}`);
+
+/** Begins again when the record is over, as long as there is power. */
+function spins(b) {
+  const s = spot(b), on = !!s.i && power(b).length > 0, c = middle(b);
+  if (on && !(s.u > 0)) {
+    (s.u = song(s.i)[2] * 20), (changed = true);
+    b.dimension.playSound(song(s.i)[0], c, { volume: 4 });
+  } else if (!on && s.u > 0) {
+    (s.u = 0), (changed = true);
+    if (s.i) hush(b, s.i);
+  }
+  lit(b, on);
+  if (!on) return;
+  const color = new MolangVariableMap();
+  color.setColorRGB("variable.note_color", { red: Math.random(), green: 0.5 + Math.random() * 0.5, blue: Math.random() });
+  b.dimension.spawnParticle("minecraft:note_particle", { x: c.x, y: b.y + 0.9, z: c.z }, color);
+}
+
 const click = (dim, q) => (dim.playSound("note.hat", middle(q), { volume: 1.5, pitch: 1.8 }), dim.playSound("random.click", middle(q), { volume: 1.5, pitch: 2 }));
 
 /** What the computer shows. */
@@ -236,6 +266,23 @@ const USED = {
     if (!s.n) return says(p, "radio_off");
     b.dimension.playSound(`record.${STATIONS[s.n - 1][0]}`, middle(b), { volume: 4 });
     says(p, "playing", STATIONS[s.n - 1][1]);
+  },
+  record_player(p, b, held) {
+    const s = spot(b);
+    if (s.i) {
+      hush(b, s.i);
+      const left = box(p).addItem(new ItemStack(s.i));
+      if (left) b.dimension.spawnItem(left, middle(b));
+      delete s.i, (s.u = 0), (changed = true);
+      lit(b, false);
+      return b.dimension.playSound("random.pop", middle(b), { pitch: 0.8 });
+    }
+    const tune = song(held?.typeId);
+    if (!tune) return says(p, "no_disc");
+    (s.i = held.typeId), (s.u = 0), (changed = true);
+    take(p, p.selectedSlotIndex, 1);
+    says(p, ...(power(b).length ? ["playing", tune[1]] : ["dark"]));
+    spins(b);
   },
   light_bulb: (p, b) => power(b).length || says(p, "dark"),
   security_camera(p, b) {
@@ -320,8 +367,10 @@ export function register(blocks, items) {
     }
   };
   for (const k of KINDS) blocks.registerCustomComponent(`ls:${k}`, { onPlayerInteract: guard(({ block: b, player }) => player && used(player, b)), onPlace: guard(({ block: b }) => KINDS.includes(b.typeId.slice(3)) && spot(b)), onBreak: guard(gone),
-    ...(k === "light_bulb" || k === "computer" || k === "security_camera" || k === "steam_engine" || k === "generator" ? { onTick: guard(({ block: b }) => ticks(b)) } : {}) });
+    ...(k === "light_bulb" || k === "computer" || k === "record_player" || k === "security_camera" || k === "steam_engine" || k === "generator" ? { onTick: guard(({ block: b }) => ticks(b)) } : {}) });
   items.registerCustomComponent("ls:plow", { onUseOn: ({ source: p, block: b }) => later(0, () => p?.isValid && b.isValid && plow(p, b)) });
+  items.registerCustomComponent("ls:photo_camera", { onUse: ({ source: p }) => later(0, () => p?.isValid && Photos.take(p, () => wear(p, 1), (k) => says(p, k))) });
+  items.registerCustomComponent("ls:photograph", { onUse: ({ source: p, itemStack: s }) => later(0, () => p?.isValid && Photos.show(p, s)) });
   items.registerCustomComponent("ls:scout_drone", { onUse: ({ source: p }) => later(0, () => p?.isValid && scout(p)) });
 }
 

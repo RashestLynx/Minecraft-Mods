@@ -1,0 +1,20 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ESC",
+    "WWW"
+  ],
+  "key": {
+    "S": "living_seasons:steel_ingot",
+    "B": "living_seasons:steam_boiler",
+    "E": "living_seasons:steam_engine",
+    "C": "minecraft:chest",
+    "W": "living_seasons:train_wheel"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:locomotive"
+  }
+}

@@ -11,17 +11,17 @@ import { line } from "./phone.js";
 import { WORDS } from "./drivewords.js";
 
 /**
- * A car that turns towards where its driver looks, one for the moon that the sun charges, a wagon that two horses pull, with room for four, and a storage
- * trailer behind one horse, donkey or mule. Rubber for the tires runs out of trees.
+ * A car that turns towards where its driver looks, one for the moon that the sun charges, a wagon that two horses pull, with room for four, a faster chariot
+ * with two who stand in it, and a storage trailer behind one horse, donkey or mule. Rubber for the tires runs out of trees.
  */
-const CAR = "ls:car", ROVER = "ls:moon_rover", WAGON = "ls:wagon", TRAILER = "ls:storage_trailer", KINDS = [CAR, ROVER, WAGON, TRAILER], TAP = "ls:tree_tap";
+const CAR = "ls:car", ROVER = "ls:moon_rover", WAGON = "ls:wagon", TRAILER = "ls:storage_trailer", CHARIOT = "ls:chariot", KINDS = [CAR, ROVER, WAGON, TRAILER, CHARIOT], TAP = "ls:tree_tap";
 /** Blocks a tick, and how much of that the car gains and loses in one. */
 export const FAST = 0.9, GAINS = 0.012, BRAKES = 0.035, BACK = 0.2;
 /** The rover: what its battery holds, what a tick of driving takes of it, and what the sun and a base nearby give. */
 export const BATTERY = 24000, FASTEST = 0.6, USES = 2, SUN = 1, BASE = 4;
 const isCar = (e) => e.typeId === CAR || e.typeId === ROVER, tankOf = (e) => (e.typeId === ROVER ? BATTERY : TANK), fastOf = (e) => (e.typeId === ROVER ? FASTEST : FAST);
 /** How far ahead of the wheels the animals go, how far apart, where the harness tears, and from where they are hitched. */
-const POLE = { [WAGON]: 3.4, [TRAILER]: 2.7 }, APART = 2.02, TEARS = 9, NEAR = 10;
+const POLE = { [WAGON]: 3.4, [TRAILER]: 2.7, [CHARIOT]: 2.7 }, APART = 2.02, TEARS = 9, NEAR = 10;
 const HITS = 3;
 /** How much of its pace something keeps from one tick to the next, on the ground and in the air. */
 const ROLLS = 0.546, FLIES = 0.91;
@@ -37,7 +37,7 @@ const text = (key, ...with_) => {
   let i = 0;
   return WORDS[key].replace(/%%|%s/g, (m) => (m === "%%" ? "%" : with_[i++]));
 };
-const isOurs = (e) => KINDS.includes(e?.typeId), needs = (e) => (e.typeId === WAGON ? 2 : 1);
+const isOurs = (e) => KINDS.includes(e?.typeId), wagon = (e) => e.typeId === WAGON || e.typeId === CHARIOT, needs = (e) => (wagon(e) ? 2 : 1);
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const ahead = (yaw) => ({ x: -Math.sin(yaw * rad), z: Math.cos(yaw * rad) });
 const driverOf = (e) => {
@@ -191,7 +191,7 @@ const leads = (h) => !!h.getComponent("minecraft:rideable")?.getRiders()[0] || !
 
 /** Its place in the harness: one left and one right of the pole, or alone before the trailer. */
 function slot(c, middle, yaw, n) {
-  if (c.e.typeId !== WAGON) return middle;
+  if (!wagon(c.e)) return middle;
   const a = ahead(yaw), s = n === 0 ? APART / 2 : -APART / 2;
   return { x: middle.x + a.z * s, z: middle.z - a.x * s };
 }
@@ -263,13 +263,14 @@ function cart(c) {
     pull.forEach((h, i) => i !== first && hold(h, slot(c, middle, yaw, i), yaw, stride(c, i, slot(c, middle, yaw, i), v)));
   } else {
     if (!c.spot) Object.assign(c, { heads: c.yaw, pace: 0, turns: 0, spot: front(c.yaw) });
-    const p = e.typeId === WAGON ? driverOf(e) : undefined, keys = p ? hands.of(p) : { ahead: 0 };
-    const most = Math.min(...pull.map((h) => h.getComponent("minecraft:movement").defaultValue)) * 1.8, behind = Math.max(...pull.map((h, i) => flat(h.location, slot(c, c.spot, c.heads, i))));
+    const p = wagon(e) ? driverOf(e) : undefined, keys = p ? hands.of(p) : { ahead: 0 }, chariot = e.typeId === CHARIOT;
+    const most = Math.min(...pull.map((h) => h.getComponent("minecraft:movement").defaultValue)) * (chariot ? 2.5 : 1.8), behind = Math.max(...pull.map((h, i) => flat(h.location, slot(c, c.spot, c.heads, i))));
     c.pace += clamp((keys.ahead > 0.1 ? most : 0) - c.pace, keys.ahead < -0.1 ? -0.03 : -0.012, 0.01);
     if (c.pace < 0.004) c.pace = 0;
     // Where one of them does not get on, the others wait.
     if (behind > 1.2) c.pace *= 0.7;
-    const bend = p && c.pace ? clamp(c.pace / 0.15, 0, 1) * 3 : 0;
+    const bend = p && c.pace ? clamp(c.pace / 0.15, 0, 1) * (chariot ? 4.5 : 3) : 0;
+    if (chariot && c.pace > 0.18 && system.currentTick % 2 === 0) mow(c, p, pull);
     c.turns += ((p ? clamp(wrap((keys.look ?? p.getRotation()).y - c.heads) * 0.12, -bend, bend) : 0) - c.turns) * 0.25;
     c.heads = wrap(c.heads + c.turns);
     const a = ahead(c.heads), goes = { x: a.x * c.pace, z: a.z * c.pace };
@@ -286,9 +287,22 @@ function cart(c) {
   roll(c, (dx / far) * step, (dz / far) * step);
 }
 
+/** The blades on its wheels cut whoever is an enemy and stands beside its way. */
+function mow(c, p, pull) {
+  const { e } = c, l = e.location, inside = new Set([...(e.getComponent("minecraft:rideable")?.getRiders() ?? []), ...pull].map((r) => r.id));
+  for (const o of e.dimension.getEntities({ location: l, maxDistance: 2.4, families: ["monster"], excludeTags: ["ls_tame"] })) {
+    if (inside.has(o.id) || !o.applyDamage(4 + c.pace * 12, { cause: "entityAttack", ...(p ? { damagingEntity: p } : {}) })) continue;
+    const far = flat(o.location, l) || 1;
+    try {
+      o.applyImpulse({ x: ((o.location.x - l.x) / far) * 0.6, y: 0.3, z: ((o.location.z - l.z) / far) * 0.6 });
+    } catch (err) {}
+    e.dimension.playSound("game.player.attack.strong", l, { pitch: 1.2 });
+  }
+}
+
 /** For the harness: where each animal stands from here, how it holds its head, and who holds the reins. */
 function dress(c, pull) {
-  const { e } = c, l = e.location, a = ahead(c.yaw), p = e.typeId === WAGON ? driverOf(e) : undefined;
+  const { e } = c, l = e.location, a = ahead(c.yaw), p = wagon(e) ? driverOf(e) : undefined;
   pull.forEach((h, i) => {
     const k = "ls:" + "ab"[i], dx = h.location.x - l.x, dz = h.location.z - l.z, yaw = looks.get(h.id)?.t >= system.currentTick - 2 ? looks.get(h.id).yaw : h.getRotation().y, v = h.getViewDirection();
     set(e, k + "x", clamp(dx * a.z - dz * a.x, -12, 12), 0.01);
@@ -298,7 +312,7 @@ function dress(c, pull) {
     set(e, k + "hp", clamp(-Math.asin(clamp(v.y, -1, 1)) / rad, -60, 60), 0.8);
   });
   set(e, "ls:size", SIZES[pull[0].typeId] ?? 1);
-  if (e.typeId !== WAGON) return;
+  if (!wagon(e)) return;
   if (e.getProperty("ls:driven") !== !!p) e.setProperty("ls:driven", !!p);
   if (!p) return;
   set(e, "ls:look", clamp(wrap(p.getRotation().y - c.yaw), -45, 45), 1);
@@ -308,10 +322,10 @@ function dress(c, pull) {
 
 /** Hitches up what stands close by, or lets go. */
 export function hitch(p, e) {
-  const c = of(e), wagon = e.typeId === WAGON, taken = new Set([...all.values()].flatMap((o) => o.team));
+  const c = of(e), two = wagon(e), taken = new Set([...all.values()].flatMap((o) => o.team));
   const around = ["minecraft:horse", "minecraft:donkey", "minecraft:mule"].flatMap((type) => e.dimension.getEntities({ type, location: e.location, maxDistance: NEAR }))
     .filter((h) => Horse.isTame(h) && !Horse.isDown(h) && !h.getComponent("minecraft:is_baby") && (Horse.ownerOf(h) ?? p.id) === p.id && !c.team.includes(h.id));
-  const strong = around.filter((h) => !wagon || h.typeId === "minecraft:horse");
+  const strong = around.filter((h) => !two || h.typeId === "minecraft:horse");
   let fit = strong.filter(saddled).filter((h) => !taken.has(h.id)).sort((a, b) => flat(a.location, e.location) - flat(b.location, e.location)).slice(0, needs(e) - c.team.length);
   if (!fit.length && c.team.length) {
     c.team = [];
@@ -430,11 +444,23 @@ export function struck({ damagingEntity: p, hitEntity: e }) {
   e.remove();
 }
 
+/** On a chariot one stands. */
+function stand(e) {
+  if (system.currentTick % 10) return;
+  for (const r of e.getComponent("minecraft:rideable")?.getRiders() ?? []) {
+    const k = r.id + e.id;
+    if (r.typeId !== "minecraft:player" || (stands.get(k) ?? -99) > system.currentTick - 100) continue;
+    stands.set(k, system.currentTick);
+    r.playAnimation("animation.ls.stands", { controller: "ls.stands", blendOutTime: 0.2, stopExpression: "!q.is_riding" });
+  }
+}
+const stands = new Map();
+
 export function tick() {
   if (system.currentTick % 20 === 0) for (const p of world.getAllPlayers()) for (const type of KINDS) for (const e of p.dimension.getEntities({ type, location: p.location, maxDistance: 96 })) of(e);
   for (const [id, c] of all) {
     if (!c.e.isValid) all.delete(id);
     else if (isCar(c.e)) car(c);
-    else cart(c);
+    else cart(c), c.e.typeId === CHARIOT && stand(c.e);
   }
 }

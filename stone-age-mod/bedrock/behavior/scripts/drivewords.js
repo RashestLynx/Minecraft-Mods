@@ -21,5 +21,17 @@ export const WORDS = {
   "lost": "It came loose",
   "busy": "That animal already pulls something",
   "no_saddle": "Put a saddle on it first. The harness fastens to the saddle and the bridle",
-  "tapped": "There is no latex left in this one. Try one with its bark on"
+  "tapped": "There is no latex left in this one. Try one with its bark on",
+  "rails": "It only runs on rails",
+  "train": "Forward: go. Back: stop and go back. Jump: whistle",
+  "no_coal": "It needs coal or charcoal. Use the locomotive with some in your hand",
+  "coal": "Coal: %s%%",
+  "coal_full": "There is no room for more coal",
+  "train_hud": "Speed %s   Coal %s%%   Cars %s",
+  "coupled": "Coupled. Sneak and use to let go again",
+  "uncoupled": "Let go",
+  "no_train": "There is no train on this track close enough. Put it behind the last car",
+  "no_track": "There is not enough track behind the train",
+  "long": "A locomotive pulls eight cars at most",
+  "end": "The track ends here"
 };

@@ -31,7 +31,7 @@ public class Device extends Facing {
 	/** What there is. The name is that of the block. */
 	public enum Kind {
 		SUNDIAL(3, 0, 3, 13, 11, 13), STEAM_ENGINE(1, 0, 2, 16, 13, 14), TELEGRAPH(2, 0, 3, 14, 7, 13), GENERATOR(0, 0, 2, 16, 14, 14), LIGHT_BULB(5, 5, 5, 11, 16, 11),
-		RADIO(1, 0, 5, 15, 10, 11), SECURITY_CAMERA(4, 9, 0, 12, 15, 14), COMPUTER(0, 0, 3, 16, 16, 14);
+		RADIO(1, 0, 5, 15, 10, 11), RECORD_PLAYER(1, 0, 2, 15, 8, 14), SECURITY_CAMERA(4, 9, 0, 12, 15, 14), COMPUTER(0, 0, 3, 16, 16, 14);
 
 		final Map<Direction, VoxelShape> shape;
 

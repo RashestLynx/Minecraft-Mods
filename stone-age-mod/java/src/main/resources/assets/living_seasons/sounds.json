@@ -124,5 +124,41 @@
     "sounds": [
       "living_seasons:suit_breath"
     ]
+  },
+  "record_cave_stomp": {
+    "sounds": [
+      {
+        "name": "living_seasons:record_cave_stomp",
+        "stream": true
+      }
+    ]
+  },
+  "record_iron_road": {
+    "sounds": [
+      {
+        "name": "living_seasons:record_iron_road",
+        "stream": true
+      }
+    ]
+  },
+  "record_neon_night": {
+    "sounds": [
+      {
+        "name": "living_seasons:record_neon_night",
+        "stream": true
+      }
+    ]
+  },
+  "train_whistle": {
+    "subtitle": "subtitles.living_seasons.train_whistle",
+    "sounds": [
+      "living_seasons:train_whistle"
+    ]
+  },
+  "train_chuff": {
+    "subtitle": "subtitles.living_seasons.train_chuff",
+    "sounds": [
+      "living_seasons:train_chuff"
+    ]
   }
 }

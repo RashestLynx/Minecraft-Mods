@@ -1,0 +1,8 @@
+{
+  "sound_event": "living_seasons:record_neon_night",
+  "description": {
+    "translate": "jukebox_song.living_seasons.neon_night"
+  },
+  "length_in_seconds": 48,
+  "comparator_output": 7
+}

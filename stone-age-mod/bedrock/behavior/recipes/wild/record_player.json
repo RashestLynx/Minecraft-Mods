@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:record_player"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IG ",
+      "WNW",
+      "WRW"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      },
+      "N": {
+        "item": "minecraft:noteblock"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:noteblock"
+      }
+    ],
+    "result": {
+      "item": "ls:record_player",
+      "count": 1
+    }
+  }
+}

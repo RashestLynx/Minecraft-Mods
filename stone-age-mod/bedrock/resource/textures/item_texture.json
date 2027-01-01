@@ -2998,6 +2998,39 @@
     },
     "ls_scout_drone": {
       "textures": "textures/items/ls_scout_drone"
+    },
+    "ls_chariot": {
+      "textures": "textures/items/ls_chariot"
+    },
+    "ls_locomotive": {
+      "textures": "textures/items/ls_locomotive"
+    },
+    "ls_passenger_car": {
+      "textures": "textures/items/ls_passenger_car"
+    },
+    "ls_freight_car": {
+      "textures": "textures/items/ls_freight_car"
+    },
+    "ls_steam_boiler": {
+      "textures": "textures/items/ls_steam_boiler"
+    },
+    "ls_train_wheel": {
+      "textures": "textures/items/ls_train_wheel"
+    },
+    "ls_photo_camera": {
+      "textures": "textures/items/ls_photo_camera"
+    },
+    "ls_photograph": {
+      "textures": "textures/items/ls_photograph"
+    },
+    "ls_record_cave_stomp": {
+      "textures": "textures/items/ls_record_cave_stomp"
+    },
+    "ls_record_iron_road": {
+      "textures": "textures/items/ls_record_iron_road"
+    },
+    "ls_record_neon_night": {
+      "textures": "textures/items/ls_record_neon_night"
     }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:photo_camera",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_photo_camera",
+      "minecraft:display_name": {
+        "value": "item.ls:photo_camera"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": false,
+      "ls:photo_camera": {},
+      "minecraft:durability": {
+        "max_durability": 200
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "ls:bronze_ingot"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      }
+    }
+  }
+}

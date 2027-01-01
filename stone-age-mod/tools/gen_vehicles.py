@@ -10,12 +10,17 @@ LS = DATA/'living_seasons'
 CAR_PARTS = {'car_wheel': 'Car Wheel', 'steering_wheel': 'Steering Wheel', 'car_seats': 'Car Seats', 'car_body': 'Car Body'}
 CART_PARTS = {'wooden_wheel': 'Wooden Wheel', 'wagon_bed': 'Wagon Bed', 'wagon_cover': 'Wagon Cover', 'horse_harness': 'Horse Harness'}
 ROVER_PARTS = {'rover_wheel': 'Rover Wheel'}
+RIDES = {'chariot': 'Chariot', 'locomotive': 'Steam Locomotive', 'passenger_car': 'Passenger Car', 'freight_car': 'Freight Car'}
+TRAINS = ('locomotive', 'passenger_car', 'freight_car')
+TRAIN_PARTS = {'steam_boiler': 'Steam Boiler', 'train_wheel': 'Train Wheel'}
 RUBBER = {'tree_tap': 'Tree Tap', 'latex': 'Latex', 'rubber': 'Rubber'}
-NAMES = {'car': 'Car', 'wagon': 'Wagon', 'storage_trailer': 'Storage Trailer', 'moon_rover': 'Moon Rover', **CAR_PARTS, **ROVER_PARTS, **CART_PARTS, **RUBBER}
+NAMES = {'car': 'Car', 'wagon': 'Wagon', 'storage_trailer': 'Storage Trailer', 'moon_rover': 'Moon Rover', **RIDES, **TRAIN_PARTS, **CAR_PARTS, **ROVER_PARTS, **CART_PARTS, **RUBBER}
 WORDS = {'fuel': 'It needs gasoline. A refinery makes it out of crude oil', 'wrong': 'A car runs on gasoline. A refinery makes it out of crude oil', 'full': 'The tank is full', 'fueled': 'Fuel: %s%%', 'car': 'Forward: drive. Back: brake. It turns where you look. Sneak and use it to open the trunk', 'hud': 'Speed %s   Fuel %s%%',
     'rover': 'Forward: drive. Back: brake. In a space suit you breathe its air while it has power. Sneak and use it to open the trunk', 'flat': 'The battery is empty. Leave it in the sun, or near an oxygenator or a tether that works', 'rover_hud': 'Speed %s   Battery %s%%', 'in_sun': '   Sun', 'at_base': '   Charging',
     'wagon': 'Forward: go. Back: stop. The horses turn where you look', 'no_horse': 'It takes two horses to pull this. Sneak and use the wagon with them close by', 'hitched': '%s hitched up. Sneak and use to let go again', 'one_more': '%s hitched up. A wagon needs one more horse', 'unhitched': 'Let go',
-    'nobody': 'Bring your own tame horse closer. A donkey or a mule can pull a storage trailer too', 'no_donkey': 'Donkeys and mules cannot pull a wagon. It takes two horses', 'lost': 'It came loose', 'busy': 'That animal already pulls something', 'no_saddle': 'Put a saddle on it first. The harness fastens to the saddle and the bridle', 'tapped': 'There is no latex left in this one. Try one with its bark on'}
+    'nobody': 'Bring your own tame horse closer. A donkey or a mule can pull a storage trailer too', 'no_donkey': 'Donkeys and mules cannot pull a wagon. It takes two horses', 'lost': 'It came loose', 'busy': 'That animal already pulls something', 'no_saddle': 'Put a saddle on it first. The harness fastens to the saddle and the bridle', 'tapped': 'There is no latex left in this one. Try one with its bark on',
+    'rails': 'It only runs on rails', 'train': 'Forward: go. Back: stop and go back. Jump: whistle', 'no_coal': 'It needs coal or charcoal. Use the locomotive with some in your hand', 'coal': 'Coal: %s%%', 'coal_full': 'There is no room for more coal', 'train_hud': 'Speed %s   Coal %s%%   Cars %s', 'coupled': 'Coupled. Sneak and use to let go again',
+    'uncoupled': 'Let go', 'no_train': 'There is no train on this track close enough. Put it behind the last car', 'no_track': 'There is not enough track behind the train', 'long': 'A locomotive pulls eight cars at most', 'end': 'The track ends here'}
 
 # What a horse wears, around where it stands: collar, girth and breeching. The saddle brings the bridle.
 GEAR = [('collar', -7, 1, -14, 2, 10, 3), ('collar', 5, 1, -14, 2, 10, 3), ('breast', -5, 7, -14, 10, 3, 2), ('girth', -6, 2, -9, 12, 12, 2), ('breeching', -6, 4, 7, 12, 5, 4), ('spine', -1, 2, -12, 2, 1, 22), ('brass', -8, 6, -13, 1, 3, 2), ('brass', 7, 6, -13, 1, 3, 2)]
@@ -41,24 +46,44 @@ WAGON = (256, 256, [
 TRAILER = (256, 256, [
     ('bed', None, (0, 0, 0), (0, 0, 0), [('planks', -11, 12, -12, 22, 2, 24), ('crate', -10, 1, -11, 20, 11, 22), ('lid', -11, -1, -12, 22, 2, 24), ('strap', -7, -2, -13, 2, 14, 26), ('strap', 5, -2, -13, 2, 14, 26), ('axle', -11, 15, 0, 22, 2, 2), ('beam', -3, 14, -10, 6, 2, 20)]),
     SHAFTS(9, -11, 40), wheel('back_right_wheel', -13, 16, 1, 16, 2, 'spokes'), wheel('back_left_wheel', 13, 16, 1, 16, 2, 'spokes')])
-MODELS = {'car': CAR, 'moon_rover': ROVER, 'wagon': WAGON, 'storage_trailer': TRAILER}
+CHARIOT = (256, 256, [
+    ('bed', None, (0, 0, 0), (0, 0, 0), [('planks', -10, 12, -6, 20, 2, 17), ('bronze', -10, 1, -8, 20, 12, 2), ('bronze', -12, 4, -7, 2, 9, 13), ('bronze', 10, 4, -7, 2, 9, 13), ('bronze_rim', -11, -1, -9, 22, 2, 3), ('bronze_rim', -12, 2, -7, 2, 2, 13), ('bronze_rim', 10, 2, -7, 2, 2, 13),
+        ('axle', -12, 14, 2, 24, 2, 2), ('blade', -23, 14, 2, 6, 1, 2), ('blade', 17, 14, 2, 6, 1, 2)]),
+    ('shafts', None, (0, 12, -7), (0, 0, 0), [('pole', -1, -1, -50, 2, 2, 50), ('yoke', -20, -1, -4, 40, 2, 2), ('yoke', -14, -2, -48, 28, 2, 2)]),
+    wheel('back_right_wheel', -14, 15, 3, 18, 2, 'spokes'), wheel('back_left_wheel', 14, 15, 3, 18, 2, 'spokes')])
+RAILS = lambda wheels: [wheel(f'{n}_{side}_wheel', x, 24 - s/2, z, s, 2, 'train_rim') for n, z, s in wheels for side, x in (('right', -6), ('left', 6))]
+LOCOMOTIVE = (256, 256, [
+    ('hull', None, (0, 0, 0), (0, 0, 0), [('chassis', -5, 15, -25, 10, 4, 48), ('board', -9, 13, -25, 18, 2, 48), ('boiler', -6, 1, -22, 12, 12, 25), ('boiler', -5, 0, -22, 10, 14, 25), ('smokebox', -5, 2, -24, 10, 10, 2), ('lamp', -2, -4, -23, 4, 4, 3), ('stack', -2, -10, -19, 4, 11, 4), ('stack', -3, -13, -20, 6, 3, 6),
+        ('brass_dome', -2, -3, -9, 4, 4, 4), ('brass_dome', -1, -4, -1, 2, 4, 2), ('cab', -9, 3, 3, 2, 10, 13), ('cab', 7, 3, 3, 2, 10, 13), ('cab', -7, 3, 3, 14, 10, 1), ('post', -9, -13, 3, 2, 16, 2), ('post', 7, -13, 3, 2, 16, 2), ('post', -9, -13, 14, 2, 16, 2), ('post', 7, -13, 14, 2, 16, 2), ('cab_roof', -10, -15, 2, 20, 2, 16),
+        ('cab', -9, 5, 16, 18, 8, 7), ('coal', -7, 3, 17, 14, 2, 5), ('catcher', -7, 16, -28, 14, 5, 3), ('catcher', -5, 18, -30, 10, 3, 2), ('hook', -1, 15, 23, 2, 2, 4)]),
+    *RAILS((('front', -17, 7), ('middle', -5, 10), ('back', 8, 10)))])
+PASSENGER = (256, 256, [
+    ('hull', None, (0, 0, 0), (0, 0, 0), [('chassis', -5, 15, -20, 10, 3, 40), ('board', -10, 13, -21, 20, 2, 42), ('coach', -10, 4, -21, 2, 9, 42), ('coach', 8, 4, -21, 2, 9, 42), ('coach', -8, 4, -21, 16, 9, 2), ('coach', -8, 4, 19, 16, 9, 2), *(('post', x, -11, z, 2, 15, 2) for x in (-10, 8) for z in (-21, -8, 6, 19)),
+        ('coach_roof', -11, -13, -22, 22, 2, 44), ('coach_roof', -7, -15, -20, 14, 2, 40), *(('pew', -8, 9, z, 16, 4, 6) for z in (-16, -3, 10)), *(('pew', -8, 2, z + 6, 16, 11, 1) for z in (-16, -3, 10)), ('hook', -1, 15, -24, 2, 2, 4), ('hook', -1, 15, 20, 2, 2, 4)]),
+    *RAILS((('front', -13, 7), ('back', 13, 7)))])
+FREIGHT = (256, 256, [
+    ('hull', None, (0, 0, 0), (0, 0, 0), [('chassis', -5, 15, -20, 10, 3, 40), ('board', -10, 13, -21, 20, 2, 42), ('boxcar', -9, -4, -20, 18, 17, 40), ('coach_roof', -10, -6, -21, 20, 2, 42), ('door_iron', -10, -2, -6, 1, 14, 12), ('door_iron', 9, -2, -6, 1, 14, 12), ('hook', -1, 15, -24, 2, 2, 4), ('hook', -1, 15, 20, 2, 2, 4)]),
+    *RAILS((('front', -13, 7), ('back', 13, 7)))])
+MODELS = {'car': CAR, 'moon_rover': ROVER, 'wagon': WAGON, 'storage_trailer': TRAILER, 'chariot': CHARIOT, 'locomotive': LOCOMOTIVE, 'passenger_car': PASSENGER, 'freight_car': FREIGHT}
+# Where the traces and the reins end on what two horses pull, and from the front seat to the hands that hold them
+ENDS = {'wagon': (-22, BOARD), 'chariot': (-9, (4, -1, -8))}
 # Java hangs the gear on each horse, and draws reins and traces from one to the other itself. Bedrock cannot do that, so
 # there they are bones of the wagon that are told where the horses stand and how they hold their heads.
 HARNESS = (64, 64, [('gear', None, (0, 0, 0), (0, 0, 0), GEAR)])
-TEAM = {'wagon': (('a', 12), ('b', -12)), 'storage_trailer': (('a', 0),)}
+TEAM = {'wagon': (('a', 12), ('b', -12)), 'chariot': (('a', 12), ('b', -12)), 'storage_trailer': (('a', 0),)}
 SIDES = (('l', 1), ('r', -1))
 def with_team(n):
     tw, th, parts = MODELS[n]; more = []
     for k, x in TEAM.get(n, ()):
         more.append((f'rig_{k}', None, (0, 24, 0), (0, 0, 0), [(b[0], b[1], b[2] - 24, *b[3:]) for b in GEAR]))
         for q, side in SIDES:
-            more.append((f'trace_{k}{q}', None, (x + side * 7, 11, -22) if n == 'wagon' else (side * 9, 12, -13), (0, 0, 0), [('trace', -.5, -.5, -64, 1, 1, 64)]))
-            more.append((f'rein_{k}{q}', None, (side * BOARD[0], BOARD[1], BOARD[2]) if n == 'wagon' else (0, 0, 0), (0, 0, 0), [('rein', -.5, -.5, -64, 1, 1, 64)]))
+            more.append((f'trace_{k}{q}', None, (x + side * 7, 11, ENDS[n][0]) if n in ENDS else (side * 9, 12, -13), (0, 0, 0), [('trace', -.5, -.5, -64, 1, 1, 64)]))
+            more.append((f'rein_{k}{q}', None, (side * ENDS[n][1][0], *ENDS[n][1][1:]) if n in ENDS else (0, 0, 0), (0, 0, 0), [('rein', -.5, -.5, -64, 1, 1, 64)]))
     return (tw, th * 2 if more else th, [*parts, *more])
 def molang(n):
     """Where each bit and ring is, and the straps from there to the hands, the front board or the wagon."""
     lines, bones = [], {}; add = lambda name, what: (lines.append(f'v.{name} = {what};'), f'v.{name}')[1]
-    if n == 'wagon':
+    if n in ENDS:
         add('look', "math.lerp(v.look, q.property('ls:look'), math.min(1, q.delta_time * 9))"); add('on', "q.property('ls:driven')")
     add('sz', "q.property('ls:size')")
     for k, _ in TEAM[n]:
@@ -73,9 +98,9 @@ def molang(n):
             for what, to in (('rein', bit), ('trace', put(side * RING[0], RING[1], RING[2]))):
                 bone = f'{what}_{k}{q}'; at = pivots[bone]; from_ = at; moves = None
                 if what == 'rein':
-                    if n == 'wagon':
+                    if n in ENDS:
                         # The hands of who sits on the front seat, or the front board.
-                        hx, hy, hz = HAND; sx, sz = SEAT
+                        (hx, hy, hz), (sx, sz) = HOLDS[n]
                         from_ = tuple(add(f'{what[0]}{k}{q}{a}', f'v.on ? {e} : {at[m]}') for m, (a, e) in enumerate((('x', f'({sx} + {side * hx} * math.cos(v.look) - {hz} * math.sin(v.look))'), ('y', str(hy)), ('z', f'({sz} - {side * hx} * math.sin(v.look) - {hz} * math.cos(v.look))'))))
                     else: from_ = tuple(add(f'{what[0]}{k}{q}{a}', e) for a, e in zip('xyz', put(side * TIED[0], TIED[1], TIED[2])))
                     moves = [f'{from_[0]} - {at[0]}', f'{at[1]} - {from_[1]}', f'{from_[2]} - {at[2]}']
@@ -85,11 +110,15 @@ def molang(n):
                 bones[bone] = {'rotation': [f'math.asin({dy} / {long})', f'math.atan2(-{dx}, -{dz})', 0], 'scale': [f"q.property('ls:hitched') ? {thin} : 0"]*2 + [f"q.property('ls:hitched') ? {long} / 64 : 0"], **({'position': moves} if moves else {})}
     return lines, bones
 # From the middle of the front seat to the hands: sideways, height above the ground in model units, ahead.
-HAND, SEAT = (3.5, -3, 10), (5.8, -10.6)
+HOLDS = {'wagon': ((3.5, -3, 10), (5.8, -10.6)), 'chariot': ((3.5, -6, 10), (4.2, 1))}
 # What Bedrock needs to know: seats (sideways, up, ahead), slots, width, height, and how far around the wheels go for a block.
-BODIES = {'car': ([(.34, .1, .02), (-.34, .1, .02), (.34, .1, -.72), (-.34, .1, -.72)], 27, 1.8, 1.4), 'moon_rover': ([(.36, .04, -.2), (-.36, .04, -.2)], 27, 1.8, 1.3), 'wagon': ([(.36, .62, .66), (-.36, .62, .66), (.36, .3, -.1), (-.36, .3, -.7)], 0, 1.8, 1.7), 'storage_trailer': ([], 54, 1.4, 1.5)}
+BODIES = {'car': ([(.34, .1, .02), (-.34, .1, .02), (.34, .1, -.72), (-.34, .1, -.72)], 27, 1.8, 1.4), 'moon_rover': ([(.36, .04, -.2), (-.36, .04, -.2)], 27, 1.8, 1.3), 'wagon': ([(.36, .62, .66), (-.36, .62, .66), (.36, .3, -.1), (-.36, .3, -.7)], 0, 1.8, 1.7), 'storage_trailer': ([], 54, 1.4, 1.5),
+    'chariot': ([(.26, .95, -.06), (-.26, .95, -.06)], 0, 1.6, 1.5), 'locomotive': ([(.27, .55, -.55), (-.27, .55, -.55)], 0, 1.3, 2.2), 'passenger_car': ([(x, .36, z) for z in (.8, 0, -.82) for x in (.27, -.27)], 0, 1.3, 2.2), 'freight_car': ([], 54, 1.3, 1.8)}
+# How far a wheel turns for a block, in degrees, times twenty ticks
+TURNS = {'car': 4074, 'moon_rover': 3056, 'chariot': 2037, 'locomotive': 3667, 'passenger_car': 5240, 'freight_car': 5240}
 
 RED, DARK, STEEL, TIRE = (176, 44, 36), (54, 56, 62), (164, 168, 174), (36, 36, 40)
+GOLD, PINE, RUST = (208, 158, 70), (36, 78, 56), (140, 66, 44)
 OAK, BARK, CLOTH, HIDE = (164, 124, 72), (104, 74, 42), (226, 216, 192), (124, 72, 42)
 def color(part, side, i, j, fw, fh, rnd):
     rim = i in (0, fw - 1) or j in (0, fh - 1); dim = lambda c, f=.82: tuple(int(q*f) for q in c)
@@ -114,6 +143,26 @@ def color(part, side, i, j, fw, fh, rnd):
         if side not in ('east', 'west'): return BARK
         x, y = i - (fw - 1)/2, j - (fh - 1)/2; d, r = (x*x + y*y)**.5, fw/2
         return None if d > r + .4 else BARK if d > r - 1.6 else DARK if d < 1.6 else OAK if min(abs(x), abs(y), abs(abs(x) - abs(y))) < .8 else None
+    if part == 'train_rim':
+        if side not in ('east', 'west'): return STEEL if (i + j) % 3 else dim(STEEL)
+        x, y = i - (fw - 1)/2, j - (fh - 1)/2; d, r = (x*x + y*y)**.5, fw/2
+        return None if d > r + .2 else STEEL if d > r - 1.2 else STEEL if d < 1.2 else RED if min(abs(x), abs(y)) < .8 or d > r - 2.2 else DARK
+    if part in ('bronze', 'bronze_rim'): return dim(GOLD, .7) if rim and part == 'bronze' else (232, 186, 104) if part == 'bronze_rim' or (i + j) % 7 == 0 else RED if part == 'bronze' and 2 < j < fh - 3 and (i - j) % 8 == 0 else GOLD
+    if part == 'blade': return STEEL if (i + j) % 3 else (206, 210, 214)
+    if part == 'boiler': return dim(GOLD) if side in ('up', 'down') and j % 8 == 3 or side in ('east', 'west') and i % 8 == 3 else dim(PINE) if rim or (i + j) % 9 == 0 else PINE
+    if part == 'smokebox': return DARK if rim else (196, 160, 70) if side == 'north' and 4 <= i <= 5 and 4 <= j <= 5 else (72, 74, 82) if (i + j) % 5 else DARK
+    if part in ('chassis', 'hook', 'stack', 'cab_roof'): return dim(DARK) if rim or (i + j) % 7 == 0 else GOLD if part == 'stack' and fh == 3 and j == 0 else DARK
+    if part == 'brass_dome': return dim(GOLD) if rim else (238, 200, 110)
+    if part == 'cab': return GOLD if side in ('east', 'west', 'north', 'south') and (j == 2 and 1 < i < fw - 2 or j == fh - 3 and 1 < i < fw - 2) else dim(RED) if rim else RED
+    if part == 'post': return dim(BARK) if (i + j) % 4 == 0 else BARK
+    if part == 'coal': return (70, 72, 78) if rnd.random() < .25 else (28, 28, 32) if rnd.random() < .5 else (42, 43, 48)
+    if part == 'catcher': return dim(RED) if i % 2 else RED
+    if part == 'board': return dim(OAK, .6) if (j if side in ('up', 'down') else i) % 4 == 3 else dim(OAK, .8)
+    if part == 'coach': return GOLD if side in ('east', 'west', 'north', 'south') and j in (1, fh - 2) and 0 < i < fw - 1 else dim(PINE) if rim or i % 7 == 6 else PINE
+    if part == 'coach_roof': return dim((92, 96, 104)) if rim or i % 9 == 0 else (92, 96, 104)
+    if part == 'pew': return dim(HIDE) if rim or i % 5 == 4 else HIDE
+    if part == 'boxcar': return dim(RUST, .7) if (i if side in ('east', 'west', 'north', 'south') else j) % 5 == 4 else dim(RUST, .88) if j in (0, fh - 1) else RUST
+    if part == 'door_iron': return dim(RUST, .55) if rim or abs(i - j) < 1 else dim(RUST, .8)
     if part == 'shield': return STEEL if rim else (222, 240, 246) if side in ('north', 'south') and i + j in (7, 9) else None
     if part == 'grille': return (250, 236, 170) if i in (0, 1, 2, fw - 3, fw - 2, fw - 1) and 1 <= j <= 3 and side == 'north' else DARK if i % 2 else STEEL
     if part == 'dash': return (232, 232, 224) if side == 'south' and j in (1, 2) and i % 6 in (1, 2) else DARK
@@ -160,6 +209,13 @@ def icons():
         'wagon': p(('polygon', [(3, 7), (4, 2), (12, 2), (13, 7)], c), ('line', [(7, 2), (7, 7)], '#c8bea4'), ('line', [(10, 2), (10, 7)], '#c8bea4'), ('rectangle', [2, 8, 13, 10], o), ('line', [(0, 10), (2, 10)], b), *ring(2, 9, 5, b, o, 1), *ring(8, 9, 5, b, o, 1)),
         'storage_trailer': p(('rectangle', [5, 4, 14, 10], o), ('rectangle', [4, 3, 15, 4], c), ('rectangle', [7, 3, 7, 10], h), ('rectangle', [12, 3, 12, 10], h), ('line', [(0, 10), (5, 10)], b), *ring(7, 9, 5, b, o, 1)),
         'moon_rover': p(('rectangle', [1, 9, 14, 10], S), ('rectangle', [8, 6, 13, 8], '#d6a83e'), ('rectangle', [8, 3, 15, 3], '#4a68b0'), ('line', [(11, 4), (11, 5)], s), ('rectangle', [5, 7, 7, 8], '#e8eaee'), ('line', [(7, 4), (7, 6)], '#e8eaee'), ('line', [(2, 4), (2, 8)], s), ('rectangle', [1, 2, 3, 4], '#eec860'), ('rectangle', [1, 7, 3, 8], '#d6a83e'), *ring(1, 10, 4, s, d, 1), *ring(10, 10, 4, s, d, 1)),
+        'chariot': p(('polygon', [(2, 5), (5, 3), (6, 9), (3, 9)], '#d09e46'), ('rectangle', [4, 8, 11, 9], '#d09e46'), ('line', [(2, 4), (5, 2)], '#f0c874'), ('line', [(4, 6), (4, 7)], r), ('line', [(0, 9), (3, 9)], b), *ring(5, 6, 8, b, o, 1), ('line', [(9, 7), (9, 13)], b), ('line', [(6, 10), (12, 10)], b), ('point', [(9, 10)], d)),
+        'locomotive': p(('rectangle', [1, 6, 9, 10], '#2c6044'), ('rectangle', [3, 3, 4, 5], d), ('rectangle', [2, 2, 5, 2], s), ('rectangle', [7, 5, 7, 5], '#eec86e'), ('line', [(6, 6), (6, 10)], '#d09e46'), ('rectangle', [10, 4, 14, 10], r), ('rectangle', [11, 5, 13, 7], h), ('rectangle', [9, 3, 15, 3], d), ('rectangle', [0, 11, 14, 11], d), ('point', [(0, 7)], '#faecaa'),
+            ('rectangle', [2, 12, 4, 13], s), ('rectangle', [6, 12, 8, 13], s), ('rectangle', [10, 12, 12, 13], s), ('point', [(3, 12), (7, 12), (11, 12)], r)),
+        'passenger_car': p(('rectangle', [0, 3, 15, 4], '#5c6068'), ('rectangle', [1, 5, 14, 11], '#2c6044'), ('rectangle', [2, 5, 4, 7], h), ('rectangle', [6, 5, 9, 7], h), ('rectangle', [11, 5, 13, 7], h), ('line', [(1, 9), (14, 9)], '#d09e46'), ('rectangle', [2, 12, 4, 13], s), ('rectangle', [11, 12, 13, 13], s)),
+        'freight_car': p(('rectangle', [0, 3, 15, 4], '#5c6068'), ('rectangle', [1, 5, 14, 11], '#8c422c'), ('line', [(3, 5), (3, 11)], '#62301f'), ('line', [(12, 5), (12, 11)], '#62301f'), ('rectangle', [5, 5, 10, 11], '#62301f'), ('line', [(5, 11), (10, 6)], '#a8553a'), ('rectangle', [2, 12, 4, 13], s), ('rectangle', [11, 12, 13, 13], s)),
+        'steam_boiler': p(('rectangle', [1, 5, 13, 12], '#2c6044'), ('rectangle', [1, 4, 12, 4], '#3f7d5b'), ('line', [(4, 4), (4, 12)], '#d09e46'), ('line', [(9, 4), (9, 12)], '#d09e46'), ('rectangle', [13, 5, 14, 11], d), ('rectangle', [6, 1, 7, 3], '#eec86e')),
+        'train_wheel': p(*ring(1, 1, 13, S, s, 1), ('ellipse', [3, 3, 12, 12], r), ('ellipse', [5, 5, 10, 10], d), ('line', [(7, 4), (7, 11)], r), ('line', [(4, 7), (11, 7)], r), ('rectangle', [6, 6, 8, 8], S)),
         'rover_wheel': hollow(p(*ring(1, 1, 13, s, '#ff00ff', 2), ('line', [(4, 4), (11, 11)], S), ('line', [(11, 4), (4, 11)], S), ('rectangle', [7, 3, 8, 12], s), ('rectangle', [3, 7, 12, 8], s), ('rectangle', [6, 6, 9, 9], '#d6a83e'))),
         'car_wheel': p(*ring(1, 1, 13, d, s, 3), ('rectangle', [6, 6, 9, 9], S), ('point', [(7, 7), (8, 8), (7, 8), (8, 7)], d)),
         'steering_wheel': hollow(p(*ring(1, 1, 13, d, '#ff00ff', 2), ('rectangle', [3, 7, 12, 8], d), ('rectangle', [7, 8, 8, 12], d), ('rectangle', [6, 6, 9, 9], s))),
@@ -187,7 +243,10 @@ RECIPES = {'car_wheel': ([' U ', 'UIU', ' U '], {'U': U, 'I': I}), 'steering_whe
     'rover_wheel': ([' B ', 'BTB', ' B '], {'B': ('minecraft:iron_bars',)*2, 'T': own('titanium_ingot')}), 'moon_rover': (['WCW', 'SPE', 'WAW'], {'W': own('rover_wheel'), 'C': own('aircraft_controls'), 'S': own('solar_panel'), 'P': own('power_cell'), 'E': own('car_seats'), 'A': AL}),
     'wooden_wheel': ([' W ', 'WKW', ' W '], {'W': W, 'K': K}), 'wagon_bed': (['W W', 'WWW', 'KGK'], {'W': W, 'K': K, 'G': LOG}), 'wagon_cover': (['LLL', 'K K'], {'L': L, 'K': K}), 'horse_harness': (['LSL', 'L L'], {'L': L, 'S': STR}),
     'tree_tap': (['KI', ' I'], {'K': K, 'I': I}), 'wagon': (['WCW', 'HBH', 'W W'], {'W': own('wooden_wheel'), 'C': own('wagon_cover'), 'B': own('wagon_bed'), 'H': own('horse_harness')}), 'storage_trailer': ([' C ', 'WBW', ' H '], {'C': CH, 'W': own('wooden_wheel'), 'B': own('wagon_bed'), 'H': own('horse_harness')})}
-AT_BENCH = ('car', 'moon_rover', *ROVER_PARTS, *CAR_PARTS)
+Z = own('bronze_ingot')
+RECIPES |= {'chariot': (['Z Z', 'WBW', 'H H'], {'Z': Z, 'W': own('wooden_wheel'), 'B': own('wagon_bed'), 'H': own('horse_harness')}), 'steam_boiler': (['SSS', 'SBS', 'SFS'], {'S': S, 'B': ('minecraft:bucket',)*2, 'F': ('minecraft:furnace',)*2}), 'train_wheel': ([' S ', 'SIS', ' S '], {'S': S, 'I': I}),
+    'locomotive': (['SBS', 'ESC', 'WWW'], {'S': S, 'B': own('steam_boiler'), 'E': own('steam_engine'), 'C': CH, 'W': own('train_wheel')}), 'passenger_car': (['SSS', 'PPP', 'W W'], {'S': S, 'P': W, 'W': own('train_wheel')}), 'freight_car': (['PPP', 'PCP', 'W W'], {'C': CH, 'P': W, 'W': own('train_wheel')})}
+AT_BENCH = ('car', 'moon_rover', *TRAINS, *TRAIN_PARTS, *ROVER_PARTS, *CAR_PARTS)
 
 def java():
     G.java_shapes({**MODELS, 'harness': HARNESS}.items(), 'VehicleShapes', 'gen_vehicles')
@@ -208,23 +267,28 @@ def bedrock():
     for n, (seats, slots, wide, high) in BODIES.items():
         G.MODELS[n] = with_team(n); G.bedrock_shape(n)
         merge(RP/f'models/entity/ls_{n}.geo.json', lambda d: (A.put_root(d), d['minecraft:geometry'][0]['description'].update({'visible_bounds_width': 10, 'visible_bounds_height': 5}))[0])
-        wheels = [p[0] for p in MODELS[n][2] if p[0].endswith('wheel')]; car = n in ('car', 'moon_rover')
+        wheels = [p[0] for p in MODELS[n][2] if p[0].endswith('wheel')]; car, train = n in ('car', 'moon_rover'), n in TRAINS
         bones = {w: {'rotation': ['v.way', 'v.steer', 0]} if car and w.startswith('front') else turn for w in wheels}
-        bones['all'] = {'rotation': ['v.pitch', 0, 0]}; bones['handle' if car else 'shafts'] = {'rotation': [0, 0, 'v.steer * 3']} if car else {'rotation': ["q.property('ls:hitched') ? 0 : 14", 0, 0]}
-        lines, more = ([], {}) if car else molang(n); bones.update(more)
+        bones['all'] = {'rotation': ['v.pitch', 0, 0]}
+        if not train: bones['handle' if car else 'shafts'] = {'rotation': [0, 0, 'v.steer * 3']} if car else {'rotation': ["q.property('ls:hitched') ? 0 : 14", 0, 0]}
+        lines, more = ([], {}) if car or train else molang(n); bones.update(more)
         write(RP/f'animations/ls_{n}.animation.json', {'format_version': '1.8.0', 'animations': {f'animation.ls.{n}.rolls': {'loop': True, 'bones': bones}}})
         write(RP/f'entity/wild/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': f'ls:{n}', 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': f'textures/entity/ls_{n}'}, 'geometry': {'default': f'geometry.ls.{n}'}, 'animations': {'rolls': f'animation.ls.{n}.rolls'},
-            'scripts': {'initialize': ['v.way = 0;', 'v.pitch = 0;', 'v.steer = 0;', 'v.pace = 0;', *(['v.look = 0;', *(f'v.{k}{w} = 0;' for k, _ in TEAM[n] for w in ('x', 'z', 'yaw', 'hy', 'hp'))] if not car else [])], 'pre_animation': ["v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));", f"v.way = math.mod(v.way + v.pace * q.delta_time * {4074 if n == 'car' else 3056 if car else 2292}, 360);",
+            'scripts': {'initialize': ['v.way = 0;', 'v.pitch = 0;', 'v.steer = 0;', 'v.pace = 0;', *(['v.look = 0;', *(f'v.{k}{w} = 0;' for k, _ in TEAM[n] for w in ('x', 'z', 'yaw', 'hy', 'hp'))] if not car and not train else [])], 'pre_animation': ["v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));", f"v.way = math.mod(v.way + v.pace * q.delta_time * {TURNS.get(n, 2292)}, 360);",
                 "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 8));", *(["v.steer = math.lerp(v.steer, q.property('ls:steer'), math.min(1, q.delta_time * 8));"] if car else lines)], 'animate': ['rolls']}, 'render_controllers': ['controller.render.default']}}})
         f = lambda m: {'type': 'float', 'range': [-m, m], 'default': 0.0, 'client_sync': True}
         parts = {'minecraft:type_family': {'family': ['inanimate', 'ls_vehicle']}, 'minecraft:health': {'value': 20, 'max': 20}, 'minecraft:collision_box': {'width': wide, 'height': high}, 'minecraft:physics': {}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:persistent': {}, 'minecraft:breathable': {'breathes_water': True},
             'minecraft:fire_immune': {}, 'minecraft:knockback_resistance': {'value': 1}, 'minecraft:variable_max_auto_step': {'base_value': 1.0625, 'controlled_value': 1.0625, 'jump_prevented_value': 1.0625}, 'minecraft:damage_sensor': {'triggers': [{'on_damage': {'filters': {'test': 'is_family', 'subject': 'other', 'value': 'player'}}, 'deals_damage': 'no'}, {'cause': 'all', 'deals_damage': 'no'}]}, 'minecraft:conditional_bandwidth_optimization': {}}
         if seats: parts['minecraft:rideable'] = {'seat_count': len(seats), 'family_types': ['player', 'ls_worker', 'wolf'], 'interact_text': 'action.interact.mount', 'seats': [{'position': list(q), 'third_person_camera_radius': 7} for q in seats]}
         if slots: parts['minecraft:inventory'] = {'container_type': 'container', 'inventory_size': slots, 'can_be_siphoned_from': False}
+        # On rails the script says where it goes, and nothing else does.
+        if train: parts |= {'minecraft:physics': {'has_gravity': False, 'has_collision': False}}
         ride = {'component_groups': {'ls:seats': {'minecraft:rideable': parts.pop('minecraft:rideable')}}, 'events': {'minecraft:entity_spawned': {'add': {'component_groups': ['ls:seats']}}, 'ls:seats': {'add': {'component_groups': ['ls:seats']}}, 'ls:trunk': {'remove': {'component_groups': ['ls:seats']}}}} if car else {}
-        write(BP/f'entities/wild/{n}.json', {'format_version': '1.21.100', 'minecraft:entity': {**ride, 'description': {'identifier': f'ls:{n}', 'is_spawnable': False, 'is_summonable': True, 'properties': {'ls:pace': f(3.0), 'ls:pitch': f(60.0), **({'ls:steer': f(45.0)} if car else {'ls:hitched': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:driven': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:look': f(90.0), **{f'ls:{k}{w}': f(m) for k, _ in TEAM[n] for w, m in (('x', 12.0), ('z', 12.0), ('yaw', 90.0), ('hy', 90.0), ('hp', 90.0))}, 'ls:size': {'type': 'float', 'range': [0.5, 1.2], 'default': 1.0, 'client_sync': True}})}}, 'components': parts}})
+        write(BP/f'entities/wild/{n}.json', {'format_version': '1.21.100', 'minecraft:entity': {**ride, 'description': {'identifier': f'ls:{n}', 'is_spawnable': False, 'is_summonable': True, 'properties': {'ls:pace': f(3.0), 'ls:pitch': f(60.0), **({'ls:steer': f(45.0)} if car else {} if train else {'ls:hitched': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:driven': {'type': 'bool', 'default': False, 'client_sync': True}, 'ls:look': f(90.0), **{f'ls:{k}{w}': f(m) for k, _ in TEAM[n] for w, m in (('x', 12.0), ('z', 12.0), ('yaw', 90.0), ('hy', 90.0), ('hp', 90.0))}, 'ls:size': {'type': 'float', 'range': [0.5, 1.2], 'default': 1.0, 'client_sync': True}})}}, 'components': parts}})
     # Somebody holds the reins.
-    write(RP/'animations/ls_reins.animation.json', {'format_version': '1.8.0', 'animations': {'animation.ls.reins': {'loop': True, 'bones': {'rightArm': {'rotation': [-26, -10, 0]}, 'leftArm': {'rotation': [-26, 10, 0]}}}}})
+    write(RP/'animations/ls_reins.animation.json', {'format_version': '1.8.0', 'animations': {'animation.ls.reins': {'loop': True, 'bones': {'rightArm': {'rotation': [-26, -10, 0]}, 'leftArm': {'rotation': [-26, 10, 0]}}},
+        # On a chariot one stands.
+        'animation.ls.stands': {'loop': True, 'bones': {'rightLeg': {'rotation': [72, -18, 0]}, 'leftLeg': {'rotation': [72, 18, 0]}}}}})
     for n in NAMES:
         write(BP/f'items/wild/{n}.json', {'format_version': '1.21.120', 'minecraft:item': {'description': {'identifier': f'ls:{n}', 'menu_category': {'category': 'items'}}, 'components': {'minecraft:icon': f'ls_{n}', 'minecraft:display_name': {'value': f'item.ls:{n}'}, 'minecraft:max_stack_size': 1 if n in MODELS or n == 'tree_tap' else 64 if n in RUBBER else 16, **({'minecraft:durability': {'max_durability': 96}, 'minecraft:hand_equipped': True} if n == 'tree_tap' else {})}}})
         if n in RECIPES: A.recipe(n, *RECIPES[n], A.BENCH if n in AT_BENCH else 'crafting_table')

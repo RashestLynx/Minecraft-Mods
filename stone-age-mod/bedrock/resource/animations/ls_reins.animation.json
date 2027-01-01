@@ -19,6 +19,25 @@
           ]
         }
       }
+    },
+    "animation.ls.stands": {
+      "loop": true,
+      "bones": {
+        "rightLeg": {
+          "rotation": [
+            72,
+            -18,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            72,
+            18,
+            0
+          ]
+        }
+      }
     }
   }
 }

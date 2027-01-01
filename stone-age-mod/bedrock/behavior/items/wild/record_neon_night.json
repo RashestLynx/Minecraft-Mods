@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ls:record_neon_night",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ls_record_neon_night",
+      "minecraft:display_name": {
+        "value": "item.ls:record_neon_night"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

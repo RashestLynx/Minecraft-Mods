@@ -1,0 +1,228 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ls:chariot",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ls:pace": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:pitch": {
+          "type": "float",
+          "range": [
+            -60.0,
+            60.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:hitched": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:driven": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "ls:look": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:ax": {
+          "type": "float",
+          "range": [
+            -12.0,
+            12.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:az": {
+          "type": "float",
+          "range": [
+            -12.0,
+            12.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:ayaw": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:ahy": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:ahp": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:bx": {
+          "type": "float",
+          "range": [
+            -12.0,
+            12.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:bz": {
+          "type": "float",
+          "range": [
+            -12.0,
+            12.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:byaw": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:bhy": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:bhp": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ls:size": {
+          "type": "float",
+          "range": [
+            0.5,
+            1.2
+          ],
+          "default": 1.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "ls_vehicle"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 1.6,
+        "height": 1.5
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:breathable": {
+        "breathes_water": true
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.0625,
+        "controlled_value": 1.0625,
+        "jump_prevented_value": 1.0625
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "deals_damage": "no"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "family_types": [
+          "player",
+          "ls_worker",
+          "wolf"
+        ],
+        "interact_text": "action.interact.mount",
+        "seats": [
+          {
+            "position": [
+              0.26,
+              0.95,
+              -0.06
+            ],
+            "third_person_camera_radius": 7
+          },
+          {
+            "position": [
+              -0.26,
+              0.95,
+              -0.06
+            ],
+            "third_person_camera_radius": 7
+          }
+        ]
+      }
+    }
+  }
+}

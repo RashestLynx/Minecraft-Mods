@@ -58,6 +58,51 @@ final class VehicleShapes {
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 
+	static LayerDefinition chariot() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("bed", CubeListBuilder.create().texOffs(174, 0).addBox(-10.0F, 12.0F, -6.0F, 20.0F, 2.0F, 17.0F).texOffs(30, 52).addBox(-10.0F, 1.0F, -8.0F, 20.0F, 12.0F, 2.0F).texOffs(144, 0).addBox(-12.0F, 4.0F, -7.0F, 2.0F, 9.0F, 13.0F).texOffs(144, 0).addBox(10.0F, 4.0F, -7.0F, 2.0F, 9.0F, 13.0F).texOffs(74, 52).addBox(-11.0F, -1.0F, -9.0F, 22.0F, 2.0F, 3.0F).texOffs(0, 52).addBox(-12.0F, 2.0F, -7.0F, 2.0F, 2.0F, 13.0F).texOffs(0, 52).addBox(10.0F, 2.0F, -7.0F, 2.0F, 2.0F, 13.0F).texOffs(124, 52).addBox(-12.0F, 14.0F, 2.0F, 24.0F, 2.0F, 2.0F).texOffs(84, 67).addBox(-23.0F, 14.0F, 2.0F, 6.0F, 1.0F, 2.0F).texOffs(84, 67).addBox(17.0F, 14.0F, 2.0F, 6.0F, 1.0F, 2.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+		root.addOrReplaceChild("shafts", CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -1.0F, -50.0F, 2.0F, 2.0F, 50.0F).texOffs(0, 67).addBox(-20.0F, -1.0F, -4.0F, 40.0F, 2.0F, 2.0F).texOffs(176, 52).addBox(-14.0F, -2.0F, -48.0F, 28.0F, 2.0F, 2.0F), PartPose.offset(0.0F, 12.0F, -7.0F));
+		root.addOrReplaceChild("back_right_wheel", CubeListBuilder.create().texOffs(104, 0).addBox(-1.0F, -9.0F, -9.0F, 2.0F, 18.0F, 18.0F), PartPose.offset(-14.0F, 15.0F, 3.0F));
+		root.addOrReplaceChild("back_left_wheel", CubeListBuilder.create().texOffs(104, 0).addBox(-1.0F, -9.0F, -9.0F, 2.0F, 18.0F, 18.0F), PartPose.offset(14.0F, 15.0F, 3.0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	static LayerDefinition locomotive() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("hull", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, 15.0F, -25.0F, 10.0F, 4.0F, 48.0F).texOffs(116, 0).addBox(-9.0F, 13.0F, -25.0F, 18.0F, 2.0F, 48.0F).texOffs(70, 52).addBox(-6.0F, 1.0F, -22.0F, 12.0F, 12.0F, 25.0F).texOffs(0, 52).addBox(-5.0F, 0.0F, -22.0F, 10.0F, 14.0F, 25.0F).texOffs(164, 91).addBox(-5.0F, 2.0F, -24.0F, 10.0F, 10.0F, 2.0F).texOffs(88, 109).addBox(-2.0F, -4.0F, -23.0F, 4.0F, 4.0F, 3.0F).texOffs(130, 91).addBox(-2.0F, -10.0F, -19.0F, 4.0F, 11.0F, 4.0F).texOffs(218, 91).addBox(-3.0F, -13.0F, -20.0F, 6.0F, 3.0F, 6.0F).texOffs(0, 109).addBox(-2.0F, -3.0F, -9.0F, 4.0F, 4.0F, 4.0F).texOffs(102, 109).addBox(-1.0F, -4.0F, -1.0F, 2.0F, 4.0F, 2.0F).texOffs(144, 52).addBox(-9.0F, 3.0F, 3.0F, 2.0F, 10.0F, 13.0F).texOffs(144, 52).addBox(7.0F, 3.0F, 3.0F, 2.0F, 10.0F, 13.0F).texOffs(188, 91).addBox(-7.0F, 3.0F, 3.0F, 14.0F, 10.0F, 1.0F).texOffs(72, 91).addBox(-9.0F, -13.0F, 3.0F, 2.0F, 16.0F, 2.0F).texOffs(72, 91).addBox(7.0F, -13.0F, 3.0F, 2.0F, 16.0F, 2.0F).texOffs(72, 91).addBox(-9.0F, -13.0F, 14.0F, 2.0F, 16.0F, 2.0F).texOffs(72, 91).addBox(7.0F, -13.0F, 14.0F, 2.0F, 16.0F, 2.0F).texOffs(0, 91).addBox(-10.0F, -15.0F, 2.0F, 20.0F, 2.0F, 16.0F).texOffs(80, 91).addBox(-9.0F, 5.0F, 16.0F, 18.0F, 8.0F, 7.0F).texOffs(50, 109).addBox(-7.0F, 3.0F, 17.0F, 14.0F, 2.0F, 5.0F).texOffs(16, 109).addBox(-7.0F, 16.0F, -28.0F, 14.0F, 5.0F, 3.0F).texOffs(122, 109).addBox(-5.0F, 18.0F, -30.0F, 10.0F, 3.0F, 2.0F).texOffs(110, 109).addBox(-1.0F, 15.0F, 23.0F, 2.0F, 2.0F, 4.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+		root.addOrReplaceChild("front_right_wheel", CubeListBuilder.create().texOffs(146, 91).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(-6.0F, 20.5F, -17.0F));
+		root.addOrReplaceChild("front_left_wheel", CubeListBuilder.create().texOffs(146, 91).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(6.0F, 20.5F, -17.0F));
+		root.addOrReplaceChild("middle_right_wheel", CubeListBuilder.create().texOffs(174, 52).addBox(-1.0F, -5.0F, -5.0F, 2.0F, 10.0F, 10.0F), PartPose.offset(-6.0F, 19.0F, -5.0F));
+		root.addOrReplaceChild("middle_left_wheel", CubeListBuilder.create().texOffs(174, 52).addBox(-1.0F, -5.0F, -5.0F, 2.0F, 10.0F, 10.0F), PartPose.offset(6.0F, 19.0F, -5.0F));
+		root.addOrReplaceChild("back_right_wheel", CubeListBuilder.create().texOffs(174, 52).addBox(-1.0F, -5.0F, -5.0F, 2.0F, 10.0F, 10.0F), PartPose.offset(-6.0F, 19.0F, 8.0F));
+		root.addOrReplaceChild("back_left_wheel", CubeListBuilder.create().texOffs(174, 52).addBox(-1.0F, -5.0F, -5.0F, 2.0F, 10.0F, 10.0F), PartPose.offset(6.0F, 19.0F, 8.0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	static LayerDefinition passengerCar() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("hull", CubeListBuilder.create().texOffs(124, 51).addBox(-5.0F, 15.0F, -20.0F, 10.0F, 3.0F, 40.0F).texOffs(0, 51).addBox(-10.0F, 13.0F, -21.0F, 20.0F, 2.0F, 42.0F).texOffs(0, 0).addBox(-10.0F, 4.0F, -21.0F, 2.0F, 9.0F, 42.0F).texOffs(0, 0).addBox(8.0F, 4.0F, -21.0F, 2.0F, 9.0F, 42.0F).texOffs(168, 95).addBox(-8.0F, 4.0F, -21.0F, 16.0F, 9.0F, 2.0F).texOffs(168, 95).addBox(-8.0F, 4.0F, 19.0F, 16.0F, 9.0F, 2.0F).texOffs(108, 95).addBox(-10.0F, -11.0F, -21.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(-10.0F, -11.0F, -8.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(-10.0F, -11.0F, 6.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(-10.0F, -11.0F, 19.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(8.0F, -11.0F, -21.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(8.0F, -11.0F, -8.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(8.0F, -11.0F, 6.0F, 2.0F, 15.0F, 2.0F).texOffs(108, 95).addBox(8.0F, -11.0F, 19.0F, 2.0F, 15.0F, 2.0F).texOffs(88, 0).addBox(-11.0F, -13.0F, -22.0F, 22.0F, 2.0F, 44.0F).texOffs(0, 95).addBox(-7.0F, -15.0F, -20.0F, 14.0F, 2.0F, 40.0F).texOffs(204, 95).addBox(-8.0F, 9.0F, -16.0F, 16.0F, 4.0F, 6.0F).texOffs(204, 95).addBox(-8.0F, 9.0F, -3.0F, 16.0F, 4.0F, 6.0F).texOffs(204, 95).addBox(-8.0F, 9.0F, 10.0F, 16.0F, 4.0F, 6.0F).texOffs(134, 95).addBox(-8.0F, 2.0F, -10.0F, 16.0F, 11.0F, 1.0F).texOffs(134, 95).addBox(-8.0F, 2.0F, 3.0F, 16.0F, 11.0F, 1.0F).texOffs(134, 95).addBox(-8.0F, 2.0F, 16.0F, 16.0F, 11.0F, 1.0F).texOffs(0, 137).addBox(-1.0F, 15.0F, -24.0F, 2.0F, 2.0F, 4.0F).texOffs(0, 137).addBox(-1.0F, 15.0F, 20.0F, 2.0F, 2.0F, 4.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+		root.addOrReplaceChild("front_right_wheel", CubeListBuilder.create().texOffs(116, 95).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(-6.0F, 20.5F, -13.0F));
+		root.addOrReplaceChild("front_left_wheel", CubeListBuilder.create().texOffs(116, 95).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(6.0F, 20.5F, -13.0F));
+		root.addOrReplaceChild("back_right_wheel", CubeListBuilder.create().texOffs(116, 95).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(-6.0F, 20.5F, 13.0F));
+		root.addOrReplaceChild("back_left_wheel", CubeListBuilder.create().texOffs(116, 95).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(6.0F, 20.5F, 13.0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	static LayerDefinition freightCar() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("hull", CubeListBuilder.create().texOffs(124, 57).addBox(-5.0F, 15.0F, -20.0F, 10.0F, 3.0F, 40.0F).texOffs(116, 0).addBox(-10.0F, 13.0F, -21.0F, 20.0F, 2.0F, 42.0F).texOffs(0, 0).addBox(-9.0F, -4.0F, -20.0F, 18.0F, 17.0F, 40.0F).texOffs(0, 57).addBox(-10.0F, -6.0F, -21.0F, 20.0F, 2.0F, 42.0F).texOffs(224, 57).addBox(-10.0F, -2.0F, -6.0F, 1.0F, 14.0F, 12.0F).texOffs(224, 57).addBox(9.0F, -2.0F, -6.0F, 1.0F, 14.0F, 12.0F).texOffs(18, 101).addBox(-1.0F, 15.0F, -24.0F, 2.0F, 2.0F, 4.0F).texOffs(18, 101).addBox(-1.0F, 15.0F, 20.0F, 2.0F, 2.0F, 4.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+		root.addOrReplaceChild("front_right_wheel", CubeListBuilder.create().texOffs(0, 101).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(-6.0F, 20.5F, -13.0F));
+		root.addOrReplaceChild("front_left_wheel", CubeListBuilder.create().texOffs(0, 101).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(6.0F, 20.5F, -13.0F));
+		root.addOrReplaceChild("back_right_wheel", CubeListBuilder.create().texOffs(0, 101).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(-6.0F, 20.5F, 13.0F));
+		root.addOrReplaceChild("back_left_wheel", CubeListBuilder.create().texOffs(0, 101).addBox(-1.0F, -3.5F, -3.5F, 2.0F, 7.0F, 7.0F), PartPose.offset(6.0F, 20.5F, 13.0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
 	static LayerDefinition harness() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();

@@ -1,4 +1,4 @@
-"""What people invented, age by age, for both editions: plow, sundial, steam engine, telegraph, generator, light bulb, radio, security camera, computer and scout drone.
+"""What people invented, age by age, for both editions: plow, sundial, steam engine, telegraph, generator, light bulb, radio, record player, photo camera, security camera, computer and scout drone.
 Run: python tools/gen_invent.py"""
 import json, random
 import gen_aircraft as A
@@ -8,17 +8,56 @@ from gen_camp import noise
 from gen_rocket import add
 LS = DATA/'living_seasons'
 
-ITEMS = {'plow': 'Plow', 'scout_drone': 'Scout Drone'}
-BLOCKS = {'sundial': 'Sundial', 'steam_engine': 'Steam Engine', 'telegraph': 'Telegraph', 'generator': 'Power Generator', 'light_bulb': 'Light Bulb', 'radio': 'Radio', 'security_camera': 'Security Camera', 'computer': 'Computer'}
-LASTS = {'plow': 900, 'scout_drone': 60}
-TIPS = {'plow': 'Tills three rows at once. Sneak for one block', 'scout_drone': 'Flies up and tells you which enemies are around', 'sundial': 'Shows the time while the sun is on it', 'steam_engine': 'Hold raw metal and use it: twice the ingots for a bit of coal', 'telegraph': 'Use it and all the others tick. Hold something with a name to send that name',
+RECORDS = {'record_cave_stomp': 'Cave Stomp', 'record_iron_road': 'Iron Road', 'record_neon_night': 'Neon Night'}
+ITEMS = {'plow': 'Plow', 'scout_drone': 'Scout Drone', 'photo_camera': 'Photo Camera', 'photograph': 'Photograph', **{n: 'Record: ' + t for n, t in RECORDS.items()}}
+BLOCKS = {'sundial': 'Sundial', 'steam_engine': 'Steam Engine', 'telegraph': 'Telegraph', 'generator': 'Power Generator', 'light_bulb': 'Light Bulb', 'radio': 'Radio', 'record_player': 'Record Player', 'security_camera': 'Security Camera', 'computer': 'Computer'}
+LASTS = {'plow': 900, 'scout_drone': 60, 'photo_camera': 200}
+# How long each tune is, in seconds. tools/gen_tunes.py makes them that long.
+LONG = {'record_cave_stomp': 48, 'record_iron_road': 51, 'record_neon_night': 48}
+PHOTO = 'Hang it in an item frame'
+TIPS = {'photo_camera': 'Takes a picture of what you see. Each one needs a sheet of paper', 'photograph': PHOTO, **{n: 'Made for a Record Player' for n in RECORDS}, 'record_player': 'Plays any music disc over and over. Needs a running Power Generator within 24 blocks', 'plow': 'Tills three rows at once. Sneak for one block', 'scout_drone': 'Flies up and tells you which enemies are around', 'sundial': 'Shows the time while the sun is on it', 'steam_engine': 'Hold raw metal and use it: twice the ingots for a bit of coal', 'telegraph': 'Use it and all the others tick. Hold something with a name to send that name',
     'generator': 'Burns coal. Lights every bulb within 24 blocks', 'light_bulb': 'Hangs from the ceiling. Needs a running Power Generator within 24 blocks', 'radio': 'Use it to change the station', 'security_camera': 'Tells you when something dangerous comes within 12 blocks of it', 'computer': 'Shows what your cameras saw, your power and what is around. Needs a running Power Generator'}
-WORDS = {'time': 'It is about %s', 'no_sun': 'There is no sun on it', 'raw': 'Hold raw metal, up to 8 at a time', 'coal': 'It needs coal or charcoal', 'steam_busy': 'It is still running', 'sent': 'Sent to %s telegraphs', 'alone': 'There is no other telegraph. Build one more', 'wire': 'Telegraph: %s', 'sos': 'Help at %s %s %s!',
+WORDS = {'paper': 'You need a sheet of paper for a picture', 'no_disc': 'Hold a music disc', 'time': 'It is about %s', 'no_sun': 'There is no sun on it', 'raw': 'Hold raw metal, up to 8 at a time', 'coal': 'It needs coal or charcoal', 'steam_busy': 'It is still running', 'sent': 'Sent to %s telegraphs', 'alone': 'There is no other telegraph. Build one more', 'wire': 'Telegraph: %s', 'sos': 'Help at %s %s %s!',
     'fuel': 'It runs for %s more minutes', 'no_fuel': 'It is out of fuel. Use it with coal', 'dark': 'It needs a running Power Generator within 24 blocks', 'playing': 'Now playing: %s', 'radio_off': 'Radio off', 'camera': 'Your camera at %s %s %s sees: %s', 'camera_on': 'It watches for you now', 'computer': 'Computer', 'power': 'Generators running nearby: %s. Fuel for %s more minutes', 'no_seen': 'Your cameras saw nothing yet',
     'seen': 'Seen: %s, at %s %s %s', 'clear': 'No enemies within %s blocks', 'enemies': 'Enemies within %s blocks: %s', 'one': '%s, %s blocks %s', 'roof': 'The drone needs open sky', 'n': 'north', 'ne': 'northeast', 'e': 'east', 'se': 'southeast', 's': 'south', 'sw': 'southwest', 'w': 'west', 'nw': 'northwest'}
 
 INK = {'#': '#26282e', 'W': '#eef1f5', 'w': '#c4cad3', 'v': '#8f97a5', 'k': '#4c525e', 'B': '#f0bc74', 'b': '#c98a42', 'c': '#8e5a26', 'T': '#a9764a', 't': '#7a5030', 'R': '#e8473a', 'G': '#62d86a', 'S': '#7fd0f0'}
-PICTURES = {'plow': """
+def record(a, b):
+    rows = ['................'] * 2 + ['.....######.....', '...##kkkkkk##...', '..#kkvkkkkkkk#..', '..#kvkkkkkkkk#..', '.#kkkk%s%s%s%skkkk#.' % ((a,)*4), '.#kkk%s%s##%s%skkk#.' % (a, a, b, b), '.#kkk%s%s##%s%skkk#.' % (a, a, b, b), '.#kkkk%s%s%s%skkkk#.' % ((b,)*4), '..#kkkkkkkkvk#..', '..#kkkkkkkvkk#..', '...##kkkkkk##...', '.....######.....'] + ['................'] * 2
+    return '\n'.join(rows)
+PICTURES = {'record_cave_stomp': record('b', 'c'), 'record_iron_road': record('G', 'B'), 'record_neon_night': record('R', 'S'), 'photo_camera': """
+................
+................
+.......###......
+....k.#www#.k...
+..##############
+.#cccckWWWkcccc#
+.#TTT#kwwwk#TTt#
+.#TT#kk###kk#Tt#
+.#TT#k#SS##k#Tt#
+.#TT#k#SW##k#Tt#
+.#TT#k#####k#Tt#
+.#TT#kk###kk#Tt#
+.#ttt#kkkkk#ttt#
+.#cccc#####cccc#
+..#############.
+................""", 'photograph': """
+................
+.WWWWWWWWWWWWWW.
+.WwwwwwwwwwwwwW.
+.WwwwwwwwwWWwwW.
+.WwwwwwwwwWWwwW.
+.WwwwwkwwwwwwwW.
+.WwwwkkkwwwwwwW.
+.WwwkkkkkwwvwwW.
+.WwkkkkkkkvvvwW.
+.WkkkkkkkvvvvvW.
+.WvvvvvvvvvvvvW.
+.W#v#vv#vv#v#vW.
+.WWWWWWWWWWWWWW.
+.WWWWWWWWWWWWWv.
+.vvvvvvvvvvvvv..
+................""", 'plow': """
 ................
 .##........##...
 #TT#......#TT#..
@@ -75,24 +114,28 @@ def tiles():
 I, K, R, W, B, S, D, C = 'in_iron', 'in_dark', 'in_red', 'in_white', 'in_brass', 'in_stone', 'in_wood', 'in_cloth'
 ENGINE = [(1, 0, 2, 4, 3, 5, K), (12, 0, 2, 15, 3, 5, K), (1, 0, 11, 4, 3, 14, K), (12, 0, 11, 15, 3, 14, K), (2, 3, 2, 14, 11, 14, I), (1.6, 4, 4, 14.4, 5, 12, B), (1.6, 9, 4, 14.4, 10, 12, B), (3, 11, 3, 13, 12.5, 13, I), (4, 12, 4, 7, 21, 7, K), (3.5, 20, 3.5, 7.5, 22, 7.5, B), (10, 12.5, 7, 12, 15, 9, B), (14, 1, 4, 16, 9, 12, R), (13.5, 4, 7, 16.5, 6, 9, B)]
 GEN = [(0, 0, 2, 2, 14, 3, K), (0, 0, 13, 2, 14, 14, K), (14, 0, 2, 16, 14, 3, K), (14, 0, 13, 16, 14, 14, K), (0, 13, 2, 16, 14, 3, K), (0, 13, 13, 16, 14, 14, K), (2, 1, 3, 14, 7, 13, I), (3, 9, 3.5, 13, 13, 12.5, R), (3, 7, 5, 8, 9, 11, K), (10, 7, 9, 12, 12, 13.5, K)]
+PLAYER = [(1, 0, 2, 15, 5, 14, D), (0.5, 4.5, 1.5, 15.5, 5.5, 14.5, B), (3, 5.5, 3.5, 12, 6.2, 12.5, W), (11.3, 5.5, 2.5, 12.7, 8.2, 3.9, I), (2, 1, 13.8, 10, 4, 14.3, C), (11, 1.5, 13.8, 13.5, 3.5, 14.5, B)]
 SHAPES = {'sundial': [(3, 0, 3, 13, 2, 13, S), (5, 2, 5, 11, 9, 11, S), (3, 9, 3, 13, 10.5, 13, S), (3.5, 10.5, 3.5, 12.5, 11, 12.5, 'in_dial'), (7.5, 11, 5, 8.5, 12.5, 11, B), (7.5, 12.5, 7, 8.5, 14, 11, B), (7.5, 14, 9, 8.5, 15.5, 11, B)],
     'steam_engine': [*ENGINE, (5, 4, 13.8, 11, 8, 14.3, K)], 'steam_engine_lit': [*ENGINE, (5, 4, 13.8, 11, 8, 14.3, 'in_fire')],
     'telegraph': [(2, 0, 3, 14, 2, 13, D), (3, 2, 4, 6, 6, 7, B), (10, 2, 4, 13, 6, 7, B), (3.5, 6, 4.5, 5.5, 7, 6.5, K), (10.5, 6, 4.5, 12.5, 7, 6.5, K), (7, 3, 5, 9, 4, 12, I), (7.3, 2, 8, 8.7, 3, 9.5, K), (6.5, 4, 10, 9.5, 5.5, 13, K)],
     'generator': [*GEN, (3, 3, 12.8, 6, 6, 13.3, K)], 'generator_lit': [*GEN, (3, 3, 12.8, 6, 6, 13.3, 'in_bulb_lit')],
     'light_bulb': [(5.5, 14.5, 5.5, 10.5, 16, 10.5, K), (7, 11, 7, 9, 14.5, 9, B), (5.5, 5, 5.5, 10.5, 11, 10.5, 'in_bulb')], 'light_bulb_lit': [(5.5, 14.5, 5.5, 10.5, 16, 10.5, K), (7, 11, 7, 9, 14.5, 9, B), (5.5, 5, 5.5, 10.5, 11, 10.5, 'in_bulb_lit')],
     'radio': [(1, 0, 5, 15, 10, 11, D), (2, 1.5, 11, 9, 8.5, 11.4, C), (10, 5, 11, 14, 8.5, 11.4, 'in_dial'), (10, 2, 11, 11.5, 3.5, 12, B), (12.5, 2, 11, 14, 3.5, 12, B), (12.6, 10, 6, 13.4, 20, 6.8, I)],
+    'record_player': [*PLAYER, (11.5, 7.4, 3, 12.5, 8.2, 11, B)], 'record_player_lit': [*PLAYER, (4, 6.2, 4.5, 11, 6.8, 11.5, K), (6.5, 6.8, 7, 8.5, 7, 9, R), (8, 7.4, 8, 12.5, 8.2, 9, B), (11.5, 7.4, 3, 12.5, 8.2, 9, B)],
     'security_camera': [(5, 9, 0, 11, 15, 1, K), (7, 11, 1, 9, 13, 5, I), (5, 9.5, 4, 11, 14, 13, W), (4.5, 14, 4, 11.5, 14.6, 14, K), (6.2, 10.2, 13, 9.8, 13.2, 13.8, 'in_lens'), (10, 10, 13, 10.7, 10.7, 13.4, R)],
     'computer': [(0, 5, 4, 16, 16, 7, K), (1, 6, 7, 15, 15, 7.3, 'in_dark'), (6, 1, 4, 10, 5, 7, K), (4, 0, 3, 12, 1, 8, K), (1, 0, 9.5, 12, 1, 14, 'in_keys'), (13, 0, 10, 15, 1, 13, W)], 'computer_lit': [(0, 5, 4, 16, 16, 7, K), (1, 6, 7, 15, 15, 7.3, 'in_screen'), (6, 1, 4, 10, 5, 7, K), (4, 0, 3, 12, 1, 8, K), (1, 0, 9.5, 12, 1, 14, 'in_keys'), (13, 0, 10, 15, 1, 13, W)]}
-LIT = {'steam_engine': 10, 'generator': 7, 'light_bulb': 15, 'computer': 7}
+LIT = {'record_player': 0, 'steam_engine': 10, 'generator': 7, 'light_bulb': 15, 'computer': 7}
 # What people bump into and point at, looking north
-BOX = {'sundial': (3, 0, 3, 13, 11, 13), 'steam_engine': (1, 0, 2, 16, 13, 14), 'telegraph': (2, 0, 3, 14, 7, 13), 'generator': (0, 0, 2, 16, 14, 14), 'light_bulb': (5, 5, 5, 11, 16, 11), 'radio': (1, 0, 5, 15, 10, 11), 'security_camera': (4, 9, 0, 12, 15, 14), 'computer': (0, 0, 3, 16, 16, 14)}
+BOX = {'record_player': (1, 0, 2, 15, 8, 14), 'sundial': (3, 0, 3, 13, 11, 13), 'steam_engine': (1, 0, 2, 16, 13, 14), 'telegraph': (2, 0, 3, 14, 7, 13), 'generator': (0, 0, 2, 16, 14, 14), 'light_bulb': (5, 5, 5, 11, 16, 11), 'radio': (1, 0, 5, 15, 10, 11), 'security_camera': (4, 9, 0, 12, 15, 14), 'computer': (0, 0, 3, 16, 16, 14)}
 
 mc, own = lambda n: (f'minecraft:{n}',)*2, A.own
 St, Br, Re, Cu, Co, Gl, Pl, Ba, Al, Si, Wo = A.S, own('bronze_ingot'), mc('redstone'), mc('copper_ingot'), mc('cobblestone'), mc('glass'), own('plastic'), own('battery'), A.A, own('silicon'), ('#minecraft:planks',)*2
-RECIPES = {'plow': (['S S', ' S ', 'BBB'], {'S': mc('stick'), 'B': Br}, 1), 'sundial': ([' B ', 'BBB', 'CCC'], {'B': Br, 'C': Co}, 1), 'steam_engine': ([' P ', 'SBS', 'SFS'], {'P': mc('piston'), 'S': St, 'B': mc('bucket'), 'F': mc('furnace')}, 1), 'telegraph': ([' S ', 'CRC', 'WWW'], {'S': St, 'C': Cu, 'R': Re, 'W': Wo}, 1),
+Ru, Bk = own('rubber'), mc('coal')
+RECIPES = {'record_player': (['IG ', 'WNW', 'WRW'], {'I': mc('iron_ingot'), 'G': mc('gold_ingot'), 'W': Wo, 'N': mc('note_block'), 'R': Re}, 1), 'photo_camera': (['BSB', 'WGW', 'WWW'], {'B': own('bronze_ingot'), 'S': St, 'W': Wo, 'G': mc('spyglass')}, 1),
+    **{n: ([' U ', 'UDU', ' K '], {'U': Ru, 'D': mc(d), 'K': Bk}, 1) for n, d in (('record_cave_stomp', 'bone'), ('record_iron_road', 'rail'), ('record_neon_night', 'glowstone_dust'))}, 'plow': (['S S', ' S ', 'BBB'], {'S': mc('stick'), 'B': Br}, 1), 'sundial': ([' B ', 'BBB', 'CCC'], {'B': Br, 'C': Co}, 1), 'steam_engine': ([' P ', 'SBS', 'SFS'], {'P': mc('piston'), 'S': St, 'B': mc('bucket'), 'F': mc('furnace')}, 1), 'telegraph': ([' S ', 'CRC', 'WWW'], {'S': St, 'C': Cu, 'R': Re, 'W': Wo}, 1),
     'generator': (['SCS', 'BFB', 'SRS'], {'S': St, 'C': Cu, 'F': mc('furnace'), 'R': Re, 'B': Ba}, 1), 'light_bulb': ([' C ', 'GTG', ' G '], {'C': Cu, 'G': Gl, 'T': own('tungsten_ingot')}, 4), 'radio': (['  C', 'WBW', 'WRW'], {'C': Cu, 'W': Wo, 'B': Ba, 'R': Re}, 1),
     'security_camera': (['PPP', 'GBR', 'PPP'], {'P': Pl, 'G': Gl, 'B': Ba, 'R': Re}, 2), 'computer': (['PGP', 'SRS', 'AAA'], {'P': Pl, 'G': Gl, 'S': Si, 'R': Re, 'A': Al}, 1), 'scout_drone': (['PAP', 'ABA', 'PSP'], {'P': Pl, 'A': Al, 'B': Ba, 'S': Si}, 1)}
-UNLOCK = {'plow': Br, 'sundial': Br, 'steam_engine': St, 'telegraph': St, 'generator': Ba, 'light_bulb': own('tungsten_ingot'), 'radio': Ba, 'security_camera': Pl, 'computer': Si, 'scout_drone': Si}
+UNLOCK = {'record_player': mc('note_block'), 'photo_camera': mc('spyglass'), **{n: own('rubber') for n in RECORDS}, 'plow': Br, 'sundial': Br, 'steam_engine': St, 'telegraph': St, 'generator': Ba, 'light_bulb': own('tungsten_ingot'), 'radio': Ba, 'security_camera': Pl, 'computer': Si, 'scout_drone': Si}
 TURN = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 
 def melts():
@@ -121,19 +164,25 @@ def java():
         write(LS/f'loot_table/blocks/{n}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'living_seasons:{n}'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     add(DATA/'minecraft/tags/block/mineable/pickaxe.json', [f'living_seasons:{n}' for n in BLOCKS])
     write(LS/'tags/item/repairs/plow.json', {'values': ['living_seasons:bronze_ingot']}); write(LS/'tags/item/repairs/drone.json', {'values': ['living_seasons:plastic']})
+    write(LS/'tags/item/repairs/photo_camera.json', {'values': ['living_seasons:bronze_ingot']})
+    for n, t in RECORDS.items(): write(LS/f'jukebox_song/{n[7:]}.json', {'sound_event': f'living_seasons:{n}', 'description': {'translate': f'jukebox_song.living_seasons.{n[7:]}'}, 'length_in_seconds': LONG[n], 'comparator_output': 7})
+    merge(ASSETS/'sounds.json', lambda d: d.update({n: {'sounds': [{'name': f'living_seasons:{n}', 'stream': True}]} for n in RECORDS}))
     write(LS/'invent/melts.json', melts())
     for n, (rows, keys, many) in RECIPES.items():
         i = f'living_seasons:{n}'
         write(LS/f'recipe/{n}.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc' if n in BLOCKS else 'equipment', 'pattern': rows, 'key': {k: v[0] for k, v in keys.items()}, 'result': {'count': many, 'id': i}})
         write(LS/f'advancement/recipes/{n}.json', {'parent': 'minecraft:recipes/root', 'criteria': {'has_material': {'conditions': {'items': [{'items': UNLOCK[n][0]}]}, 'trigger': 'minecraft:inventory_changed'}, 'has_the_recipe': {'conditions': {'recipe': i}, 'trigger': 'minecraft:recipe_unlocked'}}, 'requirements': [['has_the_recipe', 'has_material']], 'rewards': {'recipes': [i]}})
-    merge(ASSETS/'lang/en_us.json', lambda d: d.update({**{f'item.living_seasons.{n}': t for n, t in ITEMS.items()}, **{f'block.living_seasons.{n}': t for n, t in BLOCKS.items()}, **{f'living_seasons.tip.{n}': t for n, t in TIPS.items()}, **{f'living_seasons.invent.{k}': v for k, v in WORDS.items()}, 'entity.living_seasons.scout_drone': 'Scout Drone'}))
+    merge(ASSETS/'lang/en_us.json', lambda d: d.update({**{f'item.living_seasons.{n}': t for n, t in ITEMS.items()}, **{f'block.living_seasons.{n}': t for n, t in BLOCKS.items()}, **{f'living_seasons.tip.{n}': t for n, t in TIPS.items()}, **{f'living_seasons.invent.{k}': v for k, v in WORDS.items()}, 'entity.living_seasons.scout_drone': 'Scout Drone', **{f'jukebox_song.living_seasons.{n[7:]}': 'Stone Age Mod - ' + t for n, t in RECORDS.items()}}))
 
 def bedrock():
-    for n in ITEMS: write(BP/f'items/wild/{n}.json', {'format_version': '1.21.120', 'minecraft:item': {'description': {'identifier': f'ls:{n}', 'menu_category': {'category': 'equipment'}}, 'components': {'minecraft:icon': f'ls_{n}', 'minecraft:display_name': {'value': f'item.ls:{n}'}, 'minecraft:max_stack_size': 1, 'minecraft:hand_equipped': n == 'plow', f'ls:{n}': {}, 'minecraft:durability': {'max_durability': LASTS[n]},
-        'minecraft:repairable': {'repair_items': [{'items': ['ls:bronze_ingot' if n == 'plow' else 'ls:plastic'], 'repair_amount': 'query.max_durability * 0.25'}]}}}})
+    for n in ('plow', 'scout_drone', 'photo_camera'): write(BP/f'items/wild/{n}.json', {'format_version': '1.21.120', 'minecraft:item': {'description': {'identifier': f'ls:{n}', 'menu_category': {'category': 'equipment'}}, 'components': {'minecraft:icon': f'ls_{n}', 'minecraft:display_name': {'value': f'item.ls:{n}'}, 'minecraft:max_stack_size': 1, 'minecraft:hand_equipped': n == 'plow', f'ls:{n}': {}, 'minecraft:durability': {'max_durability': LASTS[n]},
+        'minecraft:repairable': {'repair_items': [{'items': ['ls:plastic' if n == 'scout_drone' else 'ls:bronze_ingot'], 'repair_amount': 'query.max_durability * 0.25'}]}}}})
+    for n in ('photograph', *RECORDS): write(BP/f'items/wild/{n}.json', {'format_version': '1.21.120', 'minecraft:item': {'description': {'identifier': f'ls:{n}', 'menu_category': {'category': 'items'}}, 'components': {'minecraft:icon': f'ls_{n}', 'minecraft:display_name': {'value': f'item.ls:{n}'}, 'minecraft:max_stack_size': 1, **({'ls:photograph': {}} if n == 'photograph' else {})}}})
     for n, (rows, keys, many) in RECIPES.items():
         A.recipe(n, rows, keys, 'crafting_table')
         merge(BP/f'recipes/wild/{n}.json', lambda d: d['minecraft:recipe_shaped'].update({'result': {'item': f'ls:{n}', 'count': many}, 'unlock': [{'item': UNLOCK[n][1]}]}))
+        f = BP/f'recipes/wild/{n}.json'; old = f.read_text(encoding='utf-8')
+        if 'minecraft:note_block' in old: write(f, old.replace('minecraft:note_block', 'minecraft:noteblock'))  # its name over there
     for n, boxes in SHAPES.items(): T.geo(n, {'all': boxes})
     stuff = lambda t: {'texture': f'ls_{t}', 'render_method': 'opaque'}
     look = lambda s: {'minecraft:geometry': f'geometry.ls.{s}', 'minecraft:material_instances': {'*': stuff(SHAPES[s][0][6]), **{b[6]: stuff(b[6]) for b in SHAPES[s]}}}
@@ -141,7 +190,7 @@ def bedrock():
     turns = [{'condition': f"{way} == '{f}'", 'components': {'minecraft:transformation': {'rotation': [0, r, 0]}}} for f, r in {'west': 90, 'south': 180, 'east': 270}.items()]
     for n in BLOCKS:
         x, y, z, a, b, c = BOX[n]; box = {'origin': [x - 8, y, z - 8], 'size': [a - x, b - y, c - z]}
-        ticks = {'light_bulb': 20, 'computer': 20, 'security_camera': 20, 'steam_engine': 10, 'generator': 20}.get(n)
+        ticks = {'light_bulb': 20, 'computer': 20, 'record_player': 20, 'security_camera': 20, 'steam_engine': 10, 'generator': 20}.get(n)
         write(BP/f'blocks/invent/{n}.json', {'format_version': '1.21.120', 'minecraft:block': {'description': {'identifier': f'ls:{n}', 'menu_category': {'category': 'items'}, 'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:cardinal_direction'], 'y_rotation_offset': 0}}, **({'states': {'ls:lit': [False, True]}} if n in LIT else {})},
             'components': {**look(n), 'minecraft:display_name': f'tile.ls:{n}.name', 'minecraft:light_dampening': 0, 'minecraft:map_color': '#8f97a5', 'minecraft:collision_box': box, 'minecraft:selection_box': box, 'minecraft:destructible_by_explosion': {'explosion_resistance': 4}, f'ls:{n}': {},
                 'minecraft:destructible_by_mining': {'seconds_to_destroy': .5 if n == 'light_bulb' else 2, 'item_specific_speeds': [{'item': {'tags': "q.any_tag('minecraft:is_pickaxe')"}, 'destroy_speed': .3 if n == 'light_bulb' else .5}]}, 'tag:minecraft:is_pickaxe_item_destructible': {}, **({'minecraft:tick': {'interval_range': [ticks, ticks], 'looping': True}} if ticks else {})},
@@ -158,9 +207,24 @@ def bedrock():
     write(BP/'entities/wild/flying_drone.json', {'format_version': '1.21.100', 'minecraft:entity': {'description': {'identifier': 'ls:flying_drone', 'is_spawnable': False, 'is_summonable': True}, 'components': {'minecraft:type_family': {'family': ['inanimate']}, 'minecraft:collision_box': {'width': .6, 'height': .3}, 'minecraft:physics': {'has_gravity': False, 'has_collision': False}, 'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:health': {'value': 1, 'max': 1}, 'minecraft:damage_sensor': {'triggers': [{'cause': 'all', 'deals_damage': 'no'}]}, 'minecraft:conditional_bandwidth_optimization': {}}}})
     merge(RP/'textures/terrain_texture.json', lambda d: d['texture_data'].update({f'ls_{t}': {'textures': f'textures/blocks/ls_{t}'} for t in tiles()}))
     merge(RP/'textures/item_texture.json', lambda d: d['texture_data'].update({f'ls_{n}': {'textures': f'textures/items/ls_{n}'} for n in ITEMS}))
-    merge(RP/'blocks.json', lambda d: d.update({f'ls:{n}': {'sound': 'stone' if n == 'sundial' else 'glass' if n == 'light_bulb' else 'wood' if n in ('radio', 'telegraph') else 'iron'} for n in BLOCKS}))
+    merge(RP/'blocks.json', lambda d: d.update({f'ls:{n}': {'sound': 'stone' if n == 'sundial' else 'glass' if n == 'light_bulb' else 'wood' if n in ('radio', 'telegraph', 'record_player') else 'iron'} for n in BLOCKS}))
+    merge(RP/'sounds/sound_definitions.json', lambda d: d['sound_definitions'].update({f'ls.{n}': {'category': 'record', 'min_distance': 16, 'max_distance': 64, 'sounds': [{'name': f'sounds/invent/{n}', 'stream': True}]} for n in RECORDS}))
+    # The grays of a photograph, as letters: each is two of 16 grays side by side
+    page = Image.new('RGBA', (256, 256))
+    for i in range(256):
+        for k, v in enumerate((i//16, i % 16)):
+            g = round(14 + v/15*238); page.paste((g, round(g*.97), round(g*.91), 255), (i % 16*16 + k*8, i//16*16, i % 16*16 + k*8 + 8, i//16*16 + 16))
+    page.save(RP/'font/glyph_E8.png')
+    title = lambda test: [{'binding_type': 'global', 'binding_condition': 'none', 'binding_name': '#title_text', 'binding_name_override': '#title_text'}, {'binding_type': 'view', 'source_property_name': f"({test}((#title_text - '\u00a7p\u00a7h') = #title_text))", 'target_property_name': '#visible'}]
+    write(RP/'ui/server_form.json', {'namespace': 'server_form', 'main_screen_content': {'type': 'panel', 'size': [0, 0], 'controls': [{'server_form_factory': {'type': 'factory', 'control_ids': {'long_form': '@server_form.ls_form', 'custom_form': '@server_form.custom_form'}}}]},
+        'ls_form': {'type': 'panel', 'size': ['100%', '100%'], 'controls': [{'plain': {'type': 'panel', 'size': ['100%', '100%'], 'bindings': title(''), 'controls': [{'long_form@server_form.long_form': {}}]}}, {'photo@server_form.ls_photo': {'bindings': title('not ')}}]},
+        # Behind the letters, so that no white shows between them
+        'ls_photo': {'type': 'image', 'texture': 'textures/ui/White', 'color': [.93, .92, .88], 'size': ['100%c + 16px', '100%c + 16px'], 'layer': 4, 'controls': [
+            {'back': {'type': 'image', 'texture': 'textures/ui/White', 'color': [.42, .41, .38], 'size': ['100%c', '100%c'], 'layer': 1, 'controls': [
+                {'picture': {'type': 'label', 'size': ['default', 'default'], 'text': '#form_text', 'font_scale_factor': .3, 'line_padding': 0, 'layer': 1, 'bindings': [{'binding_name': '#form_text'}]}}]}},
+            {'close@common.close_button': {'anchor_from': 'top_right', 'anchor_to': 'top_right', 'offset': [-1, 1], 'layer': 6}}]}})
     b = lambda i: i.replace('living_seasons:', 'ls:')
-    write(BP/'scripts/inventwords.js', '/** Written by tools/gen_invent.py. Change the words there, not here. */\nexport const WORDS = ' + json.dumps(WORDS, indent=2) + ';\n/** Raw metal and what the steam engine makes of it. */\nexport const MELTS = ' + json.dumps({b(k): b(v) for k, v in melts().items()}, indent=2) + ';\n')
+    write(BP/'scripts/inventwords.js', '/** Written by tools/gen_invent.py. Change the words there, not here. */\nexport const WORDS = ' + json.dumps(WORDS, indent=2) + ';\n/** Our own records, and how long they play. */\nexport const RECORDS = ' + json.dumps({f'ls:{n}': [t, LONG[n]] for n, t in RECORDS.items()}) + ';\n/** Raw metal and what the steam engine makes of it. */\nexport const MELTS = ' + json.dumps({b(k): b(v) for k, v in melts().items()}, indent=2) + ';\n')
     lang = RP/'texts/en_US.lang'; text = lang.read_text(encoding='utf-8'); have = {l.split('=')[0] for l in text.splitlines()}
     new = {**{f'item.ls:{n}': t for n, t in ITEMS.items()}, **{f'tile.ls:{n}.name': t for n, t in BLOCKS.items()}, 'entity.ls:flying_drone.name': 'Scout Drone'}
     lang.write_bytes((text.rstrip('\n') + '\n' + ''.join(f'{k}={v}\n' for k, v in new.items() if k not in have)).replace('\n', '\r\n').encode('utf-8'))

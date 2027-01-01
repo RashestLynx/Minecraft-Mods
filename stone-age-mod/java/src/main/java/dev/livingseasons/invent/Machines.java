@@ -97,6 +97,7 @@ public final class Machines {
 	/** @return when to look again, 0 for never */
 	static int tick(ServerLevel level, BlockPos pos, BlockState s, Kind kind) {
 		switch (kind) {
+			case RECORD_PLAYER -> spins(level, pos, s);
 			case LIGHT_BULB, COMPUTER -> lit(level, pos, s, !power(level, pos).isEmpty());
 			case GENERATOR -> {
 				boolean on = spot(level, pos, kind).until() > level.getGameTime();
@@ -137,12 +138,17 @@ public final class Machines {
 	/** It was broken: what was in it comes out, and the music ends. */
 	static void gone(ServerLevel level, Spot was) {
 		if (was.kind().equals(Kind.RADIO.id()) && was.count() > 0) level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, was.pos(), 0);
+		if (was.kind().equals(Kind.RECORD_PLAYER.id()) && was.count() > 0) {
+			level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, was.pos(), 0);
+			Block.popResource(level, was.pos(), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(was.item()))));
+		}
 		if (was.kind().equals(Kind.STEAM_ENGINE.id()) && was.count() > 0) Block.popResource(level, was.pos(), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(was.item())), was.count()));
 		TOLD.remove(was.pos());
 	}
 
 	static void use(ServerLevel level, BlockPos pos, BlockState s, Kind kind, ServerPlayer p, ItemStack held) {
 		switch (kind) {
+			case RECORD_PLAYER -> record(level, pos, s, p, held);
 			case SUNDIAL -> {
 				if (!level.canSeeSky(pos.above()) || !level.isBrightOutside() || level.isRaining()) say(p, "no_sun");
 				else say(p, "time", clock(level.getDayTime()));
@@ -201,6 +207,50 @@ public final class Machines {
 				else p.openDialog(Holder.direct(new NoticeDialog(new CommonDialogData(text("computer"), Optional.empty(), true, false, DialogAction.CLOSE, screen(level, pos, p).stream().<DialogBody>map(c -> new PlainMessage(c, 300)).toList(), List.of()), NoticeDialog.DEFAULT_ACTION)));
 			}
 		}
+	}
+
+	private static @org.jspecify.annotations.Nullable Holder<JukeboxSong> song(ServerLevel level, ItemStack disc) {
+		return JukeboxSong.fromStack(level.registryAccess(), disc).orElse(null);
+	}
+
+	/** One disc goes in, an empty hand takes it out again. */
+	private static void record(ServerLevel level, BlockPos pos, BlockState s, ServerPlayer p, ItemStack held) {
+		Spot at = spot(level, pos, Kind.RECORD_PLAYER);
+		if (at.count() > 0) {
+			ItemStack out = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(at.item())));
+			level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0);
+			Spot.put(level, at.with("", 0).running(0));
+			lit(level, pos, level.getBlockState(pos), false);
+			if (!p.getInventory().add(out)) Block.popResource(level, pos.above(), out);
+			sound(level, pos, SoundEvents.ITEM_PICKUP, 0.5F, 0.8F);
+			return;
+		}
+		if (song(level, held) == null) {
+			say(p, "no_disc");
+			return;
+		}
+		Spot.put(level, at.with(BuiltInRegistries.ITEM.getKey(held.getItem()).toString(), 1).running(0));
+		say(p, "playing", song(level, held).value().description());
+		held.consume(1, p);
+		if (power(level, pos).isEmpty()) say(p, "dark");
+		spins(level, pos, s);
+	}
+
+	/** Begins again when the disc is over, as long as there is power. */
+	private static void spins(ServerLevel level, BlockPos pos, BlockState s) {
+		Spot at = spot(level, pos, Kind.RECORD_PLAYER);
+		boolean on = at.count() > 0 && !power(level, pos).isEmpty();
+		if (on && at.until() <= level.getGameTime()) {
+			Holder<JukeboxSong> song = song(level, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(at.item()))));
+			if (song == null) return;
+			Spot.put(level, at.running(level.getGameTime() + song.value().lengthInTicks()));
+			level.levelEvent(LevelEvent.SOUND_PLAY_JUKEBOX_SONG, pos, level.registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG).getId(song.value()));
+		} else if (!on && at.until() > 0) {
+			Spot.put(level, at.running(0));
+			level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0);
+		}
+		if (level.getBlockState(pos).is(s.getBlock())) lit(level, pos, level.getBlockState(pos), on);
+		if (on) level.sendParticles(ParticleTypes.NOTE, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 1, 0.2, 0, 0.2, 1);
 	}
 
 	private static void ticks(ServerLevel level, BlockPos pos) {

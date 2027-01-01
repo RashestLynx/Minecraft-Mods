@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:locomotive"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SBS",
+      "ESC",
+      "WWW"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "B": {
+        "item": "ls:steam_boiler"
+      },
+      "E": {
+        "item": "ls:steam_engine"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "W": {
+        "item": "ls:train_wheel"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:train_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:locomotive",
+      "count": 1
+    }
+  }
+}

@@ -26,10 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.39.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.40.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
-| **Stone Age Mod, Bedrock** (1.42.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.43.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.39.0** | **1.42.0** | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
+| **1.40.0** | **1.43.0** | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
+| 1.39.0 | 1.42.0 | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
 | 1.38.0 | 1.41.0 | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
 | 1.37.0 | 1.40.0 | [Weapons](#weapons): a katana, a battle axe, a chainsaw, a rocket launcher, a flamethrower and seven more. [Bombs](#bombs): dynamite, grenades, a land mine and more. [Four bags](#bags) with 9 to 54 slots. A mini nuke, a neutron bomb, a giant nuke and a [missile](#nukes). [Patio furniture and grills](#patio-and-grills), and three new dishes. [Wind that changes](#wind-that-changes): gusts, lulls, calm and windy days, shelter behind walls, and gusts that push you, your arrows and your boat. [Moon rover](#moon-rover): the sun charges it, you breathe its air, and it hops over the craters. An air gauge on the [visor](#what-it-is-like-up-there) of the space helmet. Fixed: Bedrock shelves, tool racks, crates and linen sacks keep potions, enchantments, trims and book pages, and show things straight; a nuke digs its whole crater even when you are far away; and a glacier never grows over your head |
 | 1.36.0 | 1.39.0 | [Dust devils and tumbleweeds](#dust-devils-and-tumbleweeds) in dry country: little whirlwinds over sun-baked ground, and dry bushes that roll with the wind and pile up at your fence |
@@ -306,10 +307,10 @@ On Java the steps are advancements (press L). On Bedrock they are in the `/seaso
 | Age | You reach it when you | It gives you | Who comes for you |
 |---|---|---|---|
 | **Stone** | Begin | Flint tools, fire, clothes of hide, dried meat, clay | [Ferals](#the-ferals) |
-| **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots, a [plow and a sundial](#bronze-age) | Bronze raiders and their warlord |
+| **Bronze** | Cast bronze from copper and tin | A pickaxe that is hard enough for iron, a sickle, a quern, pots, a [plow and a sundial](#bronze-age), a [chariot](#wagons-and-trailers) | Bronze raiders and their warlord |
 | **Iron** | Smelt iron | Minecraft's iron tools, buckets, the [Arc Furnace](#metals), and the [Middle Ages](#iron-age-and-middle-ages): knights, castles, a catapult | Men-at-arms, archers on horseback, the Black Knight |
-| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](#metals), the [laboratory](#laboratory), the first guns, dynamite, a [steam engine and a telegraph](#inventions) | Outlaws and their boss |
-| **Electric** | Make a battery in the Chemistry Lab | Cars, planes, fridges, a [generator, light bulbs and a radio](#inventions) | Gangsters and soldiers |
+| **Steel** | Mix iron and coal in an Arc Furnace | [Alloys](#metals), the [laboratory](#laboratory), the first guns, dynamite, a [steam engine and a telegraph](#inventions), a [train](#trains) and a [photo camera](#inventions) | Outlaws and their boss |
+| **Electric** | Make a battery in the Chemistry Lab | Cars, planes, fridges, a [generator, light bulbs, a radio and a record player](#inventions) | Gangsters and soldiers |
 | **Modern** | Craft a [phone](#phone) | Helicopters, the GPS, modern guns, [cameras, a computer and a drone](#inventions) | Mercenaries |
 | **Atomic** | Build a [nuclear reactor](#laboratory) | Uranium, nukes, the [rocket to the moon](#the-moon) | Robots |
 
@@ -408,9 +409,11 @@ B = Iron Bars    P = Planks       O = Log       C = String
 |---|---|---|
 | **Steel** | **Steam Engine** | Hold raw metal and use it: eight pieces and one coal become sixteen ingots, twice as many as in a furnace |
 | **Steel** | **Telegraph** | Use one, and everybody near another one reads where you need help. Hold a thing with a name on it to send that name instead |
+| **Steel** | **Photo Camera** | Takes a black and white picture of what you see, for one sheet of paper. On Java you can hang the photograph in an item frame, on Bedrock you use it to look at it |
 | **Electric** | **Power Generator** | Burns coal, four minutes for each. It runs everything electric in this table within 24 blocks |
 | **Electric** | **Light Bulb** | Hangs from the ceiling and lights up as long as a generator runs nearby |
 | **Electric** | **Radio** | Five stations. Use it to change to the next |
+| **Electric** | **Record Player** | Plays three records of its own, and every music disc. Needs a generator. Use it with an empty hand to take the record out |
 | **Modern** | **Security Camera** | Put it on a wall. It tells you when something dangerous comes within 12 blocks of it |
 | **Modern** | **Computer** | Shows what your cameras saw, how much fuel is left and which enemies are within 48 blocks. Needs a generator |
 | **Modern** | **Scout Drone** | Flies up, tells you which enemies are within 64 blocks and marks them. Needs open sky |
@@ -426,9 +429,15 @@ Radio       Security Camera (2)   Computer   Scout Drone
 W A W       G A R                 I R I      U A U
 W R W       L L L                 U U U      L I L
 
+Photo Camera   Record Player   Record: Cave Stomp   Iron Road   Neon Night
+Z S Z          E O .           . X .                . X .       . X .
+W Y W          W N W           X 1 X                X 2 X       X 3 X
+W W W          W R W           . K .                . K .       . K .
+
 S = Steel Ingot   C = Copper Ingot   R = Redstone   A = Battery   G = Glass   T = Tungsten Ingot
 W = Planks        L = Plastic        I = Silicon    U = Aluminum Ingot
-P = Piston        B = Bucket         F = Furnace
+P = Piston        B = Bucket         F = Furnace    Z = Bronze Ingot   Y = Spyglass   O = Gold Ingot   N = Note Block
+X = Rubber        K = Coal           1 = Bone       2 = Rail           3 = Glowstone Dust   E = Iron Ingot
 ```
 
 ## What happens in a year
@@ -1195,6 +1204,23 @@ there first, then put them together there. Sneak and use the workbench on Java, 
 **Dropping a [nuke](#nukes).** Use any of the five nukes on a plane or a helicopter and it hangs under it. The game tells you how high to climb before you drop it; a Giant Nuke needs the most. Sneak and use an empty hand to take it off again.
 The line above your hotbar shows how high you have to be. In the air, hit once to get ready and once more to drop it. Then get out of there.
 
+### Trains
+
+![A steam locomotive with a passenger car and a freight car](docs/train.jpg)
+
+| | Parts, at the vehicle workbench |
+|---|---|
+| **Steam Locomotive** | Steam boiler, steam engine, 3 train wheels, chest, steel. The boiler takes a bucket, a furnace and steel |
+| **Passenger Car** | 2 train wheels, planks, steel. Six can ride |
+| **Freight Car** | 2 train wheels, planks, chest. 54 slots |
+
+1. Lay normal rails. They can go around bends and up hills.
+2. Use the locomotive on the rails. Use a car on the rails right behind it and it is coupled at once. One locomotive pulls up to eight cars.
+3. Put coal in: use coal, charcoal or a block of coal on it. Sixteen pieces fill it, and each lasts two minutes on the way.
+4. Sit down and hold forward. Back brakes, and then goes back slowly. Jump blows the whistle.
+
+Sneak and use a car to uncouple it, or to couple it again. Keep off the track: it hits whoever stands on it.
+
 ### Fuel
 
 ![Three oil pumps, a refinery and a vehicle workbench](docs/fuel.jpg)
@@ -1291,15 +1317,18 @@ On Java a day on the moon is eight times as long as on Earth. On Bedrock it is a
 
 ![A wagon with two horses](docs/wagon.jpg)
 
-These are made on a crafting table, out of wooden wheels, a wagon bed and a horse harness.
+These are made on a crafting table, out of wooden wheels, a wagon bed and a horse harness. The chariot also takes two bronze ingots.
+
+![A chariot with two horses](docs/chariot.jpg)
 
 | | Pulled by | What for |
 |---|---|---|
 | **Wagon** | Two horses | Four can ride. It also takes a wagon cover |
+| **Chariot** | Two horses | Two can stand in it. Faster than a wagon, and the blades on its wheels cut enemies beside your way |
 | **Storage trailer** | A horse, a donkey or a mule | 54 slots. The bed takes a chest |
 
 1. Tame the animals and put a saddle on each. The harness fastens to the saddle and the bridle.
-2. Bring them close, then sneak and use the wagon or the trailer. The same lets them go again.
+2. Bring them close, then sneak and use the wagon, the chariot or the trailer. The same lets them go again.
 3. Sit down and hold forward. The horses turn where you look and stay side by side.
 
 **Wild herds.** Horses come to plains, savannas and meadows, donkeys to savannas, meadows, hills and deserts. In spring they bring foals. In winter you find them only where it is warm.

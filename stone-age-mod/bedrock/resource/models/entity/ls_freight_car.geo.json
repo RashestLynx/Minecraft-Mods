@@ -1,0 +1,276 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ls.freight_car",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 10,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "all",
+          "pivot": [
+            0,
+            14,
+            0
+          ]
+        },
+        {
+          "name": "hull",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                6,
+                -20
+              ],
+              "size": [
+                10,
+                3,
+                40
+              ],
+              "uv": [
+                124,
+                57
+              ]
+            },
+            {
+              "origin": [
+                -10,
+                9,
+                -21
+              ],
+              "size": [
+                20,
+                2,
+                42
+              ],
+              "uv": [
+                116,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -9,
+                11,
+                -20
+              ],
+              "size": [
+                18,
+                17,
+                40
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -10,
+                28,
+                -21
+              ],
+              "size": [
+                20,
+                2,
+                42
+              ],
+              "uv": [
+                0,
+                57
+              ]
+            },
+            {
+              "origin": [
+                -10,
+                12,
+                -6
+              ],
+              "size": [
+                1,
+                14,
+                12
+              ],
+              "uv": [
+                224,
+                57
+              ]
+            },
+            {
+              "origin": [
+                9,
+                12,
+                -6
+              ],
+              "size": [
+                1,
+                14,
+                12
+              ],
+              "uv": [
+                224,
+                57
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                7,
+                -24
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                18,
+                101
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                7,
+                20
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                18,
+                101
+              ]
+            }
+          ],
+          "parent": "all"
+        },
+        {
+          "name": "front_right_wheel",
+          "pivot": [
+            -6,
+            3.5,
+            -13
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                0,
+                -16.5
+              ],
+              "size": [
+                2,
+                7,
+                7
+              ],
+              "uv": [
+                0,
+                101
+              ]
+            }
+          ],
+          "parent": "all"
+        },
+        {
+          "name": "front_left_wheel",
+          "pivot": [
+            6,
+            3.5,
+            -13
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5,
+                0,
+                -16.5
+              ],
+              "size": [
+                2,
+                7,
+                7
+              ],
+              "uv": [
+                0,
+                101
+              ]
+            }
+          ],
+          "parent": "all"
+        },
+        {
+          "name": "back_right_wheel",
+          "pivot": [
+            -6,
+            3.5,
+            13
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                0,
+                9.5
+              ],
+              "size": [
+                2,
+                7,
+                7
+              ],
+              "uv": [
+                0,
+                101
+              ]
+            }
+          ],
+          "parent": "all"
+        },
+        {
+          "name": "back_left_wheel",
+          "pivot": [
+            6,
+            3.5,
+            13
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5,
+                0,
+                9.5
+              ],
+              "size": [
+                2,
+                7,
+                7
+              ],
+              "uv": [
+                0,
+                101
+              ]
+            }
+          ],
+          "parent": "all"
+        }
+      ]
+    }
+  ]
+}

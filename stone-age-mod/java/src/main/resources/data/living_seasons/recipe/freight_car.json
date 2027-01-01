@@ -1,0 +1,18 @@
+{
+  "type": "living_seasons:vehicle_building",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "W W"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "P": "#minecraft:planks",
+    "W": "living_seasons:train_wheel"
+  },
+  "result": {
+    "count": 1,
+    "id": "living_seasons:freight_car"
+  }
+}

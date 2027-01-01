@@ -1,0 +1,137 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.ls_form",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      }
+    ]
+  },
+  "ls_form": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "plain": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_condition": "none",
+              "binding_name": "#title_text",
+              "binding_name_override": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(((#title_text - '§p§h') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "long_form@server_form.long_form": {}
+            }
+          ]
+        }
+      },
+      {
+        "photo@server_form.ls_photo": {
+          "bindings": [
+            {
+              "binding_type": "global",
+              "binding_condition": "none",
+              "binding_name": "#title_text",
+              "binding_name_override": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§h') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ls_photo": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "color": [
+      0.93,
+      0.92,
+      0.88
+    ],
+    "size": [
+      "100%c + 16px",
+      "100%c + 16px"
+    ],
+    "layer": 4,
+    "controls": [
+      {
+        "back": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0.42,
+            0.41,
+            0.38
+          ],
+          "size": [
+            "100%c",
+            "100%c"
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "picture": {
+                "type": "label",
+                "size": [
+                  "default",
+                  "default"
+                ],
+                "text": "#form_text",
+                "font_scale_factor": 0.3,
+                "line_padding": 0,
+                "layer": 1,
+                "bindings": [
+                  {
+                    "binding_name": "#form_text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "close@common.close_button": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -1,
+            1
+          ],
+          "layer": 6
+        }
+      }
+    ]
+  }
+}

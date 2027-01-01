@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:freight_car"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "PPP",
+      "PCP",
+      "W W"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "W": {
+        "item": "ls:train_wheel"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:train_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:freight_car",
+      "count": 1
+    }
+  }
+}

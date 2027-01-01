@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -53,11 +54,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-/** What people invented, age by age: plow and sundial, steam engine and telegraph, generator, light bulb and radio, camera, computer and drone. */
+/** What people invented, age by age: plow and sundial, steam engine and telegraph, photo camera, generator, light bulb, radio and record player, security camera, computer and drone. */
 public final class Invent {
 	public static final Map<Kind, Block> DEVICES = new EnumMap<>(Kind.class);
 	public static final Item PLOW = item("plow", Plow::new, new Item.Properties());
 	public static final Item DRONE = item("scout_drone", Scout::new, new Item.Properties().durability(60).repairable(TagKey.create(Registries.ITEM, LivingSeasons.id("repairs/drone"))));
+	public static final List<Item> RECORDS = List.of(record("cave_stomp"), record("iron_road"), record("neon_night"));
 	public static final EntityType<Flying> FLYING = Registry.register(BuiltInRegistries.ENTITY_TYPE, LivingSeasons.id("scout_drone"),
 		EntityType.Builder.<Flying>of(Flying::new, MobCategory.MISC).noLootTable().noSave().sized(0.6F, 0.3F).clientTrackingRange(8).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, LivingSeasons.id("scout_drone"))));
 	/** How far a drone sees, for how long what it saw glows, and how long it has to rest. */
@@ -66,8 +68,8 @@ public final class Invent {
 
 	static {
 		for (Kind k : Kind.values()) {
-			boolean wood = k == Kind.TELEGRAPH || k == Kind.RADIO, glass = k == Kind.LIGHT_BULB, lit = k == Kind.STEAM_ENGINE || k == Kind.GENERATOR || k == Kind.COMPUTER || glass;
-			int light = k == Kind.STEAM_ENGINE ? 10 : glass ? 15 : 7;
+			boolean wood = k == Kind.TELEGRAPH || k == Kind.RADIO || k == Kind.RECORD_PLAYER, glass = k == Kind.LIGHT_BULB, lit = k == Kind.STEAM_ENGINE || k == Kind.GENERATOR || k == Kind.COMPUTER || k == Kind.RECORD_PLAYER || glass;
+			int light = k == Kind.STEAM_ENGINE ? 10 : glass ? 15 : k == Kind.RECORD_PLAYER ? 0 : 7;
 			BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(glass ? 0.3F : 2, 4).noOcclusion().sound(glass ? SoundType.GLASS : wood ? SoundType.WOOD : k == Kind.SUNDIAL ? SoundType.STONE : SoundType.IRON);
 			if (lit) p.lightLevel(s -> s.getValue(Device.LIT) ? light : 0);
 			Block b = Blocks.register(ResourceKey.create(Registries.BLOCK, LivingSeasons.id(k.id())), q -> lit ? new Device.Lit(q, k) : new Device(q, k), p);
@@ -79,8 +81,14 @@ public final class Invent {
 	private Invent() {
 	}
 
-	private static Item item(String name, Function<Item.Properties, Item> make, Item.Properties p) {
+	static Item item(String name, Function<Item.Properties, Item> make, Item.Properties p) {
 		return Items.registerItem(ResourceKey.create(Registries.ITEM, LivingSeasons.id(name)), make, p);
+	}
+
+	private static Item record(String name) {
+		SoundEvent s = SoundEvent.createVariableRangeEvent(LivingSeasons.id("record_" + name));
+		Registry.register(BuiltInRegistries.SOUND_EVENT, s.location(), s);
+		return item("record_" + name, Item::new, new Item.Properties().stacksTo(1).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, LivingSeasons.id(name))));
 	}
 
 	/** Raw metal, and what the steam engine makes of it. */
@@ -97,10 +105,13 @@ public final class Invent {
 
 	public static void init() {
 		Spot.init();
+		Photos.init();
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> Machines.stop());
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {
 			e.accept(PLOW);
 			e.accept(DRONE);
+			e.accept(Photos.CAMERA);
+			RECORDS.forEach(e::accept);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(e -> DEVICES.values().forEach(e::accept));
 	}

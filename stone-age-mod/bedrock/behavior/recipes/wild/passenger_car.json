@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:passenger_car"
+    },
+    "tags": [
+      "vehicle_workbench"
+    ],
+    "pattern": [
+      "SSS",
+      "PPP",
+      "W W"
+    ],
+    "key": {
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "W": {
+        "item": "ls:train_wheel"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:train_wheel"
+      }
+    ],
+    "result": {
+      "item": "ls:passenger_car",
+      "count": 1
+    }
+  }
+}

@@ -1677,5 +1677,8 @@
   },
   "ls:computer": {
     "sound": "iron"
+  },
+  "ls:record_player": {
+    "sound": "wood"
   }
 }

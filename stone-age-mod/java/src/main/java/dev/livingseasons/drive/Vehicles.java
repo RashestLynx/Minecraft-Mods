@@ -26,16 +26,19 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 import java.util.stream.Stream;
 
-/** The car, the wagon and the storage trailer, what they are made of, and rubber out of trees. */
+/** The car, the wagon, the chariot, the train and the storage trailer, what they are made of, and rubber out of trees. */
 public class Vehicles {
 	public static final EntityType<Car> CAR = type("car", Car::new, 1.8F, 1.4F);
 	public static final EntityType<Rover> ROVER = type("moon_rover", Rover::new, 1.8F, 1.3F);
-	public static final EntityType<Cart> WAGON = type("wagon", Cart::new, 1.8F, 1.7F), TRAILER = type("storage_trailer", Cart::new, 1.4F, 1.5F);
+	public static final EntityType<Cart> WAGON = type("wagon", Cart::new, 1.8F, 1.7F), TRAILER = type("storage_trailer", Cart::new, 1.4F, 1.5F), CHARIOT = type("chariot", Cart::new, 1.6F, 1.5F);
+	public static final EntityType<Train> LOCOMOTIVE = type("locomotive", Train::new, 1.3F, 2.2F), PASSENGER = type("passenger_car", Train::new, 1.3F, 2.2F), FREIGHT = type("freight_car", Train::new, 1.3F, 1.8F);
 	public static final Item CAR_ITEM = Aircraft.item("car", p -> new Aircraft.Kit(CAR, p), 1), WAGON_ITEM = Aircraft.item("wagon", p -> new Aircraft.Kit(WAGON, p), 1), TRAILER_ITEM = Aircraft.item("storage_trailer", p -> new Aircraft.Kit(TRAILER, p), 1);
+	public static final Item CHARIOT_ITEM = Aircraft.item("chariot", p -> new Aircraft.Kit(CHARIOT, p), 1), LOCOMOTIVE_ITEM = Aircraft.item("locomotive", p -> new Train.Kit(LOCOMOTIVE, p), 1), PASSENGER_ITEM = Aircraft.item("passenger_car", p -> new Train.Kit(PASSENGER, p), 1), FREIGHT_ITEM = Aircraft.item("freight_car", p -> new Train.Kit(FREIGHT, p), 1);
+	public static final List<Item> TRAIN_PARTS = items("steam_boiler", "train_wheel");
 	public static final Item ROVER_ITEM = Aircraft.item("moon_rover", p -> new Aircraft.Kit(ROVER, p), 1), ROVER_WHEEL = Aircraft.item("rover_wheel", Item::new, 16);
 	public static final List<Item> CAR_PARTS = items("car_wheel", "steering_wheel", "car_seats", "car_body"), CART_PARTS = items("wooden_wheel", "wagon_bed", "wagon_cover", "horse_harness");
 	public static final Item LATEX = Aircraft.item("latex", Item::new, 64), RUBBER = Aircraft.item("rubber", Item::new, 64), TREE_TAP = Aircraft.item("tree_tap", p -> new Tap(p.durability(96)), 1);
-	public static final SoundEvent ENGINE = Aircraft.sound("car_engine");
+	public static final SoundEvent ENGINE = Aircraft.sound("car_engine"), WHISTLE = Aircraft.sound("train_whistle"), CHUFF = Aircraft.sound("train_chuff");
 
 	private static List<Item> items(String... names) {
 		return Stream.of(names).map(n -> Aircraft.item(n, Item::new, 16)).toList();
@@ -84,7 +87,8 @@ public class Vehicles {
 	public static void init() {
 		Fuel.init();
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {
-			for (Item i : List.of(CAR_ITEM, WAGON_ITEM, TRAILER_ITEM, ROVER_ITEM, ROVER_WHEEL)) e.accept(i);
+			for (Item i : List.of(CHARIOT_ITEM, LOCOMOTIVE_ITEM, PASSENGER_ITEM, FREIGHT_ITEM, CAR_ITEM, WAGON_ITEM, TRAILER_ITEM, ROVER_ITEM, ROVER_WHEEL)) e.accept(i);
+			TRAIN_PARTS.forEach(e::accept);
 			CAR_PARTS.forEach(e::accept);
 			CART_PARTS.forEach(e::accept);
 			for (Item i : List.of(TREE_TAP, LATEX, RUBBER)) e.accept(i);

@@ -16,10 +16,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -35,12 +37,12 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * A wagon that two horses pull, with room for four, or a storage trailer behind one horse, donkey or mule. Somebody on
+ * A wagon that two horses pull, with room for four, a chariot that they pull faster, with two who stand in it, or a storage trailer behind one horse, donkey or mule. Somebody on
  * the front seat of the wagon drives the horses. Otherwise it follows whoever rides or leads them.
  */
 public class Cart extends Rolling {
 	/** How far ahead of the wheels the animals go, how far apart, and where the harness tears. */
-	private static final double WAGON_POLE = 3.4, TRAILER_POLE = 2.7, APART = 2.02, TEARS = 9, NEAR = 10;
+	private static final double WAGON_POLE = 3.4, TRAILER_POLE = 2.7, CHARIOT_POLE = 2.7, APART = 2.02, TEARS = 9, NEAR = 10;
 	private static final EntityDataAccessor<Boolean> HITCHED = SynchedEntityData.defineId(Cart.class, EntityDataSerializers.BOOLEAN);
 
 	/** Who pulls it, for those who look on. */
@@ -57,8 +59,13 @@ public class Cart extends Rolling {
 		super(type, level, type == Vehicles.TRAILER ? 54 : 0);
 	}
 
+	/** Two horses, side by side, and somebody who drives them. */
 	public boolean isWagon() {
-		return getType() == Vehicles.WAGON;
+		return getType() == Vehicles.WAGON || isChariot();
+	}
+
+	public boolean isChariot() {
+		return getType() == Vehicles.CHARIOT;
 	}
 
 	/** How many animals it takes. */
@@ -80,7 +87,7 @@ public class Cart extends Rolling {
 	}
 
 	private double pole() {
-		return isWagon() ? WAGON_POLE : TRAILER_POLE;
+		return isChariot() ? CHARIOT_POLE : isWagon() ? WAGON_POLE : TRAILER_POLE;
 	}
 
 	private static Vec3 ahead(float yaw) {
@@ -111,6 +118,17 @@ public class Cart extends Rolling {
 		entityData.set(LEFT, pull.getFirst().getId());
 		entityData.set(RIGHT, pull.size() > 1 ? pull.get(1).getId() : -1);
 		pull(pull);
+		if (isChariot() && pace > 0.18) mow(level, pull);
+	}
+
+	/** The blades on its wheels cut whoever is an enemy and stands beside its way. */
+	private void mow(ServerLevel level, List<AbstractHorse> pull) {
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.1, 0.2, 1.1), e -> e instanceof Enemy && e.isAlive() && !getPassengers().contains(e))) {
+			if (!e.hurtServer(level, driver() == null ? level.damageSources().generic() : level.damageSources().mobAttack(driver()), (float) (4 + pace * 12))) continue;
+			Vec3 off = e.position().subtract(position()).normalize();
+			e.push(off.x * 0.6, 0.3, off.z * 0.6);
+			level.playSound(null, this, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 1, 0.8F);
+		}
 	}
 
 	/** Whether somebody or something else says where it goes. */
@@ -138,13 +156,13 @@ public class Cart extends Rolling {
 			}
 			Player p = isWagon() ? driver() : null;
 			Input keys = p == null ? Input.EMPTY : Aircraft.hands.apply(p);
-			double most = pull.stream().mapToDouble(h -> h.getAttributeValue(Attributes.MOVEMENT_SPEED)).min().orElse(0.2) * 1.8, behind = 0;
+			double most = pull.stream().mapToDouble(h -> h.getAttributeValue(Attributes.MOVEMENT_SPEED)).min().orElse(0.2) * (isChariot() ? 2.5 : 1.8), behind = 0;
 			for (int i = 0; i < pull.size(); i++) behind = Math.max(behind, pull.get(i).position().subtract(slot(spot, heads, i)).horizontalDistance());
 			pace += Mth.clamp((keys.forward() ? most : 0) - pace, keys.backward() ? -0.03 : -0.012, 0.01);
 			if (pace < 0.004) pace = 0;
 			// Where one of them does not get on, the others wait.
 			if (behind > 1.2) pace *= 0.7;
-			float bend = p == null || pace == 0 ? 0 : (float) (Mth.clamp(pace / 0.15, 0, 1) * 3);
+			float bend = p == null || pace == 0 ? 0 : (float) (Mth.clamp(pace / 0.15, 0, 1) * (isChariot() ? 4.5 : 3));
 			turns += (p == null ? -turns : Mth.clamp(Mth.wrapDegrees(p.getYRot() - heads) * 0.12F, -bend, bend) - turns) * 0.25F;
 			heads += turns;
 			Vec3 goes = ahead(heads).scale(pace);
@@ -240,17 +258,18 @@ public class Cart extends Rolling {
 
 	@Override
 	protected int seats() {
-		return isWagon() ? 4 : 0;
+		return isChariot() ? 2 : isWagon() ? 4 : 0;
 	}
 
 	@Override
 	protected Vec3 seat(int n) {
+		if (isChariot()) return new Vec3(n == 0 ? 0.26 : -0.26, 1.35, -0.06);
 		return new Vec3(n % 2 == 0 ? 0.36 : -0.36, n < 2 ? 1.3 : 1, n < 2 ? 0.66 : n == 2 ? -0.1 : -0.7);
 	}
 
 	@Override
 	protected Item getDropItem() {
-		return isWagon() ? Vehicles.WAGON_ITEM : Vehicles.TRAILER_ITEM;
+		return isChariot() ? Vehicles.CHARIOT_ITEM : isWagon() ? Vehicles.WAGON_ITEM : Vehicles.TRAILER_ITEM;
 	}
 
 	@Override

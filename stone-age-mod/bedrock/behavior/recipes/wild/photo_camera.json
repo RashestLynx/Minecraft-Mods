@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:photo_camera"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BSB",
+      "WGW",
+      "WWW"
+    ],
+    "key": {
+      "B": {
+        "item": "ls:bronze_ingot"
+      },
+      "S": {
+        "item": "ls:steel_ingot"
+      },
+      "W": {
+        "tag": "minecraft:planks"
+      },
+      "G": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:spyglass"
+      }
+    ],
+    "result": {
+      "item": "ls:photo_camera",
+      "count": 1
+    }
+  }
+}

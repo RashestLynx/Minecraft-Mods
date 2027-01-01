@@ -225,6 +225,55 @@
       "sounds": [
         "sounds/aircraft/suit_breath"
       ]
+    },
+    "ls.record_cave_stomp": {
+      "category": "record",
+      "min_distance": 16,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/invent/record_cave_stomp",
+          "stream": true
+        }
+      ]
+    },
+    "ls.record_iron_road": {
+      "category": "record",
+      "min_distance": 16,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/invent/record_iron_road",
+          "stream": true
+        }
+      ]
+    },
+    "ls.record_neon_night": {
+      "category": "record",
+      "min_distance": 16,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/invent/record_neon_night",
+          "stream": true
+        }
+      ]
+    },
+    "ls.train_whistle": {
+      "category": "neutral",
+      "min_distance": 12,
+      "max_distance": 96,
+      "sounds": [
+        "sounds/aircraft/train_whistle"
+      ]
+    },
+    "ls.train_chuff": {
+      "category": "neutral",
+      "min_distance": 12,
+      "max_distance": 40,
+      "sounds": [
+        "sounds/aircraft/train_chuff"
+      ]
     }
   }
 }

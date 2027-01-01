@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:record_iron_road"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " U ",
+      "UDU",
+      " K "
+    ],
+    "key": {
+      "U": {
+        "item": "ls:rubber"
+      },
+      "D": {
+        "item": "minecraft:rail"
+      },
+      "K": {
+        "item": "minecraft:coal"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ls:rubber"
+      }
+    ],
+    "result": {
+      "item": "ls:record_iron_road",
+      "count": 1
+    }
+  }
+}

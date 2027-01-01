@@ -32,7 +32,7 @@ import java.util.stream.Stream;
 
 /** How the car, the wagon and the storage trailer look, and what one hears of the car. */
 class VehicleClient {
-	private static final ModelLayerLocation CAR = layer("car"), ROVER = layer("moon_rover"), WAGON = layer("wagon"), TRAILER = layer("storage_trailer");
+	private static final ModelLayerLocation CAR = layer("car"), ROVER = layer("moon_rover"), WAGON = layer("wagon"), TRAILER = layer("storage_trailer"), CHARIOT = layer("chariot"), LOCOMOTIVE = layer("locomotive"), PASSENGER = layer("passenger_car"), FREIGHT = layer("freight_car");
 	static final ModelLayerLocation HARNESS = layer("harness");
 
 	private static ModelLayerLocation layer(String name) {
@@ -40,15 +40,24 @@ class VehicleClient {
 	}
 
 	static void register() {
+		Shutter.register();
 		EntityModelLayerRegistry.registerModelLayer(CAR, VehicleShapes::car);
 		EntityModelLayerRegistry.registerModelLayer(ROVER, VehicleShapes::moonRover);
 		EntityModelLayerRegistry.registerModelLayer(WAGON, VehicleShapes::wagon);
 		EntityModelLayerRegistry.registerModelLayer(TRAILER, VehicleShapes::storageTrailer);
+		EntityModelLayerRegistry.registerModelLayer(CHARIOT, VehicleShapes::chariot);
+		EntityModelLayerRegistry.registerModelLayer(LOCOMOTIVE, VehicleShapes::locomotive);
+		EntityModelLayerRegistry.registerModelLayer(PASSENGER, VehicleShapes::passengerCar);
+		EntityModelLayerRegistry.registerModelLayer(FREIGHT, VehicleShapes::freightCar);
 		EntityModelLayerRegistry.registerModelLayer(HARNESS, VehicleShapes::harness);
 		EntityRendererRegistry.register(Vehicles.CAR, c -> new Drawn<>(c, CAR, 0.28F));
 		EntityRendererRegistry.register(Vehicles.ROVER, c -> new Drawn<>(c, ROVER, 0.38F));
 		EntityRendererRegistry.register(Vehicles.WAGON, c -> new Drawn<>(c, WAGON, 0.5F));
 		EntityRendererRegistry.register(Vehicles.TRAILER, c -> new Drawn<>(c, TRAILER, 0.5F));
+		EntityRendererRegistry.register(Vehicles.CHARIOT, c -> new Drawn<>(c, CHARIOT, 0.56F));
+		EntityRendererRegistry.register(Vehicles.LOCOMOTIVE, c -> new Drawn<>(c, LOCOMOTIVE, 0.31F));
+		EntityRendererRegistry.register(Vehicles.PASSENGER, c -> new Drawn<>(c, PASSENGER, 0.22F));
+		EntityRendererRegistry.register(Vehicles.FREIGHT, c -> new Drawn<>(c, FREIGHT, 0.22F));
 		ClientEntityEvents.ENTITY_LOAD.register((e, level) -> {
 			if (e instanceof Car a) Minecraft.getInstance().getSoundManager().queueTickingSound(new Motor(a));
 		});
@@ -66,7 +75,7 @@ class VehicleClient {
 
 		Shape(ModelPart root) {
 			super(root);
-			wheels = find(root, "front_right_wheel", "front_left_wheel", "back_right_wheel", "back_left_wheel");
+			wheels = find(root, "front_right_wheel", "front_left_wheel", "back_right_wheel", "back_left_wheel", "middle_right_wheel", "middle_left_wheel");
 			handle = root.hasChild("handle") ? root.getChild("handle") : null;
 			steers = handle == null ? new ModelPart[0] : find(root, "front_right_wheel", "front_left_wheel");
 			shafts = root.hasChild("shafts") ? root.getChild("shafts") : null;

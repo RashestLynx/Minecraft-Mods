@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ls:locomotive",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ls_locomotive"
+      },
+      "geometry": {
+        "default": "geometry.ls.locomotive"
+      },
+      "animations": {
+        "rolls": "animation.ls.locomotive.rolls"
+      },
+      "scripts": {
+        "initialize": [
+          "v.way = 0;",
+          "v.pitch = 0;",
+          "v.steer = 0;",
+          "v.pace = 0;"
+        ],
+        "pre_animation": [
+          "v.pace = math.lerp(v.pace, q.property('ls:pace'), math.min(1, q.delta_time * 9));",
+          "v.way = math.mod(v.way + v.pace * q.delta_time * 3667, 360);",
+          "v.pitch = math.lerp(v.pitch, q.property('ls:pitch'), math.min(1, q.delta_time * 8));"
+        ],
+        "animate": [
+          "rolls"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

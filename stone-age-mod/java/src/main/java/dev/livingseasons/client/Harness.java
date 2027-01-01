@@ -119,14 +119,14 @@ public class Harness {
 			look.gear.add(new Matrix4f(ps.last().pose()));
 			for (int i = 0; i < 2; i++) {
 				int side = i == 0 ? 1 : -1;
-				look.straps.add(new Strap(at(ps, side * 7.5F, 7, -12), c.isWagon() ? at(wagon, (n == 0 ? 12 : -12) + side * 7, 11, -22) : at(wagon, side * 9, 12, -13), 0.05F, 0.04F));
+				look.straps.add(new Strap(at(ps, side * 7.5F, 7, -12), c.isWagon() ? at(wagon, (n == 0 ? 12 : -12) + side * 7, 11, c.isChariot() ? -9 : -22) : at(wagon, side * 9, 12, -13), 0.05F, 0.04F));
 				// Who rides it has reins of their own.
 				if (h.isVehicle()) continue;
 				ps.pushPose();
 				m.root().getChild("head_parts").translateAndRotate(ps);
 				Vector3f bit = at(ps, side * 2.5F, -8, -6);
 				ps.popPose();
-				look.straps.add(new Strap(bit, hands != null ? hands[i] : c.isWagon() ? at(wagon, side * 4, 3, -19) : at(ps, side * 5, 1, -12), 0.018F, c.isWagon() ? 0.18F : 0.06F));
+				look.straps.add(new Strap(bit, hands != null ? hands[i] : c.isChariot() ? at(wagon, side * 4, -1, -8) : c.isWagon() ? at(wagon, side * 4, 3, -19) : at(ps, side * 5, 1, -12), 0.018F, c.isWagon() ? 0.18F : 0.06F));
 			}
 		}
 		return look;

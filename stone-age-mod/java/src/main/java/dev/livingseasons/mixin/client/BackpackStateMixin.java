@@ -21,5 +21,7 @@ public class BackpackStateMixin {
 		s.setData(BackpackLayer.CHUTE, worn ? Backpack.chute(Backpack.worn((Player) who)) : null);
 		if (worn) s.showCape = false;
 		s.setData(dev.livingseasons.client.Harness.REINS, who.getVehicle() instanceof dev.livingseasons.drive.Cart c && c.hitched() && c.getFirstPassenger() == who);
+		// On a chariot one stands.
+		if (who.getVehicle() instanceof dev.livingseasons.drive.Cart c && c.isChariot()) s.isPassenger = false;
 	}
 }

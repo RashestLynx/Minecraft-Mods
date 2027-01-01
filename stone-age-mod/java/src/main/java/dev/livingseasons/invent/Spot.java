@@ -18,8 +18,8 @@ import java.util.UUID;
 /**
  * Where a machine stands, kept with the world, so that machines find each other over any distance.
  *
- * @param until until when a generator or a steam engine runs, in game time
- * @param item  what a steam engine melts
+ * @param until until when a generator or a steam engine runs, or a record plays, in game time
+ * @param item  what a steam engine melts, or the record that lies on a record player
  * @param count how much of it, or which station a radio plays
  */
 public record Spot(BlockPos pos, String kind, Optional<UUID> owner, long until, String item, int count) {
