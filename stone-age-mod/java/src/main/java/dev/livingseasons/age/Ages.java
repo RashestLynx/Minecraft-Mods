@@ -61,7 +61,7 @@ public class Ages {
 		"living_seasons:dire_wolf", "living_seasons:sabertooth", "living_seasons:cave_bear");
 
 	/** Has seen winter. */
-	private static final AttachmentType<Boolean> WINTERED = AttachmentRegistry.create(LivingSeasons.id("wintered"), b -> b.persistent(Codec.BOOL).copyOnDeath());
+	private static final AttachmentType<Boolean> WINTERED = AttachmentRegistry.create(LivingSeasons.id("seen_winter"), b -> b.persistent(Codec.BOOL).copyOnDeath());
 	/** Having one of these reaches that step. */
 	private static final Map<String, List<Item>> STEPS = new LinkedHashMap<>();
 

@@ -26,7 +26,7 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.40.1) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.40.2) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
 | **Stone Age Mod, Bedrock** (1.43.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.40.1** | **1.43.1** | [Trees](#falling-trees) fall at the first cut, wherever you cut them: tall ones, thick ones, bare ones, and ones that grew side by side |
+| **1.40.2** | **1.43.1** | Fixed on Java: the days of winter you have lived through and the goal of getting through your first winter were saved under the same name, so one could overwrite the other |
+| 1.40.1 | 1.43.1 | [Trees](#falling-trees) fall at the first cut, wherever you cut them: tall ones, thick ones, bare ones, and ones that grew side by side |
 | 1.40.0 | 1.43.0 | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
 | 1.39.0 | 1.42.0 | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
 | 1.38.0 | 1.41.0 | For Java there is an [add-on for controllers](#controller): Xbox, PlayStation and Switch, each with its own buttons on the screen. All five nukes now fit under a [plane or a helicopter](#vehicles), each with its own look |
